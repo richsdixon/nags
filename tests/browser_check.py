@@ -61,6 +61,23 @@ check('Yes scatter has dedicated Odds row',$('scatter-tooltip').querySelector('[
 check('second scatter has no native duplicate tooltip',yesPlot.querySelector('title,[title]')===null);
 const unknownPoint=[...yesPlot.querySelectorAll('[data-point]')].find(e=>!Number.isFinite(R[Number(e.dataset.point)].odds_fractional));
 if(unknownPoint){unknownPoint.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:150,clientY:150}));check('missing odds remain labelled unavailable',$('scatter-tooltip').textContent.includes('Odds: Unavailable'));}
+const bandButtons=[...document.querySelectorAll('[data-yes-band]')];
+check('odds bands start enabled',bandButtons.length===4&&bandButtons.every(b=>b.getAttribute('aria-pressed')==='true'));
+for(const button of bandButtons){const band=button.dataset.yesBand;button.click();
+check('hide odds band '+band,button.getAttribute('aria-pressed')==='false'&&yesPlot.querySelectorAll('.runner-dot[data-odds-band="'+band+'"]').length===0&&yesPlot.querySelectorAll('.runner-dot').length===yesRows.filter(r=>oddsBand(r.odds_fractional).name!==band).length);
+button.click();check('restore odds band '+band,button.getAttribute('aria-pressed')==='true'&&yesPlot.querySelectorAll('.runner-dot').length===yesRows.length);}
+bandButtons.forEach(b=>b.click());
+check('all odds bands can be hidden',yesPlot.querySelectorAll('.runner-dot').length===0&&yesPlot.textContent.includes('selected odds bands'));
+document.querySelector('[data-yes-band="blue"]').click();
+check('one odds band can be shown alone',yesPlot.querySelectorAll('.runner-dot').length===yesRows.filter(r=>oddsBand(r.odds_fractional).name==='blue').length&&[...yesPlot.querySelectorAll('.runner-dot')].every(d=>d.dataset.oddsBand==='blue'));
+document.querySelector('[data-view="scatter"]').click();
+check('Yes odds bands do not affect original scatter',$('scatter-plot').querySelectorAll('.runner-dot').length===valid.length);
+document.querySelector('[data-view="yes-scatter"]').click();
+check('odds selection persists across tabs',document.querySelector('[data-yes-band="red"]').getAttribute('aria-pressed')==='false'&&[...yesPlot.querySelectorAll('.runner-dot')].every(d=>d.dataset.oddsBand==='blue'));
+$('within-places').checked=true;$('within-places').dispatchEvent(new Event('change'));
+check('odds bands combine with place rank filter',yesPlot.querySelectorAll('.runner-dot').length===yesRows.filter(r=>r.Rank>=1&&r.Rank<=r.Places&&oddsBand(r.odds_fractional).name==='blue').length);
+$('reset').click();
+check('reset restores all odds bands',bandButtons.every(b=>b.getAttribute('aria-pressed')==='true')&&yesPlot.querySelectorAll('.runner-dot').length===yesRows.length);
 $('leaders').checked=true;$('leaders').dispatchEvent(new Event('change'));
 check('top rank filter applies to second scatter',yesPlot.querySelectorAll('.runner-dot').length===yesRows.filter(r=>r.Rank===1).length);
 $('within-places').checked=true;$('within-places').dispatchEvent(new Event('change'));

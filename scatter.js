@@ -16,16 +16,35 @@ function oddsBand(odds){
     return {name:'red',color:'#d73027'};
 }
 
+const yesOddsBands=new Set(['blue','orange','red','unknown']);
+function syncYesOddsLegend(){
+    document.querySelectorAll('[data-yes-band]').forEach(button=>button.setAttribute('aria-pressed',yesOddsBands.has(button.dataset.yesBand)?'true':'false'));
+}
+function resetYesOddsBands(){
+    yesOddsBands.clear();['blue','orange','red','unknown'].forEach(band=>yesOddsBands.add(band));syncYesOddsLegend();
+}
+$('yes-scatter-legend').addEventListener('click',event=>{
+    const button=event.target.closest('[data-yes-band]');if(!button)return;
+    const band=button.dataset.yesBand;
+    if(yesOddsBands.has(band))yesOddsBands.delete(band);else yesOddsBands.add(band);
+    renderScatter(filtered(),'yes');
+});
+
 function renderScatter(runners,mode='odds'){
     const yesMode=mode==='yes',id=part=>(yesMode?'yes-scatter-':'scatter-')+part;
     const svg=$(id('plot')), host=$(id('wrap'));
     const xValue=r=>yesMode?r.Factors_in_favour:r.odds_fractional;
     $(id('title')).style.fontSize=PLOT_STYLE.titleFont+'px';
     $(id('legend')).style.fontSize=PLOT_STYLE.legendFont+'px';
-    const points=runners.filter(r=>Number.isFinite(xValue(r))&&(yesMode?xValue(r)>=0:xValue(r)>0)&&Number.isFinite(r.Index));
+    const eligible=runners.filter(r=>Number.isFinite(xValue(r))&&(yesMode?xValue(r)>=0:xValue(r)>0)&&Number.isFinite(r.Index));
+    const points=yesMode?eligible.filter(r=>yesOddsBands.has(oddsBand(r.odds_fractional).name)):eligible;
+    if(yesMode)syncYesOddsLegend();
     $('scatter-tooltip').hidden=true;
-    $(id('status')).textContent=points.length+' plotted'+(points.length<runners.length?' · '+(runners.length-points.length)+(yesMode?' without a Yes count or an available index':' without positive odds or an available index'):'');
-    if(!points.length){$(id('range')).textContent='';svg.innerHTML='<text x="50%" y="50%" text-anchor="middle" fill="#536577">No plottable runners match these filters.</text>';return;}
+    const messages=[];
+    if(eligible.length<runners.length)messages.push((runners.length-eligible.length)+(yesMode?' without a Yes count or an available index':' without positive odds or an available index'));
+    if(points.length<eligible.length)messages.push((eligible.length-points.length)+' hidden by odds bands');
+    $(id('status')).textContent=points.length+' plotted'+(messages.length?' · '+messages.join(' · '):'');
+    if(!points.length){$(id('range')).textContent='';const message=yesMode&&eligible.length?'No runners in the selected odds bands. Switch a band on above.':'No plottable runners match these filters.';svg.innerHTML='<text x="50%" y="50%" text-anchor="middle" fill="#536577">'+message+'</text>';return;}
     const W=Math.max(300,host.clientWidth),H=Math.max(360,Math.min(600,window.innerHeight*.62));
     const left=62,right=20,top=24,bottom=58,pw=W-left-right,ph=H-top-bottom;
     const minX=Math.min(...points.map(xValue)),maxX=Math.max(...points.map(xValue));
