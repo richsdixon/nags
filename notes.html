@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Horse index: the model guide · Nags</title>
+<style>
+@font-face{font-family:Figtree;src:url('fonts/Figtree-Regular.ttf');font-weight:400}
+@font-face{font-family:Figtree;src:url('fonts/Figtree-BoldItalic.ttf');font-weight:700}
+:root{--ink:#101533;--blue:#0e86c8;--line:#d5e0e8;--muted:#536577;--paper:#eefaff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f7fa;color:var(--ink);font:18px/1.7 Figtree,Arial,sans-serif}
+a{color:#086b9f;text-underline-offset:3px}a:focus-visible,.table-scroll:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.page-header{max-width:1240px;margin:auto;padding:40px 28px 28px}.brand{font-size:16px;font-weight:700;color:var(--blue);margin:0 0 10px}h1{font-size:38px;line-height:1.18;margin:0 0 12px}.subtitle{font-size:17px;color:var(--muted);margin:0 0 14px}.actions{display:flex;gap:20px;flex-wrap:wrap;font-size:16px}
+.layout{display:grid;grid-template-columns:225px minmax(0,1fr);gap:28px;max-width:1240px;margin:0 auto;padding:0 28px 60px}aside{align-self:start;position:sticky;top:20px;background:white;border:1px solid var(--line);border-radius:8px;padding:18px;max-height:calc(100vh - 40px);overflow:auto;font-size:14px;line-height:1.5}aside h2{font-size:16px;margin:0 0 12px}aside ul{list-style:none;margin:0;padding:0}aside li{margin:0 0 10px}aside a{text-decoration:none}aside a:hover{text-decoration:underline}
+article{background:white;border:1px solid var(--line);border-radius:10px;padding:32px 40px;min-width:0}article>h2:first-child{margin-top:0}h2{font-size:27px;line-height:1.3;margin:48px 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);scroll-margin-top:24px}h3{font-size:21px;line-height:1.35;margin:30px 0 12px;scroll-margin-top:24px}p{margin:0 0 18px}ul,ol{padding-left:25px;margin:0 0 20px}li{padding-left:3px;margin:8px 0}strong{font-weight:700}
+.table-scroll{width:100%;overflow:auto;margin:18px 0 26px;border:1px solid var(--line);border-radius:6px}table{width:100%;min-width:470px;border-collapse:collapse;font-size:15px;line-height:1.55}th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid #e1e7ed}th{background:#eaf3f8;font-weight:700}tbody tr:nth-child(even){background:#f7fafc}tbody tr:last-child td{border-bottom:0}
+code{font-family:Figtree,Arial,sans-serif;font-size:.9em;background:#eef4f8;border-radius:3px;padding:2px 5px;overflow-wrap:anywhere}pre{margin:18px 0 26px;padding:18px 20px;background:var(--ink);color:var(--paper);border-radius:6px;overflow:auto;font-size:15px;line-height:1.65}pre code{padding:0;background:none;white-space:pre;overflow-wrap:normal;font-size:inherit}footer{font-size:14px;color:var(--muted);padding-top:28px;margin-top:40px;border-top:1px solid var(--line)}
+@media(max-width:900px){.layout{grid-template-columns:1fr;gap:18px}aside{position:static;max-height:none}aside .toc ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}article{padding:26px}h1{font-size:32px}}
+@media(max-width:540px){body{font-size:17px}.page-header{padding:24px 16px}.layout{padding:0 12px 35px}aside .toc ul{grid-template-columns:1fr}article{padding:22px 18px}h1{font-size:29px}h2{font-size:24px}h3{font-size:20px}.actions{gap:12px;font-size:15px}}
+@media print{body{background:white;font-size:11pt}.page-header{padding:0 0 20px}.layout{display:block;padding:0;max-width:none}aside,.actions{display:none}article{border:0;padding:0}h2,h3{break-after:avoid}tr,pre{break-inside:avoid}.table-scroll{overflow:visible}table{min-width:0;font-size:10pt}a{color:inherit}h1{font-size:26pt}}
+</style></head><body>
+<header class="page-header"><p class="brand">Nags · Model guide</p><h1>Horse index: the model guide</h1><p class="subtitle">Iteration 1 · Card snapshot 28 December 2026</p><div class="actions"><a href="dildex2.html">Back to race card</a><a href="notes.md" download>Download Markdown</a><a href="run_manifest.json">Run record</a></div></header>
+<div class="layout"><aside><nav aria-label="Guide contents"><h2>On this page</h2><div class="toc">
+<ul>
+<li><a href="#1-read-this-first">1. Read this first</a></li>
+<li><a href="#2-data-used-for-this-snapshot">2. Data used for this snapshot</a></li>
+<li><a href="#3-how-the-model-learns">3. How the model learns</a></li>
+<li><a href="#4-what-validation-found">4. What validation found</a></li>
+<li><a href="#5-which-predictors-are-used">5. Which predictors are used?</a></li>
+<li><a href="#6-what-makes-a-factor-yes">6. What makes a factor “Yes”?</a></li>
+<li><a href="#7-how-missing-distance-bands-were-recovered">7. How missing distance bands were recovered</a></li>
+<li><a href="#8-limits-to-keep-in-mind">8. Limits to keep in mind</a></li>
+<li><a href="#9-where-to-inspect-the-detail">9. Where to inspect the detail</a></li>
+<li><a href="#10-reproduce-or-update-the-card">10. Reproduce or update the card</a></li>
+<li><a href="#11-glossary">11. Glossary</a></li>
+</ul>
+</div>
+</nav></aside><article><h2 id="1-read-this-first">1. Read this first</h2>
+<p>The Index estimates <strong>what percentage of the field a horse will beat</strong>. A score of <strong>70</strong> means an expectation of beating about <strong>70% of its rivals</strong>.</p>
+<p>It is <strong>not a 70% chance of winning</strong>. The Index is a finishing-performance measure, and the notes make no staking or profitability claim.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>How to read it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Index</td>
+<td>A 0–100 estimate of percentage of rivals beaten. Higher is better.</td>
+</tr>
+<tr>
+<td>Rank</td>
+<td>The horse's Index rank <strong>within its race</strong>.</td>
+</tr>
+<tr>
+<td>Yes count</td>
+<td>The number of factor families that meet the advantage and evidence rules in section 6.</td>
+</tr>
+<tr>
+<td>Reserve</td>
+<td>A provisional score. Reserves are excluded from race rank, field comparisons and leader selection.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The exact calculation is:</p>
+<pre><code class="language-text">Index = 100 × clip(predicted PRB, 0, 1)
+</code></pre>
+<p><code>PRB</code> means percentage of rivals beaten. <code>clip</code> limits the prediction to the range 0–1 before converting it to the 0–100 Index.</p>
+<h2 id="2-data-used-for-this-snapshot">2. Data used for this snapshot</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th style="text-align: right;">This run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input rows, including the card</td>
+<td style="text-align: right;">1,328,555</td>
+</tr>
+<tr>
+<td>Eligible historical runners</td>
+<td style="text-align: right;">1,323,336</td>
+</tr>
+<tr>
+<td>Eligible historical races</td>
+<td style="text-align: right;">140,030</td>
+</tr>
+<tr>
+<td>Historical date range</td>
+<td style="text-align: right;">2016-01-01 to 2026-12-27</td>
+</tr>
+<tr>
+<td>Card declarations</td>
+<td style="text-align: right;">513</td>
+</tr>
+<tr>
+<td>Explicitly labelled reserves</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>Active declarations</td>
+<td style="text-align: right;">504</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="which-date-counts-as-today">Which date counts as “today”?</h3>
+<p>Rows labelled <code>Type == Today</code> define the card. The optional <code>--as-of</code> argument verifies that their date is the one requested.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Date check</th>
+<th>Recorded value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Card date</td>
+<td>2026-12-28</td>
+</tr>
+<tr>
+<td>London clock date at execution</td>
+<td>2026-12-28</td>
+</tr>
+<tr>
+<td>Card date matched that clock date</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is a saved snapshot, not a live feed. Updating the input does not automatically update the published page.</p>
+<h3 id="what-was-removed">What was removed?</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Data-quality action</th>
+<th style="text-align: right;">Removed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exact duplicate rows</td>
+<td style="text-align: right;">2,199</td>
+</tr>
+<tr>
+<td>Races with conflicting duplicate runners</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Incomplete or invalid-result races</td>
+<td style="text-align: right;">258</td>
+</tr>
+</tbody>
+</table></div>
+<p>For a historical race to be eligible, it must have unique horses, a field size matching <code>Run</code>, and at least one winner. Missing results are not invented. Dead heats with multiple winners are retained.</p>
+<p>The source has already converted original non-finisher codes into numeric last positions. Those original codes cannot be recovered.</p>
+<h2 id="3-how-the-model-learns">3. How the model learns</h2>
+<h3 id="one-pooled-model-for-each-candidate-memory-window">One pooled model for each candidate memory window</h3>
+<p>CatBoost regression learns nonlinear relationships and interactions from every eligible training row. This includes the combination <strong><code>DistGroup × Race Group</code></strong>.</p>
+<p>The six main race groups share pooled models. Each distance/type segment has its own historical contexts and validation-selected memory window; the approach avoids fitting unreliable separate models to tiny segments. The full <code>Race Type + Handicap</code> column is also supplied, alongside its shorthand <code>Race Group</code>.</p>
+<p>The main model settings are:</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trees</td>
+<td style="text-align: right;">220</td>
+</tr>
+<tr>
+<td>Tree depth</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Learning rate</td>
+<td style="text-align: right;">0.07</td>
+</tr>
+<tr>
+<td>Numeric borders</td>
+<td style="text-align: right;">128</td>
+</tr>
+<tr>
+<td>L2 regularisation</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Random seed</td>
+<td style="text-align: right;">417</td>
+</tr>
+</tbody>
+</table></div>
+<p>The full configuration and package versions are in <a href="run_manifest.json">run_manifest.json</a>.</p>
+<h3 id="three-memory-windows-are-compared">Three memory windows are compared</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>Historical time window</th>
+<th style="text-align: right;">Maximum prior horse appearances</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recent</td>
+<td>180 days</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>730 days</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Long</td>
+<td>All earlier dates</td>
+<td style="text-align: right;">20</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both limits apply to horse-specific histories: a record must be within the time window and within the last N appearances. <strong>Non-horse contexts use the time horizon without a last-N cap.</strong></p>
+<p>The memory window limits the form/context information supplied for a prediction. It does <strong>not</strong> limit the model's training corpus: training still uses all eligible earlier training rows.</p>
+<p>The last-20 limit is a search boundary, not evidence that a horse's older runs have no value. The selected windows and candidate errors are in <a href="tables/lookback_selection.csv">lookback_selection.csv</a>.</p>
+<h3 id="windows-are-chosen-before-the-final-test">Windows are chosen before the final test</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Model training data</th>
+<th>Prediction period</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tune</td>
+<td>Before 2025-01-01</td>
+<td>2025-01-01 to before 2026-01-01</td>
+<td>Choose a window for each distance/type segment.</td>
+</tr>
+<tr>
+<td>Test</td>
+<td>Before 2026-01-01</td>
+<td>2026-01-01 through 2026-12-27</td>
+<td>Evaluate the frozen window choices on untouched results.</td>
+</tr>
+<tr>
+<td>Production</td>
+<td>All eligible history through 2026-12-27</td>
+<td>The card dated 2026-12-28</td>
+<td>Fit the production models needed by today's segments.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Window selection uses each group's squared prediction error, <strong>shrunk towards pooled error with 1,000 runners</strong>. This reduces the influence of noisy results in small groups. Test results do not choose the windows.</p>
+<p>For an early-year card with fewer than 1,000 historical results in the current year, the pipeline uses the preceding full rolling year for testing and the year before that for tuning.</p>
+<h3 id="a-daily-forecast-not-a-whole-year-forecast">A daily forecast, not a whole-year forecast</h3>
+<p>Historical features always stop <strong>strictly before the race date</strong>. Same-day results are excluded, including trainer and jockey results.</p>
+<p>An earlier result within a held-out period may therefore inform a later race in that period. The fitted model and window choices remain frozen. This represents sequential daily forecasts using known previous-day results, not a forecast of the entire year made on January 1.</p>
+<h2 id="4-what-validation-found">4. What validation found</h2>
+<h3 id="overall-test-performance">Overall test performance</h3>
+<p>The test covers <strong>12,791 races</strong> and <strong>118,174 runners</strong>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th style="text-align: right;">Model</th>
+<th style="text-align: right;">Comparison</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PRB prediction error: RMSE, lower is better</td>
+<td style="text-align: right;">0.3071</td>
+<td style="text-align: right;">0.3296 for a neutral PRB prediction of 0.5</td>
+</tr>
+<tr>
+<td>Winner rate of the top-ranked horse</td>
+<td style="text-align: right;">27.7%</td>
+<td style="text-align: right;">34.7% for the historical market favourite</td>
+</tr>
+</tbody>
+</table></div>
+<p>The model improves on the neutral PRB baseline. The historical market favourite has a higher winner rate.</p>
+<p><strong>The market comparison has an information-timing limitation:</strong> historical odds may be starting prices, giving that benchmark later information than a pre-race snapshot. These measures are predictive diagnostics, not a return-on-investment backtest.</p>
+<p>Full segment results are in <a href="tables/validation_by_group.csv">validation_by_group.csv</a>. Overall results are in <a href="tables/validation_summary.csv">validation_summary.csv</a>.</p>
+<h3 id="comparison-with-official-ratings">Comparison with official ratings</h3>
+<p>This comparison uses the <strong>same 8,996 test races</strong> for both methods, with an official rating available for every runner. Unrated fields are excluded.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measure for each method's top horse</th>
+<th style="text-align: right;">Model</th>
+<th style="text-align: right;">Highest official rating</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mean PRB achieved</td>
+<td style="text-align: right;">0.649</td>
+<td style="text-align: right;">0.549</td>
+</tr>
+<tr>
+<td>Winner rate</td>
+<td style="text-align: right;">23.5%</td>
+<td style="text-align: right;">17.3%</td>
+</tr>
+</tbody>
+</table></div>
+<p>When several horses share the top official rating, their results are averaged within the race. This represents a random choice among those tied horses.</p>
+<h2 id="5-which-predictors-are-used">5. Which predictors are used?</h2>
+<p>Every supplied column is handled. Identifiers and results have different roles from information available before a race.</p>
+<h3 id="race-and-runner-information">Race and runner information</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Source fields</th>
+<th>Treatment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Course</code>, <code>Race</code>, <code>Class</code>, <code>AgeLimit</code>, <code>Prize</code>, <code>Run</code>, <code>Dist</code>, <code>Going</code>, <code>Race Type + Handicap</code>, <code>Race Group</code>, <code>DistGroup</code>, <code>Places</code></td>
+<td>Pre-race features, historical contexts and nonlinear interactions. Today's field comparisons use active declarations, excluding explicitly labelled reserves.</td>
+</tr>
+<tr>
+<td><code>Race</code></td>
+<td>Both a categorical race name and indicators for maiden, novice, listed, graded, claiming, apprentice and similar race descriptions.</td>
+</tr>
+<tr>
+<td><code>Class</code></td>
+<td>Invalid values 0, 47 and 50 become missing.</td>
+</tr>
+<tr>
+<td><code>Horse</code>, <code>Trainer</code>, <code>Jockey</code></td>
+<td>Categorical identities, plus strictly prior performance for entities and their combinations. No fuzzy name matching.</td>
+</tr>
+<tr>
+<td><code>Draw</code></td>
+<td>Raw and relative stall position, plus course × distance/type segment × going × stall-third history.</td>
+</tr>
+<tr>
+<td><code>Age</code></td>
+<td>Age, age relative to rivals, age rank and age/segment context.</td>
+</tr>
+<tr>
+<td><code>Weight</code></td>
+<td>Carried pounds, field-relative weight and rank, changes from prior weight, and weight/segment context.</td>
+</tr>
+<tr>
+<td><code>Allow</code></td>
+<td>A separate jockey-allowance feature and segment context. Weight is taken as total carried pounds as supplied, so allowance is not subtracted a second time. Missing allowance assumes zero.</td>
+</tr>
+<tr>
+<td><code>OR</code></td>
+<td>Official rating, field-relative rating and rank, and historical rating changes.</td>
+</tr>
+<tr>
+<td><code>Aid</code></td>
+<td>Whitespace-normalised code, first-use marker, horse-with-aid, trainer-with-aid and aid-in-segment histories.</td>
+</tr>
+<tr>
+<td><code>Days</code></td>
+<td>Reconstructed from prior observed horse dates for both history and card, because historical Days is almost entirely missing. Supplied card Days is exported for comparison rather than substituted into the trained feature. Missing history stays missing.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="past-results-and-market-information">Past results and market information</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Source fields</th>
+<th>Treatment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PRB</code></td>
+<td>The prediction target; also used in strictly prior historical records.</td>
+</tr>
+<tr>
+<td><code>FPos</code></td>
+<td>Prior finishing position and win/placed flags. Never a same-race predictor.</td>
+</tr>
+<tr>
+<td><code>TotalBtn</code></td>
+<td>Prior beaten lengths as supplied, also scaled per furlong. Its integer rounding and source ambiguity limit precision. Never a same-race predictor.</td>
+</tr>
+<tr>
+<td><code>Odds</code>, <code>Favs</code></td>
+<td>Prior horse average odds, favourite flag, and performance minus odds-implied pairwise PRB enter the primary Index. Favs indicates historical first/second-favourite status.</td>
+</tr>
+<tr>
+<td>Current odds</td>
+<td>A separate card/CSV comparison, not a direct predictor in the primary Index. Today's market rank is computed from available odds.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Numeric odds are <strong>fractional profit odds</strong>: decimal return equals <code>1 + value</code>. Fractional strings and evens are supported too.</p>
+<h3 id="identifiers-dates-and-control-fields">Identifiers, dates and control fields</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Source fields</th>
+<th>Treatment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RaceID</code></td>
+<td>Combined with date, course and time for grouping, audit and output. Never fitted as a numeric predictor.</td>
+</tr>
+<tr>
+<td><code>Type</code></td>
+<td>Separates historical/training rows from card rows.</td>
+</tr>
+<tr>
+<td><code>RaceDate</code>, <code>Time</code></td>
+<td>Establish chronological cutoffs; calendar month/year and scheduled minutes also provide race context.</td>
+</tr>
+<tr>
+<td><code>No</code></td>
+<td>Saddlecloth number is displayed and used for identification. It is not fitted: it can encode weight/rating ordering and is not an independent performance measurement.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="historical-combinations">Historical combinations</h3>
+<p>For each context below, the model receives <strong>prior PRB, win/place rates and the amount of supporting history</strong>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Context family</th>
+<th>Records used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Horse suitability</td>
+<td>Horse overall; horse/distance; horse/race group; horse/distance × race group; horse/course; horse/going.</td>
+</tr>
+<tr>
+<td>Trainer</td>
+<td>Trainer overall; trainer/course; trainer/going; trainer/distance × race group.</td>
+</tr>
+<tr>
+<td>Jockey</td>
+<td>Jockey overall; jockey/course; jockey/going; jockey/distance × race group.</td>
+</tr>
+<tr>
+<td>Partnerships</td>
+<td>Horse/trainer; horse/jockey; trainer/jockey.</td>
+</tr>
+<tr>
+<td>Other conditions</td>
+<td>Draw, age, weight, allowance and rest contexts; headgear contexts including horse/aid and trainer/aid.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sparse horse contexts are shrunk towards fixed neutral priors using <strong>5–8 pseudo-runners</strong>. Larger contexts use <strong>20–40</strong>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Prior</th>
+<th style="text-align: right;">Fixed value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PRB</td>
+<td style="text-align: right;">0.5</td>
+</tr>
+<tr>
+<td>Win rate</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>Place rate</td>
+<td style="text-align: right;">0.3</td>
+</tr>
+</tbody>
+</table></div>
+<p>These values regularise sparse records; they are not estimates of a particular race's win probability. Counts accompany rates so the model can learn their reliability. Unknown categories are explicit, and missing numbers use the sentinel <code>-999</code>, outside normal ranges.</p>
+<h3 id="what-was-most-important-in-the-fitted-models">What was most important in the fitted models?</h3>
+<p>The leading aggregate importance families in this run were:</p>
+<ol>
+<li>Race conditions</li>
+<li>Form</li>
+<li>Trainer</li>
+<li>Partnerships</li>
+<li>Race type</li>
+<li>Rating</li>
+<li>Jockey</li>
+<li>Freshness</li>
+</ol>
+<p>Model importance measures split/prediction contribution. It does not establish independent statistical significance or a causal effect.</p>
+<p><a href="tables/feature_dictionary.csv">Feature dictionary</a> · <a href="tables/feature_importance.csv">Full feature importance</a> · <a href="tables/today_features.csv">Exact inputs for today's horses</a></p>
+<h2 id="6-what-makes-a-factor-yes">6. What makes a factor “Yes”?</h2>
+<h3 id="start-with-the-contribution">Start with the contribution</h3>
+<p>Exact CatBoost SHAP contributions are grouped into <strong>16 factor families</strong>. They sum to the raw prediction minus the model baseline.</p>
+<p>For the factor table, each family's contribution is centred across the <strong>active rivals in the same race</strong>. A positive number is a comparative advantage, measured in Index points.</p>
+<p>This is an explanation of the model, not proof that changing weight, rating, trainer, jockey or another factor would cause that outcome. Correlated families can share importance, and SHAP attribution is model-specific.</p>
+<h3 id="all-the-relevant-checks-must-pass">All the relevant checks must pass</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Requirement for Yes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Comparative advantage</td>
+<td>Race-relative contribution <strong>above 0.10 Index points</strong>.</td>
+</tr>
+<tr>
+<td>Held-out evidence</td>
+<td>Jointly shuffling the family's runner features within held-out races must worsen mean squared error by more than <strong>1.96 race-level standard errors</strong>, in <strong>both tuning and test periods</strong>.</td>
+</tr>
+<tr>
+<td>Supporting history</td>
+<td>Meet the family-specific minimum below.</td>
+</tr>
+<tr>
+<td>Current information</td>
+<td>Rating, weight, age, draw and freshness cannot receive Yes if their corresponding current measurement is unavailable—even if missingness has a positive model contribution.</td>
+</tr>
+<tr>
+<td>Declaration status</td>
+<td>The horse must not be a reserve.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="minimum-supporting-history">Minimum supporting history</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Family</th>
+<th style="text-align: right;">Minimum context runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Form</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Horse distance, course, going or race type</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Trainer or jockey</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>Partnerships</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Draw</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td>Aids</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Rating, weight, age, allowance, freshness and general race conditions</td>
+<td style="text-align: right;">No additional context minimum: these families also use direct pre-race measurements.</td>
+</tr>
+</tbody>
+</table></div>
+<p>If a family contains several contexts, support is the <strong>maximum</strong> of their counts, not the sum of overlapping records.</p>
+<h3 id="how-much-confidence-should-you-put-in-a-yes">How much confidence should you put in a Yes?</h3>
+<p>The evidence diagnostic uses up to <strong>1,200 complete, reproducibly sampled races per window and period</strong>. Evidence is pooled across segments assigned to that window; it is not a separate predictive claim for every small distance/type segment.</p>
+<p>The checks are exploratory. They use <strong>one permutation</strong>, with <strong>no multiple-testing correction</strong>. The reported test score measures the unchanged Index, while the explanation labels use test evidence. Those test-informed labels need confirmation on a future holdout.</p>
+<h3 id="no-does-not-automatically-mean-bad">No does not automatically mean bad</h3>
+<p>No means <strong>no demonstrated advantage under this rule</strong>. The reason distinguishes:</p>
+<ul>
+<li>No positive comparative contribution.</li>
+<li>A predictor family not confirmed in both holdouts.</li>
+<li>Insufficient context runs.</li>
+<li>An unavailable current measurement.</li>
+<li>Reserve status.</li>
+</ul>
+<p><a href="tables/factor_validation.csv">Factor evidence</a> · <a href="tables/today_factors.csv">Today's contributions and reasons</a> · <a href="tables/today_factors_yes_no.csv">Yes/no matrix</a></p>
+<h2 id="7-how-missing-distance-bands-were-recovered">7. How missing distance bands were recovered</h2>
+<p>Missing bands were recovered for <strong>68,904 historical runners</strong> and <strong>56 card runners</strong>. Existing supplied bands are preserved.</p>
+<p>Distances are parsed from miles, furlongs and yards, then assigned using the observed source boundaries:</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Band</th>
+<th>Distance in furlongs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sprint</td>
+<td>Below 7</td>
+</tr>
+<tr>
+<td>7f</td>
+<td>7 to below 8</td>
+</tr>
+<tr>
+<td>Mile</td>
+<td>8 to below 10</td>
+</tr>
+<tr>
+<td>Middle</td>
+<td>10 to below 13</td>
+</tr>
+<tr>
+<td>Long</td>
+<td>13 to below 16</td>
+</tr>
+<tr>
+<td>Long2m</td>
+<td>16 to below 20</td>
+</tr>
+<tr>
+<td>Long2m3</td>
+<td>20 to below 24</td>
+</tr>
+<tr>
+<td>Long3m — added in this iteration</td>
+<td>24 and above: three miles and further</td>
+</tr>
+</tbody>
+</table></div>
+<p>The original band is retained in <code>DistGroup_source</code>; inference is flagged in <code>DistGroup_inferred</code>. <strong>Unresolved bands remaining: 0.</strong></p>
+<h2 id="8-limits-to-keep-in-mind">8. Limits to keep in mind</h2>
+<h3 id="timing-and-field-information">Timing and field information</h3>
+<ul>
+<li>No feature history uses future results or results from the current calendar date.</li>
+<li>Historical fields are assumed to contain actual runners. A pre-race declared field can differ.</li>
+<li>The data does not prove when historical race attributes, ratings, going or market information were captured.</li>
+</ul>
+<h3 id="coverage-and-identity">Coverage and identity</h3>
+<ul>
+<li>Exact names are used after whitespace normalisation. Spelling or syndicate changes can fragment histories; no fuzzy matching is applied.</li>
+<li>Pedigree, sectional times, speed information, track configuration, weather and paddock information are unavailable.</li>
+<li>Source quality and the finite memory-window grid limit the conclusions.</li>
+</ul>
+<h3 id="stability-and-live-use">Stability and live use</h3>
+<ul>
+<li>The file spans a long period. Segment backtest results are available, but stability should also be checked on future real daily snapshots.</li>
+<li>If a reserve is promoted, update the input and rerun. Withdrawn horses also need removing from the source.</li>
+<li>Snapshot odds coverage may be incomplete. Market shares use available odds and are <strong>not calibrated win probabilities</strong>.</li>
+<li>Predictive performance does not demonstrate betting profitability.</li>
+</ul>
+<h2 id="9-where-to-inspect-the-detail">9. Where to inspect the detail</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it contains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="tables/today_index.csv">today_index.csv</a></td>
+<td>Card declarations, scores, ranks, supporting history and market comparison.</td>
+</tr>
+<tr>
+<td><a href="tables/today_factors_yes_no.csv">today_factors_yes_no.csv</a></td>
+<td>The wide yes/no table.</td>
+</tr>
+<tr>
+<td><a href="tables/today_factors.csv">today_factors.csv</a></td>
+<td>Contributions, validation status and reasons for each horse/factor.</td>
+</tr>
+<tr>
+<td><a href="tables/today_features.csv">today_features.csv</a></td>
+<td>Exact predictor values supplied to the selected model for each card runner.</td>
+</tr>
+<tr>
+<td><a href="tables/factor_profile_by_group.csv">factor_profile_by_group.csv</a></td>
+<td>Today's absolute contribution sizes and yes fractions by distance/type group. This describes current-card attribution, not separately validated group predictive importance.</td>
+</tr>
+<tr>
+<td><a href="tables/lookback_selection.csv">lookback_selection.csv</a></td>
+<td>Candidate errors and the selected memory window for each segment.</td>
+</tr>
+<tr>
+<td><a href="tables/validation_summary.csv">validation_summary.csv</a></td>
+<td>Overall tuning and test results.</td>
+</tr>
+<tr>
+<td><a href="tables/validation_by_group.csv">validation_by_group.csv</a></td>
+<td>Test results by distance/type segment.</td>
+</tr>
+<tr>
+<td><a href="tables/factor_validation.csv">factor_validation.csv</a></td>
+<td>Held-out permutation evidence.</td>
+</tr>
+<tr>
+<td><a href="tables/feature_importance.csv">feature_importance.csv</a></td>
+<td>Fitted-model importance by feature and family.</td>
+</tr>
+<tr>
+<td><a href="tables/feature_dictionary.csv">feature_dictionary.csv</a></td>
+<td>Feature-to-family mapping.</td>
+</tr>
+<tr>
+<td><a href="tables/test_predictions.csv.gz">test_predictions.csv.gz</a></td>
+<td>Test-period predictions and outcomes for inspection.</td>
+</tr>
+<tr>
+<td><a href="tables/data_audit.json">data_audit.json</a></td>
+<td>Counts, dates and data-quality decisions.</td>
+</tr>
+<tr>
+<td><a href="run_manifest.json">run_manifest.json</a></td>
+<td>Data/source hashes, run arguments, model parameters and package versions.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-reproduce-or-update-the-card">10. Reproduce or update the card</h2>
+<p>Place <code>dildex2.parquet</code> in the project directory, then run:</p>
+<pre><code class="language-bash">python -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python horse_index.py --input dildex2.parquet --output . --as-of 2026-12-28
+python -m http.server 8000
+</code></pre>
+<p>Open <code>dildex2.html</code> directly, or visit <code>http://localhost:8000/dildex2.html</code>. <code>index.html</code> redirects there. The card data is embedded, so direct file viewing works.</p>
+<p>Updating is a <strong>manual rerun</strong> after replacing the parquet. Publication is not automatically scheduled.</p>
+<h3 id="caches-settings-and-verification">Caches, settings and verification</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Feature cache</td>
+<td>Invalidated by the data SHA-256 and feature-source hash.</td>
+</tr>
+<tr>
+<td>Fitted-model cache</td>
+<td>Also invalidated by model parameters.</td>
+</tr>
+<tr>
+<td><code>--rebuild</code></td>
+<td>Forces a fresh run.</td>
+</tr>
+<tr>
+<td><code>--iterations</code>, <code>--threads</code></td>
+<td>Control runtime. This run used 220 trees and seed 417.</td>
+</tr>
+<tr>
+<td>Environment</td>
+<td>Versions are recorded in <code>run_manifest.json</code> and <code>requirements-lock.txt</code>. A different environment may produce slightly different models.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Caches and model binaries are local and ignored by Git. The original parquet and fitted models are not published.</p>
+<p><code>tests/test_index.py</code> covers same-date/future exclusion, odds and distance conversion, entity isolation, quarantine and chronology/window-selection contracts. The repository also includes snapshot-consistency and browser checks.</p>
+<h2 id="11-glossary">11. Glossary</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PRB</td>
+<td>Percentage of rivals beaten; the model's prediction target.</td>
+</tr>
+<tr>
+<td>RMSE</td>
+<td>Root mean squared prediction error. Lower values mean more accurate PRB predictions.</td>
+</tr>
+<tr>
+<td>Segment</td>
+<td>A <code>DistGroup × Race Group</code> combination.</td>
+</tr>
+<tr>
+<td>Pooled model</td>
+<td>A model sharing information across race groups, while using group-specific features and contexts.</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>A historical combination such as trainer/course or horse/going.</td>
+</tr>
+<tr>
+<td>Support</td>
+<td>The number of eligible earlier runs backing a historical context.</td>
+</tr>
+<tr>
+<td>Shrinkage</td>
+<td>Pulling a sparse estimate towards a common prior to reduce noise.</td>
+</tr>
+<tr>
+<td>SHAP contribution</td>
+<td>A model-specific attribution of part of a prediction to a feature or family.</td>
+</tr>
+<tr>
+<td>Permutation check</td>
+<td>Shuffling related features and checking whether held-out prediction error worsens.</td>
+</tr>
+<tr>
+<td>Holdout</td>
+<td>A later period reserved for evaluation rather than model fitting or window choice at that stage.</td>
+</tr>
+</tbody>
+</table></div><footer>This guide explains the saved snapshot. Use the linked tables for exact predictor values, results and audit records.</footer></article></div>
+</body></html>

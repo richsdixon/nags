@@ -2,7 +2,7 @@
 
 A first horse-racing index with chronological validation, a race card and evidence-backed yes/no factor tables.
 
-**[Open the race card](https://richsdixon.github.io/nags/dildex2.html)** · [How it works](notes.md) · [Index CSV](tables/today_index.csv) · [Yes/no factors CSV](tables/today_factors_yes_no.csv)
+**[Open the race card](https://richsdixon.github.io/nags/dildex2.html)** · [Readable model guide](https://richsdixon.github.io/nags/notes.html) · [Markdown notes](notes.md) · [Index CSV](tables/today_index.csv) · [Yes/no factors CSV](tables/today_factors_yes_no.csv)
 
 The 0–100 index estimates percentage of rivals beaten. It is not a win probability. The card date comes from the rows labelled `Today` in the input; it is a saved snapshot, not a live feed.
 
@@ -39,7 +39,7 @@ Open `dildex2.html` directly, or visit `http://localhost:8000/dildex2.html`. The
 | `tables/feature_importance.csv`, `feature_dictionary.csv` | Importance and predictor definitions |
 | `tables/test_predictions.csv.gz` | Predictions and outcomes for inspection of the test period |
 | `tables/data_audit.json`, `run_manifest.json` | Source audit, data hash, packages and run configuration |
-| `notes.md` | Design, leakage controls, source-column treatment and limitations |
+| `notes.html`, `notes.md` | Readable model guide and Markdown source, including methods, checks and limitations |
 
 Three pooled CatBoost PRB models use recent, medium and long prior form. The tuning year selects a window per distance/type segment, and the following year tests that frozen choice. Trainer/jockey course, going and horse partnerships are included. Missing `Days` is reconstructed from prior horse dates. Current-race outcomes never enter predictors, and current odds are kept as a separate comparison because historical market timestamps are unknown.
 
@@ -54,3 +54,5 @@ Click an odds-band button in the Yes scatter legend to show or hide that band in
 The hybrid odds scale behaves approximately linearly near zero and increasingly like a log scale at higher odds. This compresses the screen space used by odds below 1 through 5 relative to the previous pure-log scale. Tick labels and hover values remain the original fractional odds.
 
 Both scatters provide Zoom in, Zoom out, Drag zoom and Reset zoom. Enable Drag zoom and draw around a cluster; a vertical-only drag zooms Index alone. Escape cancels a drag, and double-click restores the full view. Zoom is independent for each plot and resets when the displayed filter/band selection changes. Global Reset also clears both zooms. Index hover values use two decimal places. `zoom.js` supplies the controls and is embedded into the generated HTML.
+
+Model notes are available as a formatted guide at `notes.html`, with a contents list, tables and glossary, alongside `notes.md`. The card renderer refreshes both from `notes_template.md` and the existing run records, preserving the readable structure on future pipeline runs.

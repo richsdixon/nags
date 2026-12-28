@@ -1,63 +1,341 @@
-# Horse index — iteration 1
+# Horse index: the model guide
 
-Card date: **2026-12-28**. `Type == Today` is authoritative; `--as-of` optionally verifies the date. London clock at execution: 2026-12-28 (match: True).
+**Iteration 1 · Card date: 2026-12-28**
 
-## What the number means
+[Open the race card](https://richsdixon.github.io/nags/dildex2.html) · [Read the formatted guide](https://richsdixon.github.io/nags/notes.html) · [Download the data audit](tables/data_audit.json)
 
-`Index = 100 × clip(predicted PRB, 0, 1)`. PRB is percentage of rivals beaten, so 70 means a model expectation of beating about 70% of the field. It is **not a win probability**. Rank is within each race; reserves receive provisional scores but are excluded from rank, field comparisons and leader selection. No staking or profitability claim is made.
+## 1. Read this first
 
-## Learning and validation
+The Index estimates **what percentage of the field a horse will beat**. A score of **70** means an expectation of beating about **70% of its rivals**.
 
-A CatBoost regression (depth 5, learning rate 0.07, 128 numeric borders, L2 8) learns nonlinear relationships and interactions, including `DistGroup × Race Group`, from every eligible historical row. All six race groups share a pooled model: segments have their own historical contexts and validation-selected lookbacks, rather than unreliable separate models for tiny groups. The repeated `Race Type + Handicap` column is also supplied. Three candidate models use entity records from: recent = 180 days / last 3 horse appearances; medium = 730 days / last 6; long = all prior dates / last 20. Non-horse contexts use the time horizon without a last-N cap. Model training always uses all eligible prior training rows; horizon selection limits form/context memory, not the training corpus. A last-20 cap is a search boundary, not proof that older horse runs have no value.
+It is **not a 70% chance of winning**. The Index is a finishing-performance measure, and the notes make no staking or profitability claim.
 
-Models trained before 2025-01-01 predict the tuning year up to 2026-01-01. Group squared error, shrunk towards pooled error with 1,000 runners, chooses the window. Models then trained before 2026-01-01 predict the untouched test period through 2026-12-27. Window choices never use test results. When an early-year card has fewer than 1,000 results in the current year, the pipeline uses the preceding full rolling year as the test period and the year before it for tuning. Production models needed by today's segments are finally fitted to all eligible history through 2026-12-27. Features for each held-out race may use earlier results within that period; models/selection remain frozen. This represents a sequential daily forecast with known previous-day results, not a forecast of the whole year on January 1.
-
-Test PRB RMSE: **0.3071**, neutral 0.5 predictor: **0.3296**. Model top-ranked winner rate: **27.7%**; historical market-favourite rate: **34.7%**. Market odds may be starting prices, so that comparison has a later information advantage. Metrics are predictive diagnostics, not a return-on-investment backtest. Full group metrics, tuning results and feature importance are in `tables/`.
-
-On 8,996 test races with an official rating for every runner, the model's top horse achieved mean PRB 0.649, versus 0.549 for the top official rating. Corresponding winner rates: 23.5% and 17.3%. Joint top official ratings are averaged within each race, representing a random choice among ties. This is a matched-field comparison; unrated fields are excluded.
-
-`tables/today_features.csv` contains the exact predictor values supplied to the selected model for every card runner. `tables/factor_profile_by_group.csv` summarises today's absolute contribution sizes and yes fractions by distance/type group; it describes current-card attribution, not separately validated predictive importance for that group.
-
-## Predictor coverage
-
-Every supplied column is handled, but identifiers and outcomes are not legitimate same-race predictors:
-
-| Source | Treatment |
+| Item | How to read it |
 | --- | --- |
-| RaceID | Date + course + time + ID form a race key for grouping, audit and output; never fitted numerically. |
-| Type | Historical/training vs card partition only. |
-| RaceDate, Time | Chronological cutoff; calendar month/year and scheduled minutes as race context. |
-| Course, Race, Class, AgeLimit, Prize, Run, Dist, Going, Race Type + Handicap, Race Group, DistGroup, Places | Pre-race features, with context records and nonlinear interactions. Run uses active declarations for today's field, excluding explicitly named reserves. Invalid class 0/47/50 becomes missing. Race name is categorical plus maiden/novice/graded/etc indicators. |
-| Horse, Trainer, Jockey | Categorical identities plus strictly prior entity and combination performance. No fuzzy name matching. |
-| Draw | Raw/relative stall and course × segment × going × stall-third history. |
-| Age, Weight, Allow, OR | Numeric, field-relative age/weight/rating and ranks; historical weight/rating changes; segment-conditioned age, weight and allowance records. Weight is taken as carried lbs as supplied; allowance is separate, not subtracted a second time. Missing allowance assumes zero. |
-| Aid | Normalised whitespace; current code, first-use marker, horse-with-aid, trainer-with-aid and aid-in-segment history. |
-| Days | Reconstructed from prior observed horse dates for both train and card because history is almost entirely missing. Supplied card Days is exported for comparison, not substituted into the trained feature. Missing history remains missing. |
-| FPos, TotalBtn, PRB | PRB is target; finishing position, placed/win flags and beaten lengths enter only strictly prior horse records. TotalBtn is treated as supplied beaten lengths; integer rounding and source ambiguity limit precision. It is also scaled per furlong. |
-| Odds, Favs | Only prior horse average odds, favourite flag and performance minus odds-implied pairwise PRB enter the primary index. Current odds are a separate card/CSV market comparison. Numeric source odds are fractional profit odds (decimal return = 1 + value); fractional strings and evens also supported. Favs is an historical first/second-favourite indicator; today's market rank is computed from available odds. |
-| No | Saddlecloth number is displayed and used for identification, not fitted: it often encodes weight/rating ordering and is not an independent performance measurement. |
+| Index | A 0–100 estimate of percentage of rivals beaten. Higher is better. |
+| Rank | The horse's Index rank **within its race**. |
+| Yes count | The number of factor families that meet the advantage and evidence rules in section 6. |
+| Reserve | A provisional score. Reserves are excluded from race rank, field comparisons and leader selection. |
 
-For horse, distance, race group, distance × race group, course, going, trainer, jockey, trainer/course, trainer/going, trainer/segment, jockey/course, jockey/going, jockey/segment, horse/trainer, horse/jockey, trainer/jockey, draw context, age context, weight context, allowance context, rest context and headgear contexts, we compute prior PRB, win/place rates and support. Horse contexts shrink towards fixed PRB 0.5/win 0.1/place 0.3 priors using 5–8 pseudo-runners; larger contexts use 20–40. These are regularisers, not estimates of the race's win probability. Counts accompany rates so the model can learn their reliability. Unknown categories are explicit; missing numbers use -999, outside normal ranges.
+The exact calculation is:
 
-## What “Yes” means
+```text
+Index = 100 × clip(predicted PRB, 0, 1)
+```
 
-The factor table groups exact CatBoost SHAP contributions into 16 readable families. Contributions sum to the raw prediction minus the model baseline. Each factor's contribution is centred across active rivals in that race; a positive number is a comparative advantage measured in PRB index points. It does not prove a causal effect (in particular for weight, rating, jockey and trainer).
+`PRB` means percentage of rivals beaten. `clip` limits the prediction to the range 0–1 before converting it to the 0–100 Index.
 
-“Yes” requires a positive race-relative contribution above 0.10 index points and held-out evidence: jointly shuffling that family's runner features within held-out races must worsen mean squared error by more than 1.96 race-level standard errors in **both** tuning and test periods. Minimum context support is also required: form 2 runs; horse distance/course/going/type 1; trainer/jockey 20; partnerships 3; draw 30; aids 10. Where a family has several contexts, support is the maximum of its context counts, not their overlapping sum. Rating, weight, age, allowance, freshness and general race-condition families have no additional context minimum because they also contain direct pre-race measurements. The diagnostic uses up to 1,200 complete, reproducibly sampled races per window/period. Evidence is pooled across the segments assigned that window, not asserted separately for every small segment. “No” means no demonstrated advantage under this rule; the reason distinguishes unfavourable contribution, unvalidated predictor, insufficient context and reserve status. No does not necessarily mean harmful. SHAP attribution is model-specific and correlated families can share importance. The evidence checks are exploratory, use one permutation, and have no multiple-testing correction. The reported test score measures the unchanged index; the test-informed explanation labels need confirmation on a future holdout.
+## 2. Data used for this snapshot
 
-Rating, weight, age, draw and freshness cannot receive Yes when the corresponding current measurement is unavailable, even if the model assigns a positive contribution to missingness.
+| Measure | This run |
+| --- | ---: |
+| Input rows, including the card | 1,328,555 |
+| Eligible historical runners | 1,323,336 |
+| Eligible historical races | 140,030 |
+| Historical date range | 2016-01-01 to 2026-12-27 |
+| Card declarations | 513 |
+| Explicitly labelled reserves | 9 |
+| Active declarations | 504 |
 
-Top model importance families: Race conditions, Form, Trainer, Partnerships, Race type, Rating, Jockey, Freshness. Model importance measures split/prediction contribution, not independent or causal significance.
+### Which date counts as “today”?
 
-## Data hygiene and limitations
+Rows labelled `Type == Today` define the card. The optional `--as-of` argument verifies that their date is the one requested.
 
-Input: 1,328,555 rows. Exact duplicates removed: 2,199; conflicting-duplicate races removed: 6; incomplete/invalid result races removed: 258. Eligible history: 1,323,336 runners in 140,030 races. Card: 513 rows including 9 explicitly labelled reserves. Dead heats with multiple winners are retained. Historical fields must have unique horses, matching Run and at least one winner; no attempts are made to invent missing results. Original non-finisher codes have already been converted to numeric last positions in the source and cannot be recovered.
+| Date check | Recorded value |
+| --- | --- |
+| Card date | 2026-12-28 |
+| London clock date at execution | 2026-12-28 |
+| Card date matched that clock date | Yes |
 
-Missing distance bands were recovered for 68,904 historical and 56 card runners. Existing supplied bands are preserved. Missing values use parsed miles/furlongs/yards and the observed source boundaries: Sprint below 7f; 7f from 7 to below 8; Mile 8 to below 10; Middle 10 to below 13; Long 13 to below 16; Long2m 16 to below 20; Long2m3 20 to below 24; new Long3m 24f and above. The original band is retained as `DistGroup_source` and imputation is flagged. Remaining unresolved bands: 0. Thus three-mile-and-further races are explicitly modelled as a distance group.
+This is a saved snapshot, not a live feed. Updating the input does not automatically update the published page.
 
-All history bounds end strictly before the prediction date, including same-day trainer/jockey records. Prior sums never see future records. Historic race fields are assumed to describe actual runners; a pre-race declared field may differ. Names are exact after whitespace normalisation, so spelling changes/syndicate changes can fragment histories. No pedigree, sectional time, speed, track configuration, weather or paddock information is available. There is no proof of the timestamp at which historical race attributes, ratings, going or market data were captured. Source quality and the finite candidate horizon grid limit conclusions. The file spans a long period; backtest stability is shown by segment but should also be checked on future real daily snapshots. Reserves require rerunning the pipeline if promoted and withdrawn horses must be removed in the source. Snapshot odds coverage can be incomplete; market shares use available odds and are not calibrated win probabilities.
+### What was removed?
 
-## Reproduce / update
+| Data-quality action | Removed |
+| --- | ---: |
+| Exact duplicate rows | 2,199 |
+| Races with conflicting duplicate runners | 6 |
+| Incomplete or invalid-result races | 258 |
+
+For a historical race to be eligible, it must have unique horses, a field size matching `Run`, and at least one winner. Missing results are not invented. Dead heats with multiple winners are retained.
+
+The source has already converted original non-finisher codes into numeric last positions. Those original codes cannot be recovered.
+
+## 3. How the model learns
+
+### One pooled model for each candidate memory window
+
+CatBoost regression learns nonlinear relationships and interactions from every eligible training row. This includes the combination **`DistGroup × Race Group`**.
+
+The six main race groups share pooled models. Each distance/type segment has its own historical contexts and validation-selected memory window; the approach avoids fitting unreliable separate models to tiny segments. The full `Race Type + Handicap` column is also supplied, alongside its shorthand `Race Group`.
+
+The main model settings are:
+
+| Setting | Value |
+| --- | ---: |
+| Trees | 220 |
+| Tree depth | 5 |
+| Learning rate | 0.07 |
+| Numeric borders | 128 |
+| L2 regularisation | 8 |
+| Random seed | 417 |
+
+The full configuration and package versions are in [run_manifest.json](run_manifest.json).
+
+### Three memory windows are compared
+
+| Candidate | Historical time window | Maximum prior horse appearances |
+| --- | --- | ---: |
+| Recent | 180 days | 3 |
+| Medium | 730 days | 6 |
+| Long | All earlier dates | 20 |
+
+Both limits apply to horse-specific histories: a record must be within the time window and within the last N appearances. **Non-horse contexts use the time horizon without a last-N cap.**
+
+The memory window limits the form/context information supplied for a prediction. It does **not** limit the model's training corpus: training still uses all eligible earlier training rows.
+
+The last-20 limit is a search boundary, not evidence that a horse's older runs have no value. The selected windows and candidate errors are in [lookback_selection.csv](tables/lookback_selection.csv).
+
+### Windows are chosen before the final test
+
+| Stage | Model training data | Prediction period | Purpose |
+| --- | --- | --- | --- |
+| Tune | Before 2025-01-01 | 2025-01-01 to before 2026-01-01 | Choose a window for each distance/type segment. |
+| Test | Before 2026-01-01 | 2026-01-01 through 2026-12-27 | Evaluate the frozen window choices on untouched results. |
+| Production | All eligible history through 2026-12-27 | The card dated 2026-12-28 | Fit the production models needed by today's segments. |
+
+Window selection uses each group's squared prediction error, **shrunk towards pooled error with 1,000 runners**. This reduces the influence of noisy results in small groups. Test results do not choose the windows.
+
+For an early-year card with fewer than 1,000 historical results in the current year, the pipeline uses the preceding full rolling year for testing and the year before that for tuning.
+
+### A daily forecast, not a whole-year forecast
+
+Historical features always stop **strictly before the race date**. Same-day results are excluded, including trainer and jockey results.
+
+An earlier result within a held-out period may therefore inform a later race in that period. The fitted model and window choices remain frozen. This represents sequential daily forecasts using known previous-day results, not a forecast of the entire year made on January 1.
+
+## 4. What validation found
+
+### Overall test performance
+
+The test covers **12,791 races** and **118,174 runners**.
+
+| Measure | Model | Comparison |
+| --- | ---: | ---: |
+| PRB prediction error: RMSE, lower is better | 0.3071 | 0.3296 for a neutral PRB prediction of 0.5 |
+| Winner rate of the top-ranked horse | 27.7% | 34.7% for the historical market favourite |
+
+The model improves on the neutral PRB baseline. The historical market favourite has a higher winner rate.
+
+**The market comparison has an information-timing limitation:** historical odds may be starting prices, giving that benchmark later information than a pre-race snapshot. These measures are predictive diagnostics, not a return-on-investment backtest.
+
+Full segment results are in [validation_by_group.csv](tables/validation_by_group.csv). Overall results are in [validation_summary.csv](tables/validation_summary.csv).
+
+### Comparison with official ratings
+
+This comparison uses the **same 8,996 test races** for both methods, with an official rating available for every runner. Unrated fields are excluded.
+
+| Measure for each method's top horse | Model | Highest official rating |
+| --- | ---: | ---: |
+| Mean PRB achieved | 0.649 | 0.549 |
+| Winner rate | 23.5% | 17.3% |
+
+When several horses share the top official rating, their results are averaged within the race. This represents a random choice among those tied horses.
+
+## 5. Which predictors are used?
+
+Every supplied column is handled. Identifiers and results have different roles from information available before a race.
+
+### Race and runner information
+
+| Source fields | Treatment |
+| --- | --- |
+| `Course`, `Race`, `Class`, `AgeLimit`, `Prize`, `Run`, `Dist`, `Going`, `Race Type + Handicap`, `Race Group`, `DistGroup`, `Places` | Pre-race features, historical contexts and nonlinear interactions. Today's field comparisons use active declarations, excluding explicitly labelled reserves. |
+| `Race` | Both a categorical race name and indicators for maiden, novice, listed, graded, claiming, apprentice and similar race descriptions. |
+| `Class` | Invalid values 0, 47 and 50 become missing. |
+| `Horse`, `Trainer`, `Jockey` | Categorical identities, plus strictly prior performance for entities and their combinations. No fuzzy name matching. |
+| `Draw` | Raw and relative stall position, plus course × distance/type segment × going × stall-third history. |
+| `Age` | Age, age relative to rivals, age rank and age/segment context. |
+| `Weight` | Carried pounds, field-relative weight and rank, changes from prior weight, and weight/segment context. |
+| `Allow` | A separate jockey-allowance feature and segment context. Weight is taken as total carried pounds as supplied, so allowance is not subtracted a second time. Missing allowance assumes zero. |
+| `OR` | Official rating, field-relative rating and rank, and historical rating changes. |
+| `Aid` | Whitespace-normalised code, first-use marker, horse-with-aid, trainer-with-aid and aid-in-segment histories. |
+| `Days` | Reconstructed from prior observed horse dates for both history and card, because historical Days is almost entirely missing. Supplied card Days is exported for comparison rather than substituted into the trained feature. Missing history stays missing. |
+
+### Past results and market information
+
+| Source fields | Treatment |
+| --- | --- |
+| `PRB` | The prediction target; also used in strictly prior historical records. |
+| `FPos` | Prior finishing position and win/placed flags. Never a same-race predictor. |
+| `TotalBtn` | Prior beaten lengths as supplied, also scaled per furlong. Its integer rounding and source ambiguity limit precision. Never a same-race predictor. |
+| `Odds`, `Favs` | Prior horse average odds, favourite flag, and performance minus odds-implied pairwise PRB enter the primary Index. Favs indicates historical first/second-favourite status. |
+| Current odds | A separate card/CSV comparison, not a direct predictor in the primary Index. Today's market rank is computed from available odds. |
+
+Numeric odds are **fractional profit odds**: decimal return equals `1 + value`. Fractional strings and evens are supported too.
+
+### Identifiers, dates and control fields
+
+| Source fields | Treatment |
+| --- | --- |
+| `RaceID` | Combined with date, course and time for grouping, audit and output. Never fitted as a numeric predictor. |
+| `Type` | Separates historical/training rows from card rows. |
+| `RaceDate`, `Time` | Establish chronological cutoffs; calendar month/year and scheduled minutes also provide race context. |
+| `No` | Saddlecloth number is displayed and used for identification. It is not fitted: it can encode weight/rating ordering and is not an independent performance measurement. |
+
+### Historical combinations
+
+For each context below, the model receives **prior PRB, win/place rates and the amount of supporting history**.
+
+| Context family | Records used |
+| --- | --- |
+| Horse suitability | Horse overall; horse/distance; horse/race group; horse/distance × race group; horse/course; horse/going. |
+| Trainer | Trainer overall; trainer/course; trainer/going; trainer/distance × race group. |
+| Jockey | Jockey overall; jockey/course; jockey/going; jockey/distance × race group. |
+| Partnerships | Horse/trainer; horse/jockey; trainer/jockey. |
+| Other conditions | Draw, age, weight, allowance and rest contexts; headgear contexts including horse/aid and trainer/aid. |
+
+Sparse horse contexts are shrunk towards fixed neutral priors using **5–8 pseudo-runners**. Larger contexts use **20–40**.
+
+| Prior | Fixed value |
+| --- | ---: |
+| PRB | 0.5 |
+| Win rate | 0.1 |
+| Place rate | 0.3 |
+
+These values regularise sparse records; they are not estimates of a particular race's win probability. Counts accompany rates so the model can learn their reliability. Unknown categories are explicit, and missing numbers use the sentinel `-999`, outside normal ranges.
+
+### What was most important in the fitted models?
+
+The leading aggregate importance families in this run were:
+
+1. Race conditions
+2. Form
+3. Trainer
+4. Partnerships
+5. Race type
+6. Rating
+7. Jockey
+8. Freshness
+
+Model importance measures split/prediction contribution. It does not establish independent statistical significance or a causal effect.
+
+[Feature dictionary](tables/feature_dictionary.csv) · [Full feature importance](tables/feature_importance.csv) · [Exact inputs for today's horses](tables/today_features.csv)
+
+## 6. What makes a factor “Yes”?
+
+### Start with the contribution
+
+Exact CatBoost SHAP contributions are grouped into **16 factor families**. They sum to the raw prediction minus the model baseline.
+
+For the factor table, each family's contribution is centred across the **active rivals in the same race**. A positive number is a comparative advantage, measured in Index points.
+
+This is an explanation of the model, not proof that changing weight, rating, trainer, jockey or another factor would cause that outcome. Correlated families can share importance, and SHAP attribution is model-specific.
+
+### All the relevant checks must pass
+
+| Check | Requirement for Yes |
+| --- | --- |
+| Comparative advantage | Race-relative contribution **above 0.10 Index points**. |
+| Held-out evidence | Jointly shuffling the family's runner features within held-out races must worsen mean squared error by more than **1.96 race-level standard errors**, in **both tuning and test periods**. |
+| Supporting history | Meet the family-specific minimum below. |
+| Current information | Rating, weight, age, draw and freshness cannot receive Yes if their corresponding current measurement is unavailable—even if missingness has a positive model contribution. |
+| Declaration status | The horse must not be a reserve. |
+
+### Minimum supporting history
+
+| Family | Minimum context runs |
+| --- | ---: |
+| Form | 2 |
+| Horse distance, course, going or race type | 1 |
+| Trainer or jockey | 20 |
+| Partnerships | 3 |
+| Draw | 30 |
+| Aids | 10 |
+| Rating, weight, age, allowance, freshness and general race conditions | No additional context minimum: these families also use direct pre-race measurements. |
+
+If a family contains several contexts, support is the **maximum** of their counts, not the sum of overlapping records.
+
+### How much confidence should you put in a Yes?
+
+The evidence diagnostic uses up to **1,200 complete, reproducibly sampled races per window and period**. Evidence is pooled across segments assigned to that window; it is not a separate predictive claim for every small distance/type segment.
+
+The checks are exploratory. They use **one permutation**, with **no multiple-testing correction**. The reported test score measures the unchanged Index, while the explanation labels use test evidence. Those test-informed labels need confirmation on a future holdout.
+
+### No does not automatically mean bad
+
+No means **no demonstrated advantage under this rule**. The reason distinguishes:
+
+- No positive comparative contribution.
+- A predictor family not confirmed in both holdouts.
+- Insufficient context runs.
+- An unavailable current measurement.
+- Reserve status.
+
+[Factor evidence](tables/factor_validation.csv) · [Today's contributions and reasons](tables/today_factors.csv) · [Yes/no matrix](tables/today_factors_yes_no.csv)
+
+## 7. How missing distance bands were recovered
+
+Missing bands were recovered for **68,904 historical runners** and **56 card runners**. Existing supplied bands are preserved.
+
+Distances are parsed from miles, furlongs and yards, then assigned using the observed source boundaries:
+
+| Band | Distance in furlongs |
+| --- | --- |
+| Sprint | Below 7 |
+| 7f | 7 to below 8 |
+| Mile | 8 to below 10 |
+| Middle | 10 to below 13 |
+| Long | 13 to below 16 |
+| Long2m | 16 to below 20 |
+| Long2m3 | 20 to below 24 |
+| Long3m — added in this iteration | 24 and above: three miles and further |
+
+The original band is retained in `DistGroup_source`; inference is flagged in `DistGroup_inferred`. **Unresolved bands remaining: 0.**
+
+## 8. Limits to keep in mind
+
+### Timing and field information
+
+- No feature history uses future results or results from the current calendar date.
+- Historical fields are assumed to contain actual runners. A pre-race declared field can differ.
+- The data does not prove when historical race attributes, ratings, going or market information were captured.
+
+### Coverage and identity
+
+- Exact names are used after whitespace normalisation. Spelling or syndicate changes can fragment histories; no fuzzy matching is applied.
+- Pedigree, sectional times, speed information, track configuration, weather and paddock information are unavailable.
+- Source quality and the finite memory-window grid limit the conclusions.
+
+### Stability and live use
+
+- The file spans a long period. Segment backtest results are available, but stability should also be checked on future real daily snapshots.
+- If a reserve is promoted, update the input and rerun. Withdrawn horses also need removing from the source.
+- Snapshot odds coverage may be incomplete. Market shares use available odds and are **not calibrated win probabilities**.
+- Predictive performance does not demonstrate betting profitability.
+
+## 9. Where to inspect the detail
+
+| File | What it contains |
+| --- | --- |
+| [today_index.csv](tables/today_index.csv) | Card declarations, scores, ranks, supporting history and market comparison. |
+| [today_factors_yes_no.csv](tables/today_factors_yes_no.csv) | The wide yes/no table. |
+| [today_factors.csv](tables/today_factors.csv) | Contributions, validation status and reasons for each horse/factor. |
+| [today_features.csv](tables/today_features.csv) | Exact predictor values supplied to the selected model for each card runner. |
+| [factor_profile_by_group.csv](tables/factor_profile_by_group.csv) | Today's absolute contribution sizes and yes fractions by distance/type group. This describes current-card attribution, not separately validated group predictive importance. |
+| [lookback_selection.csv](tables/lookback_selection.csv) | Candidate errors and the selected memory window for each segment. |
+| [validation_summary.csv](tables/validation_summary.csv) | Overall tuning and test results. |
+| [validation_by_group.csv](tables/validation_by_group.csv) | Test results by distance/type segment. |
+| [factor_validation.csv](tables/factor_validation.csv) | Held-out permutation evidence. |
+| [feature_importance.csv](tables/feature_importance.csv) | Fitted-model importance by feature and family. |
+| [feature_dictionary.csv](tables/feature_dictionary.csv) | Feature-to-family mapping. |
+| [test_predictions.csv.gz](tables/test_predictions.csv.gz) | Test-period predictions and outcomes for inspection. |
+| [data_audit.json](tables/data_audit.json) | Counts, dates and data-quality decisions. |
+| [run_manifest.json](run_manifest.json) | Data/source hashes, run arguments, model parameters and package versions. |
+
+## 10. Reproduce or update the card
+
+Place `dildex2.parquet` in the project directory, then run:
 
 ```bash
 python -m venv .venv
@@ -66,4 +344,35 @@ python -m venv .venv
 python -m http.server 8000
 ```
 
-Open `dildex2.html` directly or via the local server (`index.html` redirects there). All card data is embedded, so direct file viewing works. Updating is a manual rerun after replacing the parquet; publication is not automatically scheduled. Dependencies actually used are recorded in `run_manifest.json` and `requirements-lock.txt`; a new environment may produce slightly different models. Caches and model binaries are local/ignored; data SHA-256 and feature source hash invalidate feature caches, and model parameters also invalidate fitted-model caches. `--rebuild` forces a fresh run. `--iterations` and `--threads` control runtime. This run used 220 trees and seed 417. `tests/test_index.py` checks same-date/future exclusion, odds and distance conversion, entity isolation, quarantine and chronology/window selection contracts. No original parquet or fitted model is published.
+Open `dildex2.html` directly, or visit `http://localhost:8000/dildex2.html`. `index.html` redirects there. The card data is embedded, so direct file viewing works.
+
+Updating is a **manual rerun** after replacing the parquet. Publication is not automatically scheduled.
+
+### Caches, settings and verification
+
+| Item | Behaviour |
+| --- | --- |
+| Feature cache | Invalidated by the data SHA-256 and feature-source hash. |
+| Fitted-model cache | Also invalidated by model parameters. |
+| `--rebuild` | Forces a fresh run. |
+| `--iterations`, `--threads` | Control runtime. This run used 220 trees and seed 417. |
+| Environment | Versions are recorded in `run_manifest.json` and `requirements-lock.txt`. A different environment may produce slightly different models. |
+
+Caches and model binaries are local and ignored by Git. The original parquet and fitted models are not published.
+
+`tests/test_index.py` covers same-date/future exclusion, odds and distance conversion, entity isolation, quarantine and chronology/window-selection contracts. The repository also includes snapshot-consistency and browser checks.
+
+## 11. Glossary
+
+| Term | Meaning here |
+| --- | --- |
+| PRB | Percentage of rivals beaten; the model's prediction target. |
+| RMSE | Root mean squared prediction error. Lower values mean more accurate PRB predictions. |
+| Segment | A `DistGroup × Race Group` combination. |
+| Pooled model | A model sharing information across race groups, while using group-specific features and contexts. |
+| Context | A historical combination such as trainer/course or horse/going. |
+| Support | The number of eligible earlier runs backing a historical context. |
+| Shrinkage | Pulling a sparse estimate towards a common prior to reduce noise. |
+| SHAP contribution | A model-specific attribution of part of a prediction to a feature or family. |
+| Permutation check | Shuffling related features and checking whether held-out prediction error worsens. |
+| Holdout | A later period reserved for evaluation rather than model fitting or window choice at that stage. |
