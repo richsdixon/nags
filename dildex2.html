@@ -16,6 +16,7 @@ header{margin-bottom:18px}#card-table{line-height:17px}#card-table th,#card-tabl
 .scatter-card{background:white;border:1px solid var(--line);border-radius:8px;padding:16px}.scatter-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.scatter-heading h2{font-size:18px;margin:0}.scatter-legend{display:flex;gap:18px;font-size:14px;flex-wrap:wrap}.legend-dot{display:inline-block;width:7px;height:7px;border:1.2px solid var(--blue);border-radius:50%;margin-right:6px}.legend-dot.filled{background:var(--blue)}#scatter-wrap,#yes-scatter-wrap{width:100%;min-width:0}#scatter-plot,#yes-scatter-plot{display:block;width:100%;fill:var(--ink);font-family:Figtree,Arial,sans-serif}.scatter-point{cursor:crosshair;outline:none}.scatter-point:hover .runner-dot,.scatter-point:focus .runner-dot{stroke-width:2.4}.scatter-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:10px}.scatter-tooltip{position:fixed;z-index:50;max-width:min(330px,calc(100vw - 16px));background:#fff;border:1px solid #9bb3c5;box-shadow:0 4px 18px #10153326;border-radius:6px;padding:10px 12px;font-size:14px;line-height:1.55;pointer-events:none}.scatter-tooltip[hidden]{display:none}
 @media(max-width:760px){.sidebar nav{flex-wrap:wrap;gap:2px;flex:1;min-width:0}.sidebar button{font-size:14px;padding:8px 6px}.scatter-card{padding:12px 4px}.scatter-heading,.scatter-meta{padding:0 8px}}
 .odds-band-toggle{background:white;border:1px solid var(--line);border-radius:5px;padding:5px 8px;color:var(--ink);font:inherit;min-height:30px}.odds-band-toggle[aria-pressed="false"]{opacity:.45;text-decoration:line-through;background:#f1f5f8}.odds-band-toggle:hover{border-color:var(--blue)}
+.scatter-zoom-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0;font-size:14px;color:var(--muted)}.scatter-zoom-controls button{font-size:14px;min-height:32px;padding:6px 10px}.scatter-zoom-controls button[aria-pressed="true"]{background:var(--blue);color:white}.scatter-zoom-controls button:disabled{opacity:.4;cursor:default}.zoom-help{margin-left:8px}.zoom-selection{fill:#0e86c826;stroke:#0e86c8;stroke-width:1;stroke-dasharray:4 3;pointer-events:none}svg.zoom-drag{touch-action:none;cursor:crosshair}
 </style></head><body>
 <div class="shell"><aside class="sidebar"><div class="brand">Nags</div><nav aria-label="Race views"><button data-view="card" aria-current="page">Card</button><button data-view="scatter">Scatter</button><button data-view="yes-scatter">Yes scatter</button><button data-view="factors">Factors</button><button data-view="validation">Model</button><button data-view="about">About</button></nav></aside>
 <main><header><div><h1>Today's race index <span class="date">2026-12-28</span></h1><span class="muted">Iteration 1 · Form, conditions and connections</span></div><div class="links"><a href="notes.md">Model notes</a><a href="tables/today_index.csv" download>Index CSV</a><a href="tables/today_factors_yes_no.csv" download>Factors CSV</a></div></header>
@@ -25,8 +26,8 @@ header{margin-bottom:18px}#card-table{line-height:17px}#card-table th,#card-tabl
 <div class="stats" id="stats" aria-live="polite"></div>
 <section class="panel active" id="view-card"><div class="table-wrap"><table id="card-table"><thead></thead><tbody></tbody></table></div><p class="footnote">Index: predicted rivals beaten, 0–100; higher is better. It is not a win probability. Odds are fractional profit odds from the supplied snapshot. Rank excludes reserves. Select a column heading to sort.</p></section>
 <section class="panel" id="view-factors"><p class="footnote">Yes = positive model contribution versus this field, backed by predictive evidence in both historical holdouts. No = no demonstrated advantage; select a horse for the reason and contribution. Evidence is pooled by lookback model.</p><div class="table-wrap"><table id="factor-table"><thead></thead><tbody></tbody></table></div></section>
-<section class="panel" id="view-scatter"><div class="scatter-card"><div class="scatter-heading"><h2 id="scatter-title">Odds vs index</h2><div class="scatter-legend" id="scatter-legend"><span><i class="legend-dot"></i>Other runners</span><span><i class="legend-dot filled"></i>Top index in race</span></div></div><div id="scatter-wrap"><svg id="scatter-plot" role="img" aria-label="Odds on hybrid linear-log X axis and Index on linear Y axis"></svg></div><div class="scatter-meta"><span id="scatter-status" aria-live="polite"></span><span id="scatter-range"></span></div></div></section>
-<section class="panel" id="view-yes-scatter"><div class="scatter-card"><div class="scatter-heading"><h2 id="yes-scatter-title">Yes count vs index</h2><div class="scatter-legend" id="yes-scatter-legend" role="group" aria-label="Toggle odds bands"><button type="button" class="odds-band-toggle" data-yes-band="blue" aria-pressed="true"><i class="legend-dot" style="border-color:#0e86c8"></i>Odds &lt; 5</button><button type="button" class="odds-band-toggle" data-yes-band="orange" aria-pressed="true"><i class="legend-dot" style="border-color:#ff9914"></i>Odds 5–14</button><button type="button" class="odds-band-toggle" data-yes-band="red" aria-pressed="true"><i class="legend-dot" style="border-color:#d73027"></i>Odds &gt; 14</button><button type="button" class="odds-band-toggle" data-yes-band="unknown" aria-pressed="true"><i class="legend-dot" style="border-color:#788898"></i>Odds unavailable</button></div></div><p class="footnote">Filled circles: top Index in race. Hollow circles: other runners. Click an odds band above to show or hide it.</p><div id="yes-scatter-wrap"><svg id="yes-scatter-plot" role="img" aria-label="Yes count on linear X axis and Index on linear Y axis; colour shows odds band"></svg></div><div class="scatter-meta"><span id="yes-scatter-status" aria-live="polite"></span><span id="yes-scatter-range"></span></div></div></section>
+<section class="panel" id="view-scatter"><div class="scatter-card"><div class="scatter-heading"><h2 id="scatter-title">Odds vs index</h2><div class="scatter-legend" id="scatter-legend"><span><i class="legend-dot"></i>Other runners</span><span><i class="legend-dot filled"></i>Top index in race</span></div></div><div class="scatter-zoom-controls" role="group" aria-label="Chart zoom"><button class="secondary" type="button" data-zoom-plot="scatter" data-zoom-action="in">Zoom in</button><button class="secondary" type="button" data-zoom-plot="scatter" data-zoom-action="out">Zoom out</button><button class="secondary" type="button" data-zoom-plot="scatter" data-zoom-action="drag" aria-pressed="false">Drag zoom</button><button class="secondary" type="button" data-zoom-plot="scatter" data-zoom-action="reset">Reset zoom</button><span id="scatter-zoom-status" aria-live="polite">Full view</span><span class="zoom-help">Drag zoom: select an area. Esc cancels. Double-click resets.</span></div><div id="scatter-wrap"><svg id="scatter-plot" role="img" aria-label="Odds on hybrid linear-log X axis and Index on linear Y axis"></svg></div><div class="scatter-meta"><span id="scatter-status" aria-live="polite"></span><span id="scatter-range"></span></div></div></section>
+<section class="panel" id="view-yes-scatter"><div class="scatter-card"><div class="scatter-heading"><h2 id="yes-scatter-title">Yes count vs index</h2><div class="scatter-legend" id="yes-scatter-legend" role="group" aria-label="Toggle odds bands"><button type="button" class="odds-band-toggle" data-yes-band="blue" aria-pressed="true"><i class="legend-dot" style="border-color:#0e86c8"></i>Odds &lt; 5</button><button type="button" class="odds-band-toggle" data-yes-band="orange" aria-pressed="true"><i class="legend-dot" style="border-color:#ff9914"></i>Odds 5–14</button><button type="button" class="odds-band-toggle" data-yes-band="red" aria-pressed="true"><i class="legend-dot" style="border-color:#d73027"></i>Odds &gt; 14</button><button type="button" class="odds-band-toggle" data-yes-band="unknown" aria-pressed="true"><i class="legend-dot" style="border-color:#788898"></i>Odds unavailable</button></div></div><p class="footnote">Filled circles: top Index in race. Hollow circles: other runners. Click an odds band above to show or hide it.</p><div class="scatter-zoom-controls" role="group" aria-label="Chart zoom"><button class="secondary" type="button" data-zoom-plot="yes-scatter" data-zoom-action="in">Zoom in</button><button class="secondary" type="button" data-zoom-plot="yes-scatter" data-zoom-action="out">Zoom out</button><button class="secondary" type="button" data-zoom-plot="yes-scatter" data-zoom-action="drag" aria-pressed="false">Drag zoom</button><button class="secondary" type="button" data-zoom-plot="yes-scatter" data-zoom-action="reset">Reset zoom</button><span id="yes-scatter-zoom-status" aria-live="polite">Full view</span><span class="zoom-help">Drag zoom: select an area. Esc cancels. Double-click resets.</span></div><div id="yes-scatter-wrap"><svg id="yes-scatter-plot" role="img" aria-label="Yes count on linear X axis and Index on linear Y axis; colour shows odds band"></svg></div><div class="scatter-meta"><span id="yes-scatter-status" aria-live="polite"></span><span id="yes-scatter-range"></span></div></div></section>
 <section class="panel" id="view-about"><div class="help"><h2>About this index</h2><p class="intro">Compare each horse with its rivals. The index estimates the percentage of the field it will beat. Select a horse to see the factors in its favour and the strength of its past record.</p></div></section>
 <section class="panel" id="view-validation"><div class="help" id="model-content"></div></section>
 </main></div><dialog id="details"><div class="dialog-head"><div><h2 id="detail-title"></h2><div id="detail-subtitle" class="muted"></div></div><button class="secondary" id="close-detail">Close</button></div><div id="detail-summary"></div><div class="table-wrap"><table id="detail-table"><thead><tr><th>Factor</th><th>In favour?</th><th>Index points vs rivals</th><th>Evidence / reason</th></tr></thead><tbody></tbody></table></div><p class="footnote">Contributions describe this model's comparative prediction. They are not causal effects.</p></dialog>
@@ -57,6 +58,130 @@ $('factor-table').tBodies[0].innerHTML=rs.map(r=>{const fs=byHorse.get(r.RaceID+
 function detail(id,horse){const r=R.find(r=>String(r.RaceID)===String(id)&&r.Horse===horse);if(!r)return;const fs=byHorse.get(r.RaceID+'|'+r.Horse)||[];$('detail-title').textContent=r.Horse+' · '+r.Index.toFixed(1);$('detail-subtitle').textContent=r.Course+' '+timeText(r.Time)+' · '+r.Dist+' · '+r.Going+' · '+r['Race Type + Handicap'];$('detail-summary').innerHTML='<p>'+esc(r.Race)+' · Class '+esc(r.Class)+' · '+esc(r.field_size)+' runners · '+esc(r.Places)+' places</p><p><span class="badge">'+r.Lookback+' lookback</span> '+r.Prior_runs_in_window+' prior horse runs in window · '+r.Factors_in_favour+' factors in favour'+(r.reserve?' · Reserve, provisional score':' · Rank '+r.Rank)+'</p>';$('detail-table').tBodies[0].innerHTML=fs.slice().sort((a,b)=>b.contribution_points-a.contribution_points).map(f=>'<tr><td>'+esc(f.factor)+'</td><td><span class="'+(f.In_favour==='Yes'?'yes':'no')+'">'+f.In_favour+'</span></td><td class="num">'+(f.contribution_points>0?'+':'')+f.contribution_points.toFixed(2)+'</td><td>'+esc(f.reason)+'</td></tr>').join('');$('details').showModal()}
 const m=DATA.report.test;$('model-content').innerHTML='<h2>How this index performs</h2><p>Untouched test: '+DATA.report.test_start+' to '+DATA.audit.date_range[1]+', '+m.races.toLocaleString()+' races. Model PRB error (RMSE): <strong>'+m.prb_rmse.toFixed(3)+'</strong>; neutral 0.5 predictor: '+m.neutral_prb_rmse.toFixed(3)+'. Lower is better.</p><p>The model’s top-ranked horse won <strong>'+(100*m.top_pick_win_rate).toFixed(1)+'%</strong> of test races. The historical market favourite won '+(100*m.market_favourite_win_rate).toFixed(1)+'%. Market odds may be starting prices, giving that comparison later information.</p><h2>Distance and race type matter</h2><p>Three models learn nonlinear relationships from historical results. Each distance/type combination chooses a recent (180 days / last 3 horse runs), medium (730 days / last 6) or long (all dates / last 20) form window using the preceding tuning year. Trainer, jockey and course contexts use the chosen time horizon across all their runs.</p><h2>Read the factors carefully</h2><p>Yes combines a positive contribution relative to rivals and a predictor family supported in both historical holdouts. No includes insufficient evidence. These are predictive associations, and trainer, jockey, weight and rating effects overlap. The explanation labels use test evidence and require confirmation on new data.</p><p><a href="tables/lookback_selection.csv">Lookback choices</a> · <a href="tables/validation_by_group.csv">Results by group</a> · <a href="tables/factor_validation.csv">Factor evidence</a> · <a href="tables/feature_importance.csv">Predictor importance</a> · <a href="tables/today_features.csv">Predictor values</a> · <a href="tables/factor_profile_by_group.csv">Group profiles</a> · <a href="notes.md">Full notes</a></p>';
 if(m.fully_rated_races){$('model-content').insertAdjacentHTML('beforeend','<h2>Comparison with official ratings</h2><p>Across '+m.fully_rated_races.toLocaleString()+' fully rated test races, the model’s top pick beat an average of <strong>'+(100*m.model_mean_prb_fully_rated).toFixed(1)+'%</strong> of rivals, versus '+(100*m.top_OR_mean_prb_fully_rated).toFixed(1)+'% for the top official rating. Winner rates were '+(100*m.model_win_rate_fully_rated).toFixed(1)+'% and '+(100*m.top_OR_win_rate_fully_rated).toFixed(1)+'%. Joint top official ratings are averaged within each race.</p>')}
+// Zoom domains use the chart's transformed X coordinates and raw Index Y values.
+const scatterZoom = Object.fromEntries(['scatter','yes-scatter'].map(prefix=>[prefix,
+    {base:null,window:null,signature:null,geometry:null,dragEnabled:false,drag:null}]));
+const axisNumber = value => Number(Number(value).toPrecision(8)).toString();
+
+function clampZoomWindow(requested,base){
+    const result={};
+    for(const axis of ['x','y']){
+        const lo=axis+'0',hi=axis+'1',full=base[hi]-base[lo];
+        const span=Math.max(full/100000,Math.min(full,requested[hi]-requested[lo]));
+        result[lo]=Math.max(base[lo],Math.min(base[hi]-span,requested[lo]));
+        result[hi]=result[lo]+span;
+    }
+    const coversBase=['x','y'].every(axis=>Math.abs((result[axis+'1']-result[axis+'0'])/(base[axis+'1']-base[axis+'0'])-1)<1e-9);
+    return coversBase?null:result;
+}
+
+function syncScatterZoomControls(prefix){
+    const state=scatterZoom[prefix],svg=$(prefix+'-plot');
+    for(const button of document.querySelectorAll('[data-zoom-plot="'+prefix+'"]')){
+        const action=button.dataset.zoomAction;
+        button.disabled=action==='reset'?(!state.window&&!state.dragEnabled):!state.base||(action==='out'&&!state.window);
+        if(action==='drag')button.setAttribute('aria-pressed',state.dragEnabled?'true':'false');
+    }
+    svg.classList.toggle('zoom-drag',state.dragEnabled);
+    $(prefix+'-zoom-status').textContent=state.dragEnabled?'Drag to select; Esc cancels':state.window?'Zoomed view':'Full view';
+}
+
+function scatterViewport(prefix,base,signature){
+    const state=scatterZoom[prefix];
+    if(signature!==state.signature){state.window=null;state.drag=null;state.signature=signature;}
+    state.base=base;
+    if(!base){state.window=null;state.drag=null;state.dragEnabled=false;state.geometry=null;}
+    if(state.window)state.window=clampZoomWindow(state.window,base);
+    syncScatterZoomControls(prefix);
+    return state.window||base;
+}
+
+function redrawScatter(prefix){renderScatter(filtered(),prefix==='yes-scatter'?'yes':'odds');}
+
+function resetScatterZoom(prefix,redraw=true){
+    const state=scatterZoom[prefix];
+    state.window=null;state.drag=null;state.dragEnabled=false;
+    $(prefix+'-plot').querySelector('.zoom-selection')?.remove();
+    syncScatterZoomControls(prefix);
+    if(redraw)redrawScatter(prefix);
+}
+
+function resetAllScatterZoom(){for(const prefix of Object.keys(scatterZoom))resetScatterZoom(prefix,false);}
+
+function zoomScatter(prefix,factor){
+    const state=scatterZoom[prefix];if(!state.base)return;
+    const current=state.window||state.base,requested={};
+    for(const axis of ['x','y']){
+        const lo=axis+'0',hi=axis+'1',mid=(current[lo]+current[hi])/2,half=(current[hi]-current[lo])*factor/2;
+        requested[lo]=mid-half;requested[hi]=mid+half;
+    }
+    state.window=clampZoomWindow(requested,state.base);state.drag=null;
+    redrawScatter(prefix);
+}
+
+function scatterPointerPosition(svg,event){
+    const bounds=svg.getBoundingClientRect(),box=svg.viewBox.baseVal;
+    return {x:(event.clientX-bounds.left)/bounds.width*box.width,y:(event.clientY-bounds.top)/bounds.height*box.height};
+}
+
+function cancelScatterDrag(prefix){
+    const state=scatterZoom[prefix];state.drag=null;state.dragEnabled=false;
+    $(prefix+'-plot').querySelector('.zoom-selection')?.remove();syncScatterZoomControls(prefix);
+}
+
+function initScatterZoom(prefix){
+    const svg=$(prefix+'-plot'),state=scatterZoom[prefix];
+    document.querySelectorAll('[data-zoom-plot="'+prefix+'"]').forEach(button=>button.addEventListener('click',()=>{
+        switch(button.dataset.zoomAction){
+            case 'in':zoomScatter(prefix,.5);break;
+            case 'out':zoomScatter(prefix,2);break;
+            case 'reset':resetScatterZoom(prefix);break;
+            case 'drag':state.dragEnabled=!state.dragEnabled;state.drag=null;svg.querySelector('.zoom-selection')?.remove();syncScatterZoomControls(prefix);break;
+        }
+        $('scatter-tooltip').hidden=true;
+    }));
+    svg.addEventListener('pointerdown',event=>{
+        if(!state.dragEnabled||!state.geometry||event.button!==0)return;
+        const p=scatterPointerPosition(svg,event),g=state.geometry;
+        if(p.x<g.left||p.x>g.W-g.right||p.y<g.top||p.y>g.H-g.bottom)return;
+        state.drag={start:p,end:p,geometry:{...g}};
+        $('scatter-tooltip').hidden=true;event.preventDefault();
+        try{svg.setPointerCapture(event.pointerId);}catch{}
+    });
+    svg.addEventListener('pointermove',event=>{
+        if(!state.drag)return;
+        const g=state.drag.geometry,p=scatterPointerPosition(svg,event);
+        state.drag.end={x:Math.max(g.left,Math.min(g.W-g.right,p.x)),y:Math.max(g.top,Math.min(g.H-g.bottom,p.y))};
+        const a=state.drag.start,b=state.drag.end;
+        let box=svg.querySelector('.zoom-selection');
+        if(!box){box=document.createElementNS('http://www.w3.org/2000/svg','rect');box.classList.add('zoom-selection');svg.append(box);}
+        for(const [key,value] of Object.entries({x:Math.min(a.x,b.x),y:Math.min(a.y,b.y),width:Math.abs(a.x-b.x),height:Math.abs(a.y-b.y)}))box.setAttribute(key,value);
+        $('scatter-tooltip').hidden=true;
+    });
+    svg.addEventListener('pointerup',event=>{
+        if(!state.drag)return;
+        const drag=state.drag,g=drag.geometry,a=drag.start,b=drag.end;
+        state.drag=null;svg.querySelector('.zoom-selection')?.remove();
+        try{svg.releasePointerCapture(event.pointerId);}catch{}
+        const dx=Math.abs(a.x-b.x),dy=Math.abs(a.y-b.y);
+        if(dx<6&&dy<6)return;
+        const fromX=value=>g.loX+(value-g.left)/g.pw*(g.hiX-g.loX);
+        const fromY=value=>g.hiY-(value-g.top)/g.ph*(g.hiY-g.loY);
+        state.window=clampZoomWindow({x0:dx<6?g.loX:fromX(Math.min(a.x,b.x)),x1:dx<6?g.hiX:fromX(Math.max(a.x,b.x)),
+            y0:dy<6?g.loY:fromY(Math.max(a.y,b.y)),y1:dy<6?g.hiY:fromY(Math.min(a.y,b.y))},state.base);
+        state.dragEnabled=false;redrawScatter(prefix);
+    });
+    svg.addEventListener('pointercancel',()=>cancelScatterDrag(prefix));
+    svg.addEventListener('dblclick',()=>resetScatterZoom(prefix));
+}
+
+document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){
+        for(const prefix of Object.keys(scatterZoom))if(scatterZoom[prefix].dragEnabled||scatterZoom[prefix].drag)cancelScatterDrag(prefix);
+        $('scatter-tooltip').hidden=true;
+    }
+});
+
 // Font sizes and marker size can be adjusted here without changing the model.
 const PLOT_STYLE = {titleFont:18,legendFont:14,xTitleFont:16,yTitleFont:16,xTickFont:12,yTickFont:12,pointRadius:3,yesPointRadius:6};
 // Smooth linear-to-log transition around fractional odds of 5.
@@ -69,7 +194,7 @@ const svgNumber = value => Number(Number(value).toPrecision(4)).toString();
 
 function scatterLabel(r){
     return r.Horse+' · '+timeText(r.Time)+' · '+r.Course+' · Jockey: '+r.Jockey+' · Trainer: '+r.Trainer+
-        ' · Odds: '+(Number.isFinite(r.odds_fractional)?svgNumber(r.odds_fractional):'Unavailable')+' · Index: '+r.Index.toFixed(1)+' · Yes: '+r.Factors_in_favour+' · Rank/runners/places: '+(r.Rank??'—')+'/'+r.field_size+'/'+r.Places;
+        ' · Odds: '+(Number.isFinite(r.odds_fractional)?svgNumber(r.odds_fractional):'Unavailable')+' · Index: '+r.Index.toFixed(2)+' · Yes: '+r.Factors_in_favour+' · Rank/runners/places: '+(r.Rank??'—')+'/'+r.field_size+'/'+r.Places;
 }
 
 function oddsBand(odds){
@@ -94,7 +219,7 @@ $('yes-scatter-legend').addEventListener('click',event=>{
 });
 
 function renderScatter(runners,mode='odds'){
-    const yesMode=mode==='yes',id=part=>(yesMode?'yes-scatter-':'scatter-')+part;
+    const yesMode=mode==='yes',prefix=yesMode?'yes-scatter':'scatter',id=part=>prefix+'-'+part;
     const svg=$(id('plot')), host=$(id('wrap'));
     const xValue=r=>yesMode?r.Factors_in_favour:r.odds_fractional;
     $(id('title')).style.fontSize=PLOT_STYLE.titleFont+'px';
@@ -107,41 +232,51 @@ function renderScatter(runners,mode='odds'){
     if(eligible.length<runners.length)messages.push((runners.length-eligible.length)+(yesMode?' without a Yes count or an available index':' without positive odds or an available index'));
     if(points.length<eligible.length)messages.push((eligible.length-points.length)+' hidden by odds bands');
     $(id('status')).textContent=points.length+' plotted'+(messages.length?' · '+messages.join(' · '):'');
-    if(!points.length){$(id('range')).textContent='';const message=yesMode&&eligible.length?'No runners in the selected odds bands. Switch a band on above.':'No plottable runners match these filters.';svg.innerHTML='<text x="50%" y="50%" text-anchor="middle" fill="#536577">'+message+'</text>';return;}
+    if(!points.length){scatterViewport(prefix,null,'empty');$(id('range')).textContent='';const message=yesMode&&eligible.length?'No runners in the selected odds bands. Switch a band on above.':'No plottable runners match these filters.';svg.innerHTML='<text x="50%" y="50%" text-anchor="middle" fill="#536577">'+message+'</text>';return;}
     const W=Math.max(300,host.clientWidth),H=Math.max(360,Math.min(600,window.innerHeight*.62));
     const left=62,right=20,top=24,bottom=58,pw=W-left-right,ph=H-top-bottom;
     const minX=Math.min(...points.map(xValue)),maxX=Math.max(...points.map(xValue));
     const scaledMin=yesMode?0:oddsTransform(minX),scaledMax=yesMode?0:oddsTransform(maxX),pad=Math.max((scaledMax-scaledMin)*.03,.012);
-    const loX=yesMode?Math.max(0,minX-.5):Math.max(0,scaledMin-pad),hiX=yesMode?maxX+.5:scaledMax+pad;
+    const baseLoX=yesMode?Math.max(0,minX-.5):Math.max(0,scaledMin-pad),baseHiX=yesMode?maxX+.5:scaledMax+pad;
     const minY=Math.min(...points.map(r=>r.Index)),maxY=Math.max(...points.map(r=>r.Index));
-    const yPad=Math.max((maxY-minY)*.03,.05),loY=Math.max(0,minY-yPad),hiY=maxY+yPad;
+    const yPad=Math.max((maxY-minY)*.03,.05),baseLoY=Math.max(0,minY-yPad),baseHiY=maxY+yPad;
+    const signature=points.map(r=>runnerIds.get(r)).sort((a,b)=>a-b).join(',');
+    const viewport=scatterViewport(prefix,{x0:baseLoX,x1:baseHiX,y0:baseLoY,y1:baseHiY},signature);
+    const {x0:loX,x1:hiX,y0:loY,y1:hiY}=viewport;
+    const visiblePoints=points.filter(r=>{const value=yesMode?xValue(r):oddsTransform(xValue(r));return value>=loX&&value<=hiX&&r.Index>=loY&&r.Index<=hiY;});
+    const zoomed=!!scatterZoom[prefix].window;
+    scatterZoom[prefix].geometry={W,H,left,right,top,bottom,pw,ph,loX,hiX,loY,hiY};
     const x=v=>left+((yesMode?v:oddsTransform(v))-loX)/(hiX-loX)*pw,y=v=>top+(hiY-v)/(hiY-loY)*ph;
     svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('height',H);
-    svg.dataset.xMin=yesMode?loX:oddsInverse(loX);svg.dataset.xMax=yesMode?hiX:oddsInverse(hiX);svg.dataset.xScale=yesMode?'linear':'hybrid';svg.dataset.oddsOffset=ODDS_SCALE_OFFSET;svg.dataset.xMetric=yesMode?'yes':'odds';svg.dataset.yMin=loY;svg.dataset.yMax=hiY;svg.dataset.yMetric='index';svg.dataset.yScale='linear';
+    svg.dataset.xMin=yesMode?loX:oddsInverse(loX);svg.dataset.xMax=yesMode?hiX:oddsInverse(hiX);svg.dataset.xScale=yesMode?'linear':'hybrid';svg.dataset.oddsOffset=ODDS_SCALE_OFFSET;svg.dataset.xMetric=yesMode?'yes':'odds';svg.dataset.yMin=loY;svg.dataset.yMax=hiY;svg.dataset.yMetric='index';svg.dataset.yScale='linear';svg.dataset.zoomed=zoomed?'true':'false';
     const base=Math.pow(10,Math.floor(Math.log10((hiY-loY)/6)));
     const step=[1,2,5,10].map(v=>v*base).find(v=>v>=(hiY-loY)/6);
     let ticks=yesMode?Array.from({length:Math.floor(hiX)-Math.ceil(loX)+1},(_,i)=>Math.ceil(loX)+i):ODDS_TICKS.filter(v=>oddsTransform(v)>=loX&&oddsTransform(v)<=hiX);
     // A very narrow filtered range can contain fewer than two prescribed ticks.
-    if(ticks.length<2)ticks=[...new Set([...ticks,minX,maxX])].sort((a,b)=>a-b);
+    if(ticks.length<2&&!yesMode)ticks=[...new Set([...ticks,oddsInverse(loX),oddsInverse(hiX)])].sort((a,b)=>a-b);
     let markup='<desc>'+(yesMode?'Yes count on a linear horizontal axis. Marker colour shows the odds band.':'Odds on a hybrid horizontal axis, linear-like at low odds and logarithmic-like at high odds.')+' Index on the linear vertical axis. Filled circles are top-ranked horses within their race.</desc>';
-    for(const tick of ticks){const cx=x(tick);markup+='<line x1="'+cx+'" x2="'+cx+'" y1="'+top+'" y2="'+(H-bottom)+'" stroke="#dce6ed"/><text class="x-tick" x="'+cx+'" y="'+(H-bottom+23)+'" text-anchor="middle" font-size="'+PLOT_STYLE.xTickFont+'">'+svgNumber(tick)+'</text>';}
-    for(let tick=Math.ceil(loY/step)*step;tick<=hiY+step*1e-6;tick+=step){const cy=y(tick);markup+='<line x1="'+left+'" x2="'+(W-right)+'" y1="'+cy+'" y2="'+cy+'" stroke="#edf2f6"/><text x="'+(left-10)+'" y="'+(cy+4)+'" text-anchor="end" font-size="'+PLOT_STYLE.yTickFont+'">'+svgNumber(tick)+'</text>';}
+    for(const tick of ticks){const cx=x(tick);markup+='<line x1="'+cx+'" x2="'+cx+'" y1="'+top+'" y2="'+(H-bottom)+'" stroke="#dce6ed"/><text class="x-tick" x="'+cx+'" y="'+(H-bottom+23)+'" text-anchor="middle" font-size="'+PLOT_STYLE.xTickFont+'">'+axisNumber(tick)+'</text>';}
+    for(let tick=Math.ceil(loY/step)*step;tick<=hiY+step*1e-6;tick+=step){const cy=y(tick);markup+='<line x1="'+left+'" x2="'+(W-right)+'" y1="'+cy+'" y2="'+cy+'" stroke="#edf2f6"/><text x="'+(left-10)+'" y="'+(cy+4)+'" text-anchor="end" font-size="'+PLOT_STYLE.yTickFont+'">'+axisNumber(tick)+'</text>';}
     markup+='<path d="M '+left+' '+top+' V '+(H-bottom)+' H '+(W-right)+'" fill="none" stroke="#75899b"/>';
     markup+='<text x="'+(left+pw/2)+'" y="'+(H-12)+'" text-anchor="middle" font-size="'+PLOT_STYLE.xTitleFont+'">'+(yesMode?'Yes count':'Odds (fractional, hybrid scale)')+'</text>';
     markup+='<text transform="translate(18 '+(top+ph/2)+') rotate(-90)" text-anchor="middle" font-size="'+PLOT_STYLE.yTitleFont+'">Index</text>';
     const pointRadius=yesMode?PLOT_STYLE.yesPointRadius:PLOT_STYLE.pointRadius;
+    markup+='<defs><clipPath id="'+prefix+'-clip"><rect x="'+left+'" y="'+top+'" width="'+pw+'" height="'+ph+'"/></clipPath></defs><g clip-path="url(#'+prefix+'-clip)">';
     // Paint race leaders last so their filled markers remain visible in clusters.
-    for(const r of points.slice().sort((a,b)=>Number(a.Rank===1)-Number(b.Rank===1))){
+    for(const r of visiblePoints.slice().sort((a,b)=>Number(a.Rank===1)-Number(b.Rank===1))){
         const cx=x(xValue(r)),cy=y(r.Index),leader=r.Rank===1,band=yesMode?oddsBand(r.odds_fractional):{name:'blue',color:'#0e86c8'};
         markup+='<g class="scatter-point" data-point="'+runnerIds.get(r)+'" tabindex="0" role="img" aria-label="'+esc(scatterLabel(r))+'"><circle cx="'+cx+'" cy="'+cy+'" r="'+Math.max(8,pointRadius+3)+'" fill="transparent"/><circle class="runner-dot" data-leader="'+leader+'" data-odds-band="'+band.name+'" cx="'+cx+'" cy="'+cy+'" r="'+pointRadius+'" fill="'+(leader?band.color:'none')+'" stroke="'+band.color+'" stroke-width="'+(yesMode?1.6:1.2)+'"/></g>';
     }
+    markup+='</g>';
+    if(!visiblePoints.length)markup+='<text x="'+(left+pw/2)+'" y="'+(top+ph/2)+'" text-anchor="middle" font-size="14">No horses in this area. Reset zoom to see all.</text>';
     svg.innerHTML=markup;
-    $(id('range')).textContent=(yesMode?'Yes '+svgNumber(minX)+'–'+svgNumber(maxX)+' · linear scales':'Odds '+svgNumber(minX)+'–'+svgNumber(maxX)+' · hybrid X scale')+' · Index '+minY.toFixed(1)+'–'+maxY.toFixed(1);
+    $(id('status')).textContent=(zoomed?visiblePoints.length+' shown of '+points.length+' (zoomed)':points.length+' plotted')+(messages.length?' · '+messages.join(' · '):'');
+    $(id('range')).textContent=(yesMode?'Yes ':'Odds ')+axisNumber(zoomed?(yesMode?loX:oddsInverse(loX)):minX)+'–'+axisNumber(zoomed?(yesMode?hiX:oddsInverse(hiX)):maxX)+(yesMode?' · linear scales':' · hybrid X scale')+' · Index '+axisNumber(zoomed?loY:minY)+'–'+axisNumber(zoomed?hiY:maxY);
 }
 
 function showScatterTooltip(point,event){
     const r=R[Number(point.dataset.point)],tip=$('scatter-tooltip');
-    tip.innerHTML='<strong>'+esc(r.Horse)+'</strong><div>'+esc(timeText(r.Time))+' · '+esc(r.Course)+'</div><div>Jockey: '+esc(r.Jockey)+'</div><div>Trainer: '+esc(r.Trainer)+'</div><div data-tooltip-field="odds">Odds: <strong>'+esc(Number.isFinite(r.odds_fractional)?svgNumber(r.odds_fractional):'Unavailable')+'</strong></div><div>Index: '+r.Index.toFixed(1)+' · Yes: '+esc(r.Factors_in_favour)+'</div><div>Rank / runners / places: <strong>'+esc((r.Rank??'—')+'/'+r.field_size+'/'+r.Places)+'</strong></div>';
+    tip.innerHTML='<strong>'+esc(r.Horse)+'</strong><div>'+esc(timeText(r.Time))+' · '+esc(r.Course)+'</div><div>Jockey: '+esc(r.Jockey)+'</div><div>Trainer: '+esc(r.Trainer)+'</div><div data-tooltip-field="odds">Odds: <strong>'+esc(Number.isFinite(r.odds_fractional)?svgNumber(r.odds_fractional):'Unavailable')+'</strong></div><div>Index: '+r.Index.toFixed(2)+' · Yes: '+esc(r.Factors_in_favour)+'</div><div>Rank / runners / places: <strong>'+esc((r.Rank??'—')+'/'+r.field_size+'/'+r.Places)+'</strong></div>';
     tip.hidden=false;
     const box=point.getBoundingClientRect(),px=event?.clientX??box.right,py=event?.clientY??box.top;
     tip.style.left=Math.max(8,Math.min(px+14,window.innerWidth-tip.offsetWidth-8))+'px';
@@ -150,10 +285,11 @@ function showScatterTooltip(point,event){
 
 for(const prefix of ['scatter','yes-scatter']){
     const svg=$(prefix+'-plot');
-    svg.addEventListener('pointermove',event=>{const point=event.target.closest('[data-point]');if(point)showScatterTooltip(point,event);else $('scatter-tooltip').hidden=true;});
+    svg.addEventListener('pointermove',event=>{if(scatterZoom[prefix].drag){$('scatter-tooltip').hidden=true;return;}const point=event.target.closest('[data-point]');if(point)showScatterTooltip(point,event);else $('scatter-tooltip').hidden=true;});
     svg.addEventListener('pointerleave',()=>$('scatter-tooltip').hidden=true);
     svg.addEventListener('focusin',event=>{const point=event.target.closest('[data-point]');if(point)showScatterTooltip(point);});
     svg.addEventListener('focusout',()=>$('scatter-tooltip').hidden=true);
+    initScatterZoom(prefix);
     new ResizeObserver(()=>{if(view===prefix)renderScatter(filtered(),prefix==='yes-scatter'?'yes':'odds');}).observe($(prefix+'-wrap'));
 }
 
@@ -161,5 +297,5 @@ const localDate=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'
 document.addEventListener('click',e=>{const h=e.target.closest('[data-horse]');if(h)detail(h.dataset.race,h.dataset.horse);const s=e.target.closest('[data-sort]');if(s){sortDir=sortKey===s.dataset.sort?-sortDir:1;sortKey=s.dataset.sort;render()}const v=e.target.closest('[data-view]');if(v)setView(v.dataset.view)});
 function setView(v){if(!['card','scatter','yes-scatter','factors','validation','about'].includes(v))v='card';view=v;document.querySelectorAll('.panel').forEach(el=>el.classList.toggle('active',el.id==='view-'+v));document.querySelectorAll('[data-view]').forEach(el=>el.setAttribute('aria-current',el.dataset.view===v?'page':'false'));const hideData=['validation','about'].includes(v);$('filters').hidden=hideData;$('stats').hidden=hideData;$('scatter-tooltip').hidden=true;if(v==='scatter')renderScatter(filtered());if(v==='yes-scatter')renderScatter(filtered(),'yes');history.replaceState(null,'','#'+v)}
 ['leaders','within-places'].forEach(id=>$(id).addEventListener('change',()=>{if($(id).checked)$(id==='leaders'?'within-places':'leaders').checked=false;render()}));
-$('course').addEventListener('change',()=>{updateRaces();render()});['race','group','distance','reserves'].forEach(id=>$(id).addEventListener('change',render));$('search').addEventListener('input',render);$('reset').addEventListener('click',()=>{['course','race','group','distance','search'].forEach(id=>$(id).value='');['leaders','within-places','reserves'].forEach(id=>$(id).checked=false);sortKey='default';resetYesOddsBands();updateRaces();render()});$('close-detail').onclick=()=>$('details').close();$('details').addEventListener('click',e=>{if(e.target===$('details'))$('details').close()});updateRaces();render();setView(location.hash.slice(1)||'card');
+$('course').addEventListener('change',()=>{updateRaces();render()});['race','group','distance','reserves'].forEach(id=>$(id).addEventListener('change',render));$('search').addEventListener('input',render);$('reset').addEventListener('click',()=>{['course','race','group','distance','search'].forEach(id=>$(id).value='');['leaders','within-places','reserves'].forEach(id=>$(id).checked=false);sortKey='default';resetYesOddsBands();resetAllScatterZoom();updateRaces();render()});$('close-detail').onclick=()=>$('details').close();$('details').addEventListener('click',e=>{if(e.target===$('details'))$('details').close()});updateRaces();render();setView(location.hash.slice(1)||'card');
 </script></body></html>

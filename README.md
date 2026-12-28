@@ -52,3 +52,5 @@ The Yes scatter tab plots the card’s Yes count against Index on linear axes, r
 Click an odds-band button in the Yes scatter legend to show or hide that band independently. Disabled bands are crossed out, selections persist when switching tabs, and Reset restores every band. These legend filters apply only to the Yes scatter.
 
 The hybrid odds scale behaves approximately linearly near zero and increasingly like a log scale at higher odds. This compresses the screen space used by odds below 1 through 5 relative to the previous pure-log scale. Tick labels and hover values remain the original fractional odds.
+
+Both scatters provide Zoom in, Zoom out, Drag zoom and Reset zoom. Enable Drag zoom and draw around a cluster; a vertical-only drag zooms Index alone. Escape cancels a drag, and double-click restores the full view. Zoom is independent for each plot and resets when the displayed filter/band selection changes. Global Reset also clears both zooms. Index hover values use two decimal places. `zoom.js` supplies the controls and is embedded into the generated HTML.

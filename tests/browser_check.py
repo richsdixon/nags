@@ -43,6 +43,35 @@ check('hybrid scale preserves original odds',[0,.4444444444,1,5,14,50,200].every
 check('Odds scatter keeps original marker size',[...plot.querySelectorAll('.runner-dot')].every(marker=>Number(marker.getAttribute('r'))===3));
 const expectedY=24+(Number(plot.dataset.yMax)-horse.Index)/(Number(plot.dataset.yMax)-Number(plot.dataset.yMin))*(plot.viewBox.baseVal.height-82);
 check('Y positions follow linear Index',Math.abs(Number(dot.getAttribute('cy'))-expectedY)<.001);
+function zoomButton(prefix,action){return document.querySelector('[data-zoom-plot="'+prefix+'"][data-zoom-action="'+action+'"]')}
+function domain(svg){return [Number(svg.dataset.xMin),Number(svg.dataset.xMax),Number(svg.dataset.yMin),Number(svg.dataset.yMax)]}
+function sameDomain(a,b){return a.every((value,i)=>Math.abs(value-b[i])<1e-7)}
+function plotPointer(svg,type,x,y){const rect=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;svg.dispatchEvent(new PointerEvent(type,{bubbles:true,pointerId:1,button:0,clientX:rect.left+x/vb.width*rect.width,clientY:rect.top+y/vb.height*rect.height}));}
+const fullOddsDomain=domain(plot);
+zoomButton('scatter','in').click();
+check('zoom in narrows both axes',plot.dataset.zoomed==='true'&&Number(plot.dataset.yMax)-Number(plot.dataset.yMin)<(fullOddsDomain[3]-fullOddsDomain[2])*.51);
+check('zoomed dots stay within axes',[...plot.querySelectorAll('.runner-dot')].every(marker=>Number(marker.getAttribute('cx'))>=62&&Number(marker.getAttribute('cx'))<=plot.viewBox.baseVal.width-20&&Number(marker.getAttribute('cy'))>=24&&Number(marker.getAttribute('cy'))<=plot.viewBox.baseVal.height-58));
+zoomButton('scatter','out').click();check('zoom out restores full range',sameDomain(domain(plot),fullOddsDomain)&&plot.dataset.zoomed==='false');
+zoomButton('scatter','drag').click();
+let zg=scatterZoom.scatter.geometry;
+plotPointer(plot,'pointerdown',zg.left+zg.pw*.2,zg.top+zg.ph*.2);
+plotPointer(plot,'pointermove',zg.left+zg.pw*.7,zg.top+zg.ph*.7);
+check('drag selection is visible',plot.querySelector('.zoom-selection')!==null);
+plotPointer(plot,'pointerup',zg.left+zg.pw*.7,zg.top+zg.ph*.7);
+check('box zoom narrows selected region',plot.dataset.zoomed==='true'&&Math.abs((Number(plot.dataset.yMax)-Number(plot.dataset.yMin))/(fullOddsDomain[3]-fullOddsDomain[2])-.5)<1e-6);
+check('hover includes exact Index',scatterLabel(horse).includes('Index: '+horse.Index.toFixed(2)));
+zoomButton('scatter','reset').click();check('Reset zoom restores all horses',sameDomain(domain(plot),fullOddsDomain)&&plot.querySelectorAll('.runner-dot').length===valid.length);
+zoomButton('scatter','drag').click();zg=scatterZoom.scatter.geometry;
+plotPointer(plot,'pointerdown',zg.left+10,zg.top+10);plotPointer(plot,'pointermove',zg.left+80,zg.top+80);
+document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+check('Escape cancels selection',plot.querySelector('.zoom-selection')===null&&zoomButton('scatter','drag').getAttribute('aria-pressed')==='false'&&sameDomain(domain(plot),fullOddsDomain));
+zoomButton('scatter','in').click();plot.dispatchEvent(new MouseEvent('dblclick',{bubbles:true}));
+check('double click restores full zoom',sameDomain(domain(plot),fullOddsDomain));
+zoomButton('scatter','in').click();
+$('course').value=R[0].Course;$('course').dispatchEvent(new Event('change'));
+check('changing filters resets zoom',plot.dataset.zoomed==='false');
+$('reset').click();
+
 $('course').value=R[0].Course;$('course').dispatchEvent(new Event('change'));$('race').selectedIndex=1;$('race').dispatchEvent(new Event('change'));
 check('scatter shares race filters',plot.querySelectorAll('.runner-dot').length===filtered().filter(r=>Number.isFinite(r.odds_fractional)&&r.odds_fractional>0&&Number.isFinite(r.Index)).length);
 $('search').value='ZZZ_NO_SUCH_RUNNER_123';$('search').dispatchEvent(new Event('input'));
@@ -59,7 +88,18 @@ const yesLeader=yesPlot.querySelector('.runner-dot[data-leader="true"]').closest
 const yesX=62+(yr.Factors_in_favour-Number(yesPlot.dataset.xMin))/(Number(yesPlot.dataset.xMax)-Number(yesPlot.dataset.xMin))*(yesPlot.viewBox.baseVal.width-82);
 const yesY=24+(Number(yesPlot.dataset.yMax)-yr.Index)/(Number(yesPlot.dataset.yMax)-Number(yesPlot.dataset.yMin))*(yesPlot.viewBox.baseVal.height-82);
 check('second scatter positions are linear',Math.abs(Number(ydot.getAttribute('cx'))-yesX)<.001&&Math.abs(Number(ydot.getAttribute('cy'))-yesY)<.001);
-yesLeader.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:150,clientY:150}));
+const fullYesDomain=domain(yesPlot);
+zoomButton('yes-scatter','in').click();check('Yes scatter zoom works',yesPlot.dataset.zoomed==='true');
+document.querySelector('[data-view="scatter"]').click();check('plots have independent zoom',plot.dataset.zoomed==='false');
+document.querySelector('[data-view="yes-scatter"]').click();check('zoom persists across tabs',yesPlot.dataset.zoomed==='true');
+zoomButton('yes-scatter','reset').click();check('Yes Reset zoom restores full domain',sameDomain(domain(yesPlot),fullYesDomain));
+zoomButton('yes-scatter','drag').click();zg=scatterZoom['yes-scatter'].geometry;
+const verticalX=zg.left+zg.pw/2;
+plotPointer(yesPlot,'pointerdown',verticalX,zg.top+zg.ph*.2);plotPointer(yesPlot,'pointermove',verticalX,zg.top+zg.ph*.6);plotPointer(yesPlot,'pointerup',verticalX,zg.top+zg.ph*.6);
+check('vertical drag zooms Index without changing Yes range',Math.abs(Number(yesPlot.dataset.xMin)-fullYesDomain[0])<1e-7&&Math.abs(Number(yesPlot.dataset.xMax)-fullYesDomain[1])<1e-7&&Number(yesPlot.dataset.yMax)-Number(yesPlot.dataset.yMin)<(fullYesDomain[3]-fullYesDomain[2])*.41);
+zoomButton('yes-scatter','reset').click();
+
+yesPlot.querySelector('[data-point="'+yesLeader.dataset.point+'"]').dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:150,clientY:150}));
 check('second scatter hover includes Yes count',$('scatter-tooltip').textContent.includes(yr.Horse)&&$('scatter-tooltip').textContent.includes('Yes: '+yr.Factors_in_favour));
 check('Yes scatter has dedicated Odds row',$('scatter-tooltip').querySelector('[data-tooltip-field="odds"]').textContent==='Odds: '+svgNumber(yr.odds_fractional));
 check('second scatter has no native duplicate tooltip',yesPlot.querySelector('title,[title]')===null);
@@ -82,6 +122,7 @@ $('within-places').checked=true;$('within-places').dispatchEvent(new Event('chan
 check('odds bands combine with place rank filter',yesPlot.querySelectorAll('.runner-dot').length===yesRows.filter(r=>r.Rank>=1&&r.Rank<=r.Places&&oddsBand(r.odds_fractional).name==='blue').length);
 $('reset').click();
 check('reset restores all odds bands',bandButtons.every(b=>b.getAttribute('aria-pressed')==='true')&&yesPlot.querySelectorAll('.runner-dot').length===yesRows.length);
+zoomButton('yes-scatter','in').click();$('reset').click();check('global Reset also clears zoom',yesPlot.dataset.zoomed==='false'&&scatterZoom.scatter.window===null);
 $('leaders').checked=true;$('leaders').dispatchEvent(new Event('change'));
 check('top rank filter applies to second scatter',yesPlot.querySelectorAll('.runner-dot').length===yesRows.filter(r=>r.Rank===1).length);
 $('within-places').checked=true;$('within-places').dispatchEvent(new Event('change'));
