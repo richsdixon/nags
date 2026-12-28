@@ -1,0 +1,79 @@
+{
+  "input_sha256": "5cfb4a93381c37f213e0b97d4e453f72396bbf20817188f776c747e227fd8f32",
+  "feature_source_sha256": "72bb95520eaf3349e0914ee941e28275fcac87a664c91b1e7b31180a4554b647",
+  "source_file_sha256": "e7983e5e8cd0a450efc286c06aad09366d4a7655eb8ac46f4f8f0911589285a0",
+  "training_signature": "896e06e5e729368c77caff2a82bd6ac6d2fda6a7ed541db7dd99d3ba57243d1b",
+  "model_parameters": {
+    "iterations": 220,
+    "learning_rate": 0.07,
+    "depth": 5,
+    "l2_leaf_reg": 8,
+    "loss_function": "RMSE",
+    "border_count": 128,
+    "thread_count": 4,
+    "random_seed": 417,
+    "verbose": false,
+    "max_ctr_complexity": 1,
+    "one_hot_max_size": 12,
+    "allow_writing_files": false
+  },
+  "card_date": "2026-12-28",
+  "seed": 417,
+  "arguments": {
+    "input": "/home/richd/git/nags/dildex2.parquet",
+    "output": "/tmp/nags-project",
+    "as_of": "2026-12-28",
+    "iterations": 220,
+    "threads": 4,
+    "rebuild": false
+  },
+  "packages": {
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "pyarrow": "27.0.0",
+    "catboost": "1.2.10",
+    "scipy": "1.18.1"
+  },
+  "validation": {
+    "tuning_start": "2025-01-01",
+    "test_start": "2026-01-01",
+    "iterations": 220,
+    "default_window": "recent",
+    "tune": {
+      "runners": 119497,
+      "races": 13004,
+      "prb_rmse": 0.30646033308787457,
+      "prb_mae": 0.2601452969880949,
+      "neutral_prb_rmse": 0.3290724965930993,
+      "top_pick_win_rate": 0.27068594278683483,
+      "market_favourite_win_rate": 0.3482774530913565,
+      "top_pick_mean_prb": 0.6799222831481145,
+      "market_favourite_mean_prb": 0.7351795694322037,
+      "market_races": 13004,
+      "spearman": 0.35463345181898426,
+      "fully_rated_races": 9102,
+      "top_OR_win_rate_fully_rated": 0.16452244927854684,
+      "top_OR_mean_prb_fully_rated": 0.5453975809953401,
+      "model_win_rate_fully_rated": 0.22961986376620522,
+      "model_mean_prb_fully_rated": 0.6445390588501317
+    },
+    "test": {
+      "runners": 118174,
+      "races": 12791,
+      "prb_rmse": 0.30713699843084485,
+      "prb_mae": 0.26090474344335596,
+      "neutral_prb_rmse": 0.32960591096924424,
+      "top_pick_win_rate": 0.27652255492142913,
+      "market_favourite_win_rate": 0.34727542803533734,
+      "top_pick_mean_prb": 0.6832131254828848,
+      "market_favourite_mean_prb": 0.734389876753461,
+      "market_races": 12791,
+      "spearman": 0.35375367302503863,
+      "fully_rated_races": 8996,
+      "top_OR_win_rate_fully_rated": 0.17276487962904147,
+      "top_OR_mean_prb_fully_rated": 0.5491428425389822,
+      "model_win_rate_fully_rated": 0.23543797243219208,
+      "model_mean_prb_fully_rated": 0.6487764569452
+    }
+  }
+}

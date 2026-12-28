@@ -1,0 +1,161 @@
+feature,factor
+Class,Race conditions
+Prize,Race conditions
+field_size,Race conditions
+Places,Race conditions
+Draw,Draw
+draw_relative,Draw
+Age,Age
+age_relative,Age
+age_rank,Age
+Weight,Weight
+weight_relative,Weight
+weight_rank,Weight
+Allow,Allowance
+OR,Rating
+rating_relative,Rating
+rating_rank,Rating
+rest_days,Freshness
+distance_furlongs,Distance
+Course,Course
+Going,Going
+Aid,Aids
+Horse,Form
+Trainer,Trainer
+Jockey,Jockey
+Race Group,Race type
+Race Type + Handicap,Race type
+DistGroup,Distance
+segment,Race type
+AgeLimit,Race conditions
+Race,Race conditions
+Dist,Distance
+rest_band,Freshness
+draw_band,Draw
+month,Race conditions
+year,Race conditions
+scheduled_minutes,Race conditions
+aid_first_use,Aids
+race_maiden,Race conditions
+race_novice,Race conditions
+race_listed,Race conditions
+race_grade,Race conditions
+race_group,Race conditions
+race_claiming,Race conditions
+race_apprentice,Race conditions
+race_amateur,Race conditions
+horse_n,Form
+horse_PRB,Form
+horse_win,Form
+horse_place,Form
+horse_distance_n,Distance
+horse_distance_PRB,Distance
+horse_distance_win,Distance
+horse_distance_place,Distance
+horse_type_n,Race type
+horse_type_PRB,Race type
+horse_type_win,Race type
+horse_type_place,Race type
+horse_segment_n,Distance
+horse_segment_PRB,Distance
+horse_segment_win,Distance
+horse_segment_place,Distance
+horse_course_n,Course
+horse_course_PRB,Course
+horse_course_win,Course
+horse_course_place,Course
+horse_going_n,Going
+horse_going_PRB,Going
+horse_going_win,Going
+horse_going_place,Going
+trainer_n,Trainer
+trainer_PRB,Trainer
+trainer_win,Trainer
+trainer_place,Trainer
+trainer_course_n,Trainer
+trainer_course_PRB,Trainer
+trainer_course_win,Trainer
+trainer_course_place,Trainer
+trainer_going_n,Trainer
+trainer_going_PRB,Trainer
+trainer_going_win,Trainer
+trainer_going_place,Trainer
+trainer_segment_n,Trainer
+trainer_segment_PRB,Trainer
+trainer_segment_win,Trainer
+trainer_segment_place,Trainer
+jockey_n,Jockey
+jockey_PRB,Jockey
+jockey_win,Jockey
+jockey_place,Jockey
+jockey_course_n,Jockey
+jockey_course_PRB,Jockey
+jockey_course_win,Jockey
+jockey_course_place,Jockey
+jockey_going_n,Jockey
+jockey_going_PRB,Jockey
+jockey_going_win,Jockey
+jockey_going_place,Jockey
+jockey_segment_n,Jockey
+jockey_segment_PRB,Jockey
+jockey_segment_win,Jockey
+jockey_segment_place,Jockey
+horse_trainer_n,Partnerships
+horse_trainer_PRB,Partnerships
+horse_trainer_win,Partnerships
+horse_trainer_place,Partnerships
+horse_jockey_n,Partnerships
+horse_jockey_PRB,Partnerships
+horse_jockey_win,Partnerships
+horse_jockey_place,Partnerships
+trainer_jockey_n,Partnerships
+trainer_jockey_PRB,Partnerships
+trainer_jockey_win,Partnerships
+trainer_jockey_place,Partnerships
+draw_context_n,Draw
+draw_context_PRB,Draw
+draw_context_win,Draw
+draw_context_place,Draw
+age_context_n,Age
+age_context_PRB,Age
+age_context_win,Age
+age_context_place,Age
+weight_context_n,Weight
+weight_context_PRB,Weight
+weight_context_win,Weight
+weight_context_place,Weight
+allow_context_n,Allowance
+allow_context_PRB,Allowance
+allow_context_win,Allowance
+allow_context_place,Allowance
+rest_context_n,Freshness
+rest_context_PRB,Freshness
+rest_context_win,Freshness
+rest_context_place,Freshness
+aid_context_n,Aids
+aid_context_PRB,Aids
+aid_context_win,Aids
+aid_context_place,Aids
+horse_aid_n,Aids
+horse_aid_PRB,Aids
+horse_aid_win,Aids
+horse_aid_place,Aids
+trainer_aid_n,Aids
+trainer_aid_PRB,Aids
+trainer_aid_win,Aids
+trainer_aid_place,Aids
+past_PRB,Form
+past_TotalBtn,Form
+past_beaten_per_furlong,Form
+past_finish_fraction,Form
+past_Weight,Weight
+past_OR,Rating
+past_Class,Race conditions
+past_distance_furlongs,Distance
+past_odds_fractional,Form
+past_fav_flag,Form
+past_market_residual,Form
+Weight_change,Weight
+OR_change,Rating
+Class_change,Race conditions
+distance_furlongs_change,Distance

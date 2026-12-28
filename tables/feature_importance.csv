@@ -1,0 +1,321 @@
+window,feature,factor,importance
+recent,Class,Race conditions,0.7705180882693987
+recent,Prize,Race conditions,4.3506582395081095
+recent,field_size,Race conditions,1.6272015547955514
+recent,Places,Race conditions,0.12069646241877217
+recent,Draw,Draw,0.021055679058201757
+recent,draw_relative,Draw,0.3500821649516599
+recent,Age,Age,0.26490973216848873
+recent,age_relative,Age,0.4420764006858776
+recent,age_rank,Age,0.11294894092824681
+recent,Weight,Weight,0.04124113527886331
+recent,weight_relative,Weight,0.5723602103946783
+recent,weight_rank,Weight,0.576183417206532
+recent,Allow,Allowance,0.0
+recent,OR,Rating,1.169102298144744
+recent,rating_relative,Rating,2.3256678492243332
+recent,rating_rank,Rating,0.9596501817846357
+recent,rest_days,Freshness,0.8239954362558897
+recent,distance_furlongs,Distance,0.022802025272068482
+recent,Course,Course,0.2911635069566704
+recent,Going,Going,0.0
+recent,Aid,Aids,0.23409971855032605
+recent,Horse,Form,12.41027225801291
+recent,Trainer,Trainer,6.87397291915624
+recent,Jockey,Jockey,1.8207691952009823
+recent,Race Group,Race type,0.8454572099384037
+recent,Race Type + Handicap,Race type,0.7318517733291977
+recent,DistGroup,Distance,0.09455254355360805
+recent,segment,Race type,0.0
+recent,AgeLimit,Race conditions,0.03288933575287983
+recent,Race,Race conditions,19.349500203724237
+recent,Dist,Distance,0.0
+recent,rest_band,Freshness,0.25944879446397007
+recent,draw_band,Draw,0.027588763934207637
+recent,month,Race conditions,0.0
+recent,year,Race conditions,0.25668684304783956
+recent,scheduled_minutes,Race conditions,0.0
+recent,aid_first_use,Aids,0.0
+recent,race_maiden,Race conditions,1.5863538637593404
+recent,race_novice,Race conditions,0.1256482070760336
+recent,race_listed,Race conditions,0.0
+recent,race_grade,Race conditions,0.05154078682176324
+recent,race_group,Race conditions,0.0
+recent,race_claiming,Race conditions,0.0
+recent,race_apprentice,Race conditions,0.0
+recent,race_amateur,Race conditions,0.0
+recent,horse_n,Form,0.009832297967707793
+recent,horse_PRB,Form,1.6935134200491924
+recent,horse_win,Form,0.11478932805488262
+recent,horse_place,Form,0.08184842714559372
+recent,horse_distance_n,Distance,0.0
+recent,horse_distance_PRB,Distance,0.0
+recent,horse_distance_win,Distance,0.031092901615660133
+recent,horse_distance_place,Distance,0.0
+recent,horse_type_n,Race type,0.0
+recent,horse_type_PRB,Race type,3.8506095945547294
+recent,horse_type_win,Race type,0.17251702297803245
+recent,horse_type_place,Race type,0.28000096968177235
+recent,horse_segment_n,Distance,0.0
+recent,horse_segment_PRB,Distance,0.0
+recent,horse_segment_win,Distance,0.050621371504902625
+recent,horse_segment_place,Distance,0.0
+recent,horse_course_n,Course,0.0
+recent,horse_course_PRB,Course,0.5073460290698862
+recent,horse_course_win,Course,0.0
+recent,horse_course_place,Course,0.05484384313390379
+recent,horse_going_n,Going,0.0
+recent,horse_going_PRB,Going,0.09550704766658914
+recent,horse_going_win,Going,0.0
+recent,horse_going_place,Going,0.10404094111954935
+recent,trainer_n,Trainer,0.007323591076585764
+recent,trainer_PRB,Trainer,0.19942005898071688
+recent,trainer_win,Trainer,0.0
+recent,trainer_place,Trainer,0.037969000753104803
+recent,trainer_course_n,Trainer,0.0
+recent,trainer_course_PRB,Trainer,0.22400689936519277
+recent,trainer_course_win,Trainer,0.0
+recent,trainer_course_place,Trainer,0.047931097587481736
+recent,trainer_going_n,Trainer,0.0
+recent,trainer_going_PRB,Trainer,0.2445992077048182
+recent,trainer_going_win,Trainer,0.0
+recent,trainer_going_place,Trainer,0.0
+recent,trainer_segment_n,Trainer,0.03859793503109039
+recent,trainer_segment_PRB,Trainer,0.7589237979694914
+recent,trainer_segment_win,Trainer,0.0
+recent,trainer_segment_place,Trainer,0.0
+recent,jockey_n,Jockey,0.0
+recent,jockey_PRB,Jockey,2.162795685391275
+recent,jockey_win,Jockey,0.0
+recent,jockey_place,Jockey,0.0
+recent,jockey_course_n,Jockey,0.0
+recent,jockey_course_PRB,Jockey,0.08087362257026375
+recent,jockey_course_win,Jockey,0.0
+recent,jockey_course_place,Jockey,0.031218749875272324
+recent,jockey_going_n,Jockey,0.0
+recent,jockey_going_PRB,Jockey,0.0
+recent,jockey_going_win,Jockey,0.0
+recent,jockey_going_place,Jockey,0.0
+recent,jockey_segment_n,Jockey,0.0
+recent,jockey_segment_PRB,Jockey,0.29400889013392745
+recent,jockey_segment_win,Jockey,0.0
+recent,jockey_segment_place,Jockey,0.0
+recent,horse_trainer_n,Partnerships,0.04209131976098856
+recent,horse_trainer_PRB,Partnerships,2.123823395360075
+recent,horse_trainer_win,Partnerships,0.05860900791980123
+recent,horse_trainer_place,Partnerships,0.01749695954627085
+recent,horse_jockey_n,Partnerships,0.1142877177058188
+recent,horse_jockey_PRB,Partnerships,0.09720094790888706
+recent,horse_jockey_win,Partnerships,0.04557254121804244
+recent,horse_jockey_place,Partnerships,0.0
+recent,trainer_jockey_n,Partnerships,0.0
+recent,trainer_jockey_PRB,Partnerships,1.098149990533681
+recent,trainer_jockey_win,Partnerships,0.01137405927868151
+recent,trainer_jockey_place,Partnerships,0.0060740407680561406
+recent,draw_context_n,Draw,0.0
+recent,draw_context_PRB,Draw,0.16564140846907505
+recent,draw_context_win,Draw,0.0
+recent,draw_context_place,Draw,0.0
+recent,age_context_n,Age,0.0
+recent,age_context_PRB,Age,0.032845675155142015
+recent,age_context_win,Age,0.0
+recent,age_context_place,Age,0.0
+recent,weight_context_n,Weight,0.0
+recent,weight_context_PRB,Weight,0.8189734143005314
+recent,weight_context_win,Weight,0.0
+recent,weight_context_place,Weight,0.0
+recent,allow_context_n,Allowance,0.017356158004105584
+recent,allow_context_PRB,Allowance,0.058886761659726485
+recent,allow_context_win,Allowance,0.0
+recent,allow_context_place,Allowance,0.0
+recent,rest_context_n,Freshness,0.0
+recent,rest_context_PRB,Freshness,1.0768237053569074
+recent,rest_context_win,Freshness,0.0161200068532908
+recent,rest_context_place,Freshness,0.018414391313860936
+recent,aid_context_n,Aids,0.0
+recent,aid_context_PRB,Aids,0.0
+recent,aid_context_win,Aids,0.0
+recent,aid_context_place,Aids,0.0
+recent,horse_aid_n,Aids,0.0
+recent,horse_aid_PRB,Aids,0.0
+recent,horse_aid_win,Aids,0.0
+recent,horse_aid_place,Aids,0.0
+recent,trainer_aid_n,Aids,0.0
+recent,trainer_aid_PRB,Aids,2.560481917745018
+recent,trainer_aid_win,Aids,0.007710543588407707
+recent,trainer_aid_place,Aids,0.0
+recent,past_PRB,Form,9.737483527969129
+recent,past_TotalBtn,Form,0.4874458491794979
+recent,past_beaten_per_furlong,Form,1.9081985477056933
+recent,past_finish_fraction,Form,4.6959603611379634
+recent,past_Weight,Weight,0.04241376881580659
+recent,past_OR,Rating,0.4796820977248221
+recent,past_Class,Race conditions,0.07632347165655944
+recent,past_distance_furlongs,Distance,0.023336252079490454
+recent,past_odds_fractional,Form,1.893683224631394
+recent,past_fav_flag,Form,0.3202071339599708
+recent,past_market_residual,Form,0.11240414629264958
+recent,Weight_change,Weight,0.02151807236917701
+recent,OR_change,Rating,0.013510978395064498
+recent,Class_change,Race conditions,0.8280861805296195
+recent,distance_furlongs_change,Distance,0.25463495450048573
+medium,Class,Race conditions,0.5978416738176965
+medium,Prize,Race conditions,4.551534595776746
+medium,field_size,Race conditions,1.2777192617302482
+medium,Places,Race conditions,0.3481432379857647
+medium,Draw,Draw,0.0
+medium,draw_relative,Draw,0.2947550126952789
+medium,Age,Age,0.14585725427492394
+medium,age_relative,Age,0.6582227931366521
+medium,age_rank,Age,0.16367217211914056
+medium,Weight,Weight,0.013503323823508249
+medium,weight_relative,Weight,0.24564727155812047
+medium,weight_rank,Weight,0.4410788276302332
+medium,Allow,Allowance,0.0
+medium,OR,Rating,1.2800541821501195
+medium,rating_relative,Rating,2.738884374685606
+medium,rating_rank,Rating,0.6045312001717362
+medium,rest_days,Freshness,0.8733226917530158
+medium,distance_furlongs,Distance,0.035087597290965646
+medium,Course,Course,0.22268789957526405
+medium,Going,Going,0.0
+medium,Aid,Aids,0.23154169907206318
+medium,Horse,Form,11.863224997650262
+medium,Trainer,Trainer,3.749563070772857
+medium,Jockey,Jockey,1.0053931395660296
+medium,Race Group,Race type,0.14428498020067476
+medium,Race Type + Handicap,Race type,0.5840645503346346
+medium,DistGroup,Distance,0.009195432954500888
+medium,segment,Race type,0.10480641380116178
+medium,AgeLimit,Race conditions,0.0
+medium,Race,Race conditions,19.769957037627172
+medium,Dist,Distance,0.0
+medium,rest_band,Freshness,0.24215085003184758
+medium,draw_band,Draw,0.08208693620746231
+medium,month,Race conditions,0.0
+medium,year,Race conditions,0.2992866239730857
+medium,scheduled_minutes,Race conditions,0.0
+medium,aid_first_use,Aids,0.0
+medium,race_maiden,Race conditions,1.5524040663212932
+medium,race_novice,Race conditions,0.12394644742278131
+medium,race_listed,Race conditions,0.018234958148014957
+medium,race_grade,Race conditions,0.08451757002475685
+medium,race_group,Race conditions,0.0
+medium,race_claiming,Race conditions,0.0
+medium,race_apprentice,Race conditions,0.0
+medium,race_amateur,Race conditions,0.0
+medium,horse_n,Form,0.3741562814937995
+medium,horse_PRB,Form,0.08609119967758072
+medium,horse_win,Form,0.4576767829626504
+medium,horse_place,Form,0.13621645789305636
+medium,horse_distance_n,Distance,0.07221938754602504
+medium,horse_distance_PRB,Distance,0.0
+medium,horse_distance_win,Distance,0.0
+medium,horse_distance_place,Distance,0.0
+medium,horse_type_n,Race type,0.1698164302695918
+medium,horse_type_PRB,Race type,4.081404843769573
+medium,horse_type_win,Race type,0.5842870950014601
+medium,horse_type_place,Race type,0.09152927113087142
+medium,horse_segment_n,Distance,0.006219541481612476
+medium,horse_segment_PRB,Distance,0.23486558717294717
+medium,horse_segment_win,Distance,0.05545806319473209
+medium,horse_segment_place,Distance,0.14730221681883096
+medium,horse_course_n,Course,0.0
+medium,horse_course_PRB,Course,0.7996309156440328
+medium,horse_course_win,Course,0.02633327673836011
+medium,horse_course_place,Course,0.027674422759909244
+medium,horse_going_n,Going,0.0
+medium,horse_going_PRB,Going,0.3530824587754526
+medium,horse_going_win,Going,0.0
+medium,horse_going_place,Going,0.025739291402629323
+medium,trainer_n,Trainer,0.014103562871051164
+medium,trainer_PRB,Trainer,0.5275004792123295
+medium,trainer_win,Trainer,0.0
+medium,trainer_place,Trainer,0.05124627345815315
+medium,trainer_course_n,Trainer,0.0
+medium,trainer_course_PRB,Trainer,0.682914084268227
+medium,trainer_course_win,Trainer,0.0
+medium,trainer_course_place,Trainer,0.3201377895172465
+medium,trainer_going_n,Trainer,0.0
+medium,trainer_going_PRB,Trainer,0.22410934621636922
+medium,trainer_going_win,Trainer,0.013445679874427486
+medium,trainer_going_place,Trainer,0.0
+medium,trainer_segment_n,Trainer,0.015709694408896364
+medium,trainer_segment_PRB,Trainer,2.3352310621004406
+medium,trainer_segment_win,Trainer,0.0
+medium,trainer_segment_place,Trainer,0.0
+medium,jockey_n,Jockey,0.008393958879667575
+medium,jockey_PRB,Jockey,2.1780978767964925
+medium,jockey_win,Jockey,0.0
+medium,jockey_place,Jockey,0.0
+medium,jockey_course_n,Jockey,0.0
+medium,jockey_course_PRB,Jockey,0.21694069630104562
+medium,jockey_course_win,Jockey,0.007297113148892757
+medium,jockey_course_place,Jockey,0.052815983900416974
+medium,jockey_going_n,Jockey,0.0
+medium,jockey_going_PRB,Jockey,0.06581684800497535
+medium,jockey_going_win,Jockey,0.0
+medium,jockey_going_place,Jockey,0.0
+medium,jockey_segment_n,Jockey,0.0
+medium,jockey_segment_PRB,Jockey,0.5983756695410628
+medium,jockey_segment_win,Jockey,0.0
+medium,jockey_segment_place,Jockey,0.0
+medium,horse_trainer_n,Partnerships,0.4047106342911839
+medium,horse_trainer_PRB,Partnerships,6.506800126762574
+medium,horse_trainer_win,Partnerships,0.1797810056862068
+medium,horse_trainer_place,Partnerships,0.0964411518014005
+medium,horse_jockey_n,Partnerships,0.07378740228228639
+medium,horse_jockey_PRB,Partnerships,0.6291227429379636
+medium,horse_jockey_win,Partnerships,0.0
+medium,horse_jockey_place,Partnerships,0.03686140715515579
+medium,trainer_jockey_n,Partnerships,0.0
+medium,trainer_jockey_PRB,Partnerships,1.7429065272408921
+medium,trainer_jockey_win,Partnerships,0.008823556790134286
+medium,trainer_jockey_place,Partnerships,0.005538204242587563
+medium,draw_context_n,Draw,0.0
+medium,draw_context_PRB,Draw,0.3012777145947972
+medium,draw_context_win,Draw,0.0
+medium,draw_context_place,Draw,0.010456908879919093
+medium,age_context_n,Age,0.0
+medium,age_context_PRB,Age,0.06937902354017775
+medium,age_context_win,Age,0.05227164983499545
+medium,age_context_place,Age,0.04714844428416571
+medium,weight_context_n,Weight,0.0
+medium,weight_context_PRB,Weight,0.8280887033625517
+medium,weight_context_win,Weight,0.0
+medium,weight_context_place,Weight,0.04492182333635738
+medium,allow_context_n,Allowance,0.0208013914453924
+medium,allow_context_PRB,Allowance,0.3462103560018452
+medium,allow_context_win,Allowance,0.0
+medium,allow_context_place,Allowance,0.0
+medium,rest_context_n,Freshness,0.0
+medium,rest_context_PRB,Freshness,2.5583827844816587
+medium,rest_context_win,Freshness,0.0
+medium,rest_context_place,Freshness,0.02433490934251462
+medium,aid_context_n,Aids,0.0
+medium,aid_context_PRB,Aids,0.0
+medium,aid_context_win,Aids,0.0
+medium,aid_context_place,Aids,0.0
+medium,horse_aid_n,Aids,0.0
+medium,horse_aid_PRB,Aids,0.019615611917311555
+medium,horse_aid_win,Aids,0.0
+medium,horse_aid_place,Aids,0.0
+medium,trainer_aid_n,Aids,0.0
+medium,trainer_aid_PRB,Aids,2.777756105701831
+medium,trainer_aid_win,Aids,0.0
+medium,trainer_aid_place,Aids,0.01283669736704572
+medium,past_PRB,Form,3.86986103026141
+medium,past_TotalBtn,Form,0.38063688317554667
+medium,past_beaten_per_furlong,Form,1.6865159103032001
+medium,past_finish_fraction,Form,5.624469838871526
+medium,past_Weight,Weight,0.02741575833660067
+medium,past_OR,Rating,0.5941675978921469
+medium,past_Class,Race conditions,0.15047850981796207
+medium,past_distance_furlongs,Distance,0.05476749815114228
+medium,past_odds_fractional,Form,0.017273580410561297
+medium,past_fav_flag,Form,0.06414405217773113
+medium,past_market_residual,Form,0.04070162600714116
+medium,Weight_change,Weight,0.055534301316127126
+medium,OR_change,Rating,0.03125574648770882
+medium,Class_change,Race conditions,0.9622845021215983
+medium,distance_furlongs_change,Distance,0.2431964948722112

@@ -1,0 +1,514 @@
+RaceID,Course,Time,Horse,Age in favour,Aids in favour,Allowance in favour,Course in favour,Distance in favour,Draw in favour,Form in favour,Freshness in favour,Going in favour,Jockey in favour,Partnerships in favour,Race conditions in favour,Race type in favour,Rating in favour,Trainer in favour,Weight in favour
+1,Catterick,1210,A Real Banter,Yes,Yes,No,No,No,No,No,Yes,No,Yes,Yes,Yes,Yes,No,Yes,No
+1,Catterick,1210,Black Aquila,No,No,No,No,Yes,No,No,No,No,No,No,No,No,No,No,No
+1,Catterick,1210,Get On Son,Yes,Yes,No,Yes,Yes,No,Yes,No,Yes,Yes,No,Yes,Yes,Yes,Yes,No
+1,Catterick,1210,Gift From Derrick,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No,No
+1,Catterick,1210,Going On,Yes,Yes,No,No,No,No,Yes,Yes,No,No,No,Yes,No,No,Yes,No
+1,Catterick,1210,Handsome Boy,No,No,No,No,No,No,No,No,No,No,Yes,No,No,No,Yes,Yes
+1,Catterick,1210,Regal Thunder,Yes,No,No,No,No,No,Yes,Yes,Yes,No,No,No,No,No,No,No
+1,Catterick,1210,Rhythm Of The Rye,Yes,No,No,No,No,No,No,Yes,No,No,No,No,No,No,Yes,No
+2,Catterick,1242,Inedit D'amour (FR),Yes,No,No,No,No,No,No,No,No,Yes,No,No,No,Yes,Yes,No
+2,Catterick,1242,Just An Artist,Yes,No,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No
+2,Catterick,1242,Killycarn,No,Yes,No,No,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Yes,No,No
+2,Catterick,1242,Mr Lincoln,No,No,No,Yes,No,No,Yes,Yes,Yes,Yes,Yes,No,Yes,Yes,Yes,No
+2,Catterick,1242,Word For Word,Yes,No,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No
+3,Catterick,1317,Kissmehoneyhoney,Yes,No,No,No,No,No,Yes,Yes,No,No,No,Yes,No,No,No,No
+3,Catterick,1317,L'amandine,Yes,Yes,No,No,No,No,No,No,No,Yes,Yes,No,No,No,Yes,Yes
+3,Catterick,1317,Lady Kloppenheim,No,Yes,No,No,No,No,No,Yes,No,Yes,No,No,No,No,Yes,No
+3,Catterick,1317,Little Ruby,Yes,No,No,No,No,No,Yes,No,Yes,No,Yes,No,Yes,No,Yes,No
+3,Catterick,1317,Red Savannah (FR),Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No
+3,Catterick,1317,She's A Goldigger,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+4,Catterick,1352,Assorda (FR),Yes,No,No,Yes,No,No,No,No,No,No,No,No,Yes,No,No,No
+4,Catterick,1352,Got Grey (FR),Yes,Yes,No,No,No,No,No,No,No,Yes,No,Yes,No,Yes,No,No
+4,Catterick,1352,Helios Allen (FR),No,Yes,No,No,Yes,No,Yes,Yes,Yes,Yes,Yes,No,Yes,No,Yes,No
+4,Catterick,1352,Mersey Street,No,No,No,No,No,No,Yes,No,No,No,No,No,No,Yes,No,No
+4,Catterick,1352,Ms Cindy Kate,Yes,Yes,No,No,Yes,No,No,No,No,No,Yes,Yes,Yes,No,Yes,No
+4,Catterick,1352,Powerofjet,Yes,Yes,No,No,No,No,No,No,No,Yes,No,No,No,No,Yes,No
+4,Catterick,1352,Yourcardismarked,Yes,No,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,No
+5,Catterick,1427,Annie Nail,No,No,No,No,Yes,No,Yes,Yes,No,No,No,No,Yes,No,No,Yes
+5,Catterick,1427,Bells Of Ufford,Yes,No,No,No,No,No,Yes,No,Yes,No,Yes,No,Yes,No,Yes,Yes
+5,Catterick,1427,Caballo Diablo,No,Yes,No,No,Yes,No,No,No,No,No,Yes,Yes,Yes,No,No,No
+5,Catterick,1427,Cahier's Den,Yes,No,No,No,No,No,No,No,No,Yes,No,Yes,No,Yes,Yes,No
+5,Catterick,1427,Croagh Patrick,No,No,No,No,Yes,No,No,Yes,No,No,No,No,No,No,No,No
+5,Catterick,1427,Defence Witness,Yes,Yes,No,Yes,No,No,Yes,No,Yes,Yes,Yes,Yes,No,Yes,Yes,No
+5,Catterick,1427,Halfway House Lad,Yes,Yes,No,Yes,No,No,Yes,Yes,No,Yes,Yes,No,Yes,Yes,Yes,Yes
+5,Catterick,1427,I See The Sea,Yes,No,No,Yes,No,No,No,Yes,No,Yes,No,No,No,Yes,No,Yes
+5,Catterick,1427,Poetry Man,Yes,No,No,No,No,No,Yes,Yes,No,No,No,No,No,Yes,Yes,Yes
+5,Catterick,1427,Unspeakable,Yes,Yes,No,Yes,Yes,No,Yes,No,No,Yes,Yes,No,Yes,No,Yes,Yes
+6,Catterick,1505,Bathgate,Yes,Yes,No,Yes,No,No,Yes,Yes,No,No,Yes,No,Yes,Yes,No,No
+6,Catterick,1505,Diamond Jim,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No
+6,Catterick,1505,Hay Max,Yes,Yes,No,No,No,No,Yes,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,No
+6,Catterick,1505,Jonquilla (FR),No,Yes,No,No,Yes,No,No,Yes,No,No,No,No,Yes,No,No,No
+6,Catterick,1505,Livano Bello (FR),Yes,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No
+6,Catterick,1505,Max Of Stars (FR),Yes,Yes,No,No,No,No,Yes,Yes,No,Yes,No,No,Yes,Yes,No,No
+6,Catterick,1505,Rehill Relic,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+6,Catterick,1505,Rock Armour,Yes,Yes,No,No,Yes,No,No,Yes,No,No,No,No,No,No,Yes,No
+6,Catterick,1505,Spot On Soph,No,Yes,No,No,No,No,Yes,Yes,Yes,No,Yes,No,Yes,Yes,Yes,No
+6,Catterick,1505,Travis Wheatley,Yes,Yes,No,No,No,No,Yes,Yes,No,No,Yes,No,Yes,No,No,No
+6,Catterick,1505,Venezuelan,Yes,No,No,No,No,No,Yes,Yes,No,No,Yes,Yes,No,Yes,No,No
+6,Catterick,1505,Who's Glen (FR),Yes,No,No,No,No,No,No,No,No,Yes,Yes,Yes,No,Yes,Yes,No
+7,Chepstow,1205,Chasing Good Times,Yes,No,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No
+7,Chepstow,1205,Irish Goodbye,Yes,Yes,No,No,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes,Yes,No,Yes,Yes
+7,Chepstow,1205,Kaiser Ball (FR),No,Yes,No,No,Yes,No,Yes,No,No,Yes,Yes,No,Yes,No,Yes,Yes
+7,Chepstow,1205,Lingering Glance,Yes,No,No,Yes,No,No,No,Yes,No,No,No,No,Yes,No,No,No
+7,Chepstow,1205,Milord D'anjou (FR),Yes,Yes,No,No,No,No,No,No,No,No,No,Yes,No,No,Yes,No
+7,Chepstow,1205,Minella Mania,No,No,No,No,No,No,Yes,No,No,No,No,No,Yes,No,No,No
+7,Chepstow,1205,Murmure D Etoile (FR),Yes,Yes,No,No,No,No,No,No,No,Yes,Yes,Yes,No,No,Yes,No
+7,Chepstow,1205,Pitch And Toss,Yes,Yes,No,No,No,No,No,No,No,No,Yes,No,No,No,Yes,No
+7,Chepstow,1205,Requiem,Yes,No,No,No,No,No,No,No,Yes,No,Yes,No,No,No,No,No
+7,Chepstow,1205,Teddy Jones,Yes,No,No,No,No,No,Yes,Yes,Yes,No,No,Yes,Yes,No,No,Yes
+7,Chepstow,1205,Terrano (FR),Yes,Yes,No,No,Yes,No,Yes,Yes,Yes,No,No,Yes,No,No,Yes,Yes
+7,Chepstow,1205,The Sky At Night,Yes,No,No,No,No,No,No,Yes,No,No,No,No,No,No,No,No
+7,Chepstow,1205,Tide Is Turning,Yes,No,No,No,No,No,No,Yes,No,No,No,Yes,No,No,No,No
+7,Chepstow,1205,Top Of Off,Yes,No,No,No,No,No,No,No,No,No,No,Yes,Yes,No,No,No
+7,Chepstow,1205,Up For Grabs,Yes,No,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No
+7,Chepstow,1205,Victoria Line,No,Yes,No,No,No,No,No,Yes,No,Yes,No,No,No,No,Yes,No
+8,Chepstow,1235,Bandjo (FR),Yes,No,No,No,Yes,No,No,Yes,No,Yes,No,Yes,No,Yes,Yes,No
+8,Chepstow,1235,Boyles Hill,No,No,No,No,Yes,No,Yes,Yes,No,No,Yes,No,Yes,No,No,No
+8,Chepstow,1235,Bras D'or (FR),Yes,No,No,No,No,No,No,No,No,No,No,Yes,No,Yes,Yes,No
+8,Chepstow,1235,Come On Nia,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No
+8,Chepstow,1235,Diligent Militia (FR),No,Yes,No,No,No,No,No,Yes,No,No,No,No,No,No,No,No
+8,Chepstow,1235,Ercall Fox,Yes,No,No,No,No,No,No,Yes,No,No,No,Yes,No,No,No,No
+8,Chepstow,1235,Harry Bright,Yes,Yes,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No
+8,Chepstow,1235,Into The Park,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No,No
+8,Chepstow,1235,Knight Templar,Yes,No,No,Yes,No,No,Yes,Yes,No,Yes,Yes,No,Yes,Yes,No,No
+8,Chepstow,1235,Le Yacht (FR),Yes,No,No,No,Yes,No,No,Yes,No,No,No,Yes,No,Yes,No,No
+8,Chepstow,1235,Lejo Du Seuil (FR),Yes,Yes,No,Yes,Yes,No,Yes,Yes,No,No,No,Yes,Yes,No,No,No
+8,Chepstow,1235,Madame Luna,Yes,Yes,No,No,No,No,No,No,No,No,No,No,No,Yes,Yes,No
+8,Chepstow,1235,Marche D'aligre (FR),Yes,No,No,No,No,No,No,No,No,No,No,No,No,Yes,Yes,No
+8,Chepstow,1235,My Boy Aaron,Yes,No,No,Yes,No,No,No,Yes,Yes,No,Yes,Yes,No,No,No,No
+8,Chepstow,1235,Quaviste (FR),Yes,Yes,No,No,Yes,No,Yes,Yes,No,Yes,Yes,No,No,Yes,Yes,No
+8,Chepstow,1235,Red N Yellow,Yes,No,No,Yes,Yes,No,No,Yes,No,No,Yes,No,Yes,Yes,Yes,No
+8,Chepstow,1235,Right Royal Rascal,Yes,Yes,No,No,No,No,No,Yes,No,No,Yes,Yes,No,No,Yes,No
+8,Chepstow,1235,Zambezi Fix (FR),No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+9,Chepstow,1310,Albie Littlewood,Yes,Yes,No,No,No,No,Yes,Yes,Yes,Yes,Yes,No,Yes,Yes,Yes,No
+9,Chepstow,1310,Ballybreeze,No,Yes,No,No,No,No,No,No,Yes,No,Yes,Yes,Yes,No,No,No
+9,Chepstow,1310,Current Edition,Yes,Yes,No,No,No,No,Yes,Yes,No,Yes,Yes,Yes,No,Yes,Yes,No
+9,Chepstow,1310,Drumnasoo,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+9,Chepstow,1310,Hardy Du Seuil (FR),No,No,No,No,Yes,No,Yes,Yes,No,No,Yes,No,Yes,Yes,Yes,No
+9,Chepstow,1310,Inside Man (FR),Yes,Yes,No,Yes,No,No,No,Yes,No,Yes,Yes,Yes,No,No,Yes,No
+9,Chepstow,1310,Jaipaletemps (FR),Yes,No,No,No,Yes,No,No,Yes,No,No,No,Yes,No,No,Yes,No
+9,Chepstow,1310,Joker De Mai (FR),Yes,No,No,No,Yes,No,Yes,Yes,No,No,No,Yes,No,Yes,No,No
+9,Chepstow,1310,Non Stop (FR),Yes,Yes,No,No,No,No,Yes,Yes,No,Yes,Yes,No,No,No,Yes,No
+9,Chepstow,1310,Pure Carbon,Yes,Yes,No,No,No,No,Yes,Yes,No,No,No,No,No,Yes,Yes,No
+9,Chepstow,1310,Shade Of Winter,Yes,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No,No
+9,Chepstow,1310,The Hawkstonian,Yes,No,No,No,Yes,No,No,Yes,No,No,No,No,No,No,Yes,No
+9,Chepstow,1310,W B Easy,Yes,No,No,No,Yes,No,No,Yes,Yes,No,No,No,Yes,No,No,No
+10,Chepstow,1345,Charles Darnay,No,Yes,No,No,Yes,No,Yes,Yes,Yes,Yes,Yes,No,Yes,Yes,Yes,No
+10,Chepstow,1345,Iryna Del Flore (FR),No,Yes,No,No,No,No,No,No,No,Yes,No,Yes,No,No,Yes,No
+10,Chepstow,1345,Koala Rose,No,Yes,No,No,Yes,No,Yes,Yes,Yes,Yes,Yes,No,Yes,No,Yes,No
+10,Chepstow,1345,Royal Sapphire,No,Yes,No,No,Yes,No,Yes,Yes,Yes,Yes,Yes,No,Yes,No,No,Yes
+10,Chepstow,1345,Trojan Fighter,No,No,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No
+10,Chepstow,1345,Westender,No,No,No,No,No,No,No,Yes,No,No,Yes,No,Yes,No,No,Yes
+10,Chepstow,1345,Whistling Dave,No,Yes,No,Yes,Yes,No,No,No,No,No,Yes,No,Yes,No,Yes,Yes
+11,Chepstow,1420,Ace Of Spades (FR),Yes,Yes,No,No,No,No,No,No,No,Yes,Yes,Yes,No,Yes,Yes,No
+11,Chepstow,1420,Diamatiste,Yes,No,No,No,Yes,No,No,No,No,No,No,Yes,No,No,No,No
+11,Chepstow,1420,Geezer Rockstar,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No,No,No
+11,Chepstow,1420,Idefix De Ciergues (FR),No,No,No,No,Yes,No,Yes,No,No,No,Yes,No,No,No,No,No
+11,Chepstow,1420,Keable,No,Yes,No,No,No,No,No,No,No,Yes,Yes,No,Yes,Yes,Yes,No
+11,Chepstow,1420,Kildinan Prince,Yes,No,No,No,Yes,No,Yes,Yes,No,Yes,No,No,Yes,No,Yes,No
+11,Chepstow,1420,Tashkhan,No,Yes,No,No,No,No,No,Yes,No,Yes,Yes,No,Yes,Yes,No,No
+11,Chepstow,1420,Wonderful Eagle (GER),Yes,No,No,No,Yes,No,No,No,No,No,No,Yes,No,Yes,Yes,No
+12,Chepstow,1500,Be Aware (FR),Yes,Yes,No,No,No,No,No,No,Yes,Yes,Yes,No,Yes,Yes,Yes,No
+12,Chepstow,1500,Blue Las,Yes,No,No,No,No,No,Yes,Yes,No,No,No,No,No,No,No,No
+12,Chepstow,1500,Deafening Silence,No,No,No,Yes,Yes,No,No,No,No,No,No,Yes,No,No,No,No
+12,Chepstow,1500,Fishery Lane (FR),Yes,No,No,No,No,No,No,No,No,No,No,No,Yes,No,Yes,No
+12,Chepstow,1500,Folly Master,Yes,No,No,No,No,No,No,No,No,Yes,Yes,Yes,Yes,No,No,No
+12,Chepstow,1500,Henri The Second (FR),No,Yes,No,Yes,No,No,No,No,No,Yes,Yes,No,Yes,No,Yes,No
+12,Chepstow,1500,Holokea,Yes,Yes,No,No,Yes,No,Yes,No,Yes,Yes,Yes,No,Yes,No,No,No
+12,Chepstow,1500,Isaac Des Obeaux (FR),Yes,No,No,No,Yes,No,Yes,No,Yes,Yes,Yes,No,Yes,No,Yes,Yes
+12,Chepstow,1500,Kap Vert (FR),Yes,Yes,No,No,Yes,No,Yes,No,Yes,No,Yes,No,Yes,No,Yes,Yes
+12,Chepstow,1500,King Of Answers,Yes,No,No,No,Yes,No,No,No,Yes,No,No,Yes,No,Yes,No,Yes
+12,Chepstow,1500,L'homme Presse (FR),No,No,No,No,No,No,No,No,No,No,No,Yes,No,Yes,No,No
+12,Chepstow,1500,Newton Tornado (FR),Yes,No,No,No,No,No,No,No,No,Yes,No,Yes,No,No,Yes,No
+12,Chepstow,1500,One Big Bang,Yes,Yes,No,No,Yes,No,Yes,No,Yes,No,Yes,No,Yes,No,Yes,No
+12,Chepstow,1500,Rock My Way,Yes,No,No,No,Yes,No,Yes,No,Yes,Yes,Yes,No,Yes,Yes,Yes,Yes
+13,Chepstow,1535,Ben Solo,Yes,Yes,No,Yes,Yes,No,Yes,No,No,No,Yes,No,Yes,No,No,No
+13,Chepstow,1535,Down Memory Lane,Yes,Yes,No,No,Yes,No,No,Yes,No,Yes,No,Yes,No,No,No,No
+13,Chepstow,1535,Fugitif (FR),No,No,No,No,No,No,No,Yes,No,No,No,No,No,No,No,No
+13,Chepstow,1535,Protektorat (FR),No,No,No,No,No,No,No,No,No,Yes,Yes,Yes,No,Yes,Yes,No
+13,Chepstow,1535,Toothless (FR),Yes,No,No,No,No,No,Yes,Yes,No,No,Yes,No,Yes,No,Yes,No
+13,Chepstow,1535,U Cant Be Serious,Yes,No,No,No,No,No,No,Yes,No,No,No,Yes,No,No,Yes,No
+14,Leicester,1145,All Good To Go,Yes,No,No,No,Yes,No,No,Yes,No,Yes,No,No,No,No,No,No
+14,Leicester,1145,Dressforsuccess,No,Yes,No,No,Yes,No,No,No,No,No,No,No,No,No,Yes,Yes
+14,Leicester,1145,Hedgelayers Dream,No,No,No,No,Yes,No,No,Yes,No,Yes,Yes,No,No,No,Yes,No
+14,Leicester,1145,Himayta,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No,No,Yes
+14,Leicester,1145,Hold My Beer,No,Yes,No,No,No,No,No,No,No,No,No,Yes,No,No,Yes,Yes
+14,Leicester,1145,Island Jetaway,No,Yes,No,No,No,No,Yes,No,No,No,No,No,No,No,No,No
+14,Leicester,1145,Kind Intention,Yes,Yes,No,No,No,No,Yes,Yes,Yes,No,Yes,No,Yes,Yes,Yes,Yes
+14,Leicester,1145,Louxor De Grugy (FR),Yes,Yes,No,No,No,No,Yes,Yes,Yes,Yes,Yes,No,Yes,No,Yes,Yes
+14,Leicester,1145,Mossy Moon,No,Yes,No,No,No,No,Yes,Yes,No,Yes,Yes,No,No,No,Yes,Yes
+14,Leicester,1145,Port Isaac,No,No,No,No,Yes,No,Yes,Yes,No,Yes,Yes,Yes,Yes,No,No,Yes
+14,Leicester,1145,Queens Max,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+14,Leicester,1145,Vinne,No,No,No,No,Yes,No,No,Yes,No,No,No,No,No,No,No,No
+14,Leicester,1145,Waveaway,Yes,No,No,No,No,No,No,No,No,Yes,No,Yes,No,No,No,Yes
+15,Leicester,1220,Admiral Bonzo,No,No,No,No,No,No,Yes,Yes,No,Yes,No,No,No,No,Yes,No
+15,Leicester,1220,Ashes And Arrows,Yes,Yes,No,No,No,No,No,Yes,No,No,No,Yes,No,No,Yes,No
+15,Leicester,1220,Chinook Run,Yes,No,No,No,No,No,No,Yes,No,No,No,No,No,No,No,No
+15,Leicester,1220,Go Down Rockin,Yes,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No,Yes
+15,Leicester,1220,Good And Clever,No,Yes,No,No,Yes,No,Yes,No,No,Yes,Yes,Yes,Yes,Yes,No,Yes
+15,Leicester,1220,Hunting Call,Yes,Yes,No,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Yes,No
+15,Leicester,1220,Midnight Escape,Yes,No,No,No,No,No,Yes,Yes,No,Yes,Yes,No,No,No,No,No
+15,Leicester,1220,Might As Well,Yes,Yes,No,No,Yes,No,No,No,No,Yes,No,No,No,No,Yes,No
+15,Leicester,1220,Ocean Master,Yes,Yes,No,No,No,No,No,Yes,No,No,No,Yes,No,No,Yes,No
+15,Leicester,1220,Old Court,Yes,No,No,No,No,No,Yes,Yes,No,No,No,No,No,No,No,No
+15,Leicester,1220,Rio Blue,No,Yes,No,No,No,No,Yes,Yes,No,No,No,No,Yes,No,Yes,No
+15,Leicester,1220,Soldiers Trick,Yes,Yes,No,No,No,No,No,Yes,No,Yes,No,No,No,No,No,No
+15,Leicester,1220,Thats Where Its At,Yes,Yes,No,No,Yes,No,No,Yes,No,No,Yes,No,Yes,No,No,No
+16,Leicester,1255,Ade Boy,Yes,No,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,No
+16,Leicester,1255,Hypotenus,No,Yes,No,No,Yes,No,Yes,Yes,No,No,No,Yes,No,Yes,No,No
+16,Leicester,1255,Miss Denver,Yes,Yes,No,No,No,No,Yes,No,Yes,No,Yes,No,Yes,No,Yes,No
+16,Leicester,1255,Start Again,Yes,No,No,No,Yes,No,Yes,No,No,Yes,No,No,No,Yes,No,No
+16,Leicester,1255,Timmys Jet Away,Yes,No,No,No,No,No,No,No,No,No,No,Yes,No,Yes,No,No
+16,Leicester,1255,Windsurfer,No,Yes,No,No,No,No,No,No,No,Yes,Yes,No,No,No,Yes,No
+17,Leicester,1330,Bankatary (FR),Yes,No,No,No,Yes,No,No,Yes,No,Yes,No,No,No,No,Yes,No
+17,Leicester,1330,Easy To Follow,Yes,Yes,No,No,No,No,No,Yes,No,No,No,No,Yes,No,Yes,No
+17,Leicester,1330,Faivoir (FR),No,Yes,No,No,No,No,Yes,No,Yes,No,Yes,No,Yes,Yes,Yes,No
+17,Leicester,1330,Lightningupourdays,Yes,Yes,No,No,No,No,No,No,No,No,No,Yes,No,Yes,Yes,No
+17,Leicester,1330,Mona Lisa D'amsyl (FR),Yes,No,No,No,No,No,No,No,No,Yes,No,Yes,No,Yes,Yes,No
+17,Leicester,1330,Shallow River,No,No,No,No,No,No,Yes,No,No,No,No,No,No,Yes,No,No
+17,Leicester,1330,Stream Of Stars,No,Yes,No,No,No,No,Yes,Yes,Yes,Yes,Yes,No,No,Yes,No,No
+17,Leicester,1330,Tintintin (FR),Yes,No,No,No,No,No,Yes,Yes,No,Yes,No,No,Yes,No,No,No
+17,Leicester,1330,Wondering Why,Yes,No,No,No,Yes,No,No,Yes,No,Yes,Yes,Yes,No,Yes,Yes,No
+18,Leicester,1405,Bowmore,Yes,Yes,No,No,No,No,Yes,Yes,No,No,Yes,Yes,No,Yes,Yes,No
+18,Leicester,1405,Denemethy,Yes,No,No,No,Yes,No,No,Yes,No,Yes,No,Yes,No,Yes,No,No
+18,Leicester,1405,Duke Of Luckley,No,No,No,No,No,No,Yes,No,No,No,No,Yes,Yes,Yes,No,No
+18,Leicester,1405,Mr Mcwhinny,Yes,Yes,No,No,Yes,No,Yes,Yes,No,Yes,Yes,No,Yes,No,Yes,No
+18,Leicester,1405,No Tackle,No,No,No,No,Yes,No,No,Yes,No,No,Yes,No,No,No,No,No
+18,Leicester,1405,Ukantango,No,No,No,No,Yes,No,Yes,No,No,Yes,No,No,No,No,No,No
+19,Leicester,1440,At Mangan Bridge,No,No,No,No,Yes,No,No,Yes,No,Yes,Yes,Yes,No,Yes,Yes,No
+19,Leicester,1440,Earnest Belief,Yes,No,No,No,No,No,Yes,Yes,No,Yes,No,Yes,No,Yes,No,No
+19,Leicester,1440,Following Chapter,Yes,No,No,No,Yes,No,No,No,No,Yes,No,No,No,Yes,Yes,No
+19,Leicester,1440,In The Purple,Yes,Yes,No,No,Yes,No,No,Yes,No,No,Yes,Yes,Yes,Yes,Yes,No
+19,Leicester,1440,Independent Lady (GER),Yes,Yes,No,No,No,No,Yes,No,No,Yes,No,No,Yes,No,Yes,No
+19,Leicester,1440,Maximum Benefit,Yes,No,No,No,Yes,No,No,Yes,No,No,No,Yes,No,No,No,No
+19,Leicester,1440,Moon Over Clyro,Yes,No,No,No,Yes,No,No,No,No,No,Yes,No,No,No,No,No
+19,Leicester,1440,My Mate Aj,Yes,Yes,No,No,No,No,Yes,Yes,No,Yes,Yes,Yes,No,No,Yes,No
+19,Leicester,1440,Salley Gardens,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No,No
+19,Leicester,1440,Tarbuck,No,Yes,No,No,No,No,No,Yes,No,No,No,No,No,No,No,No
+19,Leicester,1440,Teorie,Yes,Yes,No,No,No,No,Yes,Yes,No,No,No,No,Yes,Yes,Yes,No
+19,Leicester,1440,Titanium Ring,Yes,No,No,No,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,No
+20,Leicester,1515,Gambie Tiep (FR),No,Yes,No,No,No,No,Yes,No,No,No,No,No,No,No,No,No
+20,Leicester,1515,Lady Blackmore (FR),Yes,No,No,No,Yes,No,No,No,No,No,No,No,No,No,Yes,No
+20,Leicester,1515,Lets Go Mo,Yes,No,No,No,No,No,No,No,No,Yes,No,No,No,No,Yes,No
+20,Leicester,1515,Louie The Legend,Yes,No,No,No,No,No,Yes,No,No,Yes,No,No,No,No,No,No
+20,Leicester,1515,Minutes To Spare,Yes,No,No,No,No,No,No,No,No,Yes,Yes,Yes,No,Yes,Yes,No
+20,Leicester,1515,Polkaface,Yes,Yes,No,Yes,No,No,Yes,No,No,Yes,Yes,No,Yes,Yes,No,No
+20,Leicester,1515,Saccary (GER),No,Yes,No,No,No,No,No,Yes,No,Yes,No,No,Yes,Yes,Yes,No
+20,Leicester,1515,She's A Driver,Yes,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No
+20,Leicester,1515,Trapper John,Yes,Yes,No,No,No,No,Yes,No,No,No,No,Yes,No,Yes,Yes,No
+21,Southwell,1338,Arth's Gold,Yes,Yes,No,No,No,No,No,No,No,No,No,No,No,Yes,No,No
+21,Southwell,1338,Bint Al Daar,No,No,No,Yes,Yes,No,Yes,No,No,Yes,Yes,Yes,Yes,No,No,No
+21,Southwell,1338,Concert Party,Yes,Yes,No,Yes,No,No,No,Yes,Yes,Yes,Yes,No,Yes,No,Yes,No
+21,Southwell,1338,Crimson Rambler,Yes,Yes,No,No,No,No,Yes,Yes,Yes,No,Yes,No,Yes,Yes,Yes,No
+21,Southwell,1338,Deep Sleep,Yes,Yes,No,Yes,No,No,Yes,No,Yes,No,Yes,Yes,Yes,Yes,Yes,No
+21,Southwell,1338,Director's Cut,Yes,No,No,No,No,No,No,No,No,Yes,No,No,No,Yes,Yes,No
+21,Southwell,1338,Eighty Eight,No,Yes,No,No,No,No,Yes,No,Yes,Yes,Yes,Yes,Yes,No,Yes,No
+21,Southwell,1338,Far Far Out,Yes,No,No,No,No,No,Yes,No,Yes,No,Yes,No,Yes,Yes,No,No
+21,Southwell,1338,Imola,Yes,No,No,No,No,No,Yes,No,No,No,No,No,No,No,No,No
+21,Southwell,1338,Jack Andrea,Yes,No,No,No,Yes,No,Yes,Yes,No,Yes,Yes,Yes,No,Yes,No,No
+21,Southwell,1338,Late Claim (FR),No,No,No,No,Yes,No,Yes,Yes,Yes,No,No,Yes,Yes,No,No,No
+21,Southwell,1338,Pop The Question,No,No,No,No,Yes,No,No,No,No,Yes,No,No,No,No,No,No
+21,Southwell,1338,Saahir,Yes,No,No,No,No,No,Yes,Yes,Yes,No,No,No,Yes,No,Yes,No
+21,Southwell,1338,Trumph,Yes,Yes,No,No,No,No,No,No,No,No,No,No,No,Yes,No,No
+22,Southwell,1415,Alligator Alley,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No,Yes,No
+22,Southwell,1415,Alvin,Yes,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No,No
+22,Southwell,1415,Ay Up Duck,Yes,Yes,No,Yes,No,No,No,Yes,No,Yes,Yes,Yes,Yes,No,Yes,No
+22,Southwell,1415,Bassenthwaite,Yes,No,No,No,Yes,No,No,Yes,No,No,No,Yes,No,Yes,No,No
+22,Southwell,1415,Kylian,Yes,No,No,No,Yes,No,Yes,No,No,Yes,No,Yes,No,Yes,No,No
+22,Southwell,1415,Tees Spirit,No,No,No,No,No,No,Yes,Yes,Yes,Yes,Yes,No,Yes,No,No,No
+22,Southwell,1415,Toolatetonegotiate,Yes,Yes,No,Yes,No,No,Yes,Yes,Yes,No,Yes,No,Yes,No,Yes,No
+23,Southwell,1450,Afif (FR),No,Yes,No,No,Yes,No,Yes,No,No,No,No,Yes,No,No,Yes,No
+23,Southwell,1450,Arlecchino's Moon,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+23,Southwell,1450,Bella Lucia,No,No,No,Yes,No,No,Yes,Yes,Yes,No,Yes,No,Yes,No,No,No
+23,Southwell,1450,Classic Bellini,No,No,No,Yes,No,No,No,Yes,Yes,No,Yes,No,Yes,No,No,No
+23,Southwell,1450,El Waabil,No,Yes,No,No,No,No,No,No,No,Yes,No,Yes,No,No,Yes,No
+23,Southwell,1450,Happy Love (GER),No,No,No,No,Yes,No,Yes,Yes,No,Yes,Yes,No,Yes,Yes,No,Yes
+23,Southwell,1450,National Pride,No,Yes,No,Yes,No,No,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes
+23,Southwell,1450,Odegaard,No,No,No,Yes,No,No,Yes,Yes,Yes,No,Yes,No,No,Yes,No,Yes
+23,Southwell,1450,Splintered,No,No,No,No,No,No,No,Yes,No,Yes,No,Yes,No,Yes,No,Yes
+24,Southwell,1525,La Cible,Yes,Yes,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No
+24,Southwell,1525,Lady Blitzle,Yes,No,No,No,Yes,No,No,No,Yes,No,Yes,No,Yes,No,Yes,No
+24,Southwell,1525,Little Mayhem,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No,No,No
+24,Southwell,1525,Midyan,Yes,No,No,No,Yes,No,No,Yes,No,No,No,Yes,No,No,No,Yes
+24,Southwell,1525,Mohave Desert,Yes,No,No,No,Yes,No,Yes,Yes,No,No,No,Yes,No,No,No,Yes
+24,Southwell,1525,Moonlight Romance,Yes,Yes,No,No,Yes,No,No,Yes,Yes,Yes,Yes,No,Yes,No,Yes,No
+24,Southwell,1525,Noble Way (FR),No,No,No,No,No,No,Yes,No,No,No,No,No,Yes,No,No,Yes
+24,Southwell,1525,Pearl (FR),No,Yes,No,No,No,No,Yes,No,No,Yes,Yes,Yes,Yes,No,Yes,Yes
+24,Southwell,1525,Zeriya,Yes,Yes,No,No,Yes,No,Yes,Yes,Yes,Yes,No,Yes,No,Yes,Yes,No
+25,Southwell,1600,East Mouse,No,Yes,No,No,Yes,No,No,Yes,No,No,No,Yes,No,No,Yes,No
+25,Southwell,1600,Fortuna Saxa,No,No,No,No,No,No,No,No,No,Yes,Yes,No,No,No,Yes,Yes
+25,Southwell,1600,Gilded Lily,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No
+25,Southwell,1600,Good Bye Girl,No,Yes,No,No,No,No,Yes,Yes,No,Yes,No,No,Yes,No,Yes,Yes
+25,Southwell,1600,Jalapeno Gal,No,Yes,No,No,No,No,No,Yes,No,No,Yes,No,Yes,No,Yes,Yes
+25,Southwell,1600,Kiss Of Life,No,Yes,No,No,Yes,No,Yes,Yes,No,No,No,No,Yes,Yes,No,No
+25,Southwell,1600,Miss Mmmmm,No,Yes,No,No,No,No,No,No,No,Yes,Yes,No,No,No,Yes,No
+25,Southwell,1600,Monk Fryston,No,No,No,No,Yes,No,No,Yes,No,No,No,Yes,No,No,No,No
+25,Southwell,1600,Payback Time,No,No,No,No,No,No,No,No,No,No,Yes,No,No,No,Yes,Yes
+25,Southwell,1600,Ruby Punch,No,Yes,No,No,No,No,No,Yes,No,No,No,No,No,No,Yes,Yes
+25,Southwell,1600,Saxy Lass,No,No,No,No,Yes,No,No,Yes,No,Yes,No,Yes,No,No,No,No
+25,Southwell,1600,Tansy,No,Yes,No,No,Yes,No,No,Yes,No,Yes,Yes,No,Yes,No,Yes,Yes
+25,Southwell,1600,The Final Comeback,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+26,Southwell,1630,Abduction (FR),No,No,No,No,Yes,No,Yes,Yes,No,No,No,No,Yes,Yes,No,No
+26,Southwell,1630,Al Muqdad,No,No,No,No,Yes,No,Yes,No,No,No,No,No,No,Yes,No,No
+26,Southwell,1630,Eduardo Calderon,Yes,Yes,No,No,No,No,Yes,No,No,No,No,Yes,No,No,Yes,No
+26,Southwell,1630,Espona Bay,Yes,No,No,No,No,No,Yes,No,Yes,No,Yes,No,Yes,Yes,No,No
+26,Southwell,1630,Finn Ironside,Yes,Yes,No,Yes,No,No,Yes,No,Yes,No,Yes,No,Yes,No,No,No
+26,Southwell,1630,King Of Ithaca,No,Yes,No,Yes,Yes,No,Yes,Yes,Yes,Yes,No,Yes,No,Yes,Yes,No
+26,Southwell,1630,King Of York,No,No,No,Yes,No,No,Yes,Yes,Yes,Yes,Yes,No,Yes,No,No,No
+26,Southwell,1630,Santiago Boy,Yes,No,No,No,Yes,No,No,Yes,No,Yes,No,No,No,No,No,No
+26,Southwell,1630,Shahik,Yes,Yes,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No
+26,Southwell,1630,Shaw Park,No,No,No,Yes,No,No,Yes,Yes,Yes,No,Yes,No,Yes,No,No,No
+26,Southwell,1630,Spy Kingdom (USA),Yes,No,No,No,No,No,No,Yes,No,No,Yes,Yes,No,Yes,No,No
+27,Southwell,1700,Charging Thunder,No,Yes,No,No,No,No,Yes,No,Yes,Yes,Yes,No,Yes,Yes,Yes,No
+27,Southwell,1700,Codiak,Yes,No,No,No,No,No,No,No,No,Yes,No,Yes,No,Yes,Yes,No
+27,Southwell,1700,Fleurman,No,No,No,No,Yes,No,Yes,No,Yes,No,Yes,No,Yes,No,No,No
+27,Southwell,1700,Senor Cortez,Yes,No,No,Yes,Yes,No,No,No,Yes,No,Yes,Yes,No,Yes,No,No
+27,Southwell,1700,Sheradann (FR),Yes,Yes,No,No,No,No,No,No,No,No,No,Yes,No,Yes,No,No
+27,Southwell,1700,Tarbat Ness,Yes,No,No,Yes,Yes,No,Yes,Yes,Yes,No,Yes,No,Yes,No,No,No
+28,Southwell,1730,Cosmic Bond,Yes,Yes,No,No,Yes,No,No,No,No,No,No,Yes,No,No,No,No
+28,Southwell,1730,Dashing Donkey,Yes,No,No,No,No,No,Yes,Yes,Yes,Yes,Yes,No,Yes,Yes,Yes,No
+28,Southwell,1730,Edmond Halley,Yes,No,No,Yes,No,No,Yes,No,No,No,No,Yes,No,Yes,Yes,No
+28,Southwell,1730,Harry Whodeanie,Yes,No,No,No,Yes,No,No,No,No,No,No,No,No,No,No,No
+28,Southwell,1730,Jesse Luc,No,No,No,Yes,Yes,No,Yes,No,Yes,No,Yes,No,Yes,Yes,No,No
+28,Southwell,1730,Noelies Dream,Yes,Yes,No,No,No,No,No,Yes,No,Yes,No,Yes,No,Yes,Yes,No
+28,Southwell,1730,Piscean Star,Yes,No,No,No,No,No,No,No,No,Yes,No,Yes,No,No,No,No
+28,Southwell,1730,Rambuso Creek,No,Yes,No,No,No,No,Yes,No,No,Yes,Yes,Yes,No,No,Yes,No
+28,Southwell,1730,Thanks Dad,No,No,No,No,Yes,No,Yes,No,No,No,No,No,No,No,No,No
+28,Southwell,1730,Triple P,Yes,Yes,No,Yes,Yes,No,No,No,Yes,No,No,No,No,Yes,No,No
+28,Southwell,1730,Woolridge,Yes,No,No,No,No,No,Yes,Yes,Yes,No,Yes,No,Yes,Yes,No,No
+29,Southwell,1800,Beach Partee,Yes,Yes,No,No,No,No,Yes,No,No,No,No,No,No,No,No,No
+29,Southwell,1800,Blue Deveron,Yes,Yes,No,No,No,No,No,Yes,Yes,Yes,Yes,Yes,No,Yes,No,No
+29,Southwell,1800,Chasing Gold,Yes,No,No,No,Yes,No,Yes,No,Yes,No,No,No,Yes,No,No,No
+29,Southwell,1800,Contorno,Yes,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+29,Southwell,1800,Delagate This Lord,No,No,No,Yes,Yes,No,Yes,No,Yes,No,Yes,No,Yes,Yes,No,No
+29,Southwell,1800,Komorkis,Yes,No,No,No,No,No,No,No,No,No,No,Yes,No,Yes,No,No
+29,Southwell,1800,On Key,Yes,No,No,Yes,Yes,No,No,No,No,No,No,No,No,No,No,No
+29,Southwell,1800,Overbudget,Yes,Yes,No,Yes,No,No,Yes,No,No,No,Yes,Yes,Yes,Yes,Yes,No
+29,Southwell,1800,Skewsby,Yes,No,No,No,No,No,No,No,No,Yes,No,Yes,No,Yes,Yes,No
+29,Southwell,1800,Son Of Astar,Yes,No,No,No,No,No,Yes,Yes,No,Yes,No,Yes,No,Yes,No,No
+30,Leopardstown (IRE),1140,Bacharach,No,Yes,No,No,No,No,Yes,Yes,No,Yes,Yes,Yes,Yes,No,Yes,Yes
+30,Leopardstown (IRE),1140,Chanson Du Jury,No,Yes,No,No,No,No,No,Yes,No,Yes,No,No,No,No,Yes,Yes
+30,Leopardstown (IRE),1140,Dooceys Legacy,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No
+30,Leopardstown (IRE),1140,Fortysixnchange,No,Yes,No,No,No,No,No,Yes,No,Yes,Yes,Yes,No,No,Yes,Yes
+30,Leopardstown (IRE),1140,Greenbrier,No,Yes,No,No,No,No,Yes,Yes,No,No,Yes,Yes,Yes,No,Yes,Yes
+30,Leopardstown (IRE),1140,Jacks In His Box,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No,Yes,Yes
+30,Leopardstown (IRE),1140,Michael Frances,No,No,No,No,No,No,No,Yes,No,No,Yes,Yes,Yes,No,No,Yes
+30,Leopardstown (IRE),1140,Mule Skinner,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No,No,Yes
+30,Leopardstown (IRE),1140,Our Trigger,No,Yes,No,No,No,No,No,No,No,Yes,No,Yes,No,No,Yes,No
+30,Leopardstown (IRE),1140,Red Shea,No,Yes,No,No,No,No,Yes,No,No,Yes,Yes,Yes,Yes,No,No,Yes
+30,Leopardstown (IRE),1140,Roze,Yes,Yes,No,No,No,No,No,Yes,No,No,Yes,Yes,Yes,No,Yes,No
+30,Leopardstown (IRE),1140,Rubadub Dubh,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+30,Leopardstown (IRE),1140,Shoegazer,No,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes,Yes
+30,Leopardstown (IRE),1140,Sierrascope,No,Yes,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Yes,Yes,No,Yes,Yes
+31,Leopardstown (IRE),1215,Baltic Bird,No,Yes,No,No,Yes,No,No,No,No,No,No,No,No,Yes,No,No
+31,Leopardstown (IRE),1215,Burru,No,No,No,No,Yes,No,Yes,Yes,No,No,No,No,Yes,No,No,No
+31,Leopardstown (IRE),1215,Camlin Park,Yes,No,No,No,Yes,No,No,No,No,No,No,Yes,No,No,No,No
+31,Leopardstown (IRE),1215,City Of Cork,Yes,No,No,No,No,No,Yes,Yes,No,Yes,No,No,No,Yes,No,No
+31,Leopardstown (IRE),1215,Euro Agent,Yes,No,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Yes,No,No,Yes,No
+31,Leopardstown (IRE),1215,Feud,Yes,No,No,No,Yes,No,No,Yes,No,Yes,No,No,No,Yes,No,No
+31,Leopardstown (IRE),1215,Give It A Crack,Yes,Yes,No,No,No,No,Yes,Yes,No,Yes,Yes,No,No,No,Yes,No
+31,Leopardstown (IRE),1215,Gunnery Sergeant (FR),Yes,No,No,No,Yes,No,Yes,Yes,Yes,No,Yes,No,Yes,No,Yes,No
+31,Leopardstown (IRE),1215,I'll Be Handy,Yes,Yes,No,No,No,No,No,No,No,No,No,Yes,No,Yes,No,No
+31,Leopardstown (IRE),1215,It's Bobsled Time,Yes,No,No,No,No,No,No,No,No,No,No,Yes,No,No,Yes,No
+31,Leopardstown (IRE),1215,Jetaway Mountain,Yes,No,No,No,No,No,No,Yes,No,Yes,No,Yes,No,No,Yes,No
+31,Leopardstown (IRE),1215,Lisnamult Lad,No,No,No,No,No,No,No,No,No,Yes,No,No,No,Yes,No,No
+31,Leopardstown (IRE),1215,Needs Must,Yes,No,No,No,Yes,No,No,Yes,No,Yes,Yes,No,No,Yes,Yes,No
+31,Leopardstown (IRE),1215,Park Of Kings,No,No,No,No,Yes,No,No,Yes,No,Yes,No,No,No,Yes,Yes,No
+31,Leopardstown (IRE),1215,Sestini,Yes,No,No,No,No,No,Yes,No,No,No,No,Yes,No,No,No,No
+31,Leopardstown (IRE),1215,Sonny May,No,Yes,No,No,No,No,Yes,Yes,No,No,Yes,No,Yes,Yes,No,No
+31,Leopardstown (IRE),1215,Tell Me See,Yes,No,No,No,No,No,Yes,No,No,Yes,No,Yes,Yes,No,No,No
+31,Leopardstown (IRE),1215,Thankyouforthedays,Yes,No,No,No,No,No,No,Yes,No,No,Yes,No,Yes,Yes,Yes,No
+31,Leopardstown (IRE),1215,The Farmers Bar,Yes,No,No,No,No,No,No,Yes,No,No,Yes,Yes,No,No,No,No
+31,Leopardstown (IRE),1215,The Nagger Reidy,No,Yes,No,No,No,No,Yes,Yes,No,No,No,No,No,Yes,Yes,No
+31,Leopardstown (IRE),1215,Tuckmill,No,Yes,No,No,Yes,No,Yes,No,No,No,Yes,No,Yes,Yes,Yes,No
+31,Leopardstown (IRE),1215,Who's Da Goose,Yes,Yes,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No
+32,Leopardstown (IRE),1250,Ballyfad,Yes,No,No,No,No,No,Yes,No,Yes,Yes,Yes,No,Yes,Yes,No,No
+32,Leopardstown (IRE),1250,Forty Coats,No,Yes,No,No,No,No,Yes,No,No,No,Yes,No,Yes,No,No,No
+32,Leopardstown (IRE),1250,Kiely's Place,Yes,Yes,No,No,No,No,No,No,No,Yes,Yes,Yes,No,No,Yes,No
+32,Leopardstown (IRE),1250,King Of Aces (FR),Yes,Yes,No,No,No,No,No,Yes,No,No,No,Yes,No,No,Yes,No
+32,Leopardstown (IRE),1250,King Rasko Grey (FR),Yes,Yes,No,No,Yes,No,No,No,No,Yes,Yes,No,Yes,No,Yes,No
+32,Leopardstown (IRE),1250,Le Grand Peinture,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No,No,No
+32,Leopardstown (IRE),1250,Legend Du Lemo (FR),Yes,Yes,No,No,No,No,No,Yes,No,Yes,No,Yes,No,No,Yes,No
+32,Leopardstown (IRE),1250,Strong Link,Yes,No,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No
+33,Leopardstown (IRE),1325,Hello Neighbour,Yes,Yes,No,Yes,No,No,No,Yes,No,No,Yes,No,Yes,No,No,No
+33,Leopardstown (IRE),1325,Home By The Lee,No,No,No,Yes,Yes,No,Yes,No,Yes,No,No,Yes,Yes,Yes,No,Yes
+33,Leopardstown (IRE),1325,I'll Sort That,Yes,No,No,No,No,No,No,No,No,Yes,No,Yes,No,No,No,Yes
+33,Leopardstown (IRE),1325,Jimmy Du Seuil (FR),Yes,Yes,No,No,Yes,No,No,Yes,Yes,Yes,Yes,No,Yes,Yes,Yes,No
+33,Leopardstown (IRE),1325,Slade Steel,No,No,No,No,No,No,Yes,Yes,No,No,Yes,No,Yes,No,Yes,No
+33,Leopardstown (IRE),1325,Teahupoo (FR),No,No,No,Yes,Yes,No,Yes,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,No
+33,Leopardstown (IRE),1325,The Yellow Clay,Yes,No,No,No,No,No,No,Yes,No,No,No,No,No,No,Yes,No
+33,Leopardstown (IRE),1325,Wodhooh (FR),Yes,Yes,No,Yes,Yes,No,Yes,Yes,No,Yes,Yes,No,Yes,Yes,Yes,No
+34,Leopardstown (IRE),1400,Agameoftwohalves,Yes,No,No,No,No,No,No,Yes,No,Yes,No,No,Yes,No,Yes,No
+34,Leopardstown (IRE),1400,Buachaillbocht,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No,Yes,No
+34,Leopardstown (IRE),1400,Buddy One,No,No,No,No,No,No,Yes,No,Yes,No,Yes,No,No,Yes,No,No
+34,Leopardstown (IRE),1400,Coyote Spirit,No,No,No,No,Yes,No,Yes,Yes,No,Yes,Yes,Yes,Yes,No,Yes,No
+34,Leopardstown (IRE),1400,Duke Silver,Yes,No,No,No,No,No,Yes,No,Yes,Yes,No,No,No,Yes,No,No
+34,Leopardstown (IRE),1400,Franciscan Rock,No,No,No,No,No,No,No,Yes,No,No,No,No,No,Yes,No,No
+34,Leopardstown (IRE),1400,Jabbar,Yes,No,No,No,No,No,No,Yes,No,No,No,No,Yes,Yes,No,No
+34,Leopardstown (IRE),1400,Jordans (FR),Yes,No,No,No,No,No,No,No,No,Yes,No,Yes,No,Yes,No,No
+34,Leopardstown (IRE),1400,Kingstonian,Yes,No,No,No,No,No,Yes,Yes,No,Yes,No,No,No,Yes,No,No
+34,Leopardstown (IRE),1400,Koori Star,No,Yes,No,No,Yes,No,No,Yes,No,No,No,No,Yes,No,Yes,No
+34,Leopardstown (IRE),1400,Live To Laugh,Yes,Yes,No,No,No,No,Yes,No,No,No,Yes,No,Yes,No,Yes,No
+34,Leopardstown (IRE),1400,Lureka Du Noyer (FR),Yes,No,No,No,No,No,Yes,Yes,Yes,No,Yes,Yes,No,No,Yes,No
+34,Leopardstown (IRE),1400,Midnight Jet,Yes,Yes,No,No,No,No,No,No,No,Yes,Yes,No,No,Yes,Yes,No
+34,Leopardstown (IRE),1400,Moon Mission,Yes,No,No,No,Yes,No,Yes,Yes,No,No,No,Yes,Yes,No,No,No
+34,Leopardstown (IRE),1400,Mordor (FR),Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No
+34,Leopardstown (IRE),1400,Nelson County,Yes,No,No,No,Yes,No,No,Yes,Yes,No,No,Yes,Yes,No,No,No
+34,Leopardstown (IRE),1400,Oscars Brother,No,No,No,No,No,No,No,Yes,No,Yes,No,Yes,No,Yes,No,No
+34,Leopardstown (IRE),1400,Our Soldier,Yes,No,No,No,Yes,No,Yes,Yes,No,No,No,Yes,No,No,No,No
+34,Leopardstown (IRE),1400,Quinta Do Lago (FR),Yes,No,No,No,No,No,Yes,No,No,Yes,Yes,Yes,No,Yes,Yes,No
+34,Leopardstown (IRE),1400,Samui,Yes,No,No,No,No,No,Yes,No,No,Yes,Yes,No,No,Yes,Yes,No
+34,Leopardstown (IRE),1400,Savante,Yes,No,No,No,No,No,No,Yes,No,Yes,No,Yes,No,No,Yes,No
+34,Leopardstown (IRE),1400,Shoot First,No,Yes,No,No,Yes,No,No,Yes,No,No,No,No,No,Yes,Yes,No
+34,Leopardstown (IRE),1400,Sunny South West,Yes,Yes,No,No,No,No,Yes,No,Yes,Yes,Yes,No,Yes,No,Yes,No
+34,Leopardstown (IRE),1400,Tackletommywoowoo,Yes,No,No,No,No,No,No,Yes,No,No,No,Yes,No,Yes,Yes,No
+34,Leopardstown (IRE),1400,Zam Bobbler,Yes,No,No,No,No,No,No,Yes,Yes,No,No,Yes,Yes,No,No,No
+34,Leopardstown (IRE),1400,Zoffman,Yes,Yes,No,No,No,No,Yes,Yes,No,No,Yes,No,Yes,No,Yes,No
+35,Leopardstown (IRE),1435,Affordale Fury,Yes,No,No,No,Yes,No,No,Yes,Yes,No,Yes,No,Yes,Yes,No,No
+35,Leopardstown (IRE),1435,Fact To File (FR),No,Yes,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,No,Yes,Yes,No,Yes
+35,Leopardstown (IRE),1435,Fastorslow (FR),No,No,No,No,No,No,Yes,No,No,Yes,No,No,Yes,No,No,No
+35,Leopardstown (IRE),1435,Final Demand,Yes,Yes,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes,Yes,No,Yes,No
+35,Leopardstown (IRE),1435,Gaelic Warrior (GER),Yes,Yes,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,No,Yes,Yes,No,Yes
+35,Leopardstown (IRE),1435,Grangeclare West,No,Yes,No,Yes,No,No,No,Yes,No,No,No,No,No,No,Yes,No
+35,Leopardstown (IRE),1435,Haiti Couleurs (FR),No,No,No,No,No,No,Yes,Yes,No,Yes,Yes,No,No,No,No,No
+35,Leopardstown (IRE),1435,Heart Wood (FR),Yes,Yes,No,No,No,No,Yes,No,Yes,No,Yes,No,Yes,Yes,Yes,No
+35,Leopardstown (IRE),1435,I Am Maximus (FR),No,Yes,No,No,No,No,No,Yes,No,No,No,No,No,Yes,Yes,Yes
+35,Leopardstown (IRE),1435,Impaire Et Passe (FR),Yes,No,No,No,No,No,No,Yes,No,No,No,No,No,No,Yes,No
+35,Leopardstown (IRE),1435,Inothewayurthinkin,Yes,No,No,No,No,No,No,No,No,No,No,Yes,No,Yes,No,No
+35,Leopardstown (IRE),1435,Kaid D'authie (FR),Yes,No,No,No,No,No,No,No,No,Yes,No,Yes,No,No,Yes,No
+35,Leopardstown (IRE),1435,Monty's Star,Yes,Yes,No,No,No,No,No,No,No,No,No,Yes,No,No,Yes,No
+35,Leopardstown (IRE),1435,Nick Rockett,No,Yes,No,No,Yes,No,Yes,Yes,No,No,No,No,Yes,Yes,Yes,No
+35,Leopardstown (IRE),1435,Stellar Story,No,No,No,No,Yes,No,Yes,Yes,Yes,No,No,No,Yes,No,No,No
+36,Leopardstown (IRE),1510,Band'or (FR),No,Yes,No,No,No,No,No,No,No,Yes,No,Yes,No,No,Yes,Yes
+36,Leopardstown (IRE),1510,Chaparro,No,No,No,No,Yes,No,No,No,No,Yes,No,No,Yes,No,No,Yes
+36,Leopardstown (IRE),1510,Fultonville,No,No,No,No,No,No,No,No,No,No,No,Yes,No,No,Yes,No
+36,Leopardstown (IRE),1510,Gold Steel (FR),No,Yes,No,No,No,No,No,No,No,Yes,No,Yes,No,No,Yes,Yes
+36,Leopardstown (IRE),1510,Hill Silver,No,No,No,No,Yes,No,Yes,No,Yes,No,Yes,No,Yes,No,No,Yes
+36,Leopardstown (IRE),1510,Imperial Ocean,No,No,No,No,No,No,No,No,No,No,No,Yes,No,No,No,Yes
+36,Leopardstown (IRE),1510,Imperial Wings,No,No,No,No,No,No,No,No,No,No,No,Yes,No,No,No,Yes
+36,Leopardstown (IRE),1510,Julius Caesar,No,Yes,No,No,No,No,No,No,No,Yes,Yes,Yes,No,No,Yes,Yes
+36,Leopardstown (IRE),1510,Less Said,No,No,No,No,No,No,No,No,No,No,No,Yes,No,No,No,Yes
+36,Leopardstown (IRE),1510,Masked L'as (FR),No,Yes,No,No,No,No,No,No,No,No,No,Yes,No,No,Yes,Yes
+36,Leopardstown (IRE),1510,Miss Mam (FR),No,Yes,No,No,No,No,No,No,No,No,No,Yes,No,No,Yes,No
+36,Leopardstown (IRE),1510,Monster Truck (FR),No,No,No,No,No,No,No,No,No,Yes,No,Yes,No,No,Yes,Yes
+36,Leopardstown (IRE),1510,Monzon Sport (FR),No,No,No,No,Yes,No,No,Yes,Yes,No,No,No,Yes,No,Yes,No
+36,Leopardstown (IRE),1510,Mr Ragstone (FR),No,Yes,No,No,No,No,No,No,No,Yes,No,No,Yes,No,Yes,Yes
+36,Leopardstown (IRE),1510,Onetingfornuttin,No,No,No,No,No,No,No,No,No,Yes,No,No,Yes,No,No,No
+36,Leopardstown (IRE),1510,Slade Harbour,No,No,No,No,No,No,No,No,Yes,Yes,Yes,No,No,No,No,No
+36,Leopardstown (IRE),1510,Summer Bee,No,Yes,No,No,No,No,No,No,No,No,Yes,No,Yes,No,Yes,Yes
+36,Leopardstown (IRE),1510,The Gloves Are Off,No,No,No,No,Yes,No,No,No,No,Yes,No,No,Yes,No,No,No
+36,Leopardstown (IRE),1510,Todo Bien,No,Yes,No,No,Yes,No,Yes,Yes,No,Yes,Yes,No,Yes,No,Yes,No
+37,Leopardstown (IRE),1543,Bellahill,No,No,No,No,Yes,No,Yes,No,No,No,Yes,No,Yes,No,Yes,Yes
+37,Leopardstown (IRE),1543,Gusserane,Yes,No,No,No,Yes,No,No,No,No,No,No,No,No,No,No,No
+37,Leopardstown (IRE),1543,Pure Class,Yes,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,Yes
+37,Leopardstown (IRE),1543,Rubyball (FR),Yes,Yes,No,No,No,No,No,No,No,Yes,Yes,Yes,No,No,Yes,Yes
+37,Leopardstown (IRE),1543,Santa Wave,Yes,Yes,No,No,No,No,No,No,No,Yes,Yes,No,No,No,Yes,Yes
+37,Leopardstown (IRE),1543,She'smysarah,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+38,Limerick (IRE),1200,All Decked Out,Yes,Yes,No,No,Yes,No,No,Yes,No,No,No,No,No,No,Yes,No
+38,Limerick (IRE),1200,Atlantic Jury,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+38,Limerick (IRE),1200,Broadway Ted,Yes,Yes,No,No,Yes,No,Yes,Yes,No,Yes,Yes,Yes,Yes,No,Yes,Yes
+38,Limerick (IRE),1200,Bubbly Irene,No,No,No,No,Yes,No,No,No,No,No,No,No,No,No,No,No
+38,Limerick (IRE),1200,Clean As A Whistle,Yes,Yes,No,No,Yes,No,No,Yes,No,Yes,Yes,Yes,Yes,No,Yes,No
+38,Limerick (IRE),1200,Dreams Delight,No,Yes,No,Yes,Yes,No,Yes,No,No,No,Yes,Yes,Yes,No,Yes,No
+38,Limerick (IRE),1200,Galmoore,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+38,Limerick (IRE),1200,Galway Star,Yes,No,No,No,Yes,No,No,No,No,No,No,No,No,No,No,No
+38,Limerick (IRE),1200,Jessbers Wish,Yes,No,No,Yes,Yes,No,Yes,Yes,No,No,Yes,Yes,Yes,No,No,No
+38,Limerick (IRE),1200,Kanzler (FR),Yes,Yes,No,No,No,No,No,Yes,No,No,No,No,No,No,Yes,No
+38,Limerick (IRE),1200,Khormor Syd,Yes,Yes,No,No,No,No,Yes,Yes,No,No,Yes,Yes,Yes,No,No,Yes
+38,Limerick (IRE),1200,Leonard Vallis (FR),Yes,No,No,No,Yes,No,Yes,Yes,No,No,No,No,No,No,No,Yes
+38,Limerick (IRE),1200,Milo Miller,No,Yes,No,No,Yes,No,No,No,No,Yes,Yes,Yes,Yes,No,Yes,No
+38,Limerick (IRE),1200,Mineola Farloe,Yes,No,No,No,Yes,No,No,Yes,No,Yes,No,Yes,Yes,No,No,No
+38,Limerick (IRE),1200,My Fault Again,Yes,Yes,No,No,Yes,No,No,Yes,No,No,No,No,No,No,Yes,No
+38,Limerick (IRE),1200,Racing Royalty,No,No,No,No,No,No,Yes,Yes,No,Yes,No,No,Yes,No,No,Yes
+38,Limerick (IRE),1200,Reds And Wolves,Yes,No,No,No,No,No,Yes,No,No,No,No,No,No,No,No,Yes
+38,Limerick (IRE),1200,Satono Chevalier,No,No,No,Yes,No,No,Yes,No,No,No,No,No,No,No,No,Yes
+38,Limerick (IRE),1200,Sumdreamer,Yes,No,No,No,Yes,No,No,Yes,No,No,No,No,No,No,No,No
+38,Limerick (IRE),1200,Two Tall,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+38,Limerick (IRE),1200,Uknowjohnny,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+39,Limerick (IRE),1230,Bog Cross,No,Yes,No,No,Yes,No,Yes,Yes,No,No,Yes,Yes,Yes,No,Yes,No
+39,Limerick (IRE),1230,Bon Bon Fizz,Yes,Yes,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Yes,Yes,No,Yes,Yes
+39,Limerick (IRE),1230,Boundfornowhere,Yes,Yes,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No
+39,Limerick (IRE),1230,Carrigslaney Rock,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+39,Limerick (IRE),1230,Clifton Hill,Yes,No,No,No,No,No,No,Yes,No,No,No,No,No,No,No,No
+39,Limerick (IRE),1230,Con Did It,Yes,No,No,Yes,No,No,Yes,Yes,No,No,Yes,Yes,Yes,No,No,No
+39,Limerick (IRE),1230,Conductor Of War,No,No,No,No,No,No,No,Yes,No,No,Yes,No,Yes,No,No,No
+39,Limerick (IRE),1230,Easily Distracted,Yes,No,No,No,No,No,Yes,No,Yes,No,Yes,Yes,Yes,No,Yes,No
+39,Limerick (IRE),1230,Excessivebehaviour (FR),No,Yes,No,No,Yes,No,Yes,Yes,No,Yes,Yes,Yes,Yes,Yes,Yes,No
+39,Limerick (IRE),1230,Haveanothertry,Yes,Yes,No,No,Yes,No,Yes,Yes,No,Yes,No,Yes,Yes,Yes,Yes,No
+39,Limerick (IRE),1230,Irish Chieftain,Yes,Yes,No,No,No,No,No,Yes,Yes,No,No,No,Yes,No,No,No
+39,Limerick (IRE),1230,Lair Du Laube (FR),Yes,No,No,No,No,No,No,Yes,No,No,No,Yes,Yes,No,No,No
+39,Limerick (IRE),1230,Life Goes On,Yes,No,No,No,No,No,No,Yes,No,No,No,No,No,No,No,No
+39,Limerick (IRE),1230,Night Player,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No
+39,Limerick (IRE),1230,Padre Bay,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+39,Limerick (IRE),1230,Vineger Hill,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No
+40,Limerick (IRE),1305,Apache Tribe,Yes,No,No,No,Yes,No,No,Yes,No,No,No,Yes,Yes,No,No,No
+40,Limerick (IRE),1305,Ballygunner Castle,No,Yes,No,No,No,No,No,No,No,No,No,No,No,Yes,Yes,No
+40,Limerick (IRE),1305,Classical Creek,Yes,No,No,No,No,No,Yes,No,No,No,Yes,No,Yes,No,No,No
+40,Limerick (IRE),1305,Doctor Steinberg,Yes,Yes,No,No,Yes,No,No,No,No,Yes,Yes,No,Yes,No,Yes,No
+40,Limerick (IRE),1305,Generous Risk (FR),Yes,No,No,No,No,No,No,Yes,No,No,No,No,Yes,No,No,No
+40,Limerick (IRE),1305,I Started A Joke,No,No,No,No,No,No,No,No,No,Yes,No,Yes,No,No,No,No
+40,Limerick (IRE),1305,Ksar Fatal (FR),Yes,No,No,No,No,No,No,Yes,No,Yes,No,Yes,No,No,No,No
+40,Limerick (IRE),1305,Narciso Has (FR),Yes,Yes,No,No,Yes,No,No,No,No,Yes,Yes,No,Yes,No,Yes,No
+41,Limerick (IRE),1340,Ballybawn Belter,No,Yes,No,No,No,No,Yes,Yes,Yes,Yes,Yes,No,No,No,No,No
+41,Limerick (IRE),1340,Coral River,Yes,Yes,No,No,No,No,Yes,Yes,No,No,No,No,No,No,No,No
+41,Limerick (IRE),1340,Dee Capo (FR),Yes,No,No,No,No,No,No,Yes,No,No,Yes,No,No,Yes,Yes,No
+41,Limerick (IRE),1340,Its Bilbo (FR),Yes,Yes,No,No,No,No,Yes,Yes,No,No,No,Yes,No,No,Yes,No
+41,Limerick (IRE),1340,Jungle Boogie,No,No,No,No,No,No,No,No,No,No,No,Yes,No,Yes,No,No
+41,Limerick (IRE),1340,Karl Des Tourelles (FR),Yes,Yes,No,No,No,No,Yes,Yes,No,Yes,Yes,No,Yes,No,No,No
+41,Limerick (IRE),1340,Kilt Ecossais (FR),Yes,No,No,No,No,No,No,Yes,No,Yes,No,Yes,No,Yes,No,No
+41,Limerick (IRE),1340,Kurasso Blue (FR),Yes,No,No,No,No,No,No,No,No,No,No,Yes,No,Yes,Yes,No
+41,Limerick (IRE),1340,More Coko (FR),No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+41,Limerick (IRE),1340,On Your Way,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+41,Limerick (IRE),1340,Pure Steel,Yes,Yes,No,No,No,No,No,Yes,No,Yes,No,No,Yes,Yes,No,No
+41,Limerick (IRE),1340,Quantum Quest,Yes,No,No,No,No,No,Yes,No,No,Yes,No,No,Yes,Yes,Yes,No
+41,Limerick (IRE),1340,Rokathir (FR),Yes,Yes,No,No,No,No,No,No,No,No,No,Yes,No,No,Yes,No
+41,Limerick (IRE),1340,Sa Fureur,No,No,No,No,No,No,Yes,Yes,No,Yes,No,No,Yes,Yes,Yes,No
+41,Limerick (IRE),1340,Sa Majeste (FR),No,Yes,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No
+41,Limerick (IRE),1340,Sir Allen,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+41,Limerick (IRE),1340,Springt De La Mare (FR),Yes,No,No,No,No,No,No,Yes,No,Yes,No,Yes,No,No,Yes,No
+41,Limerick (IRE),1340,Weveallbeencaught,No,No,No,No,No,No,Yes,No,No,No,No,No,No,No,No,No
+41,Limerick (IRE),1340,Zurich (FR),Yes,Yes,No,No,Yes,No,No,Yes,No,No,No,Yes,No,Yes,Yes,No
+42,Limerick (IRE),1410,Healys Pub,Yes,No,No,No,No,No,Yes,No,Yes,No,Yes,No,Yes,No,No,Yes
+42,Limerick (IRE),1410,Jalon D'oudairies (FR),No,Yes,No,No,No,No,No,No,No,No,No,Yes,No,Yes,Yes,Yes
+42,Limerick (IRE),1410,Look To The West,No,No,No,No,Yes,No,No,Yes,No,No,No,Yes,No,Yes,No,No
+42,Limerick (IRE),1410,Magnifico Conti (FR),Yes,Yes,No,No,No,No,No,Yes,No,No,Yes,No,Yes,No,Yes,No
+42,Limerick (IRE),1410,Starting Fifteen,Yes,Yes,No,Yes,No,No,Yes,Yes,No,Yes,Yes,No,Yes,Yes,No,No
+43,Limerick (IRE),1445,Additional Time,Yes,No,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No
+43,Limerick (IRE),1445,Better Times Ahead,No,Yes,No,No,No,No,No,No,No,Yes,No,No,No,Yes,No,No
+43,Limerick (IRE),1445,Boston Rajj,No,Yes,No,Yes,No,No,Yes,No,No,No,No,No,Yes,Yes,No,No
+43,Limerick (IRE),1445,Colossal Impact,Yes,Yes,No,No,No,No,No,Yes,No,No,No,Yes,No,No,No,No
+43,Limerick (IRE),1445,Creadan Grace,Yes,No,No,No,Yes,No,Yes,Yes,No,No,No,No,Yes,No,Yes,No
+43,Limerick (IRE),1445,Faceman,Yes,Yes,No,No,No,No,No,Yes,No,No,No,No,No,No,Yes,No
+43,Limerick (IRE),1445,Fenway Park,Yes,Yes,No,Yes,No,No,Yes,Yes,Yes,No,Yes,No,Yes,Yes,No,No
+43,Limerick (IRE),1445,From The Ashes,No,No,No,No,No,No,No,No,No,Yes,No,No,No,Yes,Yes,No
+43,Limerick (IRE),1445,Katie Daniels,Yes,Yes,No,No,No,No,No,Yes,No,No,No,No,No,Yes,Yes,No
+43,Limerick (IRE),1445,Le Midnightdancer (FR),Yes,No,No,No,No,No,No,Yes,Yes,Yes,Yes,Yes,Yes,No,Yes,No
+43,Limerick (IRE),1445,Money Heist,No,No,No,No,No,No,No,No,No,Yes,No,Yes,No,No,No,No
+43,Limerick (IRE),1445,Prophet's Corner,No,Yes,No,No,No,No,No,No,No,No,No,No,No,Yes,No,No
+43,Limerick (IRE),1445,Sequoiaspirit,No,Yes,No,No,No,No,Yes,Yes,No,No,No,No,No,Yes,No,No
+43,Limerick (IRE),1445,Siege Of Carthage,Yes,No,No,Yes,Yes,No,No,Yes,No,No,Yes,Yes,No,Yes,No,No
+43,Limerick (IRE),1445,Tir Og,Yes,Yes,No,No,No,No,Yes,Yes,No,Yes,Yes,No,Yes,Yes,No,No
+43,Limerick (IRE),1445,West Of Bally,Yes,Yes,No,No,Yes,No,Yes,Yes,No,No,No,Yes,No,No,Yes,No
+43,Limerick (IRE),1445,Whateys Quest,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes,Yes,No
+44,Limerick (IRE),1520,Amron Diamond,Yes,Yes,No,No,No,No,No,Yes,No,Yes,No,No,No,No,No,No
+44,Limerick (IRE),1520,Ardera Gun,Yes,Yes,No,Yes,Yes,No,Yes,No,No,Yes,Yes,No,Yes,Yes,No,No
+44,Limerick (IRE),1520,Calzaghi,Yes,No,No,No,Yes,No,Yes,Yes,No,No,No,No,No,Yes,No,No
+44,Limerick (IRE),1520,Coillte M C G,Yes,No,No,No,Yes,No,No,Yes,Yes,Yes,Yes,Yes,Yes,Yes,Yes,No
+44,Limerick (IRE),1520,Colwyn Bay (FR),Yes,No,No,No,No,No,No,Yes,No,No,No,Yes,No,No,No,No
+44,Limerick (IRE),1520,Depalma,Yes,Yes,No,Yes,Yes,No,Yes,Yes,No,No,No,No,Yes,Yes,No,No
+44,Limerick (IRE),1520,Diamond Island,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+44,Limerick (IRE),1520,Eyecanboogie,Yes,No,No,No,Yes,No,No,No,No,No,No,Yes,No,No,No,No
+44,Limerick (IRE),1520,God Help Us,No,No,No,No,Yes,No,Yes,Yes,No,Yes,No,No,Yes,No,No,No
+44,Limerick (IRE),1520,Imperial Tune,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No,No,No
+44,Limerick (IRE),1520,Jonzac (FR),Yes,No,No,No,No,No,No,Yes,No,Yes,No,Yes,No,No,Yes,No
+44,Limerick (IRE),1520,Kiltinan,Yes,No,No,No,No,No,No,Yes,No,Yes,No,No,No,Yes,No,No
+44,Limerick (IRE),1520,Lummi Island,No,Yes,No,No,Yes,No,Yes,Yes,No,Yes,No,No,Yes,Yes,No,No
+44,Limerick (IRE),1520,Man Down,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+44,Limerick (IRE),1520,Mane Attraction,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+44,Limerick (IRE),1520,Mount Ferns,No,Yes,No,No,No,No,No,No,No,Yes,No,No,No,Yes,No,No
+44,Limerick (IRE),1520,Parisian Dream,Yes,No,No,No,No,No,No,Yes,No,No,No,No,No,Yes,No,No
+44,Limerick (IRE),1520,Rebel Cowgirl,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+44,Limerick (IRE),1520,Without Exception,Yes,No,No,No,Yes,No,No,Yes,No,No,Yes,No,No,No,No,No
+44,Limerick (IRE),1520,Wolfhill,No,Yes,No,No,Yes,No,Yes,Yes,No,No,Yes,Yes,Yes,Yes,Yes,No
+44,Limerick (IRE),1520,Young Mans Game,Yes,Yes,No,No,No,No,No,Yes,No,No,No,Yes,Yes,No,No,No

@@ -1,0 +1,46 @@
+# Nags
+
+A first horse-racing index with chronological validation, a race card and evidence-backed yes/no factor tables.
+
+**[Open the race card](https://richsdixon.github.io/nags/dildex2.html)** · [How it works](notes.md) · [Index CSV](tables/today_index.csv) · [Yes/no factors CSV](tables/today_factors_yes_no.csv)
+
+The 0–100 index estimates percentage of rivals beaten. It is not a win probability. The card date comes from the rows labelled `Today` in the input; it is a saved snapshot, not a live feed.
+
+## Run locally
+
+Place `dildex2.parquet` in this directory. The source parquet and local model/cache files are excluded from Git.
+
+```bash
+python -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python horse_index.py --input dildex2.parquet --output .
+.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python tests/check_outputs.py .
+python -m http.server 8000
+```
+
+Open `dildex2.html` directly, or visit `http://localhost:8000/dildex2.html`. The card contains its data and needs no API or Javascript package installation. Rerun the Python pipeline after refreshing the input, then commit and push the updated outputs to publish a new snapshot. Add `--as-of YYYY-MM-DD` to enforce a particular card date.
+
+`requirements-lock.txt` records the exact environment used for this first run. For an optional browser integration check with Chrome/Chromium installed, run `.venv/bin/python tests/browser_check.py dildex2.html`.
+
+## Outputs
+
+| File | Contents |
+| --- | --- |
+| `dildex2.html` | Filterable card, factors matrix, horse details and validation summary (`index.html` redirects here) |
+| `tables/today_index.csv` | Every declaration, index, race rank, form support and market comparison |
+| `tables/today_factors_yes_no.csv` | One row per declaration with yes/no factor columns |
+| `tables/today_factors.csv` | Long factor table with signed contributions, evidence and reasons |
+| `tables/today_features.csv` | Exact pre-race inputs used for each runner, including historical context rates and counts |
+| `tables/factor_profile_by_group.csv` | Today's average absolute contribution and yes fraction by distance/type group; descriptive attribution, not independent validation |
+| `tables/lookback_selection.csv` | Distance/race-type window choices and tuning errors |
+| `tables/validation_summary.csv`, `validation_by_group.csv` | Overall and segment holdout results |
+| `tables/factor_validation.csv` | Joint within-race permutation evidence from both holdouts |
+| `tables/feature_importance.csv`, `feature_dictionary.csv` | Importance and predictor definitions |
+| `tables/test_predictions.csv.gz` | Predictions and outcomes for inspection of the test period |
+| `tables/data_audit.json`, `run_manifest.json` | Source audit, data hash, packages and run configuration |
+| `notes.md` | Design, leakage controls, source-column treatment and limitations |
+
+Three pooled CatBoost PRB models use recent, medium and long prior form. The tuning year selects a window per distance/type segment, and the following year tests that frozen choice. Trainer/jockey course, going and horse partnerships are included. Missing `Days` is reconstructed from prior horse dates. Current-race outcomes never enter predictors, and current odds are kept as a separate comparison because historical market timestamps are unknown.
+
+Factor labels describe associations in this model, not causal effects. Read [notes.md](notes.md) for the exact evidence threshold, missing-data treatment and validation limits.

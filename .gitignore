@@ -1,0 +1,7 @@
+dildex2.parquet
+.venv/
+__pycache__/
+.cache/
+models/
+catboost_info/
+*.pyc
