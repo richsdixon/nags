@@ -1,5 +1,9 @@
 // Font sizes and marker size can be adjusted here without changing the model.
-const PLOT_STYLE = {titleFont:18,legendFont:14,xTitleFont:16,yTitleFont:16,xTickFont:12,yTickFont:12,pointRadius:3};
+const PLOT_STYLE = {titleFont:18,legendFont:14,xTitleFont:16,yTitleFont:16,xTickFont:12,yTickFont:12,pointRadius:3,yesPointRadius:6};
+// Smooth linear-to-log transition around fractional odds of 5.
+const ODDS_SCALE_OFFSET = 5;
+const oddsTransform = value => Math.log1p(value / ODDS_SCALE_OFFSET);
+const oddsInverse = value => ODDS_SCALE_OFFSET * Math.expm1(value);
 const ODDS_TICKS = [1,2,5,8,10,12,14,16,20,25,50];
 const runnerIds = new Map(R.map((r,i)=>[r,i]));
 const svgNumber = value => Number(Number(value).toPrecision(4)).toString();
@@ -48,31 +52,32 @@ function renderScatter(runners,mode='odds'){
     const W=Math.max(300,host.clientWidth),H=Math.max(360,Math.min(600,window.innerHeight*.62));
     const left=62,right=20,top=24,bottom=58,pw=W-left-right,ph=H-top-bottom;
     const minX=Math.min(...points.map(xValue)),maxX=Math.max(...points.map(xValue));
-    const logMin=yesMode?0:Math.log(minX),logMax=yesMode?0:Math.log(maxX),pad=Math.max((logMax-logMin)*.03,.012);
-    const loX=yesMode?Math.max(0,minX-.5):logMin-pad,hiX=yesMode?maxX+.5:logMax+pad;
+    const scaledMin=yesMode?0:oddsTransform(minX),scaledMax=yesMode?0:oddsTransform(maxX),pad=Math.max((scaledMax-scaledMin)*.03,.012);
+    const loX=yesMode?Math.max(0,minX-.5):Math.max(0,scaledMin-pad),hiX=yesMode?maxX+.5:scaledMax+pad;
     const minY=Math.min(...points.map(r=>r.Index)),maxY=Math.max(...points.map(r=>r.Index));
     const yPad=Math.max((maxY-minY)*.03,.05),loY=Math.max(0,minY-yPad),hiY=maxY+yPad;
-    const x=v=>left+((yesMode?v:Math.log(v))-loX)/(hiX-loX)*pw,y=v=>top+(hiY-v)/(hiY-loY)*ph;
+    const x=v=>left+((yesMode?v:oddsTransform(v))-loX)/(hiX-loX)*pw,y=v=>top+(hiY-v)/(hiY-loY)*ph;
     svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('height',H);
-    svg.dataset.xMin=yesMode?loX:Math.exp(loX);svg.dataset.xMax=yesMode?hiX:Math.exp(hiX);svg.dataset.xScale=yesMode?'linear':'log';svg.dataset.xMetric=yesMode?'yes':'odds';svg.dataset.yMin=loY;svg.dataset.yMax=hiY;svg.dataset.yMetric='index';svg.dataset.yScale='linear';
+    svg.dataset.xMin=yesMode?loX:oddsInverse(loX);svg.dataset.xMax=yesMode?hiX:oddsInverse(hiX);svg.dataset.xScale=yesMode?'linear':'hybrid';svg.dataset.oddsOffset=ODDS_SCALE_OFFSET;svg.dataset.xMetric=yesMode?'yes':'odds';svg.dataset.yMin=loY;svg.dataset.yMax=hiY;svg.dataset.yMetric='index';svg.dataset.yScale='linear';
     const base=Math.pow(10,Math.floor(Math.log10((hiY-loY)/6)));
     const step=[1,2,5,10].map(v=>v*base).find(v=>v>=(hiY-loY)/6);
-    let ticks=yesMode?Array.from({length:Math.floor(hiX)-Math.ceil(loX)+1},(_,i)=>Math.ceil(loX)+i):ODDS_TICKS.filter(v=>Math.log(v)>=loX&&Math.log(v)<=hiX);
+    let ticks=yesMode?Array.from({length:Math.floor(hiX)-Math.ceil(loX)+1},(_,i)=>Math.ceil(loX)+i):ODDS_TICKS.filter(v=>oddsTransform(v)>=loX&&oddsTransform(v)<=hiX);
     // A very narrow filtered range can contain fewer than two prescribed ticks.
     if(ticks.length<2)ticks=[...new Set([...ticks,minX,maxX])].sort((a,b)=>a-b);
-    let markup='<desc>'+(yesMode?'Yes count on a linear horizontal axis. Marker colour shows the odds band.':'Odds on a logarithmic horizontal axis.')+' Index on the linear vertical axis. Filled circles are top-ranked horses within their race.</desc>';
+    let markup='<desc>'+(yesMode?'Yes count on a linear horizontal axis. Marker colour shows the odds band.':'Odds on a hybrid horizontal axis, linear-like at low odds and logarithmic-like at high odds.')+' Index on the linear vertical axis. Filled circles are top-ranked horses within their race.</desc>';
     for(const tick of ticks){const cx=x(tick);markup+='<line x1="'+cx+'" x2="'+cx+'" y1="'+top+'" y2="'+(H-bottom)+'" stroke="#dce6ed"/><text class="x-tick" x="'+cx+'" y="'+(H-bottom+23)+'" text-anchor="middle" font-size="'+PLOT_STYLE.xTickFont+'">'+svgNumber(tick)+'</text>';}
     for(let tick=Math.ceil(loY/step)*step;tick<=hiY+step*1e-6;tick+=step){const cy=y(tick);markup+='<line x1="'+left+'" x2="'+(W-right)+'" y1="'+cy+'" y2="'+cy+'" stroke="#edf2f6"/><text x="'+(left-10)+'" y="'+(cy+4)+'" text-anchor="end" font-size="'+PLOT_STYLE.yTickFont+'">'+svgNumber(tick)+'</text>';}
     markup+='<path d="M '+left+' '+top+' V '+(H-bottom)+' H '+(W-right)+'" fill="none" stroke="#75899b"/>';
-    markup+='<text x="'+(left+pw/2)+'" y="'+(H-12)+'" text-anchor="middle" font-size="'+PLOT_STYLE.xTitleFont+'">'+(yesMode?'Yes count':'Odds (fractional, log scale)')+'</text>';
+    markup+='<text x="'+(left+pw/2)+'" y="'+(H-12)+'" text-anchor="middle" font-size="'+PLOT_STYLE.xTitleFont+'">'+(yesMode?'Yes count':'Odds (fractional, hybrid scale)')+'</text>';
     markup+='<text transform="translate(18 '+(top+ph/2)+') rotate(-90)" text-anchor="middle" font-size="'+PLOT_STYLE.yTitleFont+'">Index</text>';
+    const pointRadius=yesMode?PLOT_STYLE.yesPointRadius:PLOT_STYLE.pointRadius;
     // Paint race leaders last so their filled markers remain visible in clusters.
     for(const r of points.slice().sort((a,b)=>Number(a.Rank===1)-Number(b.Rank===1))){
         const cx=x(xValue(r)),cy=y(r.Index),leader=r.Rank===1,band=yesMode?oddsBand(r.odds_fractional):{name:'blue',color:'#0e86c8'};
-        markup+='<g class="scatter-point" data-point="'+runnerIds.get(r)+'" tabindex="0" role="img" aria-label="'+esc(scatterLabel(r))+'"><circle cx="'+cx+'" cy="'+cy+'" r="8" fill="transparent"/><circle class="runner-dot" data-leader="'+leader+'" data-odds-band="'+band.name+'" cx="'+cx+'" cy="'+cy+'" r="'+PLOT_STYLE.pointRadius+'" fill="'+(leader?band.color:'none')+'" stroke="'+band.color+'" stroke-width="1.2"/></g>';
+        markup+='<g class="scatter-point" data-point="'+runnerIds.get(r)+'" tabindex="0" role="img" aria-label="'+esc(scatterLabel(r))+'"><circle cx="'+cx+'" cy="'+cy+'" r="'+Math.max(8,pointRadius+3)+'" fill="transparent"/><circle class="runner-dot" data-leader="'+leader+'" data-odds-band="'+band.name+'" cx="'+cx+'" cy="'+cy+'" r="'+pointRadius+'" fill="'+(leader?band.color:'none')+'" stroke="'+band.color+'" stroke-width="'+(yesMode?1.6:1.2)+'"/></g>';
     }
     svg.innerHTML=markup;
-    $(id('range')).textContent=(yesMode?'Yes '+svgNumber(minX)+'–'+svgNumber(maxX)+' · linear scales':'Odds '+svgNumber(minX)+'–'+svgNumber(maxX)+' · log X scale')+' · Index '+minY.toFixed(1)+'–'+maxY.toFixed(1);
+    $(id('range')).textContent=(yesMode?'Yes '+svgNumber(minX)+'–'+svgNumber(maxX)+' · linear scales':'Odds '+svgNumber(minX)+'–'+svgNumber(maxX)+' · hybrid X scale')+' · Index '+minY.toFixed(1)+'–'+maxY.toFixed(1);
 }
 
 function showScatterTooltip(point,event){
