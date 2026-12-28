@@ -53,6 +53,21 @@ check('search empty state',count()===0&&$('card-table').textContent.includes('No
 $('reset').click();check('reset',count()===active);
 $('leaders').checked=true;$('leaders').dispatchEvent(new Event('change'));
 check('top rank filter',count()===R.filter(r=>!r.reserve&&r.Rank===1).length);
+$('within-places').checked=true;$('within-places').dispatchEvent(new Event('change'));
+const placeRanked=R.filter(r=>!r.reserve&&Number.isFinite(r.Rank)&&r.Rank>=1&&r.Rank<=r.Places);
+check('place rank uses each races places',count()===placeRanked.length);
+check('place rank switches off top only',!$('leaders').checked);
+$('reserves').checked=true;$('reserves').dispatchEvent(new Event('change'));
+check('unranked reserves excluded by place filter',count()===placeRanked.length);
+$('reserves').checked=false;$('reserves').dispatchEvent(new Event('change'));
+document.querySelector('[data-view="scatter"]').click();
+check('place filter applies to scatter',$('scatter-plot').querySelectorAll('.runner-dot').length===placeRanked.filter(r=>r.odds_fractional>0&&Number.isFinite(r.Index)).length);
+document.querySelector('[data-view="card"]').click();
+$('leaders').checked=true;$('leaders').dispatchEvent(new Event('change'));
+check('top only switches off place rank',!$('within-places').checked&&count()===R.filter(r=>!r.reserve&&r.Rank===1).length);
+$('within-places').checked=true;$('within-places').dispatchEvent(new Event('change'));$('reset').click();
+check('reset clears both rank filters',!$('within-places').checked&&!$('leaders').checked&&count()===active);
+
 $('reset').click();document.querySelector('[data-sort="Index"]').click();
 const values=[...document.querySelectorAll('#card-table tbody .index')].map(e=>Number(e.textContent));
 check('numeric sort',values.every((x,i)=>i===0||x>=values[i-1]));
