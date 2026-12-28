@@ -33,6 +33,7 @@ check('native browser tooltips disabled',plot.querySelector('title,[title]')===n
 check('accessible marker details retained',leader.getAttribute('aria-label').includes(horse.Horse)&&leader.getAttribute('aria-label').includes(horse.Jockey)&&leader.getAttribute('aria-label').includes(horse.Trainer));
 leader.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:150,clientY:150}));
 check('hover details',$('scatter-tooltip').textContent.includes(horse.Horse)&&$('scatter-tooltip').textContent.includes(horse.Jockey)&&$('scatter-tooltip').textContent.includes(horse.Trainer)&&$('scatter-tooltip').textContent.includes(horse.Course)&&$('scatter-tooltip').textContent.includes('1/'+horse.field_size+'/'+horse.Places));
+check('odds scatter has dedicated Odds row',$('scatter-tooltip').querySelector('[data-tooltip-field="odds"]').textContent==='Odds: '+svgNumber(horse.odds_fractional));
 const indexMax=Math.max(...valid.map(r=>r.Index)),indexMin=Math.min(...valid.map(r=>r.Index));
 check('Index Y range tight',Number(plot.dataset.yMax)>=indexMax&&Number(plot.dataset.yMax)<=indexMax+(indexMax-indexMin)*.031&&Number(plot.dataset.yMin)>=indexMin-(indexMax-indexMin)*.031);
 const dot=leader.querySelector('.runner-dot'),expectedX=62+(Math.log(horse.odds_fractional)-Math.log(Number(plot.dataset.xMin)))/(Math.log(Number(plot.dataset.xMax))-Math.log(Number(plot.dataset.xMin)))*(plot.viewBox.baseVal.width-82);
@@ -56,6 +57,7 @@ const yesY=24+(Number(yesPlot.dataset.yMax)-yr.Index)/(Number(yesPlot.dataset.yM
 check('second scatter positions are linear',Math.abs(Number(ydot.getAttribute('cx'))-yesX)<.001&&Math.abs(Number(ydot.getAttribute('cy'))-yesY)<.001);
 yesLeader.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:150,clientY:150}));
 check('second scatter hover includes Yes count',$('scatter-tooltip').textContent.includes(yr.Horse)&&$('scatter-tooltip').textContent.includes('Yes: '+yr.Factors_in_favour));
+check('Yes scatter has dedicated Odds row',$('scatter-tooltip').querySelector('[data-tooltip-field="odds"]').textContent==='Odds: '+svgNumber(yr.odds_fractional));
 check('second scatter has no native duplicate tooltip',yesPlot.querySelector('title,[title]')===null);
 const unknownPoint=[...yesPlot.querySelectorAll('[data-point]')].find(e=>!Number.isFinite(R[Number(e.dataset.point)].odds_fractional));
 if(unknownPoint){unknownPoint.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:150,clientY:150}));check('missing odds remain labelled unavailable',$('scatter-tooltip').textContent.includes('Odds: Unavailable'));}
