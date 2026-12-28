@@ -27,7 +27,7 @@ Open `dildex2.html` directly, or visit `http://localhost:8000/dildex2.html`. The
 
 | File | Contents |
 | --- | --- |
-| `dildex2.html` | Filterable card, factors matrix, horse details and validation summary (`index.html` redirects here) |
+| `dildex2.html` | Compact card, filtered Index-vs-odds scatter, factors matrix, horse details, About and validation tabs (`index.html` redirects here) |
 | `tables/today_index.csv` | Every declaration, index, race rank, form support and market comparison |
 | `tables/today_factors_yes_no.csv` | One row per declaration with yes/no factor columns |
 | `tables/today_factors.csv` | Long factor table with signed contributions, evidence and reasons |
@@ -44,3 +44,5 @@ Open `dildex2.html` directly, or visit `http://localhost:8000/dildex2.html`. The
 Three pooled CatBoost PRB models use recent, medium and long prior form. The tuning year selects a window per distance/type segment, and the following year tests that frozen choice. Trainer/jockey course, going and horse partnerships are included. Missing `Days` is reconstructed from prior horse dates. Current-race outcomes never enter predictors, and current odds are kept as a separate comparison because historical market timestamps are unknown.
 
 Factor labels describe associations in this model, not causal effects. Read [notes.md](notes.md) for the exact evidence threshold, missing-data treatment and validation limits.
+
+The Scatter tab places Index on a logarithmic X-axis and fractional odds on a tightly fitted Y-axis. Hollow circles show other runners; filled circles mark the top index within each race. Hover or focus a marker for horse, time, course, jockey, trainer, Index and rank/runners/places. The card and scatter share the same filters. The introductory paragraph is in About. `scatter.js` contains the plot source and font/marker settings; the renderer embeds it into the HTML for offline use.
