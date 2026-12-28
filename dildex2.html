@@ -89,7 +89,7 @@ function renderScatter(runners){
     let ticks=ODDS_TICKS.filter(v=>Math.log(v)>=loX&&Math.log(v)<=hiX);
     // A very narrow filtered range can contain fewer than two prescribed ticks.
     if(ticks.length<2)ticks=[...new Set([...ticks,minX,maxX])].sort((a,b)=>a-b);
-    let markup='<title>Odds versus index</title><desc>Odds on a logarithmic horizontal axis. Index on the linear vertical axis. Filled circles are top-ranked horses within their race.</desc>';
+    let markup='<desc>Odds on a logarithmic horizontal axis. Index on the linear vertical axis. Filled circles are top-ranked horses within their race.</desc>';
     for(const tick of ticks){const cx=x(tick);markup+='<line x1="'+cx+'" x2="'+cx+'" y1="'+top+'" y2="'+(H-bottom)+'" stroke="#dce6ed"/><text class="x-tick" x="'+cx+'" y="'+(H-bottom+23)+'" text-anchor="middle" font-size="'+PLOT_STYLE.xTickFont+'">'+svgNumber(tick)+'</text>';}
     for(let tick=Math.ceil(loY/step)*step;tick<=hiY+step*1e-6;tick+=step){const cy=y(tick);markup+='<line x1="'+left+'" x2="'+(W-right)+'" y1="'+cy+'" y2="'+cy+'" stroke="#edf2f6"/><text x="'+(left-10)+'" y="'+(cy+4)+'" text-anchor="end" font-size="'+PLOT_STYLE.yTickFont+'">'+svgNumber(tick)+'</text>';}
     markup+='<path d="M '+left+' '+top+' V '+(H-bottom)+' H '+(W-right)+'" fill="none" stroke="#75899b"/>';
@@ -98,7 +98,7 @@ function renderScatter(runners){
     // Paint race leaders last so their filled markers remain visible in clusters.
     for(const r of points.slice().sort((a,b)=>Number(a.Rank===1)-Number(b.Rank===1))){
         const cx=x(r.odds_fractional),cy=y(r.Index),leader=r.Rank===1;
-        markup+='<g class="scatter-point" data-point="'+runnerIds.get(r)+'" tabindex="0" role="img" aria-label="'+esc(scatterLabel(r))+'"><title>'+esc(scatterLabel(r))+'</title><circle cx="'+cx+'" cy="'+cy+'" r="8" fill="transparent"/><circle class="runner-dot" data-leader="'+leader+'" cx="'+cx+'" cy="'+cy+'" r="'+PLOT_STYLE.pointRadius+'" fill="'+(leader?'#0e86c8':'none')+'" stroke="#0e86c8" stroke-width="1.2"/></g>';
+        markup+='<g class="scatter-point" data-point="'+runnerIds.get(r)+'" tabindex="0" role="img" aria-label="'+esc(scatterLabel(r))+'"><circle cx="'+cx+'" cy="'+cy+'" r="8" fill="transparent"/><circle class="runner-dot" data-leader="'+leader+'" cx="'+cx+'" cy="'+cy+'" r="'+PLOT_STYLE.pointRadius+'" fill="'+(leader?'#0e86c8':'none')+'" stroke="#0e86c8" stroke-width="1.2"/></g>';
     }
     svg.innerHTML=markup;
     $('scatter-range').textContent='Odds '+svgNumber(minX)+'–'+svgNumber(maxX)+' · log X scale · Index '+minY.toFixed(1)+'–'+maxY.toFixed(1);

@@ -29,6 +29,8 @@ check('requested odds ticks',[...plot.querySelectorAll('.x-tick')].map(t=>Number
 check('race leaders filled',plot.querySelectorAll('.runner-dot[data-leader="true"]').length===valid.filter(r=>r.Rank===1).length);
 check('other markers hollow',[...plot.querySelectorAll('.runner-dot[data-leader="false"]')].every(e=>e.getAttribute('fill')==='none'));
 const leader=plot.querySelector('.runner-dot[data-leader="true"]').closest('[data-point]'), horse=R[Number(leader.dataset.point)];
+check('native browser tooltips disabled',plot.querySelector('title,[title]')===null);
+check('accessible marker details retained',leader.getAttribute('aria-label').includes(horse.Horse)&&leader.getAttribute('aria-label').includes(horse.Jockey)&&leader.getAttribute('aria-label').includes(horse.Trainer));
 leader.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:150,clientY:150}));
 check('hover details',$('scatter-tooltip').textContent.includes(horse.Horse)&&$('scatter-tooltip').textContent.includes(horse.Jockey)&&$('scatter-tooltip').textContent.includes(horse.Trainer)&&$('scatter-tooltip').textContent.includes(horse.Course)&&$('scatter-tooltip').textContent.includes('1/'+horse.field_size+'/'+horse.Places));
 const indexMax=Math.max(...valid.map(r=>r.Index)),indexMin=Math.min(...valid.map(r=>r.Index));
