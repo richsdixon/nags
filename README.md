@@ -27,7 +27,7 @@ Open `dildex2.html` directly, or visit `http://localhost:8000/dildex2.html`. The
 
 | File | Contents |
 | --- | --- |
-| `dildex2.html` | Compact card, filtered Index-vs-odds scatter, factors matrix, horse details, About and validation tabs (`index.html` redirects here) |
+| `dildex2.html` | Compact card, filtered odds-vs-Index scatter, factors matrix, horse details, About and validation tabs (`index.html` redirects here) |
 | `tables/today_index.csv` | Every declaration, index, race rank, form support and market comparison |
 | `tables/today_factors_yes_no.csv` | One row per declaration with yes/no factor columns |
 | `tables/today_factors.csv` | Long factor table with signed contributions, evidence and reasons |
@@ -45,4 +45,4 @@ Three pooled CatBoost PRB models use recent, medium and long prior form. The tun
 
 Factor labels describe associations in this model, not causal effects. Read [notes.md](notes.md) for the exact evidence threshold, missing-data treatment and validation limits.
 
-The Scatter tab places Index on a logarithmic X-axis and fractional odds on a tightly fitted Y-axis. Hollow circles show other runners; filled circles mark the top index within each race. Hover or focus a marker for horse, time, course, jockey, trainer, Index and rank/runners/places. The card and scatter share the same filters. The introductory paragraph is in About. `scatter.js` contains the plot source and font/marker settings; the renderer embeds it into the HTML for offline use.
+The Scatter tab places fractional odds on a logarithmic X-axis, with ticks at 1, 2, 5, 8, 10, 12, 14, 16, 20, 25 and 50, and Index on a linear Y-axis tightly fitted to the filtered Index values. Hollow circles show other runners; filled circles mark the top index within each race. Hover or focus a marker for horse, time, course, jockey, trainer, Index and rank/runners/places. The card and scatter share the same filters. The introductory paragraph is in About. `scatter.js` contains the plot source and font/marker settings; the renderer embeds it into the HTML for offline use.
