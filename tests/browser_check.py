@@ -18,6 +18,7 @@ const active=R.filter(r=>!r.reserve).length;
 check('initial viewport starts at heading',scrollY===0);
 check('active declarations',count()===active);
 check('compact card rows',document.querySelector('#card-table tbody tr').getBoundingClientRect().height<=24);
+const compactCardHeight=[...$('card-table').tBodies[0].rows].find(row=>!row.classList.contains('race-start')).getBoundingClientRect().height;
 check('intro moved off card',document.querySelectorAll('main > .intro').length===0);
 document.querySelector('[data-view="about"]').click();
 check('about tab contains introduction',$('view-about').textContent.includes('Compare each horse with its rivals')&&$('filters').hidden);
@@ -164,6 +165,44 @@ check('horse detail opens',$('details').open&&$('detail-table').tBodies[0].rows.
 $('close-detail').click();check('horse detail closes',!$('details').open);
 document.querySelector('[data-view="factors"]').click();
 check('factor matrix tab',$('view-factors').classList.contains('active'));
+
+const factorTable=$('factor-table');
+check('Factors rows match compact Card rows',factorTable.tBodies[0].rows[0].getBoundingClientRect().height<=24&&Math.abs(factorTable.tBodies[0].rows[0].getBoundingClientRect().height-compactCardHeight)<1);
+check('Yes count immediately follows Index',factorTable.tHead.rows[0].cells[2].textContent.includes('Index')&&factorTable.tHead.rows[0].cells[3].textContent.trim()==='Yes');
+check('Yes counts equal visible positive factors',[...factorTable.tBodies[0].rows].every(row=>Number(row.cells[3].textContent)===[...row.cells].slice(5).filter(cell=>cell.textContent==='Yes').length));
+function numericCells(table,key){const index=table.querySelector('[data-sort="'+key+'"]').closest('th').cellIndex;return [...table.tBodies[0].rows].map(row=>row.cells[index].textContent.trim()==='—'?null:Number(row.cells[index].textContent))}
+function ordered(values,direction){let missing=false;return values.every((value,i)=>{if(value===null){missing=true;return true}return !missing&&(i===0||direction*(value-values[i-1])>=0)})}
+for(const key of ['Index','Factors_in_favour','odds_fractional']){
+  $('reset').click();factorTable.querySelector('[data-sort="'+key+'"]').click();
+  check('Factors numeric ascending '+key,ordered(numericCells(factorTable,key),1)&&factorTable.querySelector('[data-sort="'+key+'"]').closest('th').getAttribute('aria-sort')==='ascending');
+  factorTable.querySelector('[data-sort="'+key+'"]').click();
+  check('Factors numeric descending '+key,ordered(numericCells(factorTable,key),-1)&&factorTable.querySelector('[data-sort="'+key+'"]').closest('th').getAttribute('aria-sort')==='descending');
+}
+check('Sorting stays shared between Factors and Card',[...factorTable.querySelectorAll('[data-horse]')].every((button,i)=>button.dataset.horse===$('card-table').querySelectorAll('[data-horse]')[i].dataset.horse));
+$('reset').click();
+check('Odds range defaults to all rows including missing',count()===active&&$('odds-range-value').textContent.includes('including unavailable'));
+const lowOddsIndex=oddsValues.findIndex(value=>value>=5),highOddsIndex=oddsValues.findLastIndex(value=>value<=14);
+function moveOdds(id,value){$(id).value=value;$(id).dispatchEvent(new Event('input',{bubbles:true}))}
+moveOdds('odds-max',highOddsIndex);moveOdds('odds-min',lowOddsIndex);
+const oddsRows=R.filter(r=>!r.reserve&&Number.isFinite(r.odds_fractional)&&r.odds_fractional>=oddsValues[lowOddsIndex]&&r.odds_fractional<=oddsValues[highOddsIndex]);
+check('Odds endpoints filter inclusively',filtered().length===oddsRows.length&&filtered().every(r=>oddsRows.includes(r))&&oddsRows.some(r=>r.odds_fractional===oddsValues[lowOddsIndex])&&oddsRows.some(r=>r.odds_fractional===oddsValues[highOddsIndex]));
+check('Odds range display uses actual fractional values',$('odds-range-value').textContent===oddsText(oddsValues[lowOddsIndex])+' to '+oddsText(oddsValues[highOddsIndex]));
+check('Odds slider exposes actual values to assistive technology',$('odds-min').getAttribute('aria-valuetext')===oddsText(oddsValues[lowOddsIndex])&&$('odds-max').getAttribute('aria-valuetext')===oddsText(oddsValues[highOddsIndex]));
+check('Odds range filters Factors',factorTable.querySelectorAll('tbody [data-horse]').length===oddsRows.length);
+document.querySelector('[data-view="card"]').click();check('Odds range retained on Card',count()===oddsRows.length&&Number($('odds-min').value)===lowOddsIndex);
+$('card-table').querySelector('[data-sort="odds_fractional"]').click();check('Card odds sorting works within slider range',ordered(numericCells($('card-table'),'odds_fractional'),1));
+document.querySelector('[data-view="scatter"]').click();check('Odds range filters Odds scatter',plot.querySelectorAll('.runner-dot').length===oddsRows.filter(r=>r.odds_fractional>0).length);
+document.querySelector('[data-view="yes-scatter"]').click();check('Odds range filters Yes scatter',yesPlot.querySelectorAll('.runner-dot').length===oddsRows.length);
+document.querySelector('[data-yes-band="orange"]').click();check('Odds range combines with Yes scatter band toggles',yesPlot.querySelectorAll('.runner-dot').length===0);
+document.querySelector('[data-yes-band="orange"]').click();
+$('leaders').checked=true;$('leaders').dispatchEvent(new Event('change'));check('Odds range combines with rank filters',filtered().length===oddsRows.filter(r=>r.Rank===1).length);
+$('reset').click();check('Reset restores odds range and missing odds',Number($('odds-min').value)===0&&Number($('odds-max').value)===oddsLast&&count()===active&&yesPlot.querySelectorAll('.runner-dot').length===yesRows.length);
+moveOdds('odds-max',highOddsIndex);moveOdds('odds-min',oddsLast);check('Minimum cannot exceed maximum',Number($('odds-min').value)===highOddsIndex&&Number($('odds-min').value)<=Number($('odds-max').value));
+moveOdds('odds-max',0);check('Maximum cannot fall below minimum',Number($('odds-max').value)===highOddsIndex);
+$('reset').click();document.querySelector('[data-view="factors"]').click();
+$('search').value='ZZZ_NO_SUCH_RUNNER_123';$('search').dispatchEvent(new Event('input'));check('Factors empty state includes correct column span',factorTable.querySelectorAll('tbody [data-horse]').length===0&&factorTable.tBodies[0].textContent.includes('No runners match')&&factorTable.tBodies[0].rows[0].cells[0].colSpan===5+factorNames.length);
+$('reset').click();
+
 document.querySelector('[data-view="validation"]').click();
 check('model tab and controls',$('view-validation').classList.contains('active')&&getComputedStyle($('filters')).display==='none');
 document.querySelector('[data-view="card"]').click();$('reset').click();$('reserves').checked=true;$('reserves').dispatchEvent(new Event('change'));
