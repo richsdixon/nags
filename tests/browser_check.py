@@ -11,8 +11,14 @@ import sys
 import tempfile
 from pathlib import Path
 
-QA=r'''<script>setTimeout(()=>{const checks=[];function check(name,ok){checks.push({name,ok});if(!ok)throw new Error(name)}
+QA=r'''<script>setTimeout(async()=>{const checks=[];function check(name,ok){checks.push({name,ok});if(!ok)throw new Error(name)}
 try{
+await document.fonts.load('400 16px Figtree');await document.fonts.load('700 16px Figtree');await document.fonts.load('italic 700 16px Figtree');await document.fonts.ready;
+const figtreeFaces=[...document.fonts].filter(face=>face.family.replaceAll('"','')==='Figtree');
+const figtree=node=>getComputedStyle(node).fontFamily.replaceAll('"','').replaceAll("'",'')==='Figtree';
+check('Figtree upright and italic font files actually loaded',figtreeFaces.length===2&&figtreeFaces.every(face=>face.status==='loaded')&&figtreeFaces.some(face=>face.style==='normal')&&figtreeFaces.some(face=>face.style==='italic'));
+check('Figtree is enforced on every HTML element',[...document.querySelectorAll('body *')].every(figtree));
+check('Bold headings use an upright Figtree face',getComputedStyle(document.querySelector('h1')).fontStyle==='normal'&&Number(getComputedStyle(document.querySelector('h1')).fontWeight)>=700);
 const count=()=>document.querySelectorAll('#card-table tbody [data-horse]').length;
 const active=R.filter(r=>!r.reserve).length;
 check('initial viewport starts at heading',scrollY===0);
@@ -25,6 +31,7 @@ check('about tab contains introduction',$('view-about').textContent.includes('Co
 document.querySelector('[data-view="scatter"]').click();
 const plot=$('scatter-plot'), valid=R.filter(r=>!r.reserve&&Number.isFinite(r.odds_fractional)&&r.odds_fractional>0&&Number.isFinite(r.Index));
 check('scatter marker count',plot.querySelectorAll('.runner-dot').length===valid.length);
+check('Scatter axes and labels use Figtree',[...plot.querySelectorAll('text')].every(figtree));
 check('hybrid Odds on X and linear Index on Y',plot.dataset.xScale==='hybrid'&&plot.dataset.xMetric==='odds'&&plot.dataset.yMetric==='index'&&plot.dataset.yScale==='linear'&&plot.textContent.includes('Odds (fractional, hybrid scale)'));
 check('requested odds ticks',[...plot.querySelectorAll('.x-tick')].map(t=>Number(t.textContent)).join(',')==='1,2,5,8,10,12,14,16,20,25,50');
 check('race leaders filled',plot.querySelectorAll('.runner-dot[data-leader="true"]').length===valid.filter(r=>r.Rank===1).length);
@@ -81,6 +88,7 @@ $('reset').click();document.querySelector('[data-view="yes-scatter"]').click();
 const yesPlot=$('yes-scatter-plot'),yesRows=R.filter(r=>!r.reserve&&Number.isFinite(r.Factors_in_favour)&&Number.isFinite(r.Index));
 check('second scatter uses linear Yes and Index axes',yesPlot.dataset.xMetric==='yes'&&yesPlot.dataset.xScale==='linear'&&yesPlot.dataset.yMetric==='index'&&yesPlot.dataset.yScale==='linear');
 check('second scatter includes all valid Yes counts',yesPlot.querySelectorAll('.runner-dot').length===yesRows.length);
+check('Yes scatter axes and labels use Figtree',[...yesPlot.querySelectorAll('text')].every(figtree));
 check('Yes scatter markers are larger',[...yesPlot.querySelectorAll('.runner-dot')].every(marker=>Number(marker.getAttribute('r'))===6&&Number(marker.getAttribute('stroke-width'))===1.6));
 check('Yes ticks are integer counts',[...yesPlot.querySelectorAll('.x-tick')].every(t=>Number.isInteger(Number(t.textContent))));
 check('odds colour boundaries',oddsBand(4.999).name==='blue'&&oddsBand(5).name==='orange'&&oddsBand(14).name==='orange'&&oddsBand(14.001).name==='red'&&oddsBand(null).name==='unknown');
@@ -238,6 +246,7 @@ const missingPair=[...$('success-race-type').options].filter(o=>o.value).flatMap
 if(missingPair){$('success-race-type').value=missingPair[0];$('success-handicap').value=missingPair[1];$('success-race-type').dispatchEvent(new Event('change'));check('Success empty filter has unavailable ROI',$('success-table').tBodies[0].textContent.includes('No selections match')&&overall('profit-pct').textContent==='—'&&money(overall('stake').textContent)===0)}
 $('reset').click();check('Reset restores all Success race filters',$('success-race-type').value===''&&$('success-handicap').value===''&&$('success-table').querySelectorAll('tbody [data-band]').length===DATA.success.rows.length);
 
+check('Success tables and numeric controls use Figtree',[...$('view-success').querySelectorAll('*'),...$('success-filters').querySelectorAll('*')].every(figtree));
 check('Success Index and place-chance ranges default to full coverage',successBounds('success-index').join(',')==='0,100'&&successBounds('success-chance').join(',')==='0,100');
 setSuccessNumber('success-index-min',70);setSuccessNumber('success-index-max',85);
 let cutoffRows=auditTop.filter(row=>row.Index>=70&&row.Index<=85);

@@ -160,11 +160,11 @@ Place fractions follow [standard settlement terms](https://helpcenter.paddypower
 | Actual runners | Race condition | Fraction | Paid positions |
 | --- | --- | --- | --- |
 | Fewer than 5 | Any | Place leg settles to win | 1 |
-| 5–7 | Any | ¼ | 2 |
-| 8–11 | Any | ⅕ | 3 |
-| 12–15 | Handicap | ¼ | 3 |
-| 16+ | Handicap | ¼ | 4 |
-| 8+ | Non-handicap | ⅕ | 3 |
+| 5–7 | Any | 1/4 | 2 |
+| 8–11 | Any | 1/5 | 3 |
+| 12–15 | Handicap | 1/4 | 3 |
+| 16+ | Handicap | 1/4 | 4 |
+| 8+ | Non-handicap | 1/5 | 3 |
 
 The supplied `Places` is checked against these terms; a missing count is inferred from standard terms. A nonstandard advertised count does not identify the bookmaker's fraction, so an each-way selection with unverified terms is excluded from returns and counted explicitly. Race descriptions identify handicap status, with shorthand Race Group as a fallback; non-handicaps are identified before handicaps.
 
