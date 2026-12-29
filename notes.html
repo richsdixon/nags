@@ -313,7 +313,7 @@ code{font-family:Figtree,Arial,sans-serif;font-size:.9em;background:#eef4f8;bord
 <p>When several horses share the top official rating, their results are averaged within the race. This represents a random choice among those tied horses.</p>
 <h3 id="success-win-place-and-each-way-returns">Success: win, place and each-way returns</h3>
 <p>The <strong>Success</strong> tab uses the frozen held-out predictions from 2026-01-01 through 2026-12-27. Exactly <strong>one horse per race</strong> is selected by highest unrounded predicted PRB. Exact prediction ties use horse-name order; neither price nor outcome breaks a tie. The rounded Index remains in the audit export. Selection happens before race-type, handicap and price filters, so filtering never promotes a lower-ranked horse.</p>
-<p>Every recorded price is included, including odds-on quotes. Fractional labels are recovered from the numeric quote to its supplied precision. Missing prices are excluded from returns, without selecting a replacement horse. Race-type and handicap selectors start at All and preserve other recorded race types. Filters recompute totals from the selected stakes and returns, rather than averaging row percentages.</p>
+<p>Prices are grouped into integer bands using the floor of the actual fractional quote: <code>0–&lt;1</code>, <code>1–&lt;2</code>, <code>2–&lt;3</code>, and so on. Lower bounds are included; upper bounds are excluded. Every recorded price is included, including odds-on quotes. Stakes and settlement still use the exact quote, not a band representative. Missing prices are excluded from returns, without selecting a replacement horse. Race-type and handicap selectors start at All and preserve other recorded race types. Filters recompute totals from the selected stakes and returns, rather than averaging row percentages. Success-only minimum/maximum inputs select the two-decimal Card Index and <code>100 × Places / Run</code>. Both endpoints are inclusive. Place chance is field coverage from the supplied count, rather than a horse-specific model probability; it uses full precision. Missing place chances remain in the default full range and are excluded when that range is narrowed. Filters apply to already-selected horses before grouping into odds bands, and never rerank a race. Compact individual settlement records embedded in the page allow the controls to work offline.</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -390,7 +390,7 @@ code{font-family:Figtree,Arial,sans-serif;font-size:.9em;background:#eef4f8;bord
 </table></div>
 <p>The supplied <code>Places</code> is checked against these terms; a missing count is inferred from standard terms. A nonstandard advertised count does not identify the bookmaker's fraction, so an each-way selection with unverified terms is excluded from returns and counted explicitly. Race descriptions identify handicap status, with shorthand Race Group as a fallback; non-handicaps are identified before handicaps.</p>
 <p>Dead-heat settlement divides the relevant returned stake: win credit is one divided by the winner count; place credit is the number of remaining paid positions divided by the number tied at that position, capped at one. Full race results are used for these calculations. Win and place frequencies count qualifying outcomes, while cash returns use the fractional credit.</p>
-<p>These are <strong>estimated historical returns</strong> at the recorded quote, which may be a starting price with an unknown capture time. Rule 4, commission, promotions and bookmaker payout rounding are not reconstructed. Implied win % remains <code>100 / (1 + fractional odds)</code>, before bookmaker margin. Fewer than 30 selections is marked as a small sample, without asserting statistical significance.</p>
+<p>These are <strong>estimated historical returns</strong> at the recorded quote, which may be a starting price with an unknown capture time. Rule 4, commission, promotions and bookmaker payout rounding are not reconstructed. Implied win % is the average of <code>100 / (1 + actual fractional odds)</code> over the selected horses in each band, before bookmaker margin; it is not computed from the band midpoint or lower bound. Fewer than 30 selections is marked as a small sample, without asserting statistical significance.</p>
 <p>This is post-processing of existing test predictions, not model fitting or lookback selection. The daily script refreshes the tables automatically. The runner export includes place terms, dead-heat credits, component stakes, returns and profit for audit.</p>
 <h2 id="5-which-predictors-are-used">5. Which predictors are used?</h2>
 <p>Every supplied column is handled. Identifiers and results have different roles from information available before a race.</p>
@@ -792,7 +792,7 @@ code{font-family:Figtree,Arial,sans-serif;font-size:.9em;background:#eef4f8;bord
 </tr>
 <tr>
 <td><a href="tables/success_by_odds.csv">success_by_odds.csv</a></td>
-<td>Win, place and each-way returns at every recorded price, with component stakes and profit percentages.</td>
+<td>Win, place and each-way returns in integer odds bands, with component stakes and profit percentages.</td>
 </tr>
 <tr>
 <td><a href="tables/test_top_index.csv.gz">test_top_index.csv.gz</a></td>
@@ -800,11 +800,11 @@ code{font-family:Figtree,Arial,sans-serif;font-size:.9em;background:#eef4f8;bord
 </tr>
 <tr>
 <td><a href="tables/success_by_race_type.csv">success_by_race_type.csv</a></td>
-<td>Price-level results for each race-type/handicap combination.</td>
+<td>Odds-band results for each race-type/handicap combination.</td>
 </tr>
 <tr>
 <td><a href="tables/success_summary.json">success_summary.json</a></td>
-<td>Embedded Success rows, race-type/handicap cohorts and overall stakes/returns.</td>
+<td>Embedded band summaries, race-type/handicap cohorts and compact individual records for Index/place-chance filtering.</td>
 </tr>
 <tr>
 <td><a href="tables/data_audit.json">data_audit.json</a></td>

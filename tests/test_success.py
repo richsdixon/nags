@@ -34,11 +34,32 @@ def combine(*races):
 class SuccessTests(unittest.TestCase):
     def test_every_observed_price_and_implied_win_rate(self):
         rows,meta,top=analyse_success(*combine(race('a',.5),race('b',2.5),race('c',5.5),race('d',100.)))
-        self.assertEqual(list(rows.price),['1/2','5/2','11/2','100/1'])
+        self.assertEqual(list(rows.odds_band),[0,2,5,100])
         self.assertEqual(meta['price_count'],4)
         self.assertEqual(meta['top_index_runners'],meta['test_races'])
-        self.assertAlmostEqual(rows.loc[rows.price.eq('11/2'),'expected_win_pct'].iloc[0],100/6.5)
+        self.assertAlmostEqual(rows.loc[rows.odds_band.eq(5),'expected_win_pct'].iloc[0],100/6.5)
         self.assertEqual(price_label(1.),'Evens');self.assertEqual(price_label(.03030303),'1/33')
+
+    def test_integer_bands_use_lower_inclusive_upper_exclusive_edges(self):
+        rows,meta,top=analyse_success(*combine(race('a',.9999),race('b',1.),race('c',1.9999),race('d',2.)))
+        self.assertEqual(rows.set_index('odds_band').top_index_runners.to_dict(),{0:1,1:2,2:1})
+        self.assertEqual(meta['price_count'],4);self.assertEqual(meta['band_count'],3)
+        self.assertAlmostEqual(rows.strategy_return.sum(),top.strategy_return.sum())
+        self.assertAlmostEqual(top.loc[top.race_key.eq('c'),'win_return'].iloc[0],2.9999)
+
+    def test_implied_probability_is_mean_at_actual_quotes_within_band(self):
+        rows,_,_=analyse_success(*combine(race('a',1.),race('b',1.5),race('c',1.875)))
+        self.assertEqual(len(rows),1)
+        self.assertAlmostEqual(rows.expected_win_pct.iloc[0],sum(100/(1+value) for value in [1.,1.5,1.875])/3)
+        self.assertNotAlmostEqual(rows.expected_win_pct.iloc[0],50.)
+
+    def test_place_chance_uses_source_places_over_runners(self):
+        _,_,top=analyse_success(*combine(race('a',runners=8),race('b',runners=16,handicap=True),race('c',runners=7)))
+        by=top.set_index('race_key')
+        self.assertEqual(by.loc['a','place_chance_pct'],37.5)
+        self.assertEqual(by.loc['b','place_chance_pct'],25.)
+        self.assertAlmostEqual(by.loc['c','place_chance_pct'],200/7)
+        self.assertTrue(top.place_chance_pct.eq(100*top.Places/top.Run).all())
 
     def test_stakes_are_one_pound_win_or_fifty_pence_each_way(self):
         _,meta,top=analyse_success(*combine(race('a',4.5),race('b',5.),race('c',6.)))
@@ -138,6 +159,10 @@ class SuccessTests(unittest.TestCase):
             self.assertEqual(before,[hashlib.sha256(p.read_bytes()).hexdigest() for p in files])
             self.assertEqual(sum(group['totals']['strategy_stake'] for group in payload['groups']),2.)
             self.assertAlmostEqual(sum(row['strategy_return'] for row in payload['rows']),payload['meta']['totals']['strategy_return'])
+            packed=payload['observations'];index=packed['columns'].index('Index');chance=packed['columns'].index('place_chance_pct')
+            self.assertEqual(len(packed['values']),2)
+            self.assertTrue(all(row[index]==90 for row in packed['values']))
+            self.assertTrue(all(row[chance]==37.5 for row in packed['values']))
             with self.assertRaisesRegex(ValueError,'beyond'):write_success(root,history,dict(report,history_end='2026-01-01'))
 
 

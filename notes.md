@@ -146,7 +146,7 @@ When several horses share the top official rating, their results are averaged wi
 
 The **Success** tab uses the frozen held-out predictions from 2026-01-01 through 2026-12-27. Exactly **one horse per race** is selected by highest unrounded predicted PRB. Exact prediction ties use horse-name order; neither price nor outcome breaks a tie. The rounded Index remains in the audit export. Selection happens before race-type, handicap and price filters, so filtering never promotes a lower-ranked horse.
 
-Every recorded price is included, including odds-on quotes. Fractional labels are recovered from the numeric quote to its supplied precision. Missing prices are excluded from returns, without selecting a replacement horse. Race-type and handicap selectors start at All and preserve other recorded race types. Filters recompute totals from the selected stakes and returns, rather than averaging row percentages.
+Prices are grouped into integer bands using the floor of the actual fractional quote: `0–<1`, `1–<2`, `2–<3`, and so on. Lower bounds are included; upper bounds are excluded. Every recorded price is included, including odds-on quotes. Stakes and settlement still use the exact quote, not a band representative. Missing prices are excluded from returns, without selecting a replacement horse. Race-type and handicap selectors start at All and preserve other recorded race types. Filters recompute totals from the selected stakes and returns, rather than averaging row percentages. Success-only minimum/maximum inputs select the two-decimal Card Index and `100 × Places / Run`. Both endpoints are inclusive. Place chance is field coverage from the supplied count, rather than a horse-specific model probability; it uses full precision. Missing place chances remain in the default full range and are excluded when that range is narrowed. Filters apply to already-selected horses before grouping into odds bands, and never rerank a race. Compact individual settlement records embedded in the page allow the controls to work offline.
 
 | Price | Win stake | Place stake | Total stake per race |
 | --- | --- | --- | --- |
@@ -170,7 +170,7 @@ The supplied `Places` is checked against these terms; a missing count is inferre
 
 Dead-heat settlement divides the relevant returned stake: win credit is one divided by the winner count; place credit is the number of remaining paid positions divided by the number tied at that position, capped at one. Full race results are used for these calculations. Win and place frequencies count qualifying outcomes, while cash returns use the fractional credit.
 
-These are **estimated historical returns** at the recorded quote, which may be a starting price with an unknown capture time. Rule 4, commission, promotions and bookmaker payout rounding are not reconstructed. Implied win % remains `100 / (1 + fractional odds)`, before bookmaker margin. Fewer than 30 selections is marked as a small sample, without asserting statistical significance.
+These are **estimated historical returns** at the recorded quote, which may be a starting price with an unknown capture time. Rule 4, commission, promotions and bookmaker payout rounding are not reconstructed. Implied win % is the average of `100 / (1 + actual fractional odds)` over the selected horses in each band, before bookmaker margin; it is not computed from the band midpoint or lower bound. Fewer than 30 selections is marked as a small sample, without asserting statistical significance.
 
 This is post-processing of existing test predictions, not model fitting or lookback selection. The daily script refreshes the tables automatically. The runner export includes place terms, dead-heat credits, component stakes, returns and profit for audit.
 
@@ -362,10 +362,10 @@ The original band is retained in `DistGroup_source`; inference is flagged in `Di
 | [feature_importance.csv](tables/feature_importance.csv) | Fitted-model importance by feature and family. |
 | [feature_dictionary.csv](tables/feature_dictionary.csv) | Feature-to-family mapping. |
 | [test_predictions.csv.gz](tables/test_predictions.csv.gz) | Test-period predictions and outcomes for inspection. |
-| [success_by_odds.csv](tables/success_by_odds.csv) | Win, place and each-way returns at every recorded price, with component stakes and profit percentages. |
+| [success_by_odds.csv](tables/success_by_odds.csv) | Win, place and each-way returns in integer odds bands, with component stakes and profit percentages. |
 | [test_top_index.csv.gz](tables/test_top_index.csv.gz) | One selected horse per test race, with prices, results, place terms, settlement credits, stakes and returns. |
-| [success_by_race_type.csv](tables/success_by_race_type.csv) | Price-level results for each race-type/handicap combination. |
-| [success_summary.json](tables/success_summary.json) | Embedded Success rows, race-type/handicap cohorts and overall stakes/returns. |
+| [success_by_race_type.csv](tables/success_by_race_type.csv) | Odds-band results for each race-type/handicap combination. |
+| [success_summary.json](tables/success_summary.json) | Embedded band summaries, race-type/handicap cohorts and compact individual records for Index/place-chance filtering. |
 | [data_audit.json](tables/data_audit.json) | Counts, dates and data-quality decisions. |
 | [run_manifest.json](run_manifest.json) | Data/source hashes, run arguments, model parameters and package versions. |
 

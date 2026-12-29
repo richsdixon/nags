@@ -13,6 +13,8 @@ SUM_COLUMNS = ['settled_bets', 'win_only_bets', 'ew_bets', 'placed', 'win_stake'
     'quarter_bets', 'fifth_bets', 'all_to_win_bets', 'excluded_bets']
 COUNT_COLUMNS = ['settled_bets', 'win_only_bets', 'ew_bets', 'placed', 'quarter_bets',
     'fifth_bets', 'all_to_win_bets', 'excluded_bets']
+OBSERVATION_COLUMNS = ['odds_fractional','Index','place_chance_pct','group_index','win',
+    'win_stake','win_return','place_stake','place_return','place_fraction','placed','settled_bets']
 
 
 def price_label(value):
@@ -96,6 +98,9 @@ def settle_selections(predictions, history):
     # One bet per race. Never use price or outcome to break a prediction tie.
     top = test.sort_values(['race_key','predicted_prb','Horse'], ascending=[True,False,True], kind='stable').drop_duplicates('race_key').copy()
     top['Rank'] = 1
+    # Field coverage, not a model probability that this particular horse places.
+    top['place_chance_pct'] = (100*top.Places/top.Run).where(
+        top.Places.ge(0) & top.Places.le(top.Run) & top.Run.gt(0))
     top['odds_fractional'] = pd.to_numeric(top.odds_fractional, errors='coerce')
     known = np.isfinite(top.odds_fractional) & top.odds_fractional.ge(0)
     each_way = top.odds_fractional.ge(5)
@@ -144,13 +149,27 @@ def summary_record(frame, odds=None):
     return row
 
 
+def summary_band(frame, band):
+    """Presentation bands never replace the actual quote used for settlement."""
+    row = summary_record(frame)
+    row.update(odds_band=int(band), price=f'{int(band)}–<{int(band)+1}',
+        band_min=float(band), band_max_exclusive=float(band)+1,
+        implied_win_pct_sum=float((100/(1+frame.odds_fractional)).sum()))
+    row['expected_win_pct'] = row['implied_win_pct_sum']/len(frame) if len(frame) else None
+    row['difference_pp'] = row['win_pct']-row['expected_win_pct'] if len(frame) else None
+    return row
+
+
 def analyse_success(predictions, history):
     top, meta = settle_selections(predictions, history)
     known = top.loc[np.isfinite(top.odds_fractional) & top.odds_fractional.ge(0)]
-    rows = [summary_record(group, odds) for odds,group in known.groupby('odds_fractional', sort=True)]
-    meta['price_count'] = len(rows)
+    known = known.assign(odds_band=np.floor(known.odds_fractional).astype(int))
+    rows = [summary_band(group, band) for band,group in known.groupby('odds_band', sort=True)]
+    meta['price_count'] = int(known.odds_fractional.nunique())
+    meta['band_count'] = len(rows)
+    meta['price_values'] = sorted(known.odds_fractional.unique().tolist())
     meta['totals'] = summary_record(top)
-    return pd.DataFrame(rows, columns=list(summary_record(top.iloc[:0], 0.))), meta, top
+    return pd.DataFrame(rows, columns=list(summary_band(top.iloc[:0], 0))), meta, top
 
 
 def write_success(out, history, report):
@@ -165,12 +184,17 @@ def write_success(out, history, report):
     groups, detailed = [], []
     for (race_type, handicap_type), cohort in top.groupby(['race_type','handicap_type'], sort=True):
         known = cohort.loc[np.isfinite(cohort.odds_fractional) & cohort.odds_fractional.ge(0)]
-        records = [summary_record(frame, odds) for odds,frame in known.groupby('odds_fractional',sort=True)]
+        known = known.assign(odds_band=np.floor(known.odds_fractional).astype(int))
+        records = [summary_band(frame, band) for band,frame in known.groupby('odds_band',sort=True)]
         groups.append(dict(race_type=race_type, handicap_type=handicap_type, rows=records, totals=summary_record(cohort)))
         detailed.extend(dict(race_type=race_type, handicap_type=handicap_type, **row) for row in records)
     table.to_csv(out/'tables/success_by_odds.csv',index=False)
     pd.DataFrame(detailed, columns=['race_type','handicap_type',*table.columns]).to_csv(out/'tables/success_by_race_type.csv',index=False)
     top.to_csv(out/'tables/test_top_index.csv.gz',index=False,compression={'method':'gzip','mtime':0})
-    payload = dict(rows=json.loads(table.to_json(orient='records')),meta=meta,groups=groups)
-    (out/'tables/success_summary.json').write_text(json.dumps(payload,indent=2,allow_nan=False))
+    group_lookup = {(group['race_type'],group['handicap_type']):i for i,group in enumerate(groups)}
+    observations = top.assign(group_index=[group_lookup[(a,b)] for a,b in zip(top.race_type,top.handicap_type)])
+    values = json.loads(observations[OBSERVATION_COLUMNS].to_json(orient='values',double_precision=15))
+    payload = dict(rows=json.loads(table.to_json(orient='records')),meta=meta,groups=groups,
+        observations=dict(columns=OBSERVATION_COLUMNS,values=values))
+    (out/'tables/success_summary.json').write_text(json.dumps(payload,separators=(',',':'),allow_nan=False))
     return payload

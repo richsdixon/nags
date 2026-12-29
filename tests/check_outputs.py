@@ -52,6 +52,11 @@ def main():
     assert set(zip(top.race_key,top.Horse))==set(zip(rank_one.race_key,rank_one.Horse))
     assert top.Rank.eq(1).all() and len(top)==summary['meta']['top_index_runners']==test.race_key.nunique()
     assert not top.race_key.duplicated().any()
+    assert all((pd.isna(a) and pd.isna(b)) or math.isclose(a,b,abs_tol=1e-8) for a,b in zip(top.place_chance_pct,100*top.Places/top.Run))
+    packed=summary['observations'];assert len(packed['values'])==len(top)
+    chance=packed['columns'].index('place_chance_pct');index_column=packed['columns'].index('Index')
+    assert all((pd.isna(a) and pd.isna(b)) or math.isclose(a,b,abs_tol=1e-8) for a,b in zip(top.place_chance_pct,[row[chance] for row in packed['values']]))
+    assert top.Index.tolist()==[row[index_column] for row in packed['values']]
     assert top.loc[top.odds_fractional.lt(5)&top.settled_bets.eq(1),'win_stake'].eq(1).all()
     assert top.loc[top.ew_bets.eq(1),'win_stake'].eq(.5).all() and top.loc[top.ew_bets.eq(1),'place_stake'].eq(.5).all()
     assert top.strategy_stake.eq(top.win_stake+top.place_stake).all()
@@ -62,11 +67,11 @@ def main():
     assert math.isclose(totals['strategy_profit_pct'],100*(totals['strategy_return']-totals['strategy_stake'])/totals['strategy_stake'],abs_tol=1e-9)
     assert len(test)==summary['meta']['test_runners'] and test.race_key.nunique()==summary['meta']['test_races']
     for row in success.itertuples(index=False):
-        cohort=top.loc[top.odds_fractional.sub(row.odds_fractional).abs().le(1e-9)]
+        cohort=top.loc[top.odds_fractional.ge(row.odds_band)&top.odds_fractional.lt(row.odds_band+1)]
         assert len(cohort)==row.top_index_runners and cohort.win.sum()==row.wins
         assert math.isclose(row.strategy_return,cohort.strategy_return.sum(),abs_tol=1e-7)
         assert math.isclose(row.place_return,cohort.place_return.sum(),abs_tol=1e-7)
-        assert math.isclose(row.expected_win_pct,100/(row.odds_fractional+1),abs_tol=1e-9)
+        assert math.isclose(row.expected_win_pct,(100/(cohort.odds_fractional+1)).mean(),abs_tol=1e-9)
         assert math.isclose(row.win_pct,100*row.wins/len(cohort),abs_tol=1e-9) if len(cohort) else pd.isna(row.win_pct)
     print(f"Snapshot checks passed: {len(d)} declarations, {len(f)} factor rows, {len(features.columns)-3} model inputs, {len(test):,} test predictions")
 
