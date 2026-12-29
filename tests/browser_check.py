@@ -237,6 +237,29 @@ check('Success 6/1 observed and implied percentages',sixWin.querySelector('[data
 check('Success 6/1 uses 50p on each leg',Math.abs(money(sixWin.querySelector('[data-success="win-stake"]').textContent)-.5*successSix.settled_bets)<.011&&Math.abs(money(sixPlace.querySelector('[data-success="place-return"]').textContent)-successSix.place_return)<.011&&Math.abs(money(sixPlace.querySelector('[data-success="ew-return"]').textContent)-successSix.ew_return)<.011);
 checkOverall('Success overall profit uses total stakes and returns',DATA.success.rows);
 
+
+check('Success Yes slider starts enabled over the full range',!$('success-yes-min').disabled&&!$('success-yes-max').disabled&&Number($('success-yes-min').value)===0&&Number($('success-yes-max').value)===successYesLimit&&!successYesRangeActive());
+moveOdds('success-yes-min',8);moveOdds('success-yes-max',10);
+const yesTop=auditTop.filter(row=>row.Factors_in_favour>=8&&row.Factors_in_favour<=10);
+check('Success Yes filter includes both endpoints',successMatchingSelections().length===yesTop.length&&successMatchingSelections().every(row=>row.Factors_in_favour>=8&&row.Factors_in_favour<=10)&&yesTop.some(row=>row.Factors_in_favour===8)&&yesTop.some(row=>row.Factors_in_favour===10));
+checkOverall('Success Yes slider recomputes stakes and profit',auditMoney(yesTop));
+$('success-rank-mode').value='within_places';$('success-rank-mode').dispatchEvent(new Event('change'));
+const yesWithin=auditCandidates.filter(row=>Number.isFinite(row.Places)&&row.Rank<=row.Places&&row.Factors_in_favour>=8&&row.Factors_in_favour<=10);
+check('Success Yes works with rank within places',successMatchingSelections().length===yesWithin.length&&yesWithin.some(row=>row.Rank>1));
+checkOverall('Success within-places Yes profit is weighted correctly',auditMoney(yesWithin));
+setSuccessNumber('success-index-min',60);setSuccessNumber('success-chance-min',25);
+moveOdds('success-odds-min',successOddsValues.indexOf(5));moveOdds('success-odds-max',successOddsValues.indexOf(14));
+const combinedYes=yesWithin.filter(row=>row.Index>=60&&row.place_chance_pct>=25&&row.odds_fractional>=5&&row.odds_fractional<=14);
+check('Success Yes combines with Index chance and odds',successMatchingSelections().length===combinedYes.length&&combinedYes.length>0);
+checkOverall('Success combined Yes filters retain exact returns',auditMoney(combinedYes));
+document.querySelector('[data-view="card"]').click();check('Success Yes does not affect Card',count()===active);
+document.querySelector('[data-view="success"]').click();check('Success Yes persists across tabs',Number($('success-yes-min').value)===8&&Number($('success-yes-max').value)===10);
+$('reset').click();check('Success Reset restores all Yes values',Number($('success-yes-min').value)===0&&Number($('success-yes-max').value)===successYesLimit&&successMatchingSelections().length===auditTop.length);
+moveOdds('success-yes-min',9);moveOdds('success-yes-max',9);const exactYes=auditTop.filter(row=>row.Factors_in_favour===9);
+check('Success supports exact Yes counts',successMatchingSelections().length===exactYes.length);checkOverall('Exact Yes uses original individual stakes',auditMoney(exactYes));
+moveOdds('success-yes-min',successYesLimit);check('Success Yes handles cannot cross',Number($('success-yes-min').value)===9);
+$('reset').click();
+check('Success explains the retrospective evidence gate',$('view-success').textContent.includes('Yes-filtered results are exploratory'));
 check('Success rank filter defaults to top only',$('success-rank-mode').value==='top'&&successMatchingSelections().length===DATA.success.meta.top_index_runners);
 $('success-rank-mode').value='within_places';$('success-rank-mode').dispatchEvent(new Event('change'));
 const withinAudit=auditCandidates.filter(row=>Number.isFinite(row.Places)&&row.Rank>=1&&row.Rank<=row.Places);

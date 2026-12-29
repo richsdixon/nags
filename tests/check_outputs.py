@@ -53,6 +53,11 @@ def main():
     assert top.Rank.eq(1).all() and len(top)==summary['meta']['top_index_runners']==test.race_key.nunique()
     assert not top.race_key.duplicated().any()
     within=pd.read_csv(out/'tables/test_rank_within_places.csv.gz')
+    assert summary['meta']['yes_available'] and summary['meta']['yes_evidence_uses_test']
+    assert top.Factors_in_favour.between(0,summary['meta']['yes_factor_count']).all()
+    assert within.Factors_in_favour.between(0,summary['meta']['yes_factor_count']).all()
+    yes_column=summary['observations']['columns'].index('Factors_in_favour')
+    assert all(isinstance(row[yes_column],(int,float)) and float(row[yes_column]).is_integer() and 0<=row[yes_column]<=summary['meta']['yes_factor_count'] for row in summary['observations']['values'])
     displayed=(100*test.predicted_prb.clip(0,1)).round(2)
     ranks=displayed.groupby(test.race_key).rank(method='min',ascending=False)
     places=test.race_key.map(top.set_index('race_key').Places)

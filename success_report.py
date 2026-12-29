@@ -15,7 +15,7 @@ COUNT_COLUMNS = ['settled_bets', 'win_only_bets', 'ew_bets', 'placed', 'quarter_
     'fifth_bets', 'all_to_win_bets', 'excluded_bets']
 OBSERVATION_COLUMNS = ['odds_fractional','Index','place_chance_pct','group_index','win',
     'win_stake','win_return','place_stake','place_return','place_fraction','placed','settled_bets',
-    'Rank','Places','top_pick','within_places','race_index']
+    'Rank','Places','top_pick','within_places','race_index','Factors_in_favour']
 
 
 def price_label(value):
@@ -186,7 +186,7 @@ def analyse_settled(top,meta):
     return pd.DataFrame(rows, columns=list(summary_band(top.iloc[:0], 0))), meta, top
 
 
-def write_success(out, history, report):
+def write_success(out, history, report, yes_counts=None):
     out = Path(out)
     predictions = pd.read_csv(out/'tables/test_predictions.csv.gz')
     dates = pd.to_datetime(predictions.RaceDate)
@@ -195,6 +195,17 @@ def write_success(out, history, report):
     if 'history_end' in report and not dates.le(pd.Timestamp(report['history_end'])).all():
         raise ValueError('Success predictions extend beyond the historical test period')
     candidates, metadata = settle_selections(predictions,history,'candidates')
+    if yes_counts is not None:
+        if yes_counts.duplicated(['race_key','Horse']).any():raise ValueError('Duplicate held-out Yes counts')
+        candidates=candidates.merge(yes_counts[['race_key','Horse','Factors_in_favour']],on=['race_key','Horse'],how='left',validate='one_to_one')
+        if candidates.Factors_in_favour.isna().any():raise ValueError('Missing historical Yes counts for Success selections')
+    else:
+        candidates['Factors_in_favour']=np.nan
+    metadata['yes_available']=yes_counts is not None
+    dictionary=out/'tables/feature_dictionary.csv'
+    metadata['yes_factor_count']=int(pd.read_csv(dictionary).factor.nunique()) if dictionary.exists() else 16
+    metadata['yes_definition']='Held-out test models; Card rules; factor evidence confirmed in both holdouts'
+    metadata['yes_evidence_uses_test']=True
     top = candidates.loc[candidates.top_pick.eq(1)].copy()
     within = candidates.loc[candidates.within_places.eq(1)].copy()
     metadata.update(rank_mode='top',top_index_runners=len(top),

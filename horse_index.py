@@ -661,23 +661,26 @@ def run(args):
     today["Lookback"]=choices
     today["Prior_runs_in_window"]=history_support.astype(int)
     today["Market_rank"]=today.odds_fractional.where(~today.reserve).groupby(today.race_key).rank(method="min").astype("Int64")
+    from factor_rules import yes_mask, MIN_SUPPORT, MEASUREMENT_FIELDS, MIN_EFFECT
     factor_rows=[]
     for j,f in enumerate(FACTORS):
         s=pd.Series(shap[:,j])
         contribution=(s-s.where(~today.reserve).groupby(today.race_key).transform("mean"))*100
+        valid_flags=np.array([reliable.get((window,f),False) for window in today.Lookback])
+        yes_flags=yes_mask(today,f,contribution.to_numpy(),factor_support[:,j],valid_flags)
         for i,row in today.iterrows():
             validated=reliable.get((row.Lookback,f),False)
             effect=float(contribution.iloc[i])
-            reason="Positive comparative contribution" if effect>.1 else "No positive comparative contribution"
+            reason="Positive comparative contribution" if effect>MIN_EFFECT else "No positive comparative contribution"
             if not validated: reason="Predictive family not confirmed in both holdouts"
-            min_support={"Form":2,"Distance":1,"Going":1,"Course":1,"Race type":1,"Trainer":20,"Jockey":20,"Partnerships":3,"Draw":30,"Aids":10}.get(f,0)
+            min_support=MIN_SUPPORT.get(f,0)
             if factor_support[i,j]<min_support:
                 reason="Insufficient prior context runs in chosen window"
-            observed_field={'Rating':'OR','Weight':'Weight','Age':'Age','Draw':'Draw','Freshness':'rest_days'}.get(f)
+            observed_field=MEASUREMENT_FIELDS.get(f)
             if observed_field and pd.isna(row[observed_field]):
                 reason="Current measurement unavailable"
             if row.reserve:reason="Reserve: provisional score"
-            yes=effect>.1 and validated and not row.reserve and reason=="Positive comparative contribution"
+            yes=bool(yes_flags[i])
             factor_rows.append({"RaceID":row.RaceID,"Course":row.Course,"Time":row.Time,"Horse":row.Horse,"factor":f,
                 "In_favour":"Yes" if yes else "No","contribution_points":round(effect,3),"validated":bool(validated),"reason":reason,
                 "window":row.Lookback,"prior_horse_runs":int(row.Prior_runs_in_window),"context_runs":int(factor_support[i,j])})
@@ -710,7 +713,9 @@ def run(args):
         'packages':{p:metadata.version(p) for p in ['pandas','numpy','pyarrow','catboost','scipy']},'validation':report}
     (out/'run_manifest.json').write_text(json.dumps(manifest,indent=2,default=str))
     from success_report import write_success
-    write_success(out,d,report)
+    from success_yes import historical_yes_counts
+    heldout_yes=historical_yes_counts(out,d,report,get_features,model_dir,training_signature,args.threads,FACTORS,CONTEXTS,log)
+    write_success(out,d,report,yes_counts=heldout_yes)
     write_notes(out,audit,report,selection,importance,families)
     render(out,today,factors,report,audit)
     elapsed=time.monotonic()-start_time

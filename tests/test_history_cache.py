@@ -100,7 +100,7 @@ class HistoryCacheIntegrationTests(unittest.TestCase):
             raw.loc[raw.Type.eq('Today'),'Odds']='99'
             raw=raw.iloc[::-1,::-1].reset_index(drop=True);raw.to_parquet(source,index=False,compression='gzip')
             args.as_of='2026-04-02';args.threads=2
-            with patch('render_card.render'),patch.object(CatBoostRegressor,'fit',side_effect=AssertionError('Today-only update attempted fitting')),redirect_stdout(io.StringIO()):h.run(args)
+            with patch('render_card.render'),patch('success_yes.Pool',side_effect=AssertionError('Today-only update recomputed historical SHAP')),patch.object(CatBoostRegressor,'fit',side_effect=AssertionError('Today-only update attempted fitting')),redirect_stdout(io.StringIO()):h.run(args)
             second=json.loads((out/'run_manifest.json').read_text())
             self.assertEqual(first['history_sha256'],second['history_sha256'])
             self.assertEqual(first['training_signature'],second['training_signature'])

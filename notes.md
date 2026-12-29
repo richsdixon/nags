@@ -172,6 +172,10 @@ Dead-heat settlement divides the relevant returned stake: win credit is one divi
 
 These are **estimated historical returns** at the recorded quote, which may be a starting price with an unknown capture time. Rule 4, commission, promotions and bookmaker payout rounding are not reconstructed. Implied win % is the average of `100 / (1 + actual fractional odds)` over the selected horses in each band, before bookmaker margin; it is not computed from the band midpoint or lower bound. Fewer than 30 selections is marked as a small sample, without asserting statistical significance.
 
+The Success **Yes count** sliders select an inclusive integer range of confirmed factor advantages and combine with both rank modes, Index, place chance, race type and Success odds. Reset restores the full range. Historical counts use the saved **test-period models trained before the test period**, their original window choices and strictly prior features. Family SHAP effects are centred across complete race fields and passed through the same `factor_rules.py` thresholds, support requirements, observed-measurement checks and reserve exclusions as the Card. They are not reconstructed using production models trained on the test outcomes.
+
+The family-evidence gate still follows the Card definition: confirmation in **both** the tuning and test holdouts. Consequently, Yes-filtered Success results are retrospective exploration of this dataset, not a fresh untouched validation of a Yes cutoff. Historical labels are cached against the training signature, held-out model files, test predictions, evidence and rule source. Changing Today alone reuses those counts without repeating historical SHAP or fitting any models. Selection audit CSVs include `Factors_in_favour`.
+
 This is post-processing of existing test predictions, not model fitting or lookback selection. The daily script refreshes the tables automatically. The runner export includes place terms, dead-heat credits, component stakes, returns and profit for audit.
 
 ## 5. Which predictors are used?
