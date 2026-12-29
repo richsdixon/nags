@@ -206,21 +206,42 @@ $('reset').click();
 document.querySelector('[data-view="validation"]').click();
 check('model tab and controls',$('view-validation').classList.contains('active')&&getComputedStyle($('filters')).display==='none');
 
-document.querySelector('[data-view="success"]').click();
-check('Success tab opens with shared odds controls',$('view-success').classList.contains('active')&&!$('filters').hidden&&$('filters').classList.contains('success-mode')&&getComputedStyle($('course').closest('label')).display==='none');
-check('Success uses held-out period',$('success-period').textContent.includes(DATA.success.meta.test_start)&&$('success-period').textContent.includes(DATA.success.meta.test_end)&&DATA.success.meta.test_runners===DATA.report.test.runners);
-check('Success includes every requested price',$('success-table').tBodies[0].rows.length===19&&DATA.success.rows.map(row=>row.price).join(',')==='Evens,6/4,13/8,15/8,2/1,3/1,4/1,5/1,6/1,7/1,8/1,10/1,12/1,14/1,16/1,20/1,25/1,50/1,100/1');
-const successSix=DATA.success.rows.find(row=>row.odds_fractional===6),sixRow=$('success-table').querySelector('[data-price="6"]');
-check('Success 6/1 counts agree with embedded results',Number(sixRow.cells[1].textContent.replaceAll(',',''))===successSix.top_index_runners&&Number(sixRow.cells[2].textContent.replaceAll(',',''))===successSix.wins);
-check('Success 6/1 observed and implied win percentages',sixRow.querySelector('[data-success="observed"]').textContent.trim()===successSix.win_pct.toFixed(1)+'%'&&sixRow.querySelector('[data-success="expected"]').textContent.trim()==='14.3%');
-check('Success explains ties and price margin',$('view-success').textContent.includes('Joint top-ranked')&&$('view-success').textContent.includes('bookmaker margin'));
-check('Success flags small samples',DATA.success.rows.filter(row=>row.sample==='Small sample').every(row=>$('success-table').querySelector('[data-price="'+row.odds_fractional+'"]').textContent.includes('Small sample')));
-check('Success offers downloadable evidence',!!($('view-success').querySelector('[href="tables/success_by_odds.csv"]')&&$('view-success').querySelector('[href="tables/test_top_index.csv.gz"]')));
-moveOdds('odds-max',oddsValues.indexOf(14));moveOdds('odds-min',oddsValues.indexOf(5));
-check('Success obeys shared odds range',[...$('success-table').querySelectorAll('tbody [data-price]')].map(row=>Number(row.dataset.price)).join(',')==='5,6,7,8,10,12,14');
-document.querySelector('[data-view="card"]').click();check('Success odds selection persists to Card',filtered().every(r=>r.odds_fractional>=5&&r.odds_fractional<=14)&&!$('filters').classList.contains('success-mode'));
-document.querySelector('[data-view="success"]').click();$('reset').click();check('Reset restores all Success prices',$('success-table').tBodies[0].rows.length===19);
 
+document.querySelector('[data-view="success"]').click();
+const money=text=>Number(text.replace(/[^0-9.-]/g,''));
+const overall=key=>$('success-overall').querySelector('[data-overall="'+key+'"]');
+const sumField=(rows,key)=>rows.reduce((sum,row)=>sum+(row[key]||0),0);
+function checkOverall(name,rows){const stake=sumField(rows,'strategy_stake'),returned=sumField(rows,'strategy_return');check(name,Math.abs(money(overall('stake').textContent)-stake)<.011&&Math.abs(money(overall('return').textContent)-returned)<.011&&(!stake?overall('profit-pct').textContent==='—':Math.abs(parseFloat(overall('profit-pct').textContent)-100*(returned-stake)/stake)<.011))}
+check('Success starts with all races and all handicap types',$('view-success').classList.contains('active')&&!$('filters').hidden&&!$('success-filters').hidden&&$('success-race-type').value===''&&$('success-handicap').value==='');
+check('Success uses full held-out period',$('success-period').textContent.includes(DATA.success.meta.test_start)&&$('success-period').textContent.includes(DATA.success.meta.test_end)&&DATA.success.meta.top_index_runners===DATA.success.meta.test_races);
+const panels=[...document.querySelector('.success-split').children].map(node=>node.getBoundingClientRect());
+check('Success Win and Place halves are side by side',panels[1].left>=panels[0].right-1&&Math.abs(panels[0].top-panels[1].top)<1);
+check('Success includes every recorded price',$('success-table').querySelectorAll('tbody [data-price]').length===DATA.success.rows.length&&DATA.success.rows.some(row=>row.odds_fractional<1)&&DATA.success.rows.some(row=>row.odds_fractional===3.5));
+check('Success place half only includes 5/1 and above',[...$('success-place-table').querySelectorAll('tbody [data-price]')].every(row=>Number(row.dataset.price)>=5)&&$('success-place-table').querySelectorAll('tbody [data-price]').length===DATA.success.rows.filter(row=>row.odds_fractional>=5).length);
+check('Success states corrected 50p each-way stake',$('view-success').textContent.includes('50p win + 50p place (£1 total)'));
+const successSix=DATA.success.rows.find(row=>row.odds_fractional===6),sixWin=$('success-table').querySelector('[data-price="6"]'),sixPlace=$('success-place-table').querySelector('[data-price="6"]');
+check('Success 6/1 observed and implied percentages',sixWin.querySelector('[data-success="observed"]').textContent===successSix.win_pct.toFixed(2)+'%'&&sixWin.querySelector('[data-success="expected"]').textContent==='14.29%');
+check('Success 6/1 uses 50p on each leg',Math.abs(money(sixWin.querySelector('[data-success="win-stake"]').textContent)-.5*successSix.settled_bets)<.011&&Math.abs(money(sixPlace.querySelector('[data-success="place-return"]').textContent)-successSix.place_return)<.011&&Math.abs(money(sixPlace.querySelector('[data-success="ew-return"]').textContent)-successSix.ew_return)<.011);
+checkOverall('Success overall profit uses total stakes and returns',DATA.success.rows);
+check('Success source data keeps one pound per settled race',Math.abs(DATA.success.meta.totals.strategy_stake-DATA.success.meta.totals.settled_bets)<1e-8&&DATA.success.rows.every(row=>Math.abs(row.ew_stake-row.ew_bets)<1e-8));
+check('Success provides audit and race-type downloads',!!($('view-success').querySelector('[href="tables/test_top_index.csv.gz"]')&&$('view-success').querySelector('[href="tables/success_by_race_type.csv"]')));
+$('success-race-type').value='Chase';$('success-race-type').dispatchEvent(new Event('change'));
+const chaseRows=DATA.success.groups.filter(group=>group.race_type==='Chase').flatMap(group=>group.rows);checkOverall('Success Chase filter recomputes profit',chaseRows);
+$('success-handicap').value='Handicap';$('success-handicap').dispatchEvent(new Event('change'));
+const chaseHandicap=DATA.success.groups.filter(group=>group.race_type==='Chase'&&group.handicap_type==='Handicap').flatMap(group=>group.rows);checkOverall('Success combined race and handicap filters',chaseHandicap);
+check('Success supports every recorded race type',[...new Set(DATA.success.groups.map(group=>group.race_type))].every(value=>[...$('success-race-type').options].some(option=>option.value===value)));
+const missingPair=[...$('success-race-type').options].filter(o=>o.value).flatMap(a=>[...$('success-handicap').options].filter(o=>o.value).map(b=>[a.value,b.value])).find(([a,b])=>!DATA.success.groups.some(group=>group.race_type===a&&group.handicap_type===b));
+if(missingPair){$('success-race-type').value=missingPair[0];$('success-handicap').value=missingPair[1];$('success-race-type').dispatchEvent(new Event('change'));check('Success empty filter has unavailable ROI',$('success-table').tBodies[0].textContent.includes('No selections match')&&overall('profit-pct').textContent==='—'&&money(overall('stake').textContent)===0)}
+$('reset').click();check('Reset restores all Success race filters',$('success-race-type').value===''&&$('success-handicap').value===''&&$('success-table').querySelectorAll('tbody [data-price]').length===DATA.success.rows.length);
+moveOdds('odds-max',oddsValues.indexOf(14));moveOdds('odds-min',oddsValues.indexOf(5));
+const rangeRows=DATA.success.rows.filter(row=>row.odds_fractional>=5&&row.odds_fractional<=14);
+check('Success shared odds filter updates both halves',$('success-table').querySelectorAll('tbody [data-price]').length===rangeRows.length&&$('success-place-table').querySelectorAll('tbody [data-price]').length===rangeRows.length);
+checkOverall('Success shared odds range recomputes weighted profit',rangeRows);
+document.querySelector('[data-view="card"]').click();check('Success odds range persists to Card',filtered().every(r=>r.odds_fractional>=5&&r.odds_fractional<=14)&&$('success-filters').hidden&&!$('filters').classList.contains('success-mode'));
+document.querySelector('[data-view="success"]').click();$('reset').click();moveOdds('odds-max',oddsValues.indexOf(4));
+check('Success below 5/1 has no each-way bets',$('success-place-table').tBodies[0].textContent.includes('No selections at 5/1')&&successTotals(successVisibleRows()).ew_bets===0);
+$('reset').click();const third=oddsValues.indexOf(.33333333);moveOdds('odds-max',third);moveOdds('odds-min',third);check('Shared odds boundary tolerates equivalent fractional precision',matchesOdds({odds_fractional:1/3})&&matchesOdds({odds_fractional:.333333333})&&$('success-table').querySelectorAll('tbody [data-price]').length===1);
+$('reset').click();
 document.querySelector('[data-view="card"]').click();$('reset').click();$('reserves').checked=true;$('reserves').dispatchEvent(new Event('change'));
 check('reserve toggle',count()===R.length);
 }catch(error){checks.push({name:'exception',ok:false,message:error.message})}
@@ -236,7 +257,7 @@ def main():
         path=Path(tmp)/'check.html'
         content=card.read_text().replace('</body>',QA+'</body>')
         path.write_text(content)
-        run=subprocess.run([chrome,'--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--disable-background-networking','--virtual-time-budget=2000',f'--user-data-dir={tmp}/profile','--dump-dom',path.as_uri()],capture_output=True,text=True,timeout=60)
+        run=subprocess.run([chrome,'--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--disable-background-networking','--window-size=1500,1100','--virtual-time-budget=2000',f'--user-data-dir={tmp}/profile','--dump-dom',path.as_uri()],capture_output=True,text=True,timeout=60)
         match=re.search(r'<pre id="qa-results">(.*?)</pre>',run.stdout,re.S)
         if not match:raise SystemExit('Browser did not complete checks: '+run.stderr[-1500:])
         checks=json.loads(html.unescape(match.group(1)))

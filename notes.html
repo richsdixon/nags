@@ -311,12 +311,87 @@ code{font-family:Figtree,Arial,sans-serif;font-size:.9em;background:#eef4f8;bord
 </tbody>
 </table></div>
 <p>When several horses share the top official rating, their results are averaged within the race. This represents a random choice among those tied horses.</p>
-<h3 id="success-at-common-prices">Success at common prices</h3>
-<p>The <strong>Success</strong> tab describes the frozen held-out test predictions, using all test races from 2026-01-01 through 2026-12-27. For each requested common fractional price, it shows rank-one runner count, races represented, wins, observed win percentage, the price-implied percentage and their difference in percentage points.</p>
-<p>Rank is calculated across each complete test field using <code>100 × predicted PRB</code>, clipped to 0–100 and rounded to two decimals, as on the Card. Every joint rank-one horse counts individually. The existing Model-tab headline selects one highest raw prediction per race, so the cohorts can differ slightly when rounded Index values tie. Dead-heat winners count as wins; this is a win-frequency table, not a payout calculation.</p>
-<p>Prices are matched exactly after parsing fractional odds; 6/1 is not a band around 6/1. A top-ranked horse with missing odds is excluded from the price rows, without promoting another horse. Other quoted prices, including odds-on prices, are counted separately in the coverage note. Zero runners gives an unavailable observed percentage; zero wins among observed runners gives 0%. Fewer than 30 runners is marked <strong>Small sample</strong>, a display aid rather than a statistical significance test.</p>
-<p>The price-implied percentage is <code>100 ÷ (fractional odds + 1)</code>: 6/1 is 14.2857%, Evens is 50%, and 6/4 is 40%. It is before adjustment for bookmaker margin and is not a calibrated true-win forecast. Historical price capture times are unknown and prices may be starting prices. The shared odds slider selects displayed price rows; all historical test races remain eligible. Today-specific racecard filters do not define this historical cohort.</p>
-<p>This report is post-processing of existing test predictions and historical odds. It does not refit models or select a new lookback. The daily script refreshes the tables automatically.</p>
+<h3 id="success-win-place-and-each-way-returns">Success: win, place and each-way returns</h3>
+<p>The <strong>Success</strong> tab uses the frozen held-out predictions from 2026-01-01 through 2026-12-27. Exactly <strong>one horse per race</strong> is selected by highest unrounded predicted PRB. Exact prediction ties use horse-name order; neither price nor outcome breaks a tie. The rounded Index remains in the audit export. Selection happens before race-type, handicap and price filters, so filtering never promotes a lower-ranked horse.</p>
+<p>Every recorded price is included, including odds-on quotes. Fractional labels are recovered from the numeric quote to its supplied precision. Missing prices are excluded from returns, without selecting a replacement horse. Race-type and handicap selectors start at All and preserve other recorded race types. Filters recompute totals from the selected stakes and returns, rather than averaging row percentages.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Price</th>
+<th>Win stake</th>
+<th>Place stake</th>
+<th>Total stake per race</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Below 5/1</td>
+<td>£1.00</td>
+<td>£0.00</td>
+<td>£1.00</td>
+</tr>
+<tr>
+<td>5/1 and above</td>
+<td>£0.50</td>
+<td>£0.50</td>
+<td>£1.00</td>
+</tr>
+</tbody>
+</table></div>
+<p>For fractional price <code>o</code>, a successful win stake <code>s</code> returns <code>s × (1 + o)</code>. With place fraction <code>f</code>, a successful place stake returns <code>s × (1 + f × o)</code>. Returned stakes are included. A winning each-way selection pays both components. The Win half shows the actual win-component stakes and returns; the Place half shows the place leg and combined each-way returns at 5/1+. Profit % is <code>100 × (returned − staked) / staked</code>; the overall figure combines the mixed strategy above. Values retain full precision until display.</p>
+<p>Place fractions follow <a href="https://helpcenter.paddypower.com/app/answers/detail/801-horse-racing-settlement-queries">standard settlement terms</a>:</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Actual runners</th>
+<th>Race condition</th>
+<th>Fraction</th>
+<th>Paid positions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fewer than 5</td>
+<td>Any</td>
+<td>Place leg settles to win</td>
+<td>1</td>
+</tr>
+<tr>
+<td>5–7</td>
+<td>Any</td>
+<td>¼</td>
+<td>2</td>
+</tr>
+<tr>
+<td>8–11</td>
+<td>Any</td>
+<td>⅕</td>
+<td>3</td>
+</tr>
+<tr>
+<td>12–15</td>
+<td>Handicap</td>
+<td>¼</td>
+<td>3</td>
+</tr>
+<tr>
+<td>16+</td>
+<td>Handicap</td>
+<td>¼</td>
+<td>4</td>
+</tr>
+<tr>
+<td>8+</td>
+<td>Non-handicap</td>
+<td>⅕</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<p>The supplied <code>Places</code> is checked against these terms; a missing count is inferred from standard terms. A nonstandard advertised count does not identify the bookmaker's fraction, so an each-way selection with unverified terms is excluded from returns and counted explicitly. Race descriptions identify handicap status, with shorthand Race Group as a fallback; non-handicaps are identified before handicaps.</p>
+<p>Dead-heat settlement divides the relevant returned stake: win credit is one divided by the winner count; place credit is the number of remaining paid positions divided by the number tied at that position, capped at one. Full race results are used for these calculations. Win and place frequencies count qualifying outcomes, while cash returns use the fractional credit.</p>
+<p>These are <strong>estimated historical returns</strong> at the recorded quote, which may be a starting price with an unknown capture time. Rule 4, commission, promotions and bookmaker payout rounding are not reconstructed. Implied win % remains <code>100 / (1 + fractional odds)</code>, before bookmaker margin. Fewer than 30 selections is marked as a small sample, without asserting statistical significance.</p>
+<p>This is post-processing of existing test predictions, not model fitting or lookback selection. The daily script refreshes the tables automatically. The runner export includes place terms, dead-heat credits, component stakes, returns and profit for audit.</p>
 <h2 id="5-which-predictors-are-used">5. Which predictors are used?</h2>
 <p>Every supplied column is handled. Identifiers and results have different roles from information available before a race.</p>
 <h3 id="race-and-runner-information">Race and runner information</h3>
@@ -717,15 +792,19 @@ code{font-family:Figtree,Arial,sans-serif;font-size:.9em;background:#eef4f8;bord
 </tr>
 <tr>
 <td><a href="tables/success_by_odds.csv">success_by_odds.csv</a></td>
-<td>Top-index win frequencies at the listed exact prices, with price-implied percentages.</td>
+<td>Win, place and each-way returns at every recorded price, with component stakes and profit percentages.</td>
 </tr>
 <tr>
 <td><a href="tables/test_top_index.csv.gz">test_top_index.csv.gz</a></td>
-<td>Individual held-out rank-one horses, prices, Index values and results used for Success.</td>
+<td>One selected horse per test race, with prices, results, place terms, settlement credits, stakes and returns.</td>
+</tr>
+<tr>
+<td><a href="tables/success_by_race_type.csv">success_by_race_type.csv</a></td>
+<td>Price-level results for each race-type/handicap combination.</td>
 </tr>
 <tr>
 <td><a href="tables/success_summary.json">success_summary.json</a></td>
-<td>Embedded Success table and cohort coverage counts.</td>
+<td>Embedded Success rows, race-type/handicap cohorts and overall stakes/returns.</td>
 </tr>
 <tr>
 <td><a href="tables/data_audit.json">data_audit.json</a></td>
