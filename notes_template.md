@@ -378,6 +378,8 @@ Open `dildex2.html` directly, or visit `http://localhost:8000/dildex2.html`. `in
 
 Updating is a **manual rerun** after replacing the parquet. Publication is not automatically scheduled.
 
+The Card abbreviates Going labels for display (Gd, Sft, Yldg, Hvy, Std and hyphenated combinations), uses Prior and Wt v Fld headings, and keeps narrower horizontal padding. Source values and predictors retain their original meanings. Success has a separate historical-odds filter; the Card, Factors and scatters share a current-runner odds filter. Neither range changes the other. Reset clears only the active page’s filter set.
+
 ### Caches, settings and verification
 
 | Item | Behaviour |

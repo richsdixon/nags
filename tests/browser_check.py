@@ -296,15 +296,30 @@ $('reset').click();check('Reset clears both Success ranges',successBounds('succe
 const missingChance={...successObservations[0],place_chance_pct:null};successObservations.push(missingChance);
 check('Full place-chance range retains unavailable values',successMatchingSelections().includes(missingChance));
 setSuccessNumber('success-chance-min',1);check('Narrowed place-chance range excludes unavailable values',!successMatchingSelections().includes(missingChance));successObservations.pop();$('reset').click();
-moveOdds('odds-max',oddsValues.indexOf(14));moveOdds('odds-min',oddsValues.indexOf(5));
+moveOdds('success-odds-max',successOddsValues.indexOf(14));moveOdds('success-odds-min',successOddsValues.indexOf(5));
 const rangeRows=auditTop.filter(row=>row.odds_fractional>=5&&row.odds_fractional<=14);
-check('Success shared odds filter updates both halves',$('success-table').querySelectorAll('tbody [data-band]').length===new Set(rangeRows.map(row=>Math.floor(row.odds_fractional))).size&&$('success-place-table').querySelectorAll('tbody [data-band]').length===new Set(rangeRows.map(row=>Math.floor(row.odds_fractional))).size);
-checkOverall('Success shared odds range recomputes weighted profit',auditMoney(rangeRows));
-document.querySelector('[data-view="card"]').click();check('Success odds range persists to Card',filtered().every(r=>r.odds_fractional>=5&&r.odds_fractional<=14)&&$('success-filters').hidden&&!$('filters').classList.contains('success-mode'));
-document.querySelector('[data-view="success"]').click();$('reset').click();moveOdds('odds-max',oddsValues.indexOf(4));
+check('Success independent odds filter updates both halves',$('success-table').querySelectorAll('tbody [data-band]').length===new Set(rangeRows.map(row=>Math.floor(row.odds_fractional))).size&&$('success-place-table').querySelectorAll('tbody [data-band]').length===new Set(rangeRows.map(row=>Math.floor(row.odds_fractional))).size);
+checkOverall('Success independent odds range recomputes weighted profit',auditMoney(rangeRows));
+document.querySelector('[data-view="card"]').click();check('Success odds do not filter Card',count()===active&&$('success-filters').hidden&&!$('filters').classList.contains('success-mode')&&Number($('odds-min').value)===0&&Number($('odds-max').value)===oddsLast);
+document.querySelector('[data-view="success"]').click();$('reset').click();moveOdds('success-odds-max',successOddsValues.indexOf(4));
 check('Success below 5/1 has no each-way bets',$('success-place-table').tBodies[0].textContent.includes('No selections at 5/1')&&successTotals(successVisibleRows()).ew_bets===0);
-$('reset').click();const third=oddsValues.indexOf(.33333333);moveOdds('odds-max',third);moveOdds('odds-min',third);check('Shared odds boundary tolerates equivalent fractional precision',matchesOdds({odds_fractional:1/3})&&matchesOdds({odds_fractional:.333333333})&&$('success-table').querySelectorAll('tbody [data-band]').length===1);
+$('reset').click();const third=successOddsValues.indexOf(.33333333);moveOdds('success-odds-max',third);moveOdds('success-odds-min',third);check('Success odds boundary tolerates equivalent fractional precision',successMatchingSelections().length===auditTop.filter(row=>Math.abs(row.odds_fractional-1/3)<1e-8).length&&$('success-table').querySelectorAll('tbody [data-band]').length===1);
 $('reset').click();
+
+$('reset').click();document.querySelector('[data-view="card"]').click();
+moveOdds('odds-max',oddsValues.indexOf(12));moveOdds('odds-min',oddsValues.indexOf(7));
+const cardRangeCount=count();check('Card range has narrowed its own runners',cardRangeCount<active&&filtered().every(row=>row.odds_fractional>=7&&row.odds_fractional<=12));
+document.querySelector('[data-view="success"]').click();
+check('Card odds do not narrow Success',!successOddsRangeActive()&&successMatchingSelections().length===auditTop.length&&getComputedStyle($('runner-odds-filter')).display==='none');
+moveOdds('success-odds-max',successOddsValues.indexOf(14));moveOdds('success-odds-min',successOddsValues.indexOf(5));
+checkOverall('Success independent range returns',auditMoney(auditTop.filter(row=>row.odds_fractional>=5&&row.odds_fractional<=14)));
+document.querySelector('[data-view="card"]').click();check('Changing Success preserves Card odds',count()===cardRangeCount&&Number($('odds-min').value)===oddsValues.indexOf(7)&&Number($('odds-max').value)===oddsValues.indexOf(12));
+document.querySelector('[data-view="success"]').click();$('reset').click();
+check('Success Reset leaves Card range intact',!successOddsRangeActive()&&Number($('odds-min').value)===oddsValues.indexOf(7)&&Number($('odds-max').value)===oddsValues.indexOf(12));
+moveOdds('success-odds-max',successOddsValues.indexOf(14));moveOdds('success-odds-min',successOddsValues.indexOf(5));
+document.querySelector('[data-view="card"]').click();$('reset').click();
+check('Card Reset leaves Success range intact',count()===active&&successOddsRangeActive()&&Number($('success-odds-min').value)===successOddsValues.indexOf(5)&&Number($('success-odds-max').value)===successOddsValues.indexOf(14));
+document.querySelector('[data-view="success"]').click();$('reset').click();
 document.querySelector('[data-view="card"]').click();$('reset').click();$('reserves').checked=true;$('reserves').dispatchEvent(new Event('change'));
 check('reserve toggle',count()===R.length);
 }catch(error){checks.push({name:'exception',ok:false,message:error.message})}
