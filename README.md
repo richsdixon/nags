@@ -6,6 +6,18 @@ A first horse-racing index with chronological validation, a race card and eviden
 
 The 0–100 index estimates percentage of rivals beaten. It is not a win probability. The card date comes from the rows labelled `Today` in the input; it is a saved snapshot, not a live feed.
 
+## Daily run and publish
+
+Replace `~/git/nags/dildex2.parquet` with the latest file, then run:
+
+```bash
+~/git/nags/run_nags.sh
+```
+
+The script works from any directory. It generates the card, tables and notes, checks the snapshot, commits the generated outputs, and pushes `main` to GitHub. GitHub Pages then updates the public card. It stops if generation, validation, committing or pushing fails. Unchanged outputs skip the commit but still attempt the push, so rerunning also retries an earlier failed push. Other staged files are left out of the daily commit.
+
+It uses `.venv/bin/python` when available, with the existing `/tmp/nags-venv/bin/python` as a fallback. To select another installed environment, set `NAGS_PYTHON=/path/to/python`. If neither environment exists, the script prints the setup commands below. Existing Git credentials are used, or GitHub CLI authentication when available. No automatic schedule is installed.
+
 ## Run locally
 
 Place `dildex2.parquet` in this directory. The source parquet and local model/cache files are excluded from Git.
