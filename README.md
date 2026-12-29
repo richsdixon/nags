@@ -23,6 +23,18 @@ Open `dildex2.html` directly, or visit `http://localhost:8000/dildex2.html`. The
 
 `requirements-lock.txt` records the exact environment used for this first run. For an optional browser integration check with Chrome/Chromium installed, run `.venv/bin/python tests/browser_check.py dildex2.html`.
 
+### Retrain only when history changes
+
+Run the same command after replacing `dildex2.parquet`. The pipeline fingerprints the historical content separately from Today:
+
+- **Same history, new Today:** reuse the fitted models, lookback choices and validation; calculate new card features, scores, ranks and Yes/no factors.
+- **Added, removed or corrected history:** refresh training and validation automatically. Reordering rows/columns or changing parquet compression alone does not trigger retraining.
+- **Changed model/feature settings, CatBoost version, or missing saved artifacts:** refresh the affected training state. `--rebuild` forces a fresh run; changing only `--threads` does not retrain.
+
+Keep **`models/` and `.cache/`** in this output directory between runs. The console says whether history changed and how many models were fitted. `run_manifest.json` records the history fingerprint, reuse decision and fitted-model list. Existing compatible first-iteration checkpoints are verified and adopted without unnecessary fitting.
+
+Daily scoring still recalculates date-sensitive form features. With weekly history updates, it uses the last supplied historical results until the next refresh.
+
 ## Outputs
 
 | File | Contents |

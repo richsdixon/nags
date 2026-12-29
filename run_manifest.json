@@ -1,8 +1,10 @@
 {
   "input_sha256": "5cfb4a93381c37f213e0b97d4e453f72396bbf20817188f776c747e227fd8f32",
+  "history_sha256": "33d178d602e73a4e9ce0dfe6a4675227d9f309943af4e409d8f2288cead8d842",
   "feature_source_sha256": "72bb95520eaf3349e0914ee941e28275fcac87a664c91b1e7b31180a4554b647",
-  "source_file_sha256": "e7983e5e8cd0a450efc286c06aad09366d4a7655eb8ac46f4f8f0911589285a0",
-  "training_signature": "896e06e5e729368c77caff2a82bd6ac6d2fda6a7ed541db7dd99d3ba57243d1b",
+  "source_file_sha256": "7a993dbcbadeb1fad926e2e40c3447d35a0ffb6604bf590b8b7015a5098af52e",
+  "learning_source_sha256": "1964bde78c42d1296552f1f5bcab19bacdde909e3bfca87715a5da0cc2b28dd3",
+  "training_signature": "d4eec29942ee87d209e01b8cec96ab9b24a04da9c487da4060da954401058473",
   "model_parameters": {
     "iterations": 220,
     "learning_rate": 0.07,
@@ -20,12 +22,22 @@
   "card_date": "2026-12-28",
   "seed": 417,
   "arguments": {
-    "input": "/home/richd/git/nags/dildex2.parquet",
-    "output": "/tmp/nags-project",
-    "as_of": "2026-12-28",
+    "input": "dildex2.parquet",
+    "output": ".",
+    "as_of": null,
     "iterations": 220,
     "threads": 4,
     "rebuild": false
+  },
+  "training": {
+    "reused_models": true,
+    "validation_reused": true,
+    "reason": "unchanged_history",
+    "models_trained": [],
+    "adopted_legacy_models": false,
+    "trained_as_of": "2026-12-28",
+    "history_last_date": "2026-12-27",
+    "history_age_days": 1
   },
   "packages": {
     "pandas": "3.1.2",
@@ -39,6 +51,8 @@
     "test_start": "2026-01-01",
     "iterations": 220,
     "default_window": "recent",
+    "trained_as_of": "2026-12-28",
+    "history_end": "2026-12-27",
     "tune": {
       "runners": 119497,
       "races": 13004,

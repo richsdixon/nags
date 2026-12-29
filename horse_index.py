@@ -476,141 +476,186 @@ Open `dildex2.html` directly or via the local server (`index.html` redirects the
     pd.DataFrame([{"feature":c,"factor":f} for c,f in families.items()]).to_csv(out/"tables/feature_dictionary.csv",index=False)
 
 
-def run(args):
-    from render_card import render
-    out = Path(args.output).resolve()
-    for directory in [out,out/"tables",out/"models",out/".cache"]:
-        directory.mkdir(parents=True,exist_ok=True)
-    fingerprint = hashlib.sha256(Path(args.input).read_bytes()).hexdigest()
-    feature_code=''.join(inspect.getsource(f) for f in [num,clean_text,fractional_odds,distance_furlongs,load_data,history_bounds,prior_aggregates,make_features])+repr(CONTEXTS)+repr(WINDOWS)
-    source_hash = hashlib.sha256(feature_code.encode()).hexdigest()
-    cache_id = fingerprint[:12]+"_"+source_hash[:12]
-    model_parameters=model(args.iterations,args.threads).get_params()
-    normalized = out/".cache"/(cache_id+"_data.parquet")
-    if normalized.exists() and not args.rebuild:
-        d=pd.read_parquet(normalized)
-        audit=json.loads(normalized.with_suffix(".json").read_text())
-    else:
-        log("Auditing and normalising source")
-        d,audit=load_data(args.input,args.as_of)
-        d.to_parquet(normalized,index=False)
-        normalized.with_suffix(".json").write_text(json.dumps(audit,indent=2))
-    card_date=pd.Timestamp(audit["card_date"])
-    if args.as_of and card_date!=pd.Timestamp(args.as_of):
-        raise ValueError("Cached card date does not match --as-of")
-    test_start=pd.Timestamp(year=card_date.year,month=1,day=1)
-    # In early January a calendar-year holdout has too few results; use a full
-    # rolling year instead. Today's December run retains the calendar split.
-    if (d.Type.eq('Hist')&d.RaceDate.ge(test_start)).sum()<1000:
-        test_start=card_date-pd.DateOffset(years=1)
-    tune_start=test_start-pd.DateOffset(years=1)
-    training_signature=hashlib.sha256((cache_id+json.dumps(model_parameters,sort_keys=True)+CATBOOST_VERSION+str(tune_start)+str(test_start)+str(card_date)).encode()).hexdigest()
-    hist=d.Type.eq("Hist")
-    tune_mask=hist & d.RaceDate.ge(tune_start) & d.RaceDate.lt(test_start)
-    test_mask=hist & d.RaceDate.ge(test_start)
-    today_mask=d.Type.eq("Today")
+def refresh_training(d,out,model_dir,bundle,signature,dates,args,get_features,history_sha,source_hash,model_parameters,trained_models):
+    from history_cache import save_training_bundle
+    tune_start,test_start,anchor=dates
+    hist=d.Type.eq('Hist')
+    tune_mask=hist&d.RaceDate.ge(tune_start)&d.RaceDate.lt(test_start)
+    test_mask=hist&d.RaceDate.ge(test_start)&d.RaceDate.lt(anchor)
     if min(tune_mask.sum(),test_mask.sum())<1000:
-        raise ValueError("Need at least 1,000 tuning and test runners; adjust date policy for an early-year card")
-    tune=d.loc[tune_mask].reset_index(drop=True)
-    test=d.loc[test_mask].reset_index(drop=True)
-    today=d.loc[today_mask].reset_index(drop=True)
-    log(f"Eligible history {hist.sum():,}; tune {len(tune):,}; test {len(test):,}; card {len(today)}")
-    predictions={"tune":{},"test":{}}
-    feature_paths={}
-    families=None
+        raise ValueError('Need at least 1,000 tuning and test runners; not enough historical validation data')
+    tune=d.loc[tune_mask].reset_index(drop=True);test=d.loc[test_mask].reset_index(drop=True)
+    log(f'Historical validation: {len(tune):,} tuning and {len(test):,} test runners; fixed through {(anchor-pd.Timedelta(days=1)).date()}')
+    predictions={'tune':{},'test':{}}
     for window in WINDOWS:
-        fp=out/".cache"/(cache_id+"_"+window+".parquet")
-        meta=fp.with_suffix(".json")
-        if fp.exists() and meta.exists() and not args.rebuild:
-            x=pd.read_parquet(fp); saved=json.loads(meta.read_text());cats=saved["cats"];families=saved["families"]
-        else:
-            log(f"Building {window} strictly-prior features")
-            x,cats,families=make_features(d,window)
-            x.to_parquet(fp,index=False)
-            meta.write_text(json.dumps({"cats":cats,"families":families}))
-        feature_paths[window]=fp
-        for phase,cut,end in [("tune",tune_start,test_start),("test",test_start,card_date)]:
-            mp=out/'models'/(window+'_'+phase+'.cbm')
-            pp=out/'.cache'/(training_signature+'_'+window+'_'+phase+'.npy')
-            if not args.rebuild and reusable_model(mp,training_signature) and pp.exists():
-                predictions[phase][window]=np.load(pp)
-                log(f'Reusing {window} / {phase} checkpoint')
-                continue
-            log(f"Training {window} / {phase}")
-            m,mask,pred=fit_predict(x,d,cut,end,cats,args.iterations,args.threads)
-            predictions[phase][window]=pred
-            save_model(m,mp,training_signature)
-            np.save(pp,pred)
-            del m;gc.collect()
+        x,cats,families=get_features(window)
+        for phase,cut,end in [('tune',tune_start,test_start),('test',test_start,anchor)]:
+            mp=model_dir/(window+'_'+phase+'.cbm')
+            pp=out/'.cache'/(signature+'_'+window+'_'+phase+'.npy')
+            if not args.rebuild and reusable_model(mp,signature) and pp.exists():
+                predictions[phase][window]=np.load(pp);log(f'Reusing {window} / {phase} checkpoint')
+            else:
+                log(f'Training {window} / {phase}')
+                m,mask,pred=fit_predict(x,d,cut,end,cats,args.iterations,args.threads)
+                predictions[phase][window]=pred;save_model(m,mp,signature);np.save(pp,pred)
+                trained_models.append(window+'_'+phase);del m;gc.collect()
         del x;gc.collect()
-    selection,default=select_windows(tune,predictions["tune"])
-    lookup=selection.set_index("segment").selected_window.to_dict()
-    selection.to_csv(out/"tables/lookback_selection.csv",index=False)
+    selection,default=select_windows(tune,predictions['tune'])
+    lookup=selection.set_index('segment').selected_window.to_dict()
+    selection.to_csv(out/'tables/lookback_selection.csv',index=False)
     blended={}
-    for phase,frame in [("tune",tune),("test",test)]:
+    for phase,frame in [('tune',tune),('test',test)]:
         chosen=frame.segment.map(lookup).fillna(default)
         blended[phase]=np.array([predictions[phase][w][i] for i,w in enumerate(chosen)])
-    report={"tuning_start":str(tune_start.date()),"test_start":str(test_start.date()),"iterations":args.iterations,
-        "default_window":default,"tune":metrics(tune,blended["tune"]),"test":metrics(test,blended["test"])}
+    report={'tuning_start':str(tune_start.date()),'test_start':str(test_start.date()),'iterations':args.iterations,
+        'default_window':default,'trained_as_of':str(anchor.date()),'history_end':str((anchor-pd.Timedelta(days=1)).date()),
+        'tune':metrics(tune,blended['tune']),'test':metrics(test,blended['test'])}
     log(f"Untouched test: {json.dumps(report['test'])}")
-    group_metrics=[]
-    for seg,ix in test.groupby("segment").indices.items():
-        group_metrics.append({"segment":seg,"window":lookup.get(seg,default),**metrics(test.iloc[ix],blended["test"][ix])})
-    pd.DataFrame(group_metrics).to_csv(out/"tables/validation_by_group.csv",index=False)
-    pd.DataFrame([{"phase":p,**report[p]} for p in ["tune","test"]]).to_csv(out/"tables/validation_summary.csv",index=False)
-    # Evidence is computed in races, keeping coherent correlated columns together.
-    evidence=[];importance=[];feature_records=[];today_pred=np.zeros(len(today));shap=np.zeros((len(today),len(FACTORS)))
-    history_support=np.zeros(len(today));factor_support=np.zeros((len(today),len(FACTORS)))
-    choices=today.segment.map(lookup).fillna(default)
-    for window,fp in feature_paths.items():
-        x=pd.read_parquet(fp);meta=json.loads(fp.with_suffix(".json").read_text());cats=meta["cats"]
-        for phase,frame,mask in [("tune",tune,tune_mask),("test",test,test_mask)]:
+    groups=[{'segment':seg,'window':lookup.get(seg,default),**metrics(test.iloc[ix],blended['test'][ix])} for seg,ix in test.groupby('segment').indices.items()]
+    pd.DataFrame(groups).to_csv(out/'tables/validation_by_group.csv',index=False)
+    pd.DataFrame([{'phase':phase,**report[phase]} for phase in ['tune','test']]).to_csv(out/'tables/validation_summary.csv',index=False)
+    production_windows=set(lookup.values())|{default}
+    evidence=[];importance=[]
+    for window in WINDOWS:
+        x,cats,families=get_features(window)
+        for phase,frame,mask in [('tune',tune,tune_mask),('test',test,test_mask)]:
             assigned=frame.segment.map(lookup).fillna(default).eq(window)
-            keys=frame.loc[assigned,"race_key"].drop_duplicates()
+            keys=frame.loc[assigned,'race_key'].drop_duplicates()
             if not len(keys):continue
             selected=keys.sample(n=min(1200,len(keys)),random_state=417)
             take=frame.race_key.isin(selected)
             xv=x.loc[mask].reset_index(drop=True).loc[take].reset_index(drop=True)
             dv=frame.loc[take].reset_index(drop=True)
-            m=CatBoostRegressor();m.load_model(str(out/"models"/(window+"_"+phase+".cbm")))
-            log(f"Checking factor evidence {window} / {phase}: {dv.race_key.nunique()} races")
-            for row in permutation_evidence(m,xv,dv,families,417):
-                evidence.append({"window":window,"phase":phase,**row})
+            m=CatBoostRegressor();m.load_model(str(model_dir/(window+'_'+phase+'.cbm')))
+            log(f'Checking factor evidence {window} / {phase}: {dv.race_key.nunique()} races')
+            evidence.extend({'window':window,'phase':phase,**row} for row in permutation_evidence(m,xv,dv,families,417))
             del m,xv,dv;gc.collect()
-        take=choices.eq(window).to_numpy()
-        if take.any():
-            log(f"Fitting production {window} model")
-            mp=out/'models'/(window+'_production.cbm')
-            if not args.rebuild and reusable_model(mp,training_signature):
-                m=CatBoostRegressor();m.load_model(str(mp))
+        if window in production_windows:
+            mp=model_dir/(window+'_production.cbm')
+            if not args.rebuild and reusable_model(mp,signature):
+                log(f'Reusing production {window} model');m=CatBoostRegressor();m.load_model(str(mp))
             else:
-                m=model(args.iterations,args.threads);m.fit(x.loc[hist],d.loc[hist,"PRB"],cat_features=cats)
-                save_model(m,mp,training_signature)
-            xt=x.loc[today_mask].reset_index(drop=True).loc[take]
-            record=xt.reset_index(drop=True).copy()
-            record.insert(0,'RaceID',today.loc[take,'RaceID'].to_numpy())
-            record.insert(1,'race_key',today.loc[take,'race_key'].to_numpy())
-            record.insert(2,'selected_window',window)
-            feature_records.append(record)
-            today_pred[take]=m.predict(xt)
-            shap_values=m.get_feature_importance(Pool(xt,cat_features=cats),type="ShapValues")
-            np.testing.assert_allclose(shap_values.sum(axis=1),today_pred[take],atol=1e-6)
-            raw=shap_values[:,:-1]
-            for j,f in enumerate(FACTORS):
-                cols=[i for i,c in enumerate(x.columns) if families[c]==f]
-                shap[take,j]=raw[:,cols].sum(axis=1)
-                support_cols=[prefix+'_n' for prefix,_,family,_ in CONTEXTS if family==f]
-                if support_cols:factor_support[take,j]=xt[support_cols].max(axis=1).to_numpy()
-            history_support[take]=xt.horse_n.to_numpy()
-            for c,val in zip(x.columns,m.get_feature_importance(type='PredictionValuesChange')):
-                importance.append({"window":window,"feature":c,"factor":families[c],"importance":float(val)})
-            del m,xt,raw;gc.collect()
+                log(f'Training production {window} model')
+                m=model(args.iterations,args.threads);m.fit(x.loc[hist],d.loc[hist,'PRB'],cat_features=cats)
+                save_model(m,mp,signature);trained_models.append(window+'_production')
+            importance.extend({'window':window,'feature':c,'factor':families[c],'importance':float(value)}
+                for c,value in zip(x.columns,m.get_feature_importance(type='PredictionValuesChange')))
+            del m;gc.collect()
         del x;gc.collect()
     evidence=pd.DataFrame(evidence)
-    evidence["positive_evidence"]=evidence.delta_mse.gt(1.96*evidence.standard_error)
-    evidence.to_csv(out/"tables/factor_validation.csv",index=False)
-    reliable=evidence.groupby(["window","factor"]).positive_evidence.agg(lambda a:len(a)==2 and a.all()).to_dict()
-    importance=pd.DataFrame(importance);importance.to_csv(out/"tables/feature_importance.csv",index=False)
+    evidence['positive_evidence']=evidence.delta_mse.gt(1.96*evidence.standard_error)
+    evidence.to_csv(out/'tables/factor_validation.csv',index=False)
+    pd.DataFrame(importance).to_csv(out/'tables/feature_importance.csv',index=False)
+    pd.DataFrame([{'feature':c,'factor':f} for c,f in families.items()]).to_csv(out/'tables/feature_dictionary.csv',index=False)
+    test_out=test[['RaceDate','RaceID','race_key','Course','Time','Horse','segment','PRB','win','market_share']].copy()
+    test_out['predicted_prb']=blended['test']
+    test_out.to_csv(out/'tables/test_predictions.csv.gz',index=False,compression='gzip')
+    state={'signature':signature,'history_sha256':history_sha,'feature_source_sha256':source_hash,'report':report,
+        'required_models':[window+'_production.cbm' for window in sorted(production_windows)],
+        'model_parameters':model_parameters,'families':families,'cats':cats,
+        'historical_rows':int(hist.sum()),'trained_as_of':str(anchor.date())}
+    save_training_bundle(bundle,out,state)
+    return state
+
+
+def run(args):
+    from render_card import render
+    from history_cache import (history_identity,validation_dates,training_identity,cached_training,
+        restore_training_tables,adopt_legacy_models)
+    start_time=time.monotonic()
+    out=Path(args.output).resolve()
+    for directory in [out,out/'tables',out/'models',out/'.cache']:directory.mkdir(parents=True,exist_ok=True)
+    fingerprint=hashlib.sha256(Path(args.input).read_bytes()).hexdigest()
+    history_sha=history_identity(args.input,args.as_of)
+    feature_code=''.join(inspect.getsource(f) for f in [num,clean_text,fractional_odds,distance_furlongs,load_data,history_bounds,prior_aggregates,make_features])+repr(CONTEXTS)+repr(WINDOWS)
+    source_hash=hashlib.sha256(feature_code.encode()).hexdigest()
+    cache_id=fingerprint[:12]+'_'+source_hash[:12]
+    model_parameters=model(args.iterations,args.threads).get_params()
+    normalized=out/'.cache'/(cache_id+'_data.parquet')
+    if normalized.exists() and not args.rebuild:
+        d=pd.read_parquet(normalized);audit=json.loads(normalized.with_suffix('.json').read_text())
+    else:
+        log('Auditing and normalising source')
+        d,audit=load_data(args.input,args.as_of);d.to_parquet(normalized,index=False)
+        normalized.with_suffix('.json').write_text(json.dumps(audit,indent=2))
+    audit['system_date_london']=str(datetime.now(ZoneInfo('Europe/London')).date())
+    audit['date_matches_clock']=audit['card_date']==audit['system_date_london']
+    card_date=pd.Timestamp(audit['card_date'])
+    if args.as_of and card_date!=pd.Timestamp(args.as_of):raise ValueError('Cached card date does not match --as-of')
+    hist=d.Type.eq('Hist');today_mask=d.Type.eq('Today')
+    today=d.loc[today_mask].reset_index(drop=True)
+    dates=validation_dates(d)
+    algorithm_code=''.join(inspect.getsource(f) for f in [model,fit_predict,select_windows,permutation_evidence,metrics])+repr(FACTORS)
+    algorithm_sha=hashlib.sha256(algorithm_code.encode()).hexdigest()
+    learning_code=algorithm_sha+inspect.getsource(validation_dates)+inspect.getsource(refresh_training)
+    learning_sha=hashlib.sha256(learning_code.encode()).hexdigest()
+    training_signature=training_identity(history_sha,source_hash,learning_sha,model_parameters,CATBOOST_VERSION,dates)
+    model_dir=out/'models'/training_signature;model_dir.mkdir(exist_ok=True)
+    bundle=out/'.cache'/('training_'+training_signature)
+    previous={}
+    if (out/'run_manifest.json').exists():previous=json.loads((out/'run_manifest.json').read_text())
+    state=None if args.rebuild else cached_training(bundle,model_dir,training_signature)
+    validation_reused=state is not None
+    adopted=False;trained_models=[]
+    if state:
+        training_reason='unchanged_history'
+        log(f'History unchanged ({history_sha[:12]}): reusing saved models, window choices and validation; scoring {len(today)} Today rows for {card_date.date()}')
+        restore_training_tables(bundle,out)
+    else:
+        if args.rebuild:training_reason='forced_rebuild'
+        elif previous.get('history_sha256') and previous['history_sha256']!=history_sha:training_reason='history_changed'
+        elif previous.get('training_signature')==training_signature:training_reason='missing_training_artifact'
+        elif previous.get('history_sha256')==history_sha:training_reason='model_settings_or_learning_code_changed'
+        else:training_reason='first_history_registration'
+        if not args.rebuild:
+            adopted=adopt_legacy_models(out,d,source_hash,algorithm_sha,model_parameters,dates,training_signature,model_dir,log)
+        log(f'Preparing historical training state: {training_reason}; history {history_sha[:12]}')
+    feature_paths={}
+    def get_features(window):
+        fp=out/'.cache'/(cache_id+'_'+window+'.parquet');meta=fp.with_suffix('.json')
+        if fp.exists() and meta.exists() and not args.rebuild:
+            x=pd.read_parquet(fp);saved=json.loads(meta.read_text());cats=saved['cats'];families=saved['families']
+        else:
+            log(f'Building {window} strictly-prior features for the current card')
+            x,cats,families=make_features(d,window);x.to_parquet(fp,index=False)
+            meta.write_text(json.dumps({'cats':cats,'families':families}))
+        feature_paths[window]=fp
+        return x,cats,families
+    if state is None:
+        state=refresh_training(d,out,model_dir,bundle,training_signature,dates,args,get_features,history_sha,source_hash,model_parameters,trained_models)
+        if adopted and not trained_models:training_reason='legacy_models_adopted'
+    report=state['report'];families=state['families']
+    selection=pd.read_csv(out/'tables/lookback_selection.csv')
+    lookup=selection.set_index('segment').selected_window.to_dict()
+    default=report['default_window']
+    evidence=pd.read_csv(out/'tables/factor_validation.csv')
+    reliable=evidence.groupby(['window','factor']).positive_evidence.agg(lambda a:len(a)==2 and a.all()).to_dict()
+    importance=pd.read_csv(out/'tables/feature_importance.csv')
+    choices=today.segment.map(lookup).fillna(default)
+    feature_records=[];today_pred=np.full(len(today),np.nan);shap=np.zeros((len(today),len(FACTORS)))
+    history_support=np.zeros(len(today));factor_support=np.zeros((len(today),len(FACTORS)))
+    for window in sorted(choices.unique()):
+        x,cats,families=get_features(window)
+        take=choices.eq(window).to_numpy()
+        mp=model_dir/(window+'_production.cbm')
+        if not reusable_model(mp,training_signature):raise RuntimeError(f'Production model missing or incompatible: {mp}; rerun to repair the training cache')
+        m=CatBoostRegressor();m.load_model(str(mp))
+        log(f'Scoring Today with saved {window} model; {int(take.sum())} declarations')
+        xt=x.loc[today_mask].reset_index(drop=True).loc[take]
+        record=xt.reset_index(drop=True).copy();record.insert(0,'RaceID',today.loc[take,'RaceID'].to_numpy())
+        record.insert(1,'race_key',today.loc[take,'race_key'].to_numpy());record.insert(2,'selected_window',window);feature_records.append(record)
+        today_pred[take]=m.predict(xt,thread_count=args.threads)
+        shap_values=m.get_feature_importance(Pool(xt,cat_features=cats),type='ShapValues',thread_count=args.threads)
+        np.testing.assert_allclose(shap_values.sum(axis=1),today_pred[take],atol=1e-6)
+        raw=shap_values[:,:-1]
+        for j,family in enumerate(FACTORS):
+            cols=[i for i,c in enumerate(x.columns) if families[c]==family]
+            shap[take,j]=raw[:,cols].sum(axis=1)
+            support_cols=[prefix+'_n' for prefix,_,f,_ in CONTEXTS if f==family]
+            if support_cols:factor_support[take,j]=xt[support_cols].max(axis=1).to_numpy()
+        history_support[take]=xt.horse_n.to_numpy()
+        del m,x,xt,raw;gc.collect()
+    if not np.isfinite(today_pred).all():raise RuntimeError('Not every declaration received a finite prediction')
     today["Index"]=(100*np.clip(today_pred,0,1)).round(2)
     today["Rank"]=today.Index.where(~today.reserve).groupby(today.race_key).rank(method="min",ascending=False).astype("Int64")
     today["Lookback"]=choices
@@ -652,17 +697,22 @@ def run(args):
     wide=factors.pivot(index=["RaceID","Course","Time","Horse"],columns="factor",values="In_favour").rename(columns=lambda c:c+' in favour').reset_index()
     wide.to_csv(out/"tables/today_factors_yes_no.csv",index=False)
     (out/"tables/data_audit.json").write_text(json.dumps(audit,indent=2,default=str))
-    test_out=test[["RaceDate","RaceID","race_key","Course","Time","Horse","segment","PRB","win","market_share"]].copy()
-    test_out["predicted_prb"]=blended["test"]
-    # Compact per-race test predictions for reproducible inspection (no full source export).
-    test_out.to_csv(out/"tables/test_predictions.csv.gz",index=False,compression="gzip")
     import importlib.metadata as metadata
-    manifest={"input_sha256":fingerprint,"feature_source_sha256":source_hash,"source_file_sha256":hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),"training_signature":training_signature,"model_parameters":model_parameters,"card_date":audit["card_date"],"seed":417,"arguments":vars(args),
-        "packages":{p:metadata.version(p) for p in ["pandas","numpy","pyarrow","catboost","scipy"]},"validation":report}
-    (out/"run_manifest.json").write_text(json.dumps(manifest,indent=2,default=str))
+    training_details={'reused_models':not bool(trained_models),'validation_reused':validation_reused,
+        'reason':training_reason,'models_trained':trained_models,'adopted_legacy_models':adopted,
+        'trained_as_of':state['trained_as_of'],'history_last_date':audit['date_range'][1],
+        'history_age_days':int((card_date-pd.Timestamp(audit['date_range'][1])).days)}
+    manifest={'input_sha256':fingerprint,'history_sha256':history_sha,'feature_source_sha256':source_hash,
+        'source_file_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        'learning_source_sha256':learning_sha,'training_signature':training_signature,
+        'model_parameters':state['model_parameters'],'card_date':audit['card_date'],'seed':417,
+        'arguments':vars(args),'training':training_details,
+        'packages':{p:metadata.version(p) for p in ['pandas','numpy','pyarrow','catboost','scipy']},'validation':report}
+    (out/'run_manifest.json').write_text(json.dumps(manifest,indent=2,default=str))
     write_notes(out,audit,report,selection,importance,families)
     render(out,today,factors,report,audit)
-    log(f"Complete: {out/'dildex2.html'}")
+    elapsed=time.monotonic()-start_time
+    log(f'Complete: {out/"dildex2.html"}; {len(trained_models)} models fitted; {elapsed:.1f} seconds')
 
 
 def main():

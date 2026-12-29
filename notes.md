@@ -44,8 +44,8 @@ Rows labelled `Type == Today` define the card. The optional `--as-of` argument v
 | Date check | Recorded value |
 | --- | --- |
 | Card date | 2026-12-28 |
-| London clock date at execution | 2026-12-28 |
-| Card date matched that clock date | Yes |
+| London clock date at execution | 2026-12-29 |
+| Card date matched that clock date | No |
 
 This is a saved snapshot, not a live feed. Updating the input does not automatically update the published page.
 
@@ -102,11 +102,11 @@ The last-20 limit is a search boundary, not evidence that a horse's older runs h
 | --- | --- | --- | --- |
 | Tune | Before 2025-01-01 | 2025-01-01 to before 2026-01-01 | Choose a window for each distance/type segment. |
 | Test | Before 2026-01-01 | 2026-01-01 through 2026-12-27 | Evaluate the frozen window choices on untouched results. |
-| Production | All eligible history through 2026-12-27 | The card dated 2026-12-28 | Fit the production models needed by today's segments. |
+| Production | All eligible history through 2026-12-27 | The card dated 2026-12-28 | Fit the models for every selected window when history changes; reuse them for subsequent cards. |
 
 Window selection uses each group's squared prediction error, **shrunk towards pooled error with 1,000 runners**. This reduces the influence of noisy results in small groups. Test results do not choose the windows.
 
-For an early-year card with fewer than 1,000 historical results in the current year, the pipeline uses the preceding full rolling year for testing and the year before that for tuning.
+The validation calendar is anchored to the day after the latest eligible historical result. If that calendar year contains fewer than 1,000 historical runners, the pipeline uses the preceding full rolling year for testing and the year before that for tuning. Advancing Today alone leaves these dates, window choices and validation results unchanged, including across New Year.
 
 ### A daily forecast, not a whole-year forecast
 
@@ -352,15 +352,22 @@ Updating is a **manual rerun** after replacing the parquet. Publication is not a
 
 | Item | Behaviour |
 | --- | --- |
-| Feature cache | Invalidated by the data SHA-256 and feature-source hash. |
-| Fitted-model cache | Also invalidated by model parameters. |
+| History check | A content fingerprint of the historical rows before the card date, using every supplied column. Added, removed or corrected historical rows change it. Row order, column order and parquet compression do not. |
+| Daily update | When only Today changes, reuse the fitted models, window choices, factor evidence and validation tables. Rebuild current-card features as needed, then calculate fresh scores, ranks and Yes/no factors. |
+| Feature cache | Uses the complete input-file SHA-256 and feature-source hash. A new card may invalidate these calculations without invalidating the trained models. |
+| Training cache | Uses the history fingerprint, feature and learning code, statistical model settings, validation dates and CatBoost version. Changes to these, or missing required saved artifacts, refresh the training state. Compatible individual checkpoints can still be reused during recovery. |
 | `--rebuild` | Forces a fresh run. |
-| `--iterations`, `--threads` | Control runtime. This run used 220 trees and seed 417. |
+| `--iterations` | Changes the trained model and therefore triggers retraining. This run used 220 trees and seed 417. |
+| `--threads` | Controls CPU use for fitting and scoring. Changing it alone does not trigger retraining. |
 | Environment | Versions are recorded in `run_manifest.json` and `requirements-lock.txt`. A different environment may produce slightly different models. |
 
-Caches and model binaries are local and ignored by Git. The original parquet and fitted models are not published.
+Keep **both `models/` and `.cache/`** between runs. They hold the fitted models and the matching historical validation state. These directories are local and ignored by Git; the original parquet and fitted models are not published. The existing first-iteration models can be adopted without fitting only after their training rows, feature calculations, learning rules, settings and library version are verified to match.
 
-`tests/test_index.py` covers same-date/future exclusion, odds and distance conversion, entity isolation, quarantine and chronology/window-selection contracts. The repository also includes snapshot-consistency and browser checks.
+The console reports whether history changed and how many models were fitted. `run_manifest.json` records `history_sha256`, `training_signature`, and a `training` section with the reason, whether models and validation were reused, the fitted-model list and the date of the historical training snapshot.
+
+If history is refreshed weekly, scores between those updates use the last supplied results. Missing intervening results cannot inform horse, trainer or jockey form; reconstructed days since a run also refer to the last observed historical appearance.
+
+`tests/test_index.py` covers same-date/future exclusion, odds and distance conversion, entity isolation, quarantine and chronology/window-selection contracts. `tests/test_history_cache.py` checks historical additions, corrections and deletions, parquet rewrites and date changes. Its integration check forbids fitting while advancing Today, then verifies that adding history causes fitting. The repository also includes snapshot-consistency and browser checks.
 
 ## 11. Glossary
 
