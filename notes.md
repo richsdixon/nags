@@ -1,6 +1,6 @@
 # Horse index: the model guide
 
-**Iteration 1 · Card date: 2026-12-28**
+**Iteration 1 · Card date: 2026-12-29**
 
 [Open the race card](https://richsdixon.github.io/nags/dildex2.html) · [Read the formatted guide](https://richsdixon.github.io/nags/notes.html) · [Download the data audit](tables/data_audit.json)
 
@@ -29,13 +29,13 @@ Index = 100 × clip(predicted PRB, 0, 1)
 
 | Measure | This run |
 | --- | ---: |
-| Input rows, including the card | 1,328,555 |
+| Input rows, including the card | 1,328,511 |
 | Eligible historical runners | 1,323,336 |
 | Eligible historical races | 140,030 |
 | Historical date range | 2016-01-01 to 2026-12-27 |
-| Card declarations | 513 |
-| Explicitly labelled reserves | 9 |
-| Active declarations | 504 |
+| Card declarations | 469 |
+| Explicitly labelled reserves | 6 |
+| Active declarations | 463 |
 
 ### Which date counts as “today”?
 
@@ -43,9 +43,9 @@ Rows labelled `Type == Today` define the card. The optional `--as-of` argument v
 
 | Date check | Recorded value |
 | --- | --- |
-| Card date | 2026-12-28 |
+| Card date | 2026-12-29 |
 | London clock date at execution | 2026-12-29 |
-| Card date matched that clock date | No |
+| Card date matched that clock date | Yes |
 
 This is a saved snapshot, not a live feed. Updating the input does not automatically update the published page.
 
@@ -102,7 +102,7 @@ The last-20 limit is a search boundary, not evidence that a horse's older runs h
 | --- | --- | --- | --- |
 | Tune | Before 2025-01-01 | 2025-01-01 to before 2026-01-01 | Choose a window for each distance/type segment. |
 | Test | Before 2026-01-01 | 2026-01-01 through 2026-12-27 | Evaluate the frozen window choices on untouched results. |
-| Production | All eligible history through 2026-12-27 | The card dated 2026-12-28 | Fit the models for every selected window when history changes; reuse them for subsequent cards. |
+| Production | All eligible history through 2026-12-27 | The card dated 2026-12-29 | Fit the models for every selected window when history changes; reuse them for subsequent cards. |
 
 Window selection uses each group's squared prediction error, **shrunk towards pooled error with 1,000 runners**. This reduces the influence of noisy results in small groups. Test results do not choose the windows.
 
@@ -276,7 +276,7 @@ No means **no demonstrated advantage under this rule**. The reason distinguishes
 
 ## 7. How missing distance bands were recovered
 
-Missing bands were recovered for **68,904 historical runners** and **56 card runners**. Existing supplied bands are preserved.
+Missing bands were recovered for **68,904 historical runners** and **40 card runners**. Existing supplied bands are preserved.
 
 Distances are parsed from miles, furlongs and yards, then assigned using the observed source boundaries:
 
@@ -340,7 +340,7 @@ Place `dildex2.parquet` in the project directory, then run:
 ```bash
 python -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python horse_index.py --input dildex2.parquet --output . --as-of 2026-12-28
+.venv/bin/python horse_index.py --input dildex2.parquet --output . --as-of 2026-12-29
 python -m http.server 8000
 ```
 
