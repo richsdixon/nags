@@ -221,7 +221,8 @@ const overall=key=>$('success-overall').querySelector('[data-overall="'+key+'"]'
 const sumField=(rows,key)=>rows.reduce((sum,row)=>sum+(row[key]||0),0);
 function checkOverall(name,rows){const stake=sumField(rows,'strategy_stake'),returned=sumField(rows,'strategy_return');check(name,Math.abs(money(overall('stake').textContent)-stake)<.011&&Math.abs(money(overall('return').textContent)-returned)<.011&&(!stake?overall('profit-pct').textContent==='—':Math.abs(parseFloat(overall('profit-pct').textContent)-100*(returned-stake)/stake)<.011))}
 const packedAudit=DATA.success.observations;
-const auditTop=packedAudit.values.map(values=>Object.fromEntries(packedAudit.columns.map((key,i)=>[key,values[i]])));
+const auditCandidates=packedAudit.values.map(values=>Object.fromEntries(packedAudit.columns.map((key,i)=>[key,values[i]])));
+const auditTop=auditCandidates.filter(row=>row.top_pick===1);
 const auditMoney=rows=>rows.map(row=>({strategy_stake:row.win_stake+row.place_stake,strategy_return:row.win_return+row.place_return}));
 function setSuccessNumber(id,value){$(id).value=value;$(id).dispatchEvent(new Event('input',{bubbles:true}))}
 check('Success starts with all races and all handicap types',$('view-success').classList.contains('active')&&!$('filters').hidden&&!$('success-filters').hidden&&$('success-race-type').value===''&&$('success-handicap').value==='');
@@ -235,6 +236,24 @@ const successSix=DATA.success.rows.find(row=>row.odds_band===6),sixWin=$('succes
 check('Success 6/1 observed and implied percentages',sixWin.querySelector('[data-success="observed"]').textContent===successSix.win_pct.toFixed(2)+'%'&&sixWin.querySelector('[data-success="expected"]').textContent===successSix.expected_win_pct.toFixed(2)+'%');
 check('Success 6/1 uses 50p on each leg',Math.abs(money(sixWin.querySelector('[data-success="win-stake"]').textContent)-.5*successSix.settled_bets)<.011&&Math.abs(money(sixPlace.querySelector('[data-success="place-return"]').textContent)-successSix.place_return)<.011&&Math.abs(money(sixPlace.querySelector('[data-success="ew-return"]').textContent)-successSix.ew_return)<.011);
 checkOverall('Success overall profit uses total stakes and returns',DATA.success.rows);
+
+check('Success rank filter defaults to top only',$('success-rank-mode').value==='top'&&successMatchingSelections().length===DATA.success.meta.top_index_runners);
+$('success-rank-mode').value='within_places';$('success-rank-mode').dispatchEvent(new Event('change'));
+const withinAudit=auditCandidates.filter(row=>Number.isFinite(row.Places)&&row.Rank>=1&&row.Rank<=row.Places);
+check('Success rank within places includes every original qualifying rank',successMatchingSelections().length===withinAudit.length&&withinAudit.length===DATA.success.meta.within_places_runners&&successMatchingSelections().some(row=>row.Rank>1)&&successMatchingSelections().every(row=>row.Rank<=row.Places));
+checkOverall('Within places stakes and returns count each qualifying horse',auditMoney(withinAudit));
+check('Within places keeps distinct race counts',$('success-period').textContent.includes(new Set(withinAudit.map(row=>row.race_index)).size.toLocaleString()+' selected test races')&&money(overall('selections').textContent)===withinAudit.length);
+check('Within places selects matching audit downloads',$('success-csv-link').getAttribute('href')==='tables/success_within_places_by_odds.csv'&&$('success-audit-link').getAttribute('href')==='tables/test_rank_within_places.csv.gz'&&$('success-type-link').getAttribute('href')==='tables/success_within_places_by_race_type.csv');
+setSuccessNumber('success-index-min',50);setSuccessNumber('success-index-max',85);setSuccessNumber('success-chance-min',25);setSuccessNumber('success-chance-max',50);
+$('success-race-type').value='Chase';$('success-handicap').value='Handicap';$('success-race-type').dispatchEvent(new Event('change'));
+const withinFiltered=withinAudit.filter(row=>{const group=DATA.success.groups[row.group_index];return row.Index>=50&&row.Index<=85&&row.place_chance_pct>=25&&row.place_chance_pct<=50&&group.race_type==='Chase'&&group.handicap_type==='Handicap'});
+check('Within places combines with original-rank cutoff filters',successMatchingSelections().length===withinFiltered.length);
+checkOverall('Within places combined filters recompute profit',auditMoney(withinFiltered));
+document.querySelector('[data-view="card"]').click();check('Success within-places choice does not affect Card ranks',count()===active&&!$('within-places').checked);
+document.querySelector('[data-view="success"]').click();check('Success rank mode persists across tabs',$('success-rank-mode').value==='within_places'&&Number($('success-index-min').value)===50);
+$('reset').click();check('Success Reset restores top-only mode',$('success-rank-mode').value==='top'&&successMatchingSelections().length===DATA.success.meta.top_index_runners&&$('success-audit-link').getAttribute('href')==='tables/test_top_index.csv.gz');
+checkOverall('Top-only returns remain unchanged after switching modes',DATA.success.rows);
+
 check('Success source data keeps one pound per settled race',Math.abs(DATA.success.meta.totals.strategy_stake-DATA.success.meta.totals.settled_bets)<1e-8&&DATA.success.rows.every(row=>Math.abs(row.ew_stake-row.ew_bets)<1e-8));
 check('Success provides audit and race-type downloads',!!($('view-success').querySelector('[href="tables/test_top_index.csv.gz"]')&&$('view-success').querySelector('[href="tables/success_by_race_type.csv"]')));
 $('success-race-type').value='Chase';$('success-race-type').dispatchEvent(new Event('change'));

@@ -408,15 +408,15 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 </table></div>
 <p>When several horses share the top official rating, their results are averaged within the race. This represents a random choice among those tied horses.</p>
 <h3 id="success-win-place-and-each-way-returns">Success: win, place and each-way returns</h3>
-<p>The <strong>Success</strong> tab uses the frozen held-out predictions from 2026-01-01 through 2026-12-27. Exactly <strong>one horse per race</strong> is selected by highest unrounded predicted PRB. Exact prediction ties use horse-name order; neither price nor outcome breaks a tie. The rounded Index remains in the audit export. Selection happens before race-type, handicap and price filters, so filtering never promotes a lower-ranked horse.</p>
-<p>Prices are grouped into integer bands using the floor of the actual fractional quote: <code>0–&lt;1</code>, <code>1–&lt;2</code>, <code>2–&lt;3</code>, and so on. Lower bounds are included; upper bounds are excluded. Every recorded price is included, including odds-on quotes. Stakes and settlement still use the exact quote, not a band representative. Missing prices are excluded from returns, without selecting a replacement horse. Race-type and handicap selectors start at All and preserve other recorded race types. Filters recompute totals from the selected stakes and returns, rather than averaging row percentages. Success-only minimum/maximum inputs select the two-decimal Card Index and <code>100 × Places / Run</code>. Both endpoints are inclusive. Place chance is field coverage from the supplied count, rather than a horse-specific model probability; it uses full precision. Missing place chances remain in the default full range and are excluded when that range is narrowed. Filters apply to already-selected horses before grouping into odds bands, and never rerank a race. Compact individual settlement records embedded in the page allow the controls to work offline.</p>
+<p>The <strong>Success</strong> tab uses the frozen held-out predictions from 2026-01-01 through 2026-12-27. The Index rank filter defaults to <strong>Top ranked only</strong>, selecting one horse per race by highest unrounded predicted PRB. <strong>Rank within places</strong> selects every horse whose rounded Card Index rank is between 1 and the supplied Places count. Card ranks use minimum ranks for ties, so a cutoff tie can include more horses than the place count. Missing place counts cannot qualify for this mode. Exact prediction ties use horse-name order; neither price nor outcome breaks a tie. The rounded Index remains in the audit export. Ranks and eligibility are fixed across the complete race before race-type, handicap, Index, chance or price filters, so filtering never promotes or reranks a horse. Each qualifying horse is a separate bet; multiple horses in a race therefore increase that race’s total stake in within-places mode. The race count is distinct races, while Selections counts bets.</p>
+<p>Prices are grouped into integer bands using the floor of the actual fractional quote: <code>0–&lt;1</code>, <code>1–&lt;2</code>, <code>2–&lt;3</code>, and so on. Lower bounds are included; upper bounds are excluded. Every recorded price is included, including odds-on quotes. Stakes and settlement still use the exact quote, not a band representative. Missing prices are excluded from returns, without selecting a replacement horse. Race-type and handicap selectors start at All and preserve other recorded race types. Filters recompute totals from the selected stakes and returns, rather than averaging row percentages. Success-only minimum/maximum inputs select the two-decimal Card Index and <code>100 × Places / Run</code>. Both endpoints are inclusive. Place chance is field coverage from the supplied count, rather than a horse-specific model probability; it uses full precision. Missing place chances remain in the default full range and are excluded when that range is narrowed. Filters apply after the selected rank rule and before grouping into odds bands, and never rerank a race. Compact individual settlement records embedded in the page allow the controls to work offline.</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
 <th>Price</th>
 <th>Win stake</th>
 <th>Place stake</th>
-<th>Total stake per race</th>
+<th>Total stake per horse</th>
 </tr>
 </thead>
 <tbody>
@@ -892,11 +892,15 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 </tr>
 <tr>
 <td><a href="tables/test_top_index.csv.gz">test_top_index.csv.gz</a></td>
-<td>One selected horse per test race, with prices, results, place terms, settlement credits, stakes and returns.</td>
+<td>Default top-only selections, with prices, results, place terms, settlement credits, stakes and returns.</td>
 </tr>
 <tr>
 <td><a href="tables/success_by_race_type.csv">success_by_race_type.csv</a></td>
 <td>Odds-band results for each race-type/handicap combination.</td>
+</tr>
+<tr>
+<td><a href="tables/test_rank_within_places.csv.gz">test_rank_within_places.csv.gz</a></td>
+<td>Every Card-rank-within-places selection and its settlement; dedicated within-places band and race-type CSVs are also generated.</td>
 </tr>
 <tr>
 <td><a href="tables/success_summary.json">success_summary.json</a></td>

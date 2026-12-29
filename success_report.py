@@ -14,7 +14,8 @@ SUM_COLUMNS = ['settled_bets', 'win_only_bets', 'ew_bets', 'placed', 'win_stake'
 COUNT_COLUMNS = ['settled_bets', 'win_only_bets', 'ew_bets', 'placed', 'quarter_bets',
     'fifth_bets', 'all_to_win_bets', 'excluded_bets']
 OBSERVATION_COLUMNS = ['odds_fractional','Index','place_chance_pct','group_index','win',
-    'win_stake','win_return','place_stake','place_return','place_fraction','placed','settled_bets']
+    'win_stake','win_return','place_stake','place_return','place_fraction','placed','settled_bets',
+    'Rank','Places','top_pick','within_places','race_index']
 
 
 def price_label(value):
@@ -62,7 +63,9 @@ def place_terms(runners, places, handicap):
     return fraction, paid, 'All to win' if fraction == 1 else '1/4' if fraction == .25 else '1/5'
 
 
-def settle_selections(predictions, history):
+def settle_selections(predictions, history, rank_mode='top'):
+    if rank_mode not in ['top','within_places','candidates']:
+        raise ValueError('Unknown Success rank mode')
     keys = ['race_key', 'Horse']
     if predictions.empty:
         raise ValueError('No held-out predictions available for the Success report')
@@ -95,9 +98,14 @@ def settle_selections(predictions, history):
     test['place_credit'] = ((test.paid_places-ahead)/ties).clip(0,1).where(test.FPos.le(test.paid_places), 0)
     test['Index'] = (100*test.predicted_prb.clip(0,1)).round(2)
     display_ties = test.Index.eq(test.groupby('race_key').Index.transform('max')).groupby(test.race_key).sum()
-    # One bet per race. Never use price or outcome to break a prediction tie.
-    top = test.sort_values(['race_key','predicted_prb','Horse'], ascending=[True,False,True], kind='stable').drop_duplicates('race_key').copy()
-    top['Rank'] = 1
+    # Fix ranks across each complete race before applying any report filters.
+    test = test.sort_values(['race_key','predicted_prb','Horse'], ascending=[True,False,True], kind='stable').copy()
+    test['Rank'] = test.groupby('race_key').Index.rank(method='min',ascending=False).astype(int)
+    test['top_pick'] = (~test.race_key.duplicated()).astype(int)
+    test['within_places'] = (test.Places.notna() & test.Rank.ge(1) & test.Rank.le(test.Places)).astype(int)
+    test['race_index'] = test.groupby('race_key',sort=True).ngroup()
+    take = test.top_pick.eq(1) if rank_mode=='top' else test.within_places.eq(1) if rank_mode=='within_places' else test.top_pick.eq(1)|test.within_places.eq(1)
+    top = test.loc[take].copy()
     # Field coverage, not a model probability that this particular horse places.
     top['place_chance_pct'] = (100*top.Places/top.Run).where(
         top.Places.ge(0) & top.Places.le(top.Run) & top.Run.gt(0))
@@ -126,7 +134,8 @@ def settle_selections(predictions, history):
         test_races=int(test.race_key.nunique()), top_index_runners=len(top),
         joint_top_races=int(display_ties.gt(1).sum()), missing_odds_runners=int((~known).sum()),
         unverified_ew_runners=int((known & each_way & ~settled).sum()),
-        selection_rule='One highest raw prediction per race; exact ties use Horse name',
+        rank_mode=rank_mode,
+        selection_rule='Top: one highest raw prediction; within places: rounded Card rank <= Places, including cutoff ties',
         stake_rule='GBP 1 win below 5/1; GBP 0.50 win + GBP 0.50 place at 5/1 and above',
         terms_source=TERM_SOURCE)
     return top, meta
@@ -160,8 +169,13 @@ def summary_band(frame, band):
     return row
 
 
-def analyse_success(predictions, history):
-    top, meta = settle_selections(predictions, history)
+def analyse_success(predictions, history, rank_mode='top'):
+    top, meta = settle_selections(predictions, history, rank_mode)
+    return analyse_settled(top,meta)
+
+
+def analyse_settled(top,meta):
+    meta = dict(meta)
     known = top.loc[np.isfinite(top.odds_fractional) & top.odds_fractional.ge(0)]
     known = known.assign(odds_band=np.floor(known.odds_fractional).astype(int))
     rows = [summary_band(group, band) for band,group in known.groupby('odds_band', sort=True)]
@@ -180,19 +194,40 @@ def write_success(out, history, report):
         raise ValueError('Success predictions precede the frozen test period')
     if 'history_end' in report and not dates.le(pd.Timestamp(report['history_end'])).all():
         raise ValueError('Success predictions extend beyond the historical test period')
-    table, meta, top = analyse_success(predictions, history)
+    candidates, metadata = settle_selections(predictions,history,'candidates')
+    top = candidates.loc[candidates.top_pick.eq(1)].copy()
+    within = candidates.loc[candidates.within_places.eq(1)].copy()
+    metadata.update(rank_mode='top',top_index_runners=len(top),
+        missing_odds_runners=int((~np.isfinite(top.odds_fractional)|top.odds_fractional.lt(0)).sum()),
+        unverified_ew_runners=int((top.odds_fractional.ge(5)&top.settled_bets.eq(0)).sum()))
+    table, meta, top = analyse_settled(top,metadata)
+    within_table, within_meta, _ = analyse_settled(within,dict(metadata,rank_mode='within_places',top_index_runners=len(within)))
+    meta.update(candidate_runners=len(candidates),within_places_runners=len(within),
+        within_places_totals=within_meta['totals'])
+    known = candidates.loc[np.isfinite(candidates.odds_fractional)&candidates.odds_fractional.ge(0)]
+    meta['price_values'] = sorted(known.odds_fractional.unique().tolist())
     groups, detailed = [], []
-    for (race_type, handicap_type), cohort in top.groupby(['race_type','handicap_type'], sort=True):
+    within_detailed = []
+    for (race_type, handicap_type), all_cohort in candidates.groupby(['race_type','handicap_type'], sort=True):
+        cohort = all_cohort.loc[all_cohort.top_pick.eq(1)]
         known = cohort.loc[np.isfinite(cohort.odds_fractional) & cohort.odds_fractional.ge(0)]
         known = known.assign(odds_band=np.floor(known.odds_fractional).astype(int))
         records = [summary_band(frame, band) for band,frame in known.groupby('odds_band',sort=True)]
         groups.append(dict(race_type=race_type, handicap_type=handicap_type, rows=records, totals=summary_record(cohort)))
         detailed.extend(dict(race_type=race_type, handicap_type=handicap_type, **row) for row in records)
+        within_cohort = all_cohort.loc[all_cohort.within_places.eq(1)]
+        known_within = within_cohort.loc[np.isfinite(within_cohort.odds_fractional)&within_cohort.odds_fractional.ge(0)].copy()
+        known_within['odds_band'] = np.floor(known_within.odds_fractional).astype(int)
+        within_detailed.extend(dict(race_type=race_type,handicap_type=handicap_type,**summary_band(frame,band))
+            for band,frame in known_within.groupby('odds_band',sort=True))
     table.to_csv(out/'tables/success_by_odds.csv',index=False)
     pd.DataFrame(detailed, columns=['race_type','handicap_type',*table.columns]).to_csv(out/'tables/success_by_race_type.csv',index=False)
     top.to_csv(out/'tables/test_top_index.csv.gz',index=False,compression={'method':'gzip','mtime':0})
+    within_table.to_csv(out/'tables/success_within_places_by_odds.csv',index=False)
+    pd.DataFrame(within_detailed,columns=['race_type','handicap_type',*table.columns]).to_csv(out/'tables/success_within_places_by_race_type.csv',index=False)
+    within.to_csv(out/'tables/test_rank_within_places.csv.gz',index=False,compression={'method':'gzip','mtime':0})
     group_lookup = {(group['race_type'],group['handicap_type']):i for i,group in enumerate(groups)}
-    observations = top.assign(group_index=[group_lookup[(a,b)] for a,b in zip(top.race_type,top.handicap_type)])
+    observations = candidates.assign(group_index=[group_lookup[(a,b)] for a,b in zip(candidates.race_type,candidates.handicap_type)])
     values = json.loads(observations[OBSERVATION_COLUMNS].to_json(orient='values',double_precision=15))
     payload = dict(rows=json.loads(table.to_json(orient='records')),meta=meta,groups=groups,
         observations=dict(columns=OBSERVATION_COLUMNS,values=values))

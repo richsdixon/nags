@@ -61,6 +61,33 @@ class SuccessTests(unittest.TestCase):
         self.assertAlmostEqual(by.loc['c','place_chance_pct'],200/7)
         self.assertTrue(top.place_chance_pct.eq(100*top.Places/top.Run).all())
 
+    def test_rank_within_places_includes_every_qualifying_horse(self):
+        predictions,history=race()
+        predictions.loc[:3,'predicted_prb']=[.9,.8,.7,.6]
+        _,meta,selected=analyse_success(predictions,history,rank_mode='within_places')
+        self.assertEqual(list(selected.Rank),[1,2,3])
+        self.assertEqual(len(selected),3)
+        self.assertTrue(selected.Rank.le(selected.Places).all())
+        self.assertEqual(meta['totals']['strategy_stake'],3.)
+        self.assertEqual(meta['totals']['races'],1)
+        self.assertAlmostEqual(meta['totals']['strategy_return'],7.4)
+        self.assertEqual(len(analyse_success(predictions,history)[2]),1)
+
+    def test_within_places_uses_card_rounding_and_includes_cutoff_ties(self):
+        predictions,history=race()
+        predictions.loc[:3,'predicted_prb']=[.9,.800001,.800002,.79999999]
+        _,_,selected=analyse_success(predictions,history,rank_mode='within_places')
+        self.assertEqual(list(selected.Rank),[1,2,2,2])
+        self.assertEqual(len(selected),4)
+        self.assertTrue(selected.within_places.eq(1).all())
+
+    def test_within_places_requires_a_supplied_place_count(self):
+        predictions,history=race();history['Places']=np.nan
+        rows,meta,selected=analyse_success(predictions,history,rank_mode='within_places')
+        self.assertTrue(selected.empty);self.assertTrue(rows.empty)
+        self.assertEqual(meta['totals']['strategy_stake'],0)
+        self.assertEqual(len(analyse_success(predictions,history)[2]),1)
+
     def test_stakes_are_one_pound_win_or_fifty_pence_each_way(self):
         _,meta,top=analyse_success(*combine(race('a',4.5),race('b',5.),race('c',6.)))
         self.assertEqual(top.set_index('race_key').win_stake.to_dict(),{'a':1.,'b':.5,'c':.5})
@@ -160,8 +187,11 @@ class SuccessTests(unittest.TestCase):
             self.assertEqual(sum(group['totals']['strategy_stake'] for group in payload['groups']),2.)
             self.assertAlmostEqual(sum(row['strategy_return'] for row in payload['rows']),payload['meta']['totals']['strategy_return'])
             packed=payload['observations'];index=packed['columns'].index('Index');chance=packed['columns'].index('place_chance_pct')
-            self.assertEqual(len(packed['values']),2)
-            self.assertTrue(all(row[index]==90 for row in packed['values']))
+            top_flag=packed['columns'].index('top_pick')
+            packed_top=[row for row in packed['values'] if row[top_flag]==1]
+            self.assertEqual(len(packed_top),2)
+            self.assertTrue(all(row[index]==90 for row in packed_top))
+            self.assertGreater(len(packed['values']),len(packed_top))
             self.assertTrue(all(row[chance]==37.5 for row in packed['values']))
             with self.assertRaisesRegex(ValueError,'beyond'):write_success(root,history,dict(report,history_end='2026-01-01'))
 

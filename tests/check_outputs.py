@@ -52,11 +52,21 @@ def main():
     assert set(zip(top.race_key,top.Horse))==set(zip(rank_one.race_key,rank_one.Horse))
     assert top.Rank.eq(1).all() and len(top)==summary['meta']['top_index_runners']==test.race_key.nunique()
     assert not top.race_key.duplicated().any()
+    within=pd.read_csv(out/'tables/test_rank_within_places.csv.gz')
+    displayed=(100*test.predicted_prb.clip(0,1)).round(2)
+    ranks=displayed.groupby(test.race_key).rank(method='min',ascending=False)
+    places=test.race_key.map(top.set_index('race_key').Places)
+    expected_within=test.loc[ranks.le(places)]
+    assert set(zip(within.race_key,within.Horse))==set(zip(expected_within.race_key,expected_within.Horse))
+    assert within.Rank.le(within.Places).all()
+    assert len(within)==summary['meta']['within_places_runners']
+    assert math.isclose(within.strategy_stake.sum(),summary['meta']['within_places_totals']['strategy_stake'],abs_tol=1e-7)
+    assert math.isclose(within.strategy_return.sum(),summary['meta']['within_places_totals']['strategy_return'],abs_tol=1e-7)
     assert all((pd.isna(a) and pd.isna(b)) or math.isclose(a,b,abs_tol=1e-8) for a,b in zip(top.place_chance_pct,100*top.Places/top.Run))
-    packed=summary['observations'];assert len(packed['values'])==len(top)
+    packed=summary['observations'];top_flag=packed['columns'].index('top_pick');packed_top=[row for row in packed['values'] if row[top_flag]==1];assert len(packed_top)==len(top)
     chance=packed['columns'].index('place_chance_pct');index_column=packed['columns'].index('Index')
-    assert all((pd.isna(a) and pd.isna(b)) or math.isclose(a,b,abs_tol=1e-8) for a,b in zip(top.place_chance_pct,[row[chance] for row in packed['values']]))
-    assert top.Index.tolist()==[row[index_column] for row in packed['values']]
+    assert all((pd.isna(a) and pd.isna(b)) or math.isclose(a,b,abs_tol=1e-8) for a,b in zip(top.place_chance_pct,[row[chance] for row in packed_top]))
+    assert top.Index.tolist()==[row[index_column] for row in packed_top]
     assert top.loc[top.odds_fractional.lt(5)&top.settled_bets.eq(1),'win_stake'].eq(1).all()
     assert top.loc[top.ew_bets.eq(1),'win_stake'].eq(.5).all() and top.loc[top.ew_bets.eq(1),'place_stake'].eq(.5).all()
     assert top.strategy_stake.eq(top.win_stake+top.place_stake).all()
