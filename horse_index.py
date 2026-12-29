@@ -709,6 +709,8 @@ def run(args):
         'arguments':vars(args),'training':training_details,
         'packages':{p:metadata.version(p) for p in ['pandas','numpy','pyarrow','catboost','scipy']},'validation':report}
     (out/'run_manifest.json').write_text(json.dumps(manifest,indent=2,default=str))
+    from success_report import write_success
+    write_success(out,d,report)
     write_notes(out,audit,report,selection,importance,families)
     render(out,today,factors,report,audit)
     elapsed=time.monotonic()-start_time

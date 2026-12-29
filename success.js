@@ -1,0 +1,10 @@
+// Historical cohort statistics are frozen to the held-out test predictions.
+function renderSuccess(){
+    const success=DATA.success||{rows:[],meta:{}},meta=success.meta;
+    const rows=success.rows.filter(row=>matchesOdds(row));
+    const pct=value=>value==null?'—':Number(value).toFixed(1)+'%';
+    const rate=(value,implied=false)=>'<div class="success-rate"><span class="success-track" aria-hidden="true"><span class="success-bar'+(implied?' implied':'')+'" style="width:'+Math.max(0,Math.min(100,value??0))+'%"></span></span><span>'+pct(value)+'</span></div>';
+    $('success-period').textContent=meta.test_races?meta.test_start+' to '+meta.test_end+' · '+meta.test_races.toLocaleString()+' test races · '+meta.top_index_runners.toLocaleString()+' rank-one runners':'';
+    $('success-table').tBodies[0].innerHTML=rows.map(row=>'<tr data-price="'+esc(row.odds_fractional)+'"><th scope="row">'+esc(row.price)+'</th><td class="num">'+row.top_index_runners.toLocaleString()+'</td><td class="num">'+row.wins.toLocaleString()+'</td><td class="num rate-cell" data-success="observed">'+rate(row.win_pct)+'</td><td class="num rate-cell" data-success="expected">'+rate(row.expected_win_pct,true)+'</td><td class="num">'+(row.difference_pp==null?'—':(row.difference_pp>0?'+':'')+row.difference_pp.toFixed(1))+'</td><td class="'+(row.sample==='30+ runners'?'success-count':'success-small')+'">'+esc(row.sample)+'</td></tr>').join('')||'<tr><td colspan="7" class="empty">'+(success.rows.length?'No listed prices match the odds range.':'Run the pipeline to generate the Success report.')+'</td></tr>';
+    $('success-coverage').textContent=meta.test_races?meta.listed_price_runners.toLocaleString()+' rank-one runners at the listed prices; '+meta.other_price_runners.toLocaleString()+' at other prices (including odds-on prices); '+meta.missing_odds_runners.toLocaleString()+' with unavailable odds. There were '+meta.joint_top_races.toLocaleString()+' races with a joint top Index. Counts describe the full test period before the display filter.':'';
+}

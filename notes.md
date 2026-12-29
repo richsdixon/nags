@@ -142,6 +142,18 @@ This comparison uses the **same 8,996 test races** for both methods, with an off
 
 When several horses share the top official rating, their results are averaged within the race. This represents a random choice among those tied horses.
 
+### Success at common prices
+
+The **Success** tab describes the frozen held-out test predictions, using all test races from 2026-01-01 through 2026-12-27. For each requested common fractional price, it shows rank-one runner count, races represented, wins, observed win percentage, the price-implied percentage and their difference in percentage points.
+
+Rank is calculated across each complete test field using `100 × predicted PRB`, clipped to 0–100 and rounded to two decimals, as on the Card. Every joint rank-one horse counts individually. The existing Model-tab headline selects one highest raw prediction per race, so the cohorts can differ slightly when rounded Index values tie. Dead-heat winners count as wins; this is a win-frequency table, not a payout calculation.
+
+Prices are matched exactly after parsing fractional odds; 6/1 is not a band around 6/1. A top-ranked horse with missing odds is excluded from the price rows, without promoting another horse. Other quoted prices, including odds-on prices, are counted separately in the coverage note. Zero runners gives an unavailable observed percentage; zero wins among observed runners gives 0%. Fewer than 30 runners is marked **Small sample**, a display aid rather than a statistical significance test.
+
+The price-implied percentage is `100 ÷ (fractional odds + 1)`: 6/1 is 14.2857%, Evens is 50%, and 6/4 is 40%. It is before adjustment for bookmaker margin and is not a calibrated true-win forecast. Historical price capture times are unknown and prices may be starting prices. The shared odds slider selects displayed price rows; all historical test races remain eligible. Today-specific racecard filters do not define this historical cohort.
+
+This report is post-processing of existing test predictions and historical odds. It does not refit models or select a new lookback. The daily script refreshes the tables automatically.
+
 ## 5. Which predictors are used?
 
 Every supplied column is handled. Identifiers and results have different roles from information available before a race.
@@ -330,6 +342,9 @@ The original band is retained in `DistGroup_source`; inference is flagged in `Di
 | [feature_importance.csv](tables/feature_importance.csv) | Fitted-model importance by feature and family. |
 | [feature_dictionary.csv](tables/feature_dictionary.csv) | Feature-to-family mapping. |
 | [test_predictions.csv.gz](tables/test_predictions.csv.gz) | Test-period predictions and outcomes for inspection. |
+| [success_by_odds.csv](tables/success_by_odds.csv) | Top-index win frequencies at the listed exact prices, with price-implied percentages. |
+| [test_top_index.csv.gz](tables/test_top_index.csv.gz) | Individual held-out rank-one horses, prices, Index values and results used for Success. |
+| [success_summary.json](tables/success_summary.json) | Embedded Success table and cohort coverage counts. |
 | [data_audit.json](tables/data_audit.json) | Counts, dates and data-quality decisions. |
 | [run_manifest.json](run_manifest.json) | Data/source hashes, run arguments, model parameters and package versions. |
 

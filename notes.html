@@ -311,6 +311,12 @@ code{font-family:Figtree,Arial,sans-serif;font-size:.9em;background:#eef4f8;bord
 </tbody>
 </table></div>
 <p>When several horses share the top official rating, their results are averaged within the race. This represents a random choice among those tied horses.</p>
+<h3 id="success-at-common-prices">Success at common prices</h3>
+<p>The <strong>Success</strong> tab describes the frozen held-out test predictions, using all test races from 2026-01-01 through 2026-12-27. For each requested common fractional price, it shows rank-one runner count, races represented, wins, observed win percentage, the price-implied percentage and their difference in percentage points.</p>
+<p>Rank is calculated across each complete test field using <code>100 × predicted PRB</code>, clipped to 0–100 and rounded to two decimals, as on the Card. Every joint rank-one horse counts individually. The existing Model-tab headline selects one highest raw prediction per race, so the cohorts can differ slightly when rounded Index values tie. Dead-heat winners count as wins; this is a win-frequency table, not a payout calculation.</p>
+<p>Prices are matched exactly after parsing fractional odds; 6/1 is not a band around 6/1. A top-ranked horse with missing odds is excluded from the price rows, without promoting another horse. Other quoted prices, including odds-on prices, are counted separately in the coverage note. Zero runners gives an unavailable observed percentage; zero wins among observed runners gives 0%. Fewer than 30 runners is marked <strong>Small sample</strong>, a display aid rather than a statistical significance test.</p>
+<p>The price-implied percentage is <code>100 ÷ (fractional odds + 1)</code>: 6/1 is 14.2857%, Evens is 50%, and 6/4 is 40%. It is before adjustment for bookmaker margin and is not a calibrated true-win forecast. Historical price capture times are unknown and prices may be starting prices. The shared odds slider selects displayed price rows; all historical test races remain eligible. Today-specific racecard filters do not define this historical cohort.</p>
+<p>This report is post-processing of existing test predictions and historical odds. It does not refit models or select a new lookback. The daily script refreshes the tables automatically.</p>
 <h2 id="5-which-predictors-are-used">5. Which predictors are used?</h2>
 <p>Every supplied column is handled. Identifiers and results have different roles from information available before a race.</p>
 <h3 id="race-and-runner-information">Race and runner information</h3>
@@ -708,6 +714,18 @@ code{font-family:Figtree,Arial,sans-serif;font-size:.9em;background:#eef4f8;bord
 <tr>
 <td><a href="tables/test_predictions.csv.gz">test_predictions.csv.gz</a></td>
 <td>Test-period predictions and outcomes for inspection.</td>
+</tr>
+<tr>
+<td><a href="tables/success_by_odds.csv">success_by_odds.csv</a></td>
+<td>Top-index win frequencies at the listed exact prices, with price-implied percentages.</td>
+</tr>
+<tr>
+<td><a href="tables/test_top_index.csv.gz">test_top_index.csv.gz</a></td>
+<td>Individual held-out rank-one horses, prices, Index values and results used for Success.</td>
+</tr>
+<tr>
+<td><a href="tables/success_summary.json">success_summary.json</a></td>
+<td>Embedded Success table and cohort coverage counts.</td>
 </tr>
 <tr>
 <td><a href="tables/data_audit.json">data_audit.json</a></td>

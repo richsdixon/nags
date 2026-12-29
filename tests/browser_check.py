@@ -205,6 +205,22 @@ $('reset').click();
 
 document.querySelector('[data-view="validation"]').click();
 check('model tab and controls',$('view-validation').classList.contains('active')&&getComputedStyle($('filters')).display==='none');
+
+document.querySelector('[data-view="success"]').click();
+check('Success tab opens with shared odds controls',$('view-success').classList.contains('active')&&!$('filters').hidden&&$('filters').classList.contains('success-mode')&&getComputedStyle($('course').closest('label')).display==='none');
+check('Success uses held-out period',$('success-period').textContent.includes(DATA.success.meta.test_start)&&$('success-period').textContent.includes(DATA.success.meta.test_end)&&DATA.success.meta.test_runners===DATA.report.test.runners);
+check('Success includes every requested price',$('success-table').tBodies[0].rows.length===19&&DATA.success.rows.map(row=>row.price).join(',')==='Evens,6/4,13/8,15/8,2/1,3/1,4/1,5/1,6/1,7/1,8/1,10/1,12/1,14/1,16/1,20/1,25/1,50/1,100/1');
+const successSix=DATA.success.rows.find(row=>row.odds_fractional===6),sixRow=$('success-table').querySelector('[data-price="6"]');
+check('Success 6/1 counts agree with embedded results',Number(sixRow.cells[1].textContent.replaceAll(',',''))===successSix.top_index_runners&&Number(sixRow.cells[2].textContent.replaceAll(',',''))===successSix.wins);
+check('Success 6/1 observed and implied win percentages',sixRow.querySelector('[data-success="observed"]').textContent.trim()===successSix.win_pct.toFixed(1)+'%'&&sixRow.querySelector('[data-success="expected"]').textContent.trim()==='14.3%');
+check('Success explains ties and price margin',$('view-success').textContent.includes('Joint top-ranked')&&$('view-success').textContent.includes('bookmaker margin'));
+check('Success flags small samples',DATA.success.rows.filter(row=>row.sample==='Small sample').every(row=>$('success-table').querySelector('[data-price="'+row.odds_fractional+'"]').textContent.includes('Small sample')));
+check('Success offers downloadable evidence',!!($('view-success').querySelector('[href="tables/success_by_odds.csv"]')&&$('view-success').querySelector('[href="tables/test_top_index.csv.gz"]')));
+moveOdds('odds-max',oddsValues.indexOf(14));moveOdds('odds-min',oddsValues.indexOf(5));
+check('Success obeys shared odds range',[...$('success-table').querySelectorAll('tbody [data-price]')].map(row=>Number(row.dataset.price)).join(',')==='5,6,7,8,10,12,14');
+document.querySelector('[data-view="card"]').click();check('Success odds selection persists to Card',filtered().every(r=>r.odds_fractional>=5&&r.odds_fractional<=14)&&!$('filters').classList.contains('success-mode'));
+document.querySelector('[data-view="success"]').click();$('reset').click();check('Reset restores all Success prices',$('success-table').tBodies[0].rows.length===19);
+
 document.querySelector('[data-view="card"]').click();$('reset').click();$('reserves').checked=true;$('reserves').dispatchEvent(new Event('change'));
 check('reserve toggle',count()===R.length);
 }catch(error){checks.push({name:'exception',ok:false,message:error.message})}

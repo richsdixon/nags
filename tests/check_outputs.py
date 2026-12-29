@@ -1,6 +1,7 @@
 """Check consistency of a generated snapshot: python tests/check_outputs.py ."""
 import hashlib
 import json
+import math
 import sys
 from pathlib import Path
 import pandas as pd
@@ -44,6 +45,19 @@ def main():
     test=pd.read_csv(out/'tables/test_predictions.csv.gz')
     assert len(test)==manifest['validation']['test']['runners']
     assert pd.to_datetime(test.RaceDate).lt(pd.Timestamp(audit['card_date'])).all()
+    success=pd.read_csv(out/'tables/success_by_odds.csv')
+    top=pd.read_csv(out/'tables/test_top_index.csv.gz')
+    summary=json.loads((out/'tables/success_summary.json').read_text())
+    index=(100*test.predicted_prb.clip(0,1)).round(2)
+    rank_one=test.loc[index.eq(index.groupby(test.race_key).transform('max'))]
+    assert set(zip(top.race_key,top.Horse))==set(zip(rank_one.race_key,rank_one.Horse))
+    assert top.Rank.eq(1).all() and len(top)==summary['meta']['top_index_runners']
+    assert len(test)==summary['meta']['test_runners'] and test.race_key.nunique()==summary['meta']['test_races']
+    for row in success.itertuples(index=False):
+        cohort=top.loc[top.odds_fractional.sub(row.odds_fractional).abs().le(1e-9)]
+        assert len(cohort)==row.top_index_runners and cohort.win.sum()==row.wins
+        assert math.isclose(row.expected_win_pct,100/(row.odds_fractional+1),abs_tol=1e-9)
+        assert math.isclose(row.win_pct,100*row.wins/len(cohort),abs_tol=1e-9) if len(cohort) else pd.isna(row.win_pct)
     print(f"Snapshot checks passed: {len(d)} declarations, {len(f)} factor rows, {len(features.columns)-3} model inputs, {len(test):,} test predictions")
 
 
