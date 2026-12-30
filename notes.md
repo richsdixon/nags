@@ -1,6 +1,6 @@
 # Horse index: the model guide
 
-**Iteration 1 · Card date: 2026-12-29**
+**Iteration 1 · Card date: 2026-12-30**
 
 [Open the race card](https://richsdixon.github.io/nags/dildex2.html) · [Read the formatted guide](https://richsdixon.github.io/nags/notes.html) · [Download the data audit](tables/data_audit.json)
 
@@ -29,13 +29,13 @@ Index = 100 × clip(predicted PRB, 0, 1)
 
 | Measure | This run |
 | --- | ---: |
-| Input rows, including the card | 1,328,511 |
+| Input rows, including the card | 1,328,271 |
 | Eligible historical runners | 1,323,336 |
 | Eligible historical races | 140,030 |
 | Historical date range | 2016-01-01 to 2026-12-27 |
-| Card declarations | 469 |
-| Explicitly labelled reserves | 6 |
-| Active declarations | 463 |
+| Card declarations | 229 |
+| Explicitly labelled reserves | 0 |
+| Active declarations | 229 |
 
 ### Which date counts as “today”?
 
@@ -43,9 +43,9 @@ Rows labelled `Type == Today` define the card. The optional `--as-of` argument v
 
 | Date check | Recorded value |
 | --- | --- |
-| Card date | 2026-12-29 |
+| Card date | 2026-12-30 |
 | London clock date at execution | 2026-12-30 |
-| Card date matched that clock date | No |
+| Card date matched that clock date | Yes |
 
 This is a saved snapshot, not a live feed. Updating the input does not automatically update the published page.
 
@@ -102,7 +102,7 @@ The last-20 limit is a search boundary, not evidence that a horse's older runs h
 | --- | --- | --- | --- |
 | Tune | Before 2024-01-01 | 2024-01-01 to before 2025-01-01 | Choose a window for each distance/type segment. |
 | Test | Before 2025-01-01 | 2025-01-01 through 2025-12-31 | Assess frozen models, windows, Yes rules and shortlist thresholds. |
-| Production | All eligible history through 2026-12-27 | The card dated 2026-12-29 | Fit the models for every selected window when history changes; reuse them for subsequent cards. |
+| Production | All eligible history through 2026-12-27 | The card dated 2026-12-30 | Fit the models for every selected window when history changes; reuse them for subsequent cards. |
 
 Window selection uses each group's squared prediction error, **shrunk towards pooled error with 1,000 runners**. This reduces the influence of noisy results in small groups. Test results do not choose the windows.
 
@@ -348,7 +348,7 @@ Form, conditions and supporting records are already assessed by the Index and Ye
 
 ## 7. How missing distance bands were recovered
 
-Missing bands were recovered for **68,904 historical runners** and **40 card runners**. Existing supplied bands are preserved.
+Missing bands were recovered for **68,904 historical runners** and **43 card runners**. Existing supplied bands are preserved.
 
 Distances are parsed from miles, furlongs and yards, then assigned using the observed source boundaries:
 
@@ -415,12 +415,12 @@ The original band is retained in `DistGroup_source`; inference is flagged in `Di
 
 ## 10. Reproduce or update the card
 
-Place `dildex2.parquet` in the project directory, then run:
+The default input is `~/Dropbox/Horses/Dildex2/dildex2.parquet`. Let Dropbox sync the file, then run from the project directory:
 
 ```bash
 python -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python horse_index.py --input dildex2.parquet --output . --as-of 2026-12-29
+.venv/bin/python horse_index.py --output . --as-of 2026-12-30
 python -m http.server 8000
 ```
 
@@ -442,6 +442,8 @@ The Card abbreviates Going labels for display (Gd, Sft, Yldg, Hvy, Std and hyphe
 | `--iterations` | Changes the trained model and therefore triggers retraining. This run used 220 trees and seed 417. |
 | `--threads` | Controls CPU use for fitting and scoring. Changing it alone does not trigger retraining. |
 | Environment | Versions are recorded in `run_manifest.json` and `requirements-lock.txt`. A different environment may produce slightly different models. |
+
+The daily `run_nags.sh` reads the Dropbox path directly, prints generation time and publishes the outputs. `--input PATH` can override the Python default. No automatic watcher is installed. `.cache/last_run.json` records elapsed seconds, model fits and feature-cache hits/builds locally; it is not published. Unchanged history still requires current-card feature/scoring work, but reuses trained models and historical evaluation.
 
 Keep **both `models/` and `.cache/`** between runs. They hold the fitted models and the matching historical validation state. These directories are local and ignored by Git; the original parquet and fitted models are not published. The existing first-iteration models can be adopted without fitting only after their training rows, feature calculations, learning rules, settings and library version are verified to match.
 

@@ -112,7 +112,7 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 @media(max-width:540px){body{font-size:17px}.page-header{padding:24px 16px}.layout{padding:0 12px 35px}aside .toc ul{grid-template-columns:1fr}article{padding:22px 18px}h1{font-size:29px}h2{font-size:24px}h3{font-size:20px}.actions{gap:12px;font-size:15px}}
 @media print{body{background:white;font-size:11pt}.page-header{padding:0 0 20px}.layout{display:block;padding:0;max-width:none}aside,.actions{display:none}article{border:0;padding:0}h2,h3{break-after:avoid}tr,pre{break-inside:avoid}.table-scroll{overflow:visible}table{min-width:0;font-size:10pt}a{color:inherit}h1{font-size:26pt}}
 </style></head><body>
-<header class="page-header"><p class="brand">Nags · Model guide</p><h1>Horse index: the model guide</h1><p class="subtitle">Iteration 1 · Card snapshot 29 December 2026</p><div class="actions"><a href="dildex2.html">Back to race card</a><a href="notes.md" download>Download Markdown</a><a href="run_manifest.json">Run record</a></div></header>
+<header class="page-header"><p class="brand">Nags · Model guide</p><h1>Horse index: the model guide</h1><p class="subtitle">Iteration 1 · Card snapshot 30 December 2026</p><div class="actions"><a href="dildex2.html">Back to race card</a><a href="notes.md" download>Download Markdown</a><a href="run_manifest.json">Run record</a></div></header>
 <div class="layout"><aside><nav aria-label="Guide contents"><h2>On this page</h2><div class="toc">
 <ul>
 <li><a href="#1-read-this-first">1. Read this first</a></li>
@@ -172,7 +172,7 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 <tbody>
 <tr>
 <td>Input rows, including the card</td>
-<td style="text-align: right;">1,328,511</td>
+<td style="text-align: right;">1,328,271</td>
 </tr>
 <tr>
 <td>Eligible historical runners</td>
@@ -188,15 +188,15 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 </tr>
 <tr>
 <td>Card declarations</td>
-<td style="text-align: right;">469</td>
+<td style="text-align: right;">229</td>
 </tr>
 <tr>
 <td>Explicitly labelled reserves</td>
-<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
 </tr>
 <tr>
 <td>Active declarations</td>
-<td style="text-align: right;">463</td>
+<td style="text-align: right;">229</td>
 </tr>
 </tbody>
 </table></div>
@@ -212,7 +212,7 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 <tbody>
 <tr>
 <td>Card date</td>
-<td>2026-12-29</td>
+<td>2026-12-30</td>
 </tr>
 <tr>
 <td>London clock date at execution</td>
@@ -220,7 +220,7 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 </tr>
 <tr>
 <td>Card date matched that clock date</td>
-<td>No</td>
+<td>Yes</td>
 </tr>
 </tbody>
 </table></div>
@@ -346,7 +346,7 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 <tr>
 <td>Production</td>
 <td>All eligible history through 2026-12-27</td>
-<td>The card dated 2026-12-29</td>
+<td>The card dated 2026-12-30</td>
 <td>Fit the models for every selected window when history changes; reuse them for subsequent cards.</td>
 </tr>
 </tbody>
@@ -811,7 +811,7 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 <p>Form, conditions and supporting records are already assessed by the Index and Yes; users do not need to rescore them by hand. Yes remains an eligibility input/tie-break rather than an independent score added to Index. The historical price screen is empirical evidence, not an individual calibrated win probability or fair-price model. Late changes missing from the file remain outside the saved assessment.</p>
 <p><a href="tables/candidates.csv">Current candidates</a> · <a href="tables/bet_type_strata.csv">Race-type performance</a> · <a href="tables/bet_type_race_eligibility.csv">Whole-type eligibility</a> · <a href="tables/bet_type_rules.csv">Frozen rule checks</a> · <a href="tables/bet_type_policy.json">Full policy and intervals</a> · <a href="tables/bet_type_performance.csv">Pooled descriptive totals</a></p>
 <h2 id="7-how-missing-distance-bands-were-recovered">7. How missing distance bands were recovered</h2>
-<p>Missing bands were recovered for <strong>68,904 historical runners</strong> and <strong>40 card runners</strong>. Existing supplied bands are preserved.</p>
+<p>Missing bands were recovered for <strong>68,904 historical runners</strong> and <strong>43 card runners</strong>. Existing supplied bands are preserved.</p>
 <p>Distances are parsed from miles, furlongs and yards, then assigned using the observed source boundaries:</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
@@ -976,10 +976,10 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 </tbody>
 </table></div>
 <h2 id="10-reproduce-or-update-the-card">10. Reproduce or update the card</h2>
-<p>Place <code>dildex2.parquet</code> in the project directory, then run:</p>
+<p>The default input is <code>~/Dropbox/Horses/Dildex2/dildex2.parquet</code>. Let Dropbox sync the file, then run from the project directory:</p>
 <pre><code class="language-bash">python -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python horse_index.py --input dildex2.parquet --output . --as-of 2026-12-29
+.venv/bin/python horse_index.py --output . --as-of 2026-12-30
 python -m http.server 8000
 </code></pre>
 <p>Open <code>dildex2.html</code> directly, or visit <code>http://localhost:8000/dildex2.html</code>. <code>index.html</code> redirects there. The card data is embedded, so direct file viewing works.</p>
@@ -1028,6 +1028,7 @@ python -m http.server 8000
 </tr>
 </tbody>
 </table></div>
+<p>The daily <code>run_nags.sh</code> reads the Dropbox path directly, prints generation time and publishes the outputs. <code>--input PATH</code> can override the Python default. No automatic watcher is installed. <code>.cache/last_run.json</code> records elapsed seconds, model fits and feature-cache hits/builds locally; it is not published. Unchanged history still requires current-card feature/scoring work, but reuses trained models and historical evaluation.</p>
 <p>Keep <strong>both <code>models/</code> and <code>.cache/</code></strong> between runs. They hold the fitted models and the matching historical validation state. These directories are local and ignored by Git; the original parquet and fitted models are not published. The existing first-iteration models can be adopted without fitting only after their training rows, feature calculations, learning rules, settings and library version are verified to match.</p>
 <p>The console reports whether history changed and how many models were fitted. <code>run_manifest.json</code> records <code>history_sha256</code>, <code>training_signature</code>, and a <code>training</code> section with the reason, whether models and validation were reused, the fitted-model list and the date of the historical training snapshot.</p>
 <p>If history is refreshed weekly, scores between those updates use the last supplied results. Missing intervening results cannot inform horse, trainer or jockey form; reconstructed days since a run also refer to the last observed historical appearance.</p>
