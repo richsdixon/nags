@@ -408,12 +408,12 @@ The original band is retained in `DistGroup_source`; inference is flagged in `Di
 
 ## 10. Reproduce or update the card
 
-Place `dildex2.parquet` in the project directory, then run:
+The default input is `~/Dropbox/Horses/Dildex2/dildex2.parquet`. Let Dropbox sync the file, then run from the project directory:
 
 ```bash
 python -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python horse_index.py --input dildex2.parquet --output . --as-of $card_date
+.venv/bin/python horse_index.py --output . --as-of $card_date
 python -m http.server 8000
 ```
 
@@ -435,6 +435,8 @@ The Card abbreviates Going labels for display (Gd, Sft, Yldg, Hvy, Std and hyphe
 | `--iterations` | Changes the trained model and therefore triggers retraining. This run used $trees trees and seed $seed. |
 | `--threads` | Controls CPU use for fitting and scoring. Changing it alone does not trigger retraining. |
 | Environment | Versions are recorded in `run_manifest.json` and `requirements-lock.txt`. A different environment may produce slightly different models. |
+
+The daily `run_nags.sh` reads the Dropbox path directly, prints generation time and publishes the outputs. `--input PATH` can override the Python default. No automatic watcher is installed. `.cache/last_run.json` records elapsed seconds, model fits and feature-cache hits/builds locally; it is not published. Unchanged history still requires current-card feature/scoring work, but reuses trained models and historical evaluation.
 
 Keep **both `models/` and `.cache/`** between runs. They hold the fitted models and the matching historical validation state. These directories are local and ignored by Git; the original parquet and fitted models are not published. The existing first-iteration models can be adopted without fitting only after their training rows, feature calculations, learning rules, settings and library version are verified to match.
 

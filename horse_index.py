@@ -543,11 +543,14 @@ def run(args):
             adopted=adopt_legacy_models(out,d,source_hash,algorithm_sha,model_parameters,dates,training_signature,model_dir,log)
         log(f'Preparing historical training state: {training_reason}; history {history_sha[:12]}')
     feature_paths={}
+    feature_cache_hits=set();feature_cache_built=set()
     def get_features(window):
         fp=out/'.cache'/(cache_id+'_'+window+'.parquet');meta=fp.with_suffix('.json')
         if fp.exists() and meta.exists() and not args.rebuild:
+            feature_cache_hits.add(window)
             x=pd.read_parquet(fp);saved=json.loads(meta.read_text());cats=saved['cats'];families=saved['families']
         else:
+            feature_cache_built.add(window)
             log(f'Building {window} strictly-prior features for the current card')
             x,cats,families=make_features(d,window);x.to_parquet(fp,index=False)
             meta.write_text(json.dumps({'cats':cats,'families':families}))
@@ -667,12 +670,20 @@ def run(args):
     write_notes(out,audit,report,selection,importance,families)
     render(out,today,factors,report,audit)
     elapsed=time.monotonic()-start_time
+    timing={'elapsed_seconds':round(elapsed,3),'models_fitted':len(trained_models),
+        'historical_validation_reused':validation_reused,'history_sha256':history_sha,
+        'input_sha256':fingerprint,'input_path':str(Path(args.input).resolve()),
+        'card_date':audit['card_date'],'feature_cache_hits':sorted(feature_cache_hits),
+        'feature_cache_built':sorted(feature_cache_built)}
+    (out/'.cache/last_run.json').write_text(json.dumps(timing,indent=2))
     log(f'Complete: {out/"dildex2.html"}; {len(trained_models)} models fitted; {elapsed:.1f} seconds')
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input",default="dildex2.parquet")
+    parser.add_argument("--input",type=lambda value:str(Path(value).expanduser()),
+        default=str(Path.home()/"Dropbox/Horses/Dildex2/dildex2.parquet"),
+        help="Input parquet (default: %(default)s)")
     parser.add_argument("--output",default=".")
     parser.add_argument("--as-of",help="Require Today rows to match YYYY-MM-DD; otherwise use the file's card date")
     parser.add_argument("--iterations",type=int,default=220)

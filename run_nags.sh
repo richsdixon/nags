@@ -9,8 +9,9 @@ if [[ "$(git branch --show-current)" != main ]]; then
     exit 1
 fi
 
-if [[ ! -f dildex2.parquet ]]; then
-    echo "Missing $PWD/dildex2.parquet. Copy the latest input here first." >&2
+input_file="$HOME/Dropbox/Horses/Dildex2/dildex2.parquet"
+if [[ ! -f "$input_file" ]]; then
+    echo "Missing $input_file. Make sure Dropbox has synced the latest input." >&2
     exit 1
 fi
 
@@ -27,8 +28,13 @@ else
     exit 1
 fi
 
+echo "Reading input: $input_file"
 echo 'Generating the racecard, tables and notes...'
-"$python" horse_index.py --input dildex2.parquet --output .
+generation_started=$(date +%s)
+"$python" horse_index.py --input "$input_file" --output .
+generation_finished=$(date +%s)
+generation_elapsed=$((generation_finished-generation_started))
+printf 'Generation finished in %dm %ds.\n' "$((generation_elapsed/60))" "$((generation_elapsed%60))"
 
 echo 'Checking the generated snapshot...'
 "$python" tests/check_outputs.py .

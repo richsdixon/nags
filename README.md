@@ -8,7 +8,7 @@ The 0–100 index estimates percentage of rivals beaten. It is not a win probabi
 
 ## Daily run and publish
 
-Replace `~/git/nags/dildex2.parquet` with the latest file, then run:
+Let Dropbox sync the latest `~/Dropbox/Horses/Dildex2/dildex2.parquet`, then run:
 
 ```bash
 ~/git/nags/run_nags.sh
@@ -16,28 +16,28 @@ Replace `~/git/nags/dildex2.parquet` with the latest file, then run:
 
 The script works from any directory. It generates the card, tables and notes, checks the snapshot, commits the generated outputs, and pushes `main` to GitHub. GitHub Pages then updates the public card. It stops if generation, validation, committing or pushing fails. Unchanged outputs skip the commit but still attempt the push, so rerunning also retries an earlier failed push. Other staged files are left out of the daily commit.
 
-It uses `.venv/bin/python` when available, with the existing `/tmp/nags-venv/bin/python` as a fallback. To select another installed environment, set `NAGS_PYTHON=/path/to/python`. If neither environment exists, the script prints the setup commands below. Existing Git credentials are used, or GitHub CLI authentication when available. No automatic schedule is installed.
+It uses `.venv/bin/python` when available, with the existing `/tmp/nags-venv/bin/python` as a fallback. To select another installed environment, set `NAGS_PYTHON=/path/to/python`. If neither environment exists, the script prints the setup commands below. Existing Git credentials are used, or GitHub CLI authentication when available. No automatic schedule or file watcher is installed; each manual run checks the Dropbox file. Generation time is printed in minutes/seconds, and `.cache/last_run.json` records precise elapsed seconds, models fitted and feature-cache use locally. This timing file is ignored by Git, so a repeat timing measurement does not create a publishing commit.
 
 ## Run locally
 
-Place `dildex2.parquet` in this directory. The source parquet and local model/cache files are excluded from Git.
+The input defaults to `~/Dropbox/Horses/Dildex2/dildex2.parquet`; no copy into the Git project is needed. The script reads the Dropbox file without modifying it. The original project-local parquet is no longer used by default. The source parquet and local model/cache files are not published.
 
 ```bash
 python -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python horse_index.py --input dildex2.parquet --output .
+.venv/bin/python horse_index.py --output .
 .venv/bin/python -m unittest discover -s tests -v
 .venv/bin/python tests/check_outputs.py .
 python -m http.server 8000
 ```
 
-Open `dildex2.html` directly, or visit `http://localhost:8000/dildex2.html`. The card contains its data and needs no API or Javascript package installation. Rerun the Python pipeline after refreshing the input, then commit and push the updated outputs to publish a new snapshot. Add `--as-of YYYY-MM-DD` to enforce a particular card date.
+Open `dildex2.html` directly, or visit `http://localhost:8000/dildex2.html`. The card contains its data and needs no API or Javascript package installation. Rerun the Python pipeline after refreshing the input, then commit and push the updated outputs to publish a new snapshot. Add `--as-of YYYY-MM-DD` to enforce a particular card date. Use `--input /other/path/file.parquet` to override the default; quoted `~` paths are expanded.
 
 `requirements-lock.txt` records the exact environment used for this first run. For an optional browser integration check with Chrome/Chromium installed, run `.venv/bin/python tests/browser_check.py dildex2.html`.
 
 ### Retrain only when history changes
 
-Run the same command after replacing `dildex2.parquet`. The pipeline fingerprints the historical content separately from Today:
+Run the same command after Dropbox updates its `dildex2.parquet`. The pipeline fingerprints the historical content separately from Today:
 
 - **Same history, new Today:** reuse the fitted models, lookback choices and validation; calculate new card features, scores, ranks and Yes/no factors.
 - **Added, removed or corrected history:** refresh training and validation automatically. Reordering rows/columns or changing parquet compression alone does not trigger retraining.
