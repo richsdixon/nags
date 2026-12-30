@@ -2,7 +2,7 @@
   "input_sha256": "4db74a3f75843030ea141c3db1838a2b4bcc284d62a24c806cd612bbe5804205",
   "history_sha256": "33d178d602e73a4e9ce0dfe6a4675227d9f309943af4e409d8f2288cead8d842",
   "feature_source_sha256": "72bb95520eaf3349e0914ee941e28275fcac87a664c91b1e7b31180a4554b647",
-  "source_file_sha256": "7821d1288a4b94d025cd1054ee570c569fda22f06bfc17cbeeccd53d80aff361",
+  "source_file_sha256": "a8cb9cc7df597389d7901b41072d2fc2254b6e117379788a483b6d79d7ae3433",
   "learning_source_sha256": "c3adfc2b1c7add009782a3400f355f9d9b4d3edef536e1b74e9c856e900024e7",
   "training_signature": "ba8938018f428f9936967d5a42ac33b840e2c3523be8db48294be96649773897",
   "model_parameters": {
@@ -93,5 +93,11 @@
       "model_win_rate_fully_rated": 0.22972972972972974,
       "model_mean_prb_fully_rated": 0.644329488154276
     }
+  },
+  "profit_flags": {
+    "policy_signature": "85724ffec5d7421fad8f9185049fda9d1ff1119404880aad0c0ec146ded81e63",
+    "qualified_rules": 0,
+    "confirmation_uses_test": true,
+    "policy_source_sha256": "2c78a95fd89cd0a9189879a2c3b2b160b2d70d5b132da00e519b85373f6951e2"
   }
 }

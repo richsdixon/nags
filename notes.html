@@ -768,6 +768,31 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 <li>Reserve status.</li>
 </ul>
 <p><a href="tables/factor_validation.csv">Factor evidence</a> · <a href="tables/today_factors.csv">Today's contributions and reasons</a> · <a href="tables/today_factors_yes_no.csv">Yes/no matrix</a></p>
+<h3 id="horse-name-colours-a-separate-profit-pattern-overlay">Horse-name colours: a separate profit-pattern overlay</h3>
+<p>Horse names can be <strong>mid orange</strong> for an ordinary historical profit pattern, or <strong>darker red (Must check)</strong> for stronger historical evidence. Colours are consistent across Card, Factors, horse details and both scatter hovers. Plot marker colours retain their odds-band meaning. A colour is a prompt to inspect the race and price, not a guarantee or an automatic bet. No colour is shown when no rule qualifies.</p>
+<p>The overlay considers <strong>one highest raw-prediction horse per complete race</strong>, with exact ties resolved by horse name, matching Success's default mode. Rounded Card ties do not create extra selections. Reserves, non-leaders and horses without usable odds are never coloured. Red takes priority over orange.</p>
+<p>Only 2024-01-01–2024-12-31 development predictions choose the Index/Yes cutoffs. The fixed grid is Index 50–90 in steps of two and Yes 5–14, grouped by race type and handicap status. At most one candidate per tier/group is selected using the largest approximate 95% lower profit bound, then sample size and higher cutoffs as deterministic ties. These searched bounds are diagnostics, not proof of a profitable edge. All failed candidates remain in the audit.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Required in both development and confirmation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Orange</td>
+<td>At least 100 settled bets and 30 in each half-year; positive overall profit and positive profit in each half.</td>
+</tr>
+<tr>
+<td>Red: Must check</td>
+<td>At least 200 settled bets and 60 in each half; overall profit at least 10%, each half at least 5%; a positive search-adjusted approximate lower profit bound; and still profitable after removing the best-returning bet.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Returns use the same £1 win / 50p each-way convention and limitations as Success. The lower bounds use normal approximations to per-bet profit; they are not distribution-free guarantees. Red uses a Bonferroni-adjusted one-sided 5% bound across the fixed development grid; confirmation adjusts across all submitted candidates, including failures. Small or volatile samples can fail even when their point estimate is profitable.</p>
+<p>The fixed candidates are assessed on 2025-01-01–2025-12-31. Confirmation is <strong>pass/fail only</strong>: a failed candidate is disabled, and no runner-up is chosen after looking at test returns. This confirmation year now also qualifies the colour overlay; the return of the accepted subset is not an additional independent evaluation. It does not change the Index predictions, pre-test Yes gates, window choices or distribution-based About shortlist thresholds. Forward results are needed to confirm any deployed flags. If all candidates fail, zero coloured horses is the correct output.</p>
+<p><a href="tables/horse_colour_rules.csv">Colour rules and results</a> · <a href="tables/horse_colour_rules.json">Full policy, sample counts and half-year diagnostics</a></p>
 <h2 id="7-how-missing-distance-bands-were-recovered">7. How missing distance bands were recovered</h2>
 <p>Missing bands were recovered for <strong>68,904 historical runners</strong> and <strong>40 card runners</strong>. Existing supplied bands are preserved.</p>
 <p>Distances are parsed from miles, furlongs and yards, then assigned using the observed source boundaries:</p>

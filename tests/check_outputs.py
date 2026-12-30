@@ -100,6 +100,16 @@ def main():
             assert expected_rule[key]==actual_rule[key]
         if expected_rule['strategy_profit_pct'] is not None:
             assert math.isclose(expected_rule['strategy_profit_pct'],actual_rule['strategy_profit_pct'],abs_tol=1e-8)
+    colour_report=json.loads((out/'tables/horse_colour_rules.json').read_text())
+    assert summary['meta']['profit_flags']==colour_report
+    assert pd.Timestamp(colour_report['development_end'])<pd.Timestamp(colour_report['confirmation_start'])
+    assert d.Profit_flag.astype('string').fillna('').isin(['','orange','red']).all()
+    assert d.groupby('race_key').Is_top_pick.sum().le(1).all()
+    coloured=d.loc[d.Profit_flag.notna()&d.Profit_flag.ne('')]
+    assert coloured.Is_top_pick.all() and not coloured.reserve.any() and coloured.odds_fractional.ge(0).all()
+    from profit_flags import apply_profit_flags
+    recalculated=apply_profit_flags(d,colour_report)
+    assert recalculated.Profit_flag.astype('string').fillna('').equals(d.Profit_flag.astype('string').fillna(''))
     totals=summary['meta']['totals']
     assert math.isclose(top.strategy_stake.sum(),totals['strategy_stake'],abs_tol=1e-7)
     assert math.isclose(top.strategy_return.sum(),totals['strategy_return'],abs_tol=1e-7)

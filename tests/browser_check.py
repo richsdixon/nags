@@ -348,6 +348,26 @@ check('Card Reset leaves Success range intact',count()===active&&successOddsRang
 document.querySelector('[data-view="success"]').click();$('reset').click();
 document.querySelector('[data-view="card"]').click();$('reset').click();$('reserves').checked=true;$('reserves').dispatchEvent(new Event('change'));
 check('reserve toggle',count()===R.length);
+
+const flaggedRunner=R.find(row=>!row.reserve&&Number.isFinite(row.odds_fractional)&&row.odds_fractional>0);
+const originalFlag=flaggedRunner.Profit_flag,originalRule=flaggedRunner.Profit_rule;
+for(const [tier,expectedColour] of [['orange','rgb(163, 76, 0)'],['red','rgb(161, 36, 50)']]){
+ flaggedRunner.Profit_flag=tier;flaggedRunner.Profit_rule='Presentation check';render();
+ const findHorse=table=>[...$(table).querySelectorAll('[data-horse]')].find(button=>button.dataset.horse===flaggedRunner.Horse&&button.dataset.race===String(flaggedRunner.RaceID));
+ check(tier+' horse-name colour on Card',getComputedStyle(findHorse('card-table')).color===expectedColour);
+ findHorse('card-table').click();check(tier+' horse-name colour in details',getComputedStyle($('detail-title').querySelector('span')).color===expectedColour);$('close-detail').click();
+ document.querySelector('[data-view="factors"]').click();check(tier+' horse-name colour on Factors',getComputedStyle(findHorse('factor-table')).color===expectedColour);
+ for(const tab of ['scatter','yes-scatter']){
+  document.querySelector('[data-view="'+tab+'"]').click();
+  const point=$(tab+'-plot').querySelector('[data-point="'+runnerIds.get(flaggedRunner)+'"]');
+  check(tier+' flag is accessible in '+tab,point.getAttribute('aria-label').includes(flagLabel(flaggedRunner)));
+  point.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:180,clientY:180}));
+  check(tier+' horse-name colour in '+tab+' hover',getComputedStyle($('scatter-tooltip').querySelector('[data-tooltip-field="horse"]')).color===expectedColour);
+ }
+ document.querySelector('[data-view="card"]').click();
+}
+flaggedRunner.Profit_flag=originalFlag;flaggedRunner.Profit_rule=originalRule;render();
+check('Flag legend reports evidence honestly',$('profit-legend').textContent.includes('Must check')&&((DATA.success.meta.profit_flags.rules.some(rule=>rule.active))||$('profit-status').textContent.includes('No colour rules')));
 }catch(error){checks.push({name:'exception',ok:false,message:error.message})}
 const node=document.createElement('pre');node.id='qa-results';node.textContent=JSON.stringify(checks);document.body.append(node);
 },500);</script>'''
