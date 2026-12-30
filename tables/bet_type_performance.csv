@@ -1,0 +1,13 @@
+band,sample,n,stake,returned,profit,roi,roi_low,roi_high,wins,placed,longest_nonprofit_run,band_active
+win,development_baseline,9464,9464.0,8601.394413484999,-862.6055865149999,-9.11459833595731,-12.855018666430395,-5.191596056731003,3035,0,18,False
+win,confirmation_baseline,9821,9821.0,8877.635042296999,-943.364957703,-9.605589631432643,-12.09380382194752,-7.118897792315294,3198,0,25,False
+win,qualified_development,0,0.0,0.0,0.0,,,,0,0,0,False
+win,qualified_confirmation,0,0.0,0.0,0.0,,,,0,0,0,False
+mid_ew,development_baseline,3074,3074.0,2359.6125,-714.3875,-23.239671437865972,-30.319377863953225,-16.129938141674312,286,991,21,False
+mid_ew,confirmation_baseline,2868,2868.0,2370.45,-497.54999999999995,-17.348326359832633,-23.17235233007419,-12.230866982233746,297,963,27,False
+mid_ew,qualified_development,0,0.0,0.0,0.0,,,,0,0,0,False
+mid_ew,qualified_confirmation,0,0.0,0.0,0.0,,,,0,0,0,False
+long_ew,development_baseline,308,308.0,187.125,-120.87499999999999,-39.245129870129865,-57.41854369588744,-22.57676528659828,7,50,27,False
+long_ew,confirmation_baseline,288,288.0,190.05,-97.95,-34.010416666666664,-60.973709537213345,1.2514666064981705,9,43,24,False
+long_ew,qualified_development,0,0.0,0.0,0.0,,,,0,0,0,False
+long_ew,qualified_confirmation,0,0.0,0.0,0.0,,,,0,0,0,False

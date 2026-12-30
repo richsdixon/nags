@@ -1,0 +1,2 @@
+id,band,race_type,handicap_type,index_min,yes_min,development_n,development_roi,confirmation_n,confirmation_roi,active,stronger,status
+win|Hurdle|Non-Handicap|60|10,win,Hurdle,Non-Handicap,60,10,319,6.247017521630095,316,-16.74069048449367,False,False,Failed confirmation

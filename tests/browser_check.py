@@ -350,63 +350,67 @@ document.querySelector('[data-view="card"]').click();$('reset').click();$('reser
 check('reserve toggle',count()===R.length);
 
 
-const expectedModelCandidates=R.filter(r=>r.Is_candidate===true).sort((a,b)=>a.Candidate_rank-b.Candidate_rank);
-const candidateButtons=()=>[...$('candidate-table').querySelectorAll('tbody [data-horse]')];
-const candidateOrder=()=>candidateButtons().map(button=>button.dataset.race+'|'+button.dataset.horse);
-const candidateKeys=rows=>rows.map(r=>r.RaceID+'|'+r.Horse);
-check('Candidates is directly below Card',[...document.querySelectorAll('.sidebar [data-view]')].slice(0,2).map(node=>node.dataset.view).join(',')==='card,candidates');
-check('Candidate thresholds remain pre-test',DATA.success.meta.candidates.thresholds_use_test===false&&DATA.success.meta.candidates.count===expectedModelCandidates.length);
-check('Retired profit colours removed',document.querySelector('.flag-orange,.flag-red,#profit-legend')===null&&!Object.hasOwn(DATA.success.meta,'profit_flags'));
+
+const betMeta=DATA.success.meta.candidates,bandKeys=['win','mid_ew','long_ew'];
+const expectedBetCandidates=R.filter(r=>r.Is_candidate===true).sort((a,b)=>a.Candidate_global_rank-b.Candidate_global_rank);
+const betButtons=()=>[...$('view-candidates').querySelectorAll('tbody [data-horse]')];
+check('Candidates remains below Card',[...document.querySelectorAll('.sidebar [data-view]')].slice(0,2).map(node=>node.dataset.view).join(',')==='card,candidates');
+check('Bet candidates use separate race type and handicap evidence',betMeta.pooling_allowed===false&&betMeta.rules.every(rule=>rule.race_type!=='All race types'));
+check('Threshold discovery and qualification are distinguished',betMeta.thresholds_use_test===false&&betMeta.qualification_uses_test===true);
 $('reset').click();document.querySelector('[data-view="candidates"]').click();
-check('Candidates opens with runner controls',$('view-candidates').classList.contains('active')&&!$('filters').hidden&&$('success-filters').hidden);
-check('Candidates has Card columns and Order heading',$('candidate-table').tHead.rows[0].cells.length===cols.length&&$('candidate-table').tHead.textContent.includes('Order'));
-check('Candidates defaults to complete-card strength order',JSON.stringify(candidateOrder())===JSON.stringify(candidateKeys(expectedModelCandidates)));
-check('Candidates table contains only qualifying leaders',candidateButtons().length===expectedModelCandidates.length&&candidateRows().every(row=>row.Is_top_pick&&!row.reserve&&row.Index>=row.Candidate_index_min&&row.Factors_in_favour>=row.Candidate_yes_min));
-check('Candidates status and download available',$('candidate-status').textContent.includes(expectedModelCandidates.length+' of '+expectedModelCandidates.length)&&$('view-candidates').querySelector('a[download]').getAttribute('href')==='tables/candidates.csv');
-if(expectedModelCandidates.length){
- check('Candidates displays Index precisely for strength ordering',$('candidate-table').tBodies[0].rows[0].cells[5].textContent===expectedModelCandidates[0].Index.toFixed(2));
- check('Candidates rows are compact',$('candidate-table').tBodies[0].rows[0].getBoundingClientRect().height<=24);
- const modelCandidate=expectedModelCandidates.find(r=>Number.isFinite(r.odds_fractional)&&r.odds_fractional>0)||expectedModelCandidates[0];
- const findCandidateButton=table=>[...$(table).querySelectorAll('[data-horse]')].find(button=>button.dataset.horse===modelCandidate.Horse&&button.dataset.race===String(modelCandidate.RaceID));
- const teal='rgb(8, 112, 93)';
- for(const tab of ['card','candidates','factors']){
-  document.querySelector('[data-view="'+tab+'"]').click();
-  const table=tab==='card'?'card-table':tab==='candidates'?'candidate-table':'factor-table';
-  check('Candidate highlight on '+tab,getComputedStyle(findCandidateButton(table)).color===teal&&findCandidateButton(table).getAttribute('aria-label').includes('Strong model-score candidate'));
+check('Three price-band sections are present',bandKeys.every(key=>$('bet-section-'+key)&&$('candidate-table-'+key)));
+check('Three price boundaries are labelled',$('bet-section-win').querySelector('h3').textContent.includes('below 5/1')&&$('bet-section-mid_ew').querySelector('h3').textContent.includes('5/1–12/1')&&$('bet-section-long_ew').querySelector('h3').textContent.includes('above 12/1'));
+check('Historical matrix has separate race type/handicap rows',$('bet-type-comparison').tBodies[0].rows.length===betMeta.race_eligibility.length&&betMeta.race_eligibility.every(group=>[...$('bet-type-comparison').tBodies[0].rows].some(row=>row.dataset.raceType===group.race_type&&row.dataset.handicap===group.handicap_type)));
+for(const group of betMeta.race_eligibility){
+ const row=[...$('bet-type-comparison').tBodies[0].rows].find(node=>node.dataset.raceType===group.race_type&&node.dataset.handicap===group.handicap_type);
+ for(const key of bandKeys){
+  const historical=betMeta.strata.find(record=>record.band===key&&record.race_type===group.race_type&&record.handicap_type===group.handicap_type),cell=row.querySelector('[data-band="'+key+'"]');
+  check('Matrix counts '+group.race_type+' '+group.handicap_type+' '+key,cell.textContent.includes(Number(historical.development_baseline.n).toLocaleString('en-GB')+' bets')&&cell.textContent.includes(Number(historical.confirmation_baseline.n).toLocaleString('en-GB')+' bets'));
+  if(historical.confirmation_baseline.roi!==null)check('Matrix returns '+group.race_type+' '+group.handicap_type+' '+key,cell.textContent.includes(historical.confirmation_baseline.roi.toFixed(1)+'%'));
  }
- findCandidateButton('factor-table').click();check('Candidate highlight and criteria in details',getComputedStyle($('detail-title').querySelector('span')).color===teal&&$('detail-summary').textContent.includes('Index ≥'));$('close-detail').click();
- if(Number.isFinite(modelCandidate.odds_fractional)&&modelCandidate.odds_fractional>0){
-  for(const tab of ['scatter','yes-scatter']){
-   document.querySelector('[data-view="'+tab+'"]').click();
-   const point=$(tab+'-plot').querySelector('[data-point="'+runnerIds.get(modelCandidate)+'"]');
-   check('Accessible candidate label in '+tab,point.getAttribute('aria-label').includes('Strong model-score candidate'));
-   point.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:180,clientY:180}));
-   check('Candidate highlight in '+tab+' hover',getComputedStyle($('scatter-tooltip').querySelector('[data-tooltip-field="horse"]')).color===teal);
-  }
- }
+ check('Whole-type exclusion visible '+group.race_type+' '+group.handicap_type,group.eligible||row.textContent.includes('Excluded from all three bands'));
+}
+check('Candidate tables include race context',bandKeys.every(key=>$('candidate-table-'+key).tHead.textContent.includes('Race type')&&$('candidate-table-'+key).tHead.rows[0].cells.length===cols.length));
+check('Candidate count equals qualified data',betButtons().length===expectedBetCandidates.length&&betMeta.count===expectedBetCandidates.length);
+check('No unqualified type gets a fallback candidate',expectedBetCandidates.every(r=>betMeta.rules.some(rule=>rule.active&&rule.id===r.Candidate_rule_id&&rule.band===r.Candidate_band)));
+check('Candidates staking remains one pound total',$('view-candidates').textContent.includes('50p win + 50p place (£1 total)'));
+const fixedMatrix=$('bet-type-comparison').textContent;
+$('search').value='ZZZ_NO_BET_CANDIDATE';$('search').dispatchEvent(new Event('input'));
+check('Empty filters retain all three headings',betButtons().length===0&&bandKeys.every(key=>$('candidate-table-'+key).tBodies[0].rows[0].cells[0].colSpan===cols.length));
+check('Today filters do not change historical matrix',$('bet-type-comparison').textContent===fixedMatrix);
+$('reset').click();
+if(!expectedBetCandidates.length)check('Empty evidence never fills categories',bandKeys.every(key=>$('candidate-table-'+key).tBodies[0].textContent.includes('No evidence-qualified selections')));
+// Presentation fixtures are local to this temporary QA document, never the saved dataset.
+const presentation=R.filter(r=>r.Is_top_pick&&!r.reserve&&r.field_size>=5).slice(0,3);
+check('Enough representative runners for presentation checks',presentation.length===3);
+const backups=presentation.map(row=>({...row}));
+presentation.forEach((row,i)=>Object.assign(row,{Is_candidate:true,Candidate_band:bandKeys[i],Candidate_rank:1,Candidate_global_rank:i+1,
+ Candidate_evidence:i===0?'stronger':'supported',Candidate_rule_id:'qa-'+i,Candidate_index_min:0,Candidate_yes_min:0,
+ Candidate_scope:row.Candidate_scope||'Flat Hcp',Candidate_index_lead:1,Rule_confirmation_n:300,Rule_confirmation_roi:5,odds_fractional:[2,6,16][i]}));
+render();
+check('Future qualifying runners appear in correct division',presentation.every((r,i)=>[...$('candidate-table-'+bandKeys[i]).querySelectorAll('[data-horse]')].some(button=>button.dataset.horse===r.Horse&&button.dataset.race===String(r.RaceID))));
+check('Stronger evidence badge displayed',$('candidate-table-win').textContent.includes('Stronger'));
+check('Price-band rows remain compact',$('candidate-table-win').tBodies[0].rows[0].getBoundingClientRect().height<=24);
+check('Candidate Index shown precisely',$('candidate-table-win').tBodies[0].rows[0].cells[6].textContent===presentation[0].Index.toFixed(2));
+const currentSort=sortKey,currentDirection=sortDir;
+$('candidate-table-win').querySelector('[data-sort="odds_fractional"]').click();
+check('Candidate sorting remains separate from Card',sortKey===currentSort&&sortDir===currentDirection);
+for(const [i,r] of presentation.entries()){
+ const red='rgb(161, 36, 50)',find=table=>[...$(table).querySelectorAll('[data-horse]')].find(button=>button.dataset.horse===r.Horse&&button.dataset.race===String(r.RaceID));
  document.querySelector('[data-view="candidates"]').click();
- const previousCardSort=sortKey,previousCardDirection=sortDir;
- $('candidate-table').querySelector('[data-sort="odds_fractional"]').click();
- const priced=candidateRows().map(row=>row.odds_fractional).filter(Number.isFinite);
- check('Candidates Odds sorts numerically',priced.every((value,i)=>i===0||priced[i-1]<=value));
- check('Candidate sorting does not change Card sorting',sortKey===previousCardSort&&sortDir===previousCardDirection);
- $('course').value=modelCandidate.Course;$('course').dispatchEvent(new Event('change'));
- check('Candidates shares course filter',candidateRows().every(row=>row.Course===modelCandidate.Course)&&candidateButtons().length===expectedModelCandidates.filter(row=>row.Course===modelCandidate.Course).length);
- check('Filtering retains original candidate positions',candidateRows().every(row=>expectedModelCandidates.find(original=>original.race_key===row.race_key&&original.Horse===row.Horse).Candidate_rank===row.Candidate_rank));
- $('search').value='ZZZ_NO_CANDIDATE';$('search').dispatchEvent(new Event('input'));
- check('Candidates empty state',candidateButtons().length===0&&$('candidate-table').tBodies[0].textContent.includes('No strong model-score candidates')&&$('candidate-table').tBodies[0].rows[0].cells[0].colSpan===cols.length);
- $('reset').click();
- check('Candidates Reset restores strength order',candidateSortKey==='Candidate_rank'&&candidateSortDir===1&&JSON.stringify(candidateOrder())===JSON.stringify(candidateKeys(expectedModelCandidates)));
- const quoted=expectedModelCandidates.find(r=>Number.isFinite(r.odds_fractional)&&r.odds_fractional>=0);
- if(quoted){
-  const quoteIndex=oddsValues.indexOf(Number(quoted.odds_fractional.toFixed(8)));
-  moveOdds('odds-max',quoteIndex);moveOdds('odds-min',quoteIndex);
-  check('Candidates shares odds slider',candidateRows().every(row=>Math.abs(row.odds_fractional-quoted.odds_fractional)<1e-8)&&candidateRows().length===expectedModelCandidates.filter(row=>Math.abs(row.odds_fractional-quoted.odds_fractional)<1e-8).length);
- }
- $('reset').click();
-}else{check('Candidates can be empty without replacing thresholds',$('candidate-table').tBodies[0].textContent.includes('No strong model-score candidates'));}
-check('About explains evidence is already in model',$('view-about').textContent.includes('You do not need to score those factors again')&&$('view-about').textContent.includes('not added to Index'));
-check('Candidate legend explains score meaning',$('candidate-legend').textContent.includes('strong model-score candidates'));
+ check('Bet candidate red in division '+i,getComputedStyle(find('candidate-table-'+bandKeys[i])).color===red);
+ for(const tab of ['card','factors']){document.querySelector('[data-view="'+tab+'"]').click();check('Bet candidate red on '+tab+' '+i,getComputedStyle(find(tab==='card'?'card-table':'factor-table')).color===red);}
+ find('factor-table').click();check('Historical rule result in details '+i,$('detail-summary').textContent.includes('Rule confirmation')&&$('detail-summary').textContent.includes('not this horse'));$('close-detail').click();
+ for(const tab of ['scatter','yes-scatter']){document.querySelector('[data-view="'+tab+'"]').click();const point=$(tab+'-plot').querySelector('[data-point="'+runnerIds.get(r)+'"]');point.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:180,clientY:180}));check('Bet candidate red hover '+tab+' '+i,getComputedStyle($('scatter-tooltip').querySelector('[data-tooltip-field="horse"]')).color===red);}
+}
+document.querySelector('[data-view="candidates"]').click();
+const six=oddsValues.indexOf(6);moveOdds('odds-max',six);moveOdds('odds-min',six);
+check('Shared odds filter applies to bet divisions',betButtons().length===1&&candidateRows()[0].Candidate_band==='mid_ew');
+$('reset').click();check('Reset restores three-band default order',candidateSortKey==='Candidate_rank'&&candidateSortDir===1&&betButtons().length===3);
+presentation.forEach((row,i)=>Object.assign(row,backups[i]));render();
+check('Real data restored after presentation fixtures',betButtons().length===expectedBetCandidates.length);
+check('About retains no-double-counting explanation',$('view-about').textContent.includes('You do not need to score those factors again')&&$('view-about').textContent.includes('not added to Index'));
+check('About explains independent race-type qualification',$('view-about').textContent.includes('no pooled')&&$('view-about').textContent.includes('entire combination is excluded'));
 document.querySelector('[data-view="card"]').click();
 }catch(error){checks.push({name:'exception',ok:false,message:error.message})}
 const node=document.createElement('pre');node.id='qa-results';node.textContent=JSON.stringify(checks);document.body.append(node);

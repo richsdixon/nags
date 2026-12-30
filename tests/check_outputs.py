@@ -104,16 +104,35 @@ def main():
     assert summary['meta']['candidates']==candidate_summary
     assert not candidate_summary['thresholds_use_test']
     from candidates import add_candidates
-    recalculated=add_candidates(d,rules)
+    policy=json.loads((out/'tables/bet_type_policy.json').read_text())
+    recalculated=add_candidates(d,policy)
     assert recalculated.Is_candidate.equals(d.Is_candidate)
     assert recalculated.Candidate_rank.equals(d.Candidate_rank.astype('Int64'))
+    assert recalculated.Candidate_global_rank.equals(d.Candidate_global_rank.astype('Int64'))
+    assert not policy['pooling_allowed']
+    assert all(r['race_type']!='All race types' for r in policy['rules'])
     candidates=pd.read_csv(out/'tables/candidates.csv')
     assert len(candidates)==candidate_summary['count']==d.Is_candidate.sum()
     assert candidates.Is_candidate.all() and candidates.Is_top_pick.all() and not candidates.reserve.any()
-    assert candidates.Candidate_rank.tolist()==list(range(1,len(candidates)+1))
+    assert candidates.Candidate_global_rank.tolist()==list(range(1,len(candidates)+1))
+    for _,cohort in candidates.groupby('Candidate_band'):
+        assert cohort.Candidate_rank.tolist()==list(range(1,len(cohort)+1))
     assert not candidates.race_key.duplicated().any()
     assert set(zip(candidates.race_key,candidates.Horse))==set(zip(d.loc[d.Is_candidate,'race_key'],d.loc[d.Is_candidate,'Horse']))
     assert not {'Profit_flag','Profit_rule'} & set(d.columns)
+    for row in policy['strata']:
+        key=row['band'];cohort=top.loc[top.race_type.eq(row['race_type'])&top.handicap_type.eq(row['handicap_type'])&top.settled_bets.eq(1)]
+        if key=='win':cohort=cohort.loc[cohort.odds_fractional.gt(0)&cohort.odds_fractional.lt(5)]
+        else:
+            cohort=cohort.loc[cohort.Run.ge(5)&cohort.Places.notna()&cohort.paid_places.ge(2)&cohort.place_fraction.isin([.2,.25])]
+            cohort=cohort.loc[cohort.odds_fractional.between(5,12) if key=='mid_ew' else cohort.odds_fractional.gt(12)]
+        stats=row['confirmation_baseline'];assert len(cohort)==stats['n']
+        if len(cohort):assert math.isclose(stats['roi'],100*cohort.strategy_profit.sum()/cohort.strategy_stake.sum(),abs_tol=1e-8)
+    for group in policy['race_eligibility']:
+        allowed=[r for r in policy['rules'] if r['active'] and (r['race_type'],r['handicap_type'])==(group['race_type'],group['handicap_type'])]
+        assert group['eligible']==bool(allowed)
+        assert set(group['eligible_bands'])=={r['band'] for r in allowed}
+
     totals=summary['meta']['totals']
     assert math.isclose(top.strategy_stake.sum(),totals['strategy_stake'],abs_tol=1e-7)
     assert math.isclose(top.strategy_return.sum(),totals['strategy_return'],abs_tol=1e-7)

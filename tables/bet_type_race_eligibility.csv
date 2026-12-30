@@ -1,0 +1,8 @@
+race_type,handicap_type,eligible,eligible_bands,status
+Chase,Handicap,False,,Excluded across all three bands: no rule qualified
+Chase,Non-Handicap,False,,Excluded across all three bands: no rule qualified
+Flat,Handicap,False,,Excluded across all three bands: no rule qualified
+Flat,Non-Handicap,False,,Excluded across all three bands: no rule qualified
+Hurdle,Handicap,False,,Excluded across all three bands: no rule qualified
+Hurdle,Non-Handicap,False,,Excluded across all three bands: no rule qualified
+Hurdle Chase,Non-Handicap,False,,Excluded across all three bands: no rule qualified

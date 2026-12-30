@@ -1,0 +1,5531 @@
+{
+  "version": 2,
+  "signature": "e8005df0061dcad8fdb6e218a31029a76e987c58645107267e29651d62919ae6",
+  "development_start": "2024-01-01",
+  "development_end": "2024-12-31",
+  "confirmation_start": "2025-01-01",
+  "confirmation_end": "2025-12-31",
+  "grid": {
+    "index": [
+      0,
+      50,
+      52,
+      54,
+      56,
+      58,
+      60,
+      62,
+      64,
+      66,
+      68,
+      70,
+      72,
+      74,
+      76,
+      78,
+      80,
+      82,
+      84,
+      86,
+      88,
+      90
+    ],
+    "yes": [
+      0,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ]
+  },
+  "bootstrap_draws": 5000,
+  "bands": [
+    {
+      "key": "win",
+      "heading": "a) Straight win \u00b7 below 5/1",
+      "stake": "\u00a31 win",
+      "min_bets": 200,
+      "min_half": 60,
+      "active": false,
+      "reason": "No race-type/handicap group qualified in this price band",
+      "development_baseline": {
+        "n": 9464,
+        "stake": 9464.0,
+        "returned": 8601.394413484999,
+        "profit": -862.6055865149999,
+        "roi": -9.11459833595731,
+        "wins": 3035,
+        "placed": 0,
+        "win_pct": 32.06889264581572,
+        "place_pct": 0.0,
+        "win_stake": 9464.0,
+        "win_return": 8601.394413484999,
+        "place_stake": 0.0,
+        "place_return": 0.0,
+        "halves": [
+          {
+            "n": 4598,
+            "roi": -8.935674393225314
+          },
+          {
+            "n": 4866,
+            "roi": -9.283667856853677
+          }
+        ],
+        "quarters": [
+          {
+            "n": 1977,
+            "roi": -6.177064591173494
+          },
+          {
+            "n": 2621,
+            "roi": -11.016472401106446
+          },
+          {
+            "n": 2568,
+            "roi": -6.74275940574377
+          },
+          {
+            "n": 2298,
+            "roi": -12.123116465404697
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": -867.1055865149999,
+        "ranking_lower": -12.098717171982909,
+        "longest_nonprofit_run": 18,
+        "roi_low": -12.855018666430395,
+        "roi_high": -5.191596056731003,
+        "adjusted_lower": -12.364089643514461
+      },
+      "confirmation_baseline": {
+        "n": 9821,
+        "stake": 9821.0,
+        "returned": 8877.635042296999,
+        "profit": -943.364957703,
+        "roi": -9.605589631432643,
+        "wins": 3198,
+        "placed": 0,
+        "win_pct": 32.56287547092964,
+        "place_pct": 0.0,
+        "win_stake": 9821.0,
+        "win_return": 8877.635042296999,
+        "place_stake": 0.0,
+        "place_return": 0.0,
+        "halves": [
+          {
+            "n": 4796,
+            "roi": -7.804459494829023
+          },
+          {
+            "n": 5025,
+            "roi": -11.324638414547262
+          }
+        ],
+        "quarters": [
+          {
+            "n": 1983,
+            "roi": -10.207684889662128
+          },
+          {
+            "n": 2813,
+            "roi": -6.110326555634551
+          },
+          {
+            "n": 2646,
+            "roi": -9.518162142800453
+          },
+          {
+            "n": 2379,
+            "roi": -13.333859185897435
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": -947.864957703,
+        "ranking_lower": -12.504555445007803,
+        "longest_nonprofit_run": 25,
+        "roi_low": -12.09380382194752,
+        "roi_high": -7.118897792315294,
+        "adjusted_lower": -11.672796333622324
+      },
+      "qualified_development": {
+        "n": 0,
+        "stake": 0.0,
+        "returned": 0.0,
+        "profit": 0.0,
+        "roi": null,
+        "wins": 0,
+        "placed": 0,
+        "win_pct": null,
+        "place_pct": null,
+        "win_stake": 0.0,
+        "win_return": 0.0,
+        "place_stake": 0.0,
+        "place_return": 0.0,
+        "halves": [
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          }
+        ],
+        "quarters": [
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": null,
+        "ranking_lower": null,
+        "longest_nonprofit_run": 0,
+        "roi_low": null,
+        "roi_high": null,
+        "adjusted_lower": null
+      },
+      "qualified_confirmation": {
+        "n": 0,
+        "stake": 0.0,
+        "returned": 0.0,
+        "profit": 0.0,
+        "roi": null,
+        "wins": 0,
+        "placed": 0,
+        "win_pct": null,
+        "place_pct": null,
+        "win_stake": 0.0,
+        "win_return": 0.0,
+        "place_stake": 0.0,
+        "place_return": 0.0,
+        "halves": [
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          }
+        ],
+        "quarters": [
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": null,
+        "ranking_lower": null,
+        "longest_nonprofit_run": 0,
+        "roi_low": null,
+        "roi_high": null,
+        "adjusted_lower": null
+      },
+      "strata": [
+        {
+          "band": "win",
+          "race_type": "Chase",
+          "handicap_type": "Handicap",
+          "development_baseline": {
+            "n": 959,
+            "stake": 959.0,
+            "returned": 794.754470522,
+            "profit": -164.245529478,
+            "roi": -17.126749684880085,
+            "wins": 253,
+            "placed": 0,
+            "win_pct": 26.38164754953076,
+            "place_pct": 0.0,
+            "win_stake": 959.0,
+            "win_return": 794.754470522,
+            "place_stake": 0.0,
+            "place_return": 0.0,
+            "halves": [
+              {
+                "n": 524,
+                "roi": -14.674763850190837
+              },
+              {
+                "n": 435,
+                "roi": -20.080406184597695
+              }
+            ],
+            "quarters": [
+              {
+                "n": 313,
+                "roi": -14.4238083543131
+              },
+              {
+                "n": 211,
+                "roi": -15.047034325118481
+              },
+              {
+                "n": 105,
+                "roi": -27.96536796571429
+              },
+              {
+                "n": 330,
+                "roi": -17.57155470878788
+              }
+            ],
+            "positive_quarters": 0,
+            "profit_without_best": -168.745529478,
+            "ranking_lower": -26.61496696100032,
+            "longest_nonprofit_run": 17,
+            "roi_low": -25.40151450412012,
+            "roi_high": -9.100996290194637,
+            "adjusted_lower": -23.981479942501064
+          },
+          "confirmation_baseline": {
+            "n": 931,
+            "stake": 931.0,
+            "returned": 762.262676205,
+            "profit": -168.737323795,
+            "roi": -18.124309752416757,
+            "wins": 240,
+            "placed": 0,
+            "win_pct": 25.778732545649838,
+            "place_pct": 0.0,
+            "win_stake": 931.0,
+            "win_return": 762.262676205,
+            "place_stake": 0.0,
+            "place_return": 0.0,
+            "halves": [
+              {
+                "n": 517,
+                "roi": -21.556506035203096
+              },
+              {
+                "n": 414,
+                "roi": -13.83820956352657
+              }
+            ],
+            "quarters": [
+              {
+                "n": 292,
+                "roi": -30.4646951229452
+              },
+              {
+                "n": 225,
+                "roi": -9.995656196888891
+              },
+              {
+                "n": 112,
+                "roi": -9.68366702857143
+              },
+              {
+                "n": 302,
+                "roi": -15.378967059933776
+              }
+            ],
+            "positive_quarters": 0,
+            "profit_without_best": -173.237323795,
+            "ranking_lower": -27.866295560491736,
+            "longest_nonprofit_run": 32,
+            "roi_low": -25.270412632911814,
+            "roi_high": -10.414011654668904,
+            "adjusted_lower": -24.15575684842927
+          },
+          "active": false,
+          "stronger": false,
+          "status": "No stable profitable pre-test rule",
+          "frozen_rules": 0,
+          "active_rules": 0,
+          "min_bets": 200
+        },
+        {
+          "band": "win",
+          "race_type": "Chase",
+          "handicap_type": "Non-Handicap",
+          "development_baseline": {
+            "n": 298,
+            "stake": 298.0,
+            "returned": 264.94139193700005,
+            "profit": -33.058608062999994,
+            "roi": -11.093492638590602,
+            "wins": 111,
+            "placed": 0,
+            "win_pct": 37.24832214765101,
+            "place_pct": 0.0,
+            "win_stake": 298.0,
+            "win_return": 264.94139193700005,
+            "place_stake": 0.0,
+            "place_return": 0.0,
+            "halves": [
+              {
+                "n": 176,
+                "roi": -15.06672147443182
+              },
+              {
+                "n": 122,
+                "roi": -5.361621531147541
+              }
+            ],
+            "quarters": [
+              {
+                "n": 96,
+                "roi": -22.123151734375
+              },
+              {
+                "n": 80,
+                "roi": -6.599005162499999
+              },
+              {
+                "n": 29,
+                "roi": 38.87931034482758
+              },
+              {
+                "n": 93,
+                "roi": -19.157180933333326
+              }
+            ],
+            "positive_quarters": 1,
+            "profit_without_best": -37.558608062999994,
+            "ranking_lower": -26.242089983646146,
+            "longest_nonprofit_run": 17,
+            "roi_low": -29.43241161692787,
+            "roi_high": 5.337368762292603,
+            "adjusted_lower": -25.975787370493492
+          },
+          "confirmation_baseline": {
+            "n": 338,
+            "stake": 338.0,
+            "returned": 319.358220103,
+            "profit": -18.641779896999996,
+            "roi": -5.515319496153845,
+            "wins": 139,
+            "placed": 0,
+            "win_pct": 41.124260355029584,
+            "place_pct": 0.0,
+            "win_stake": 338.0,
+            "win_return": 319.358220103,
+            "place_stake": 0.0,
+            "place_return": 0.0,
+            "halves": [
+              {
+                "n": 181,
+                "roi": -8.494786064640884
+              },
+              {
+                "n": 157,
+                "roi": -2.0803930700636943
+              }
+            ],
+            "quarters": [
+              {
+                "n": 94,
+                "roi": 4.704990631914892
+              },
+              {
+                "n": 87,
+                "roi": -22.75661375977011
+              },
+              {
+                "n": 39,
+                "roi": -11.327468828205129
+              },
+              {
+                "n": 118,
+                "roi": 0.9758438330508474
+              }
+            ],
+            "positive_quarters": 2,
+            "profit_without_best": -23.141779896999996,
+            "ranking_lower": -19.41019710383484,
+            "longest_nonprofit_run": 11,
+            "roi_low": -20.10921223882953,
+            "roi_high": 8.134281613103147,
+            "adjusted_lower": -17.67311672726488
+          },
+          "active": false,
+          "stronger": false,
+          "status": "No stable profitable pre-test rule",
+          "frozen_rules": 0,
+          "active_rules": 0,
+          "min_bets": 200
+        },
+        {
+          "band": "win",
+          "race_type": "Flat",
+          "handicap_type": "Handicap",
+          "development_baseline": {
+            "n": 3606,
+            "stake": 3606.0,
+            "returned": 3304.642951451,
+            "profit": -301.35704854899996,
+            "roi": -8.357100625318912,
+            "wins": 981,
+            "placed": 0,
+            "win_pct": 27.204658901830282,
+            "place_pct": 0.0,
+            "win_stake": 3606.0,
+            "win_return": 3304.642951451,
+            "place_stake": 0.0,
+            "place_return": 0.0,
+            "halves": [
+              {
+                "n": 1661,
+                "roi": -12.208139209662852
+              },
+              {
+                "n": 1945,
+                "roi": -5.068373073341902
+              }
+            ],
+            "quarters": [
+              {
+                "n": 610,
+                "roi": -8.408854807622951
+              },
+              {
+                "n": 1051,
+                "roi": -14.413242430637487
+              },
+              {
+                "n": 1275,
+                "roi": -0.1680844222352929
+              },
+              {
+                "n": 670,
+                "roi": -14.393549237761194
+              }
+            ],
+            "positive_quarters": 0,
+            "profit_without_best": -305.85704854899996,
+            "ranking_lower": -13.602018621061923,
+            "longest_nonprofit_run": 25,
+            "roi_low": -15.149027940708189,
+            "roi_high": -1.3041046833325303,
+            "adjusted_lower": -14.23821650249597
+          },
+          "confirmation_baseline": {
+            "n": 3765,
+            "stake": 3765.0,
+            "returned": 3394.844702485,
+            "profit": -370.155297515,
+            "roi": -9.831482005710491,
+            "wins": 1025,
+            "placed": 0,
+            "win_pct": 27.224435590969456,
+            "place_pct": 0.0,
+            "win_stake": 3765.0,
+            "win_return": 3394.844702485,
+            "place_stake": 0.0,
+            "place_return": 0.0,
+            "halves": [
+              {
+                "n": 1764,
+                "roi": -3.7502661746031745
+              },
+              {
+                "n": 2001,
+                "roi": -15.192433892803596
+              }
+            ],
+            "quarters": [
+              {
+                "n": 608,
+                "roi": 0.2185091034539481
+              },
+              {
+                "n": 1156,
+                "roi": -5.837649711851211
+              },
+              {
+                "n": 1302,
+                "roi": -13.219767944201228
+              },
+              {
+                "n": 699,
+                "roi": -18.86684171123033
+              }
+            ],
+            "positive_quarters": 1,
+            "profit_without_best": -374.655297515,
+            "ranking_lower": -14.899267064086487,
+            "longest_nonprofit_run": 19,
+            "roi_low": -13.675152218904119,
+            "roi_high": -5.9272516951977785,
+            "adjusted_lower": -12.9970148206099
+          },
+          "active": false,
+          "stronger": false,
+          "status": "No stable profitable pre-test rule",
+          "frozen_rules": 0,
+          "active_rules": 0,
+          "min_bets": 200
+        },
+        {
+          "band": "win",
+          "race_type": "Flat",
+          "handicap_type": "Non-Handicap",
+          "development_baseline": {
+            "n": 2457,
+            "stake": 2457.0,
+            "returned": 2273.636976573,
+            "profit": -183.36302342699997,
+            "roi": -7.462882516361415,
+            "wins": 928,
+            "placed": 0,
+            "win_pct": 37.76963776963777,
+            "place_pct": 0.0,
+            "win_stake": 2457.0,
+            "win_return": 2273.636976573,
+            "place_stake": 0.0,
+            "place_return": 0.0,
+            "halves": [
+              {
+                "n": 1095,
+                "roi": -3.746972334885844
+              },
+              {
+                "n": 1362,
+                "roi": -10.450343345080762
+              }
+            ],
+            "quarters": [
+              {
+                "n": 330,
+                "roi": 3.238693542727273
+              },
+              {
+                "n": 765,
+                "roi": -6.760396831111109
+              },
+              {
+                "n": 858,
+                "roi": -12.710008719813517
+              },
+              {
+                "n": 504,
+                "roi": -6.6035320523809515
+              }
+            ],
+            "positive_quarters": 1,
+            "profit_without_best": -187.86302342699997,
+            "ranking_lower": -12.796426764396136,
+            "longest_nonprofit_run": 19,
+            "roi_low": -12.470523062909324,
+            "roi_high": -2.2922895569950708,
+            "adjusted_lower": -11.732974979246551
+          },
+          "confirmation_baseline": {
+            "n": 2539,
+            "stake": 2539.0,
+            "returned": 2341.2194860150003,
+            "profit": -197.780513985,
+            "roi": -7.789701220362347,
+            "wins": 991,
+            "placed": 0,
+            "win_pct": 39.03111461205199,
+            "place_pct": 0.0,
+            "win_stake": 2539.0,
+            "win_return": 2341.2194860150003,
+            "place_stake": 0.0,
+            "place_return": 0.0,
+            "halves": [
+              {
+                "n": 1159,
+                "roi": -5.395252339085418
+              },
+              {
+                "n": 1380,
+                "roi": -9.800691259057972
+              }
+            ],
+            "quarters": [
+              {
+                "n": 359,
+                "roi": -12.100030116991643
+              },
+              {
+                "n": 800,
+                "roi": -2.3864833112499992
+              },
+              {
+                "n": 875,
+                "roi": -8.018720170285714
+              },
+              {
+                "n": 505,
+                "roi": -12.888264927722771
+              }
+            ],
+            "positive_quarters": 0,
+            "profit_without_best": -202.280513985,
+            "ranking_lower": -12.911287397658942,
+            "longest_nonprofit_run": 12,
+            "roi_low": -12.394720950178453,
+            "roi_high": -4.46162667703453,
+            "adjusted_lower": -11.548676574110358
+          },
+          "active": false,
+          "stronger": false,
+          "status": "No stable profitable pre-test rule",
+          "frozen_rules": 0,
+          "active_rules": 0,
+          "min_bets": 200
+        },
+        {
+          "band": "win",
+          "race_type": "Hurdle",
+          "handicap_type": "Handicap",
+          "development_baseline": {
+            "n": 1015,
+            "stake": 1015.0,
+            "returned": 923.879359518,
+            "profit": -91.12064048199998,
+            "roi": -8.977403003152707,
+            "wins": 280,
+            "placed": 0,
+            "win_pct": 27.586206896551722,
+            "place_pct": 0.0,
+            "win_stake": 1015.0,
+            "win_return": 923.879359518,
+            "place_stake": 0.0,
+            "place_return": 0.0,
+            "halves": [
+              {
+                "n": 584,
+                "roi": -6.1779307082191774
+              },
+              {
+                "n": 431,
+                "roi": -12.770655486310904
+              }
+            ],
+            "quarters": [
+              {
+                "n": 293,
+                "roi": 2.4908453310580203
+              },
+              {
+                "n": 291,
+                "roi": -14.906285964261166
+              },
+              {
+                "n": 151,
+                "roi": -13.599083037086093
+              },
+              {
+                "n": 280,
+                "roi": -12.323896342857143
+              }
+            ],
+            "positive_quarters": 1,
+            "profit_without_best": -95.62064048199998,
+            "ranking_lower": -18.780232855789205,
+            "longest_nonprofit_run": 26,
+            "roi_low": -17.269726648188716,
+            "roi_high": -0.36378551145764354,
+            "adjusted_lower": -15.961853255935713
+          },
+          "confirmation_baseline": {
+            "n": 1127,
+            "stake": 1127.0,
+            "returned": 1036.425299688,
+            "profit": -90.57470031199998,
+            "roi": -8.036796833362908,
+            "wins": 319,
+            "placed": 0,
+            "win_pct": 28.305235137533273,
+            "place_pct": 0.0,
+            "win_stake": 1127.0,
+            "win_return": 1036.425299688,
+            "place_stake": 0.0,
+            "place_return": 0.0,
+            "halves": [
+              {
+                "n": 620,
+                "roi": -9.446827367419353
+              },
+              {
+                "n": 507,
+                "roi": -6.312499138856015
+              }
+            ],
+            "quarters": [
+              {
+                "n": 303,
+                "roi": -8.682731827392738
+              },
+              {
+                "n": 317,
+                "roi": -10.17717736309148
+              },
+              {
+                "n": 160,
+                "roi": 9.833806817500001
+              },
+              {
+                "n": 347,
+                "roi": -13.757481712391929
+              }
+            ],
+            "positive_quarters": 1,
+            "profit_without_best": -95.07470031199998,
+            "ranking_lower": -17.303831424633017,
+            "longest_nonprofit_run": 20,
+            "roi_low": -16.241398579820316,
+            "roi_high": 1.9642915830745304,
+            "adjusted_lower": -15.03552585135005
+          },
+          "active": false,
+          "stronger": false,
+          "status": "No stable profitable pre-test rule",
+          "frozen_rules": 0,
+          "active_rules": 0,
+          "min_bets": 200
+        },
+        {
+          "band": "win",
+          "race_type": "Hurdle",
+          "handicap_type": "Non-Handicap",
+          "development_baseline": {
+            "n": 1128,
+            "stake": 1128.0,
+            "returned": 1039.539263484,
+            "profit": -88.460736516,
+            "roi": -7.8422638755319145,
+            "wins": 482,
+            "placed": 0,
+            "win_pct": 42.730496453900706,
+            "place_pct": 0.0,
+            "win_stake": 1128.0,
+            "win_return": 1039.539263484,
+            "place_stake": 0.0,
+            "place_return": 0.0,
+            "halves": [
+              {
+                "n": 557,
+                "roi": -4.76902361849192
+              },
+              {
+                "n": 571,
+                "roi": -10.840153233099823
+              }
+            ],
+            "quarters": [
+              {
+                "n": 335,
+                "roi": -6.69482756358209
+              },
+              {
+                "n": 222,
+                "roi": -1.8629681157657638
+              },
+              {
+                "n": 150,
+                "roi": -15.557239059999999
+              },
+              {
+                "n": 421,
+                "roi": -9.15948132327791
+              }
+            ],
+            "positive_quarters": 0,
+            "profit_without_best": -92.960736516,
+            "ranking_lower": -15.047975987762463,
+            "longest_nonprofit_run": 9,
+            "roi_low": -12.602142012882206,
+            "roi_high": -2.94310823624674,
+            "adjusted_lower": -11.841486416480059
+          },
+          "confirmation_baseline": {
+            "n": 1121,
+            "stake": 1121.0,
+            "returned": 1023.524657801,
+            "profit": -97.475342199,
+            "roi": -8.695391810793932,
+            "wins": 484,
+            "placed": 0,
+            "win_pct": 43.175735950044604,
+            "place_pct": 0.0,
+            "win_stake": 1121.0,
+            "win_return": 1023.524657801,
+            "place_stake": 0.0,
+            "place_return": 0.0,
+            "halves": [
+              {
+                "n": 555,
+                "roi": -10.851023204504504
+              },
+              {
+                "n": 566,
+                "roi": -6.581654313427562
+              }
+            ],
+            "quarters": [
+              {
+                "n": 327,
+                "roi": -15.126887641896024
+              },
+              {
+                "n": 228,
+                "roi": -4.718533419298247
+              },
+              {
+                "n": 158,
+                "roi": -6.351937448101264
+              },
+              {
+                "n": 408,
+                "roi": -6.670613295588235
+              }
+            ],
+            "positive_quarters": 0,
+            "profit_without_best": -101.975342199,
+            "ranking_lower": -15.837360367306424,
+            "longest_nonprofit_run": 13,
+            "roi_low": -14.422323288880575,
+            "roi_high": -2.5581871360419104,
+            "adjusted_lower": -13.637252424908155
+          },
+          "active": false,
+          "stronger": false,
+          "status": "Pre-test rule failed confirmation",
+          "frozen_rules": 1,
+          "active_rules": 0,
+          "min_bets": 200
+        },
+        {
+          "band": "win",
+          "race_type": "Hurdle Chase",
+          "handicap_type": "Non-Handicap",
+          "development_baseline": {
+            "n": 1,
+            "stake": 1.0,
+            "returned": 0.0,
+            "profit": -1.0,
+            "roi": -100.0,
+            "wins": 0,
+            "placed": 0,
+            "win_pct": 0.0,
+            "place_pct": 0.0,
+            "win_stake": 1.0,
+            "win_return": 0.0,
+            "place_stake": 0.0,
+            "place_return": 0.0,
+            "halves": [
+              {
+                "n": 1,
+                "roi": -100.0
+              },
+              {
+                "n": 0,
+                "roi": null
+              }
+            ],
+            "quarters": [
+              {
+                "n": 0,
+                "roi": null
+              },
+              {
+                "n": 1,
+                "roi": -100.0
+              },
+              {
+                "n": 0,
+                "roi": null
+              },
+              {
+                "n": 0,
+                "roi": null
+              }
+            ],
+            "positive_quarters": 0,
+            "profit_without_best": 0.0,
+            "ranking_lower": null,
+            "longest_nonprofit_run": 1,
+            "roi_low": -100.0,
+            "roi_high": -100.0,
+            "adjusted_lower": -100.0
+          },
+          "confirmation_baseline": {
+            "n": 0,
+            "stake": 0.0,
+            "returned": 0.0,
+            "profit": 0.0,
+            "roi": null,
+            "wins": 0,
+            "placed": 0,
+            "win_pct": null,
+            "place_pct": null,
+            "win_stake": 0.0,
+            "win_return": 0.0,
+            "place_stake": 0.0,
+            "place_return": 0.0,
+            "halves": [
+              {
+                "n": 0,
+                "roi": null
+              },
+              {
+                "n": 0,
+                "roi": null
+              }
+            ],
+            "quarters": [
+              {
+                "n": 0,
+                "roi": null
+              },
+              {
+                "n": 0,
+                "roi": null
+              },
+              {
+                "n": 0,
+                "roi": null
+              },
+              {
+                "n": 0,
+                "roi": null
+              }
+            ],
+            "positive_quarters": 0,
+            "profit_without_best": null,
+            "ranking_lower": null,
+            "longest_nonprofit_run": 0,
+            "roi_low": null,
+            "roi_high": null,
+            "adjusted_lower": null
+          },
+          "active": false,
+          "stronger": false,
+          "status": "Insufficient samples",
+          "frozen_rules": 0,
+          "active_rules": 0,
+          "min_bets": 200
+        }
+      ],
+      "frozen_rules": 1,
+      "active_rules": 0,
+      "excluded_development": 0,
+      "excluded_confirmation": 0
+    },
+    {
+      "key": "mid_ew",
+      "heading": "b) Each-way mid-range \u00b7 5/1\u201312/1",
+      "stake": "50p win + 50p place (\u00a31 total)",
+      "min_bets": 100,
+      "min_half": 30,
+      "active": false,
+      "reason": "No race-type/handicap group qualified in this price band",
+      "development_baseline": {
+        "n": 3074,
+        "stake": 3074.0,
+        "returned": 2359.6125,
+        "profit": -714.3875,
+        "roi": -23.239671437865972,
+        "wins": 286,
+        "placed": 991,
+        "win_pct": 9.303838646714379,
+        "place_pct": 32.238126219908914,
+        "win_stake": 1537.0,
+        "win_return": 1105.875,
+        "place_stake": 1537.0,
+        "place_return": 1253.7375,
+        "halves": [
+          {
+            "n": 1403,
+            "roi": -32.88132573057734
+          },
+          {
+            "n": 1671,
+            "roi": -15.144374625972473
+          }
+        ],
+        "quarters": [
+          {
+            "n": 523,
+            "roi": -28.41061185468451
+          },
+          {
+            "n": 880,
+            "roi": -35.538352272727266
+          },
+          {
+            "n": 860,
+            "roi": -14.385174418604656
+          },
+          {
+            "n": 811,
+            "roi": -15.94944512946979
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": -721.8875,
+        "ranking_lower": -28.66164146513705,
+        "longest_nonprofit_run": 21,
+        "roi_low": -30.319377863953225,
+        "roi_high": -16.129938141674312,
+        "adjusted_lower": -29.282193513109114
+      },
+      "confirmation_baseline": {
+        "n": 2868,
+        "stake": 2868.0,
+        "returned": 2370.45,
+        "profit": -497.54999999999995,
+        "roi": -17.348326359832633,
+        "wins": 297,
+        "placed": 963,
+        "win_pct": 10.355648535564853,
+        "place_pct": 33.57740585774059,
+        "win_stake": 1434.0,
+        "win_return": 1145.375,
+        "place_stake": 1434.0,
+        "place_return": 1225.075,
+        "halves": [
+          {
+            "n": 1301,
+            "roi": -18.59819369715603
+          },
+          {
+            "n": 1567,
+            "roi": -16.310625398851307
+          }
+        ],
+        "quarters": [
+          {
+            "n": 548,
+            "roi": -22.0095802919708
+          },
+          {
+            "n": 753,
+            "roi": -16.115537848605577
+          },
+          {
+            "n": 823,
+            "roi": -18.97782503037667
+          },
+          {
+            "n": 744,
+            "roi": -13.36021505376344
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": -505.04999999999995,
+        "ranking_lower": -23.204042760608935,
+        "longest_nonprofit_run": 27,
+        "roi_low": -23.17235233007419,
+        "roi_high": -12.230866982233746,
+        "adjusted_lower": -22.287577835460777
+      },
+      "qualified_development": {
+        "n": 0,
+        "stake": 0.0,
+        "returned": 0.0,
+        "profit": 0.0,
+        "roi": null,
+        "wins": 0,
+        "placed": 0,
+        "win_pct": null,
+        "place_pct": null,
+        "win_stake": 0.0,
+        "win_return": 0.0,
+        "place_stake": 0.0,
+        "place_return": 0.0,
+        "halves": [
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          }
+        ],
+        "quarters": [
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": null,
+        "ranking_lower": null,
+        "longest_nonprofit_run": 0,
+        "roi_low": null,
+        "roi_high": null,
+        "adjusted_lower": null
+      },
+      "qualified_confirmation": {
+        "n": 0,
+        "stake": 0.0,
+        "returned": 0.0,
+        "profit": 0.0,
+        "roi": null,
+        "wins": 0,
+        "placed": 0,
+        "win_pct": null,
+        "place_pct": null,
+        "win_stake": 0.0,
+        "win_return": 0.0,
+        "place_stake": 0.0,
+        "place_return": 0.0,
+        "halves": [
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          }
+        ],
+        "quarters": [
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": null,
+        "ranking_lower": null,
+        "longest_nonprofit_run": 0,
+        "roi_low": null,
+        "roi_high": null,
+        "adjusted_lower": null
+      },
+      "strata": [
+        {
+          "band": "mid_ew",
+          "race_type": "Chase",
+          "handicap_type": "Handicap",
+          "development_baseline": {
+            "n": 343,
+            "stake": 343.0,
+            "returned": 247.9375,
+            "profit": -95.0625,
+            "roi": -27.715014577259474,
+            "wins": 31,
+            "placed": 102,
+            "win_pct": 9.037900874635568,
+            "place_pct": 29.737609329446062,
+            "win_stake": 171.5,
+            "win_return": 118.0,
+            "place_stake": 171.5,
+            "place_return": 129.9375,
+            "halves": [
+              {
+                "n": 169,
+                "roi": -19.785502958579883
+              },
+              {
+                "n": 174,
+                "roi": -35.416666666666664
+              }
+            ],
+            "quarters": [
+              {
+                "n": 82,
+                "roi": -12.164634146341465
+              },
+              {
+                "n": 87,
+                "roi": -26.9683908045977
+              },
+              {
+                "n": 50,
+                "roi": -29.075000000000003
+              },
+              {
+                "n": 124,
+                "roi": -37.97379032258065
+              }
+            ],
+            "positive_quarters": 0,
+            "profit_without_best": -102.2625,
+            "ranking_lower": -43.534718766570585,
+            "longest_nonprofit_run": 11,
+            "roi_low": -42.002326818368985,
+            "roi_high": -11.06929764594796,
+            "adjusted_lower": -39.91049274902085
+          },
+          "confirmation_baseline": {
+            "n": 375,
+            "stake": 375.0,
+            "returned": 347.73749999999995,
+            "profit": -27.262500000000003,
+            "roi": -7.270000000000001,
+            "wins": 52,
+            "placed": 119,
+            "win_pct": 13.866666666666667,
+            "place_pct": 31.733333333333334,
+            "win_stake": 187.5,
+            "win_return": 197.0,
+            "place_stake": 187.5,
+            "place_return": 150.7375,
+            "halves": [
+              {
+                "n": 193,
+                "roi": -13.050518134715025
+              },
+              {
+                "n": 182,
+                "roi": -1.14010989010989
+              }
+            ],
+            "quarters": [
+              {
+                "n": 117,
+                "roi": -11.356837606837605
+              },
+              {
+                "n": 76,
+                "roi": -15.657894736842108
+              },
+              {
+                "n": 52,
+                "roi": -1.995192307692307
+              },
+              {
+                "n": 130,
+                "roi": -0.7980769230769241
+              }
+            ],
+            "positive_quarters": 0,
+            "profit_without_best": -34.462500000000006,
+            "ranking_lower": -25.195314449370358,
+            "longest_nonprofit_run": 16,
+            "roi_low": -19.899403819896982,
+            "roi_high": 4.387026051518857,
+            "adjusted_lower": -17.76166973540644
+          },
+          "active": false,
+          "stronger": false,
+          "status": "No stable profitable pre-test rule",
+          "frozen_rules": 0,
+          "active_rules": 0,
+          "min_bets": 100
+        },
+        {
+          "band": "mid_ew",
+          "race_type": "Chase",
+          "handicap_type": "Non-Handicap",
+          "development_baseline": {
+            "n": 50,
+            "stake": 50.0,
+            "returned": 39.337500000000006,
+            "profit": -10.6625,
+            "roi": -21.325,
+            "wins": 4,
+            "placed": 18,
+            "win_pct": 8.0,
+            "place_pct": 36.0,
+            "win_stake": 25.0,
+            "win_return": 16.0,
+            "place_stake": 25.0,
+            "place_return": 23.3375,
+            "halves": [
+              {
+                "n": 27,
+                "roi": -15.370370370370372
+              },
+              {
+                "n": 23,
+                "roi": -28.315217391304344
+              }
+            ],
+            "quarters": [
+              {
+                "n": 12,
+                "roi": 38.33333333333333
+              },
+              {
+                "n": 15,
+                "roi": -58.333333333333336
+              },
+              {
+                "n": 8,
+                "roi": -70.3125
+              },
+              {
+                "n": 15,
+                "roi": -5.916666666666662
+              }
+            ],
+            "positive_quarters": 1,
+            "profit_without_best": -16.0625,
+            "ranking_lower": -62.32321836372893,
+            "longest_nonprofit_run": 13,
+            "roi_low": -62.5829559178744,
+            "roi_high": 23.73241847826076,
+            "adjusted_lower": -56.81079430592992
+          },
+          "confirmation_baseline": {
+            "n": 37,
+            "stake": 37.0,
+            "returned": 34.75,
+            "profit": -2.25,
+            "roi": -6.081081081081081,
+            "wins": 4,
+            "placed": 15,
+            "win_pct": 10.81081081081081,
+            "place_pct": 40.54054054054054,
+            "win_stake": 18.5,
+            "win_return": 15.75,
+            "place_stake": 18.5,
+            "place_return": 19.0,
+            "halves": [
+              {
+                "n": 22,
+                "roi": 5.511363636363634
+              },
+              {
+                "n": 15,
+                "roi": -23.083333333333336
+              }
+            ],
+            "quarters": [
+              {
+                "n": 15,
+                "roi": 13.916666666666668
+              },
+              {
+                "n": 7,
+                "roi": -12.5
+              },
+              {
+                "n": 2,
+                "roi": -100.0
+              },
+              {
+                "n": 13,
+                "roi": -11.250000000000002
+              }
+            ],
+            "positive_quarters": 1,
+            "profit_without_best": -8.25,
+            "ranking_lower": -59.41925823834835,
+            "longest_nonprofit_run": 7,
+            "roi_low": -55.46170033670033,
+            "roi_high": 71.875,
+            "adjusted_lower": -50.079545454545446
+          },
+          "active": false,
+          "stronger": false,
+          "status": "Insufficient samples",
+          "frozen_rules": 0,
+          "active_rules": 0,
+          "min_bets": 100
+        },
+        {
+          "band": "mid_ew",
+          "race_type": "Flat",
+          "handicap_type": "Handicap",
+          "development_baseline": {
+            "n": 1589,
+            "stake": 1589.0,
+            "returned": 1208.775,
+            "profit": -380.225,
+            "roi": -23.928571428571427,
+            "wins": 150,
+            "placed": 504,
+            "win_pct": 9.439899307740717,
+            "place_pct": 31.718061674008812,
+            "win_stake": 794.5,
+            "win_return": 575.5,
+            "place_stake": 794.5,
+            "place_return": 633.2750000000001,
+            "halves": [
+              {
+                "n": 691,
+                "roi": -36.49602026049204
+              },
+              {
+                "n": 898,
+                "roi": -14.258073496659243
+              }
+            ],
+            "quarters": [
+              {
+                "n": 215,
+                "roi": -25.703488372093023
+              },
+              {
+                "n": 476,
+                "roi": -41.37079831932773
+              },
+              {
+                "n": 537,
+                "roi": -17.998137802607076
+              },
+              {
+                "n": 361,
+                "roi": -8.694598337950138
+              }
+            ],
+            "positive_quarters": 0,
+            "profit_without_best": -387.725,
+            "ranking_lower": -31.470307218738103,
+            "longest_nonprofit_run": 25,
+            "roi_low": -34.395660556432155,
+            "roi_high": -13.990814561563793,
+            "adjusted_lower": -32.58013819019049
+          },
+          "confirmation_baseline": {
+            "n": 1407,
+            "stake": 1407.0,
+            "returned": 1127.5375,
+            "profit": -279.4625,
+            "roi": -19.862295664534468,
+            "wins": 141,
+            "placed": 462,
+            "win_pct": 10.021321961620469,
+            "place_pct": 32.83582089552239,
+            "win_stake": 703.5,
+            "win_return": 535.625,
+            "place_stake": 703.5,
+            "place_return": 591.9125,
+            "halves": [
+              {
+                "n": 565,
+                "roi": -24.254424778761067
+              },
+              {
+                "n": 842,
+                "roi": -16.915083135391924
+              }
+            ],
+            "quarters": [
+              {
+                "n": 164,
+                "roi": -46.6844512195122
+              },
+              {
+                "n": 401,
+                "roi": -15.081047381546135
+              },
+              {
+                "n": 523,
+                "roi": -22.134321223709364
+              },
+              {
+                "n": 319,
+                "roi": -8.358150470219437
+              }
+            ],
+            "positive_quarters": 0,
+            "profit_without_best": -286.9625,
+            "ranking_lower": -28.00920383781522,
+            "longest_nonprofit_run": 14,
+            "roi_low": -29.620119129938317,
+            "roi_high": -11.708618593479036,
+            "adjusted_lower": -27.975421398916335
+          },
+          "active": false,
+          "stronger": false,
+          "status": "No stable profitable pre-test rule",
+          "frozen_rules": 0,
+          "active_rules": 0,
+          "min_bets": 100
+        },
+        {
+          "band": "mid_ew",
+          "race_type": "Flat",
+          "handicap_type": "Non-Handicap",
+          "development_baseline": {
+            "n": 402,
+            "stake": 402.0,
+            "returned": 350.07500000000005,
+            "profit": -51.925,
+            "roi": -12.916666666666666,
+            "wins": 43,
+            "placed": 143,
+            "win_pct": 10.696517412935323,
+            "place_pct": 35.57213930348259,
+            "win_stake": 201.0,
+            "win_return": 172.25,
+            "place_stake": 201.0,
+            "place_return": 177.825,
+            "halves": [
+              {
+                "n": 204,
+                "roi": -28.64583333333333
+              },
+              {
+                "n": 198,
+                "roi": 3.2891414141414135
+              }
+            ],
+            "quarters": [
+              {
+                "n": 72,
+                "roi": -39.60069444444444
+              },
+              {
+                "n": 132,
+                "roi": -22.670454545454547
+              },
+              {
+                "n": 126,
+                "roi": -2.986111111111113
+              },
+              {
+                "n": 72,
+                "roi": 14.270833333333336
+              }
+            ],
+            "positive_quarters": 1,
+            "profit_without_best": -59.125,
+            "ranking_lower": -29.175869900373975,
+            "longest_nonprofit_run": 11,
+            "roi_low": -29.80023841961853,
+            "roi_high": 2.3208461977925485,
+            "adjusted_lower": -26.760499529552646
+          },
+          "confirmation_baseline": {
+            "n": 391,
+            "stake": 391.0,
+            "returned": 314.71250000000003,
+            "profit": -76.28750000000001,
+            "roi": -19.510869565217394,
+            "wins": 35,
+            "placed": 141,
+            "win_pct": 8.951406649616368,
+            "place_pct": 36.0613810741688,
+            "win_stake": 195.5,
+            "win_return": 140.25,
+            "place_stake": 195.5,
+            "place_return": 174.4625,
+            "halves": [
+              {
+                "n": 195,
+                "roi": -26.038461538461544
+              },
+              {
+                "n": 196,
+                "roi": -13.01658163265306
+              }
+            ],
+            "quarters": [
+              {
+                "n": 76,
+                "roi": -10.805921052631582
+              },
+              {
+                "n": 119,
+                "roi": -35.766806722689076
+              },
+              {
+                "n": 122,
+                "roi": -20.102459016393443
+              },
+              {
+                "n": 74,
+                "roi": -1.3344594594594616
+              }
+            ],
+            "positive_quarters": 0,
+            "profit_without_best": -83.48750000000001,
+            "ranking_lower": -34.77004670722549,
+            "longest_nonprofit_run": 12,
+            "roi_low": -29.29137613644305,
+            "roi_high": -9.614507108689265,
+            "adjusted_lower": -27.519867178103087
+          },
+          "active": false,
+          "stronger": false,
+          "status": "No stable profitable pre-test rule",
+          "frozen_rules": 0,
+          "active_rules": 0,
+          "min_bets": 100
+        },
+        {
+          "band": "mid_ew",
+          "race_type": "Hurdle",
+          "handicap_type": "Handicap",
+          "development_baseline": {
+            "n": 554,
+            "stake": 554.0,
+            "returned": 401.8625,
+            "profit": -152.1375,
+            "roi": -27.461642599277976,
+            "wins": 46,
+            "placed": 173,
+            "win_pct": 8.303249097472925,
+            "place_pct": 31.227436823104693,
+            "win_stake": 277.0,
+            "win_return": 176.5,
+            "place_stake": 277.0,
+            "place_return": 225.3625,
+            "halves": [
+              {
+                "n": 254,
+                "roi": -35.29035433070866
+              },
+              {
+                "n": 300,
+                "roi": -20.83333333333333
+              }
+            ],
+            "quarters": [
+              {
+                "n": 110,
+                "roi": -40.30681818181819
+              },
+              {
+                "n": 144,
+                "roi": -31.458333333333332
+              },
+              {
+                "n": 112,
+                "roi": -17.656249999999996
+              },
+              {
+                "n": 188,
+                "roi": -22.72606382978723
+              }
+            ],
+            "positive_quarters": 0,
+            "profit_without_best": -159.6375,
+            "ranking_lower": -39.637911979252664,
+            "longest_nonprofit_run": 15,
+            "roi_low": -41.45010144671842,
+            "roi_high": -13.553629994036987,
+            "adjusted_lower": -39.30519419950183
+          },
+          "confirmation_baseline": {
+            "n": 511,
+            "stake": 511.0,
+            "returned": 439.40000000000003,
+            "profit": -71.60000000000001,
+            "roi": -14.011741682974561,
+            "wins": 53,
+            "placed": 178,
+            "win_pct": 10.371819960861057,
+            "place_pct": 34.833659491193735,
+            "win_stake": 255.5,
+            "win_return": 209.5,
+            "place_stake": 255.5,
+            "place_return": 229.89999999999998,
+            "halves": [
+              {
+                "n": 253,
+                "roi": -12.475296442687748
+              },
+              {
+                "n": 258,
+                "roi": -15.518410852713178
+              }
+            ],
+            "quarters": [
+              {
+                "n": 135,
+                "roi": -24.231481481481485
+              },
+              {
+                "n": 118,
+                "roi": 0.9745762711864425
+              },
+              {
+                "n": 109,
+                "roi": -4.690366972477063
+              },
+              {
+                "n": 149,
+                "roi": -23.439597315436238
+              }
+            ],
+            "positive_quarters": 1,
+            "profit_without_best": -79.10000000000001,
+            "ranking_lower": -28.300621154607313,
+            "longest_nonprofit_run": 21,
+            "roi_low": -28.261767967157674,
+            "roi_high": 4.021108429018786,
+            "adjusted_lower": -26.535902353336564
+          },
+          "active": false,
+          "stronger": false,
+          "status": "No stable profitable pre-test rule",
+          "frozen_rules": 0,
+          "active_rules": 0,
+          "min_bets": 100
+        },
+        {
+          "band": "mid_ew",
+          "race_type": "Hurdle",
+          "handicap_type": "Non-Handicap",
+          "development_baseline": {
+            "n": 136,
+            "stake": 136.0,
+            "returned": 111.625,
+            "profit": -24.375,
+            "roi": -17.922794117647058,
+            "wins": 12,
+            "placed": 51,
+            "win_pct": 8.823529411764707,
+            "place_pct": 37.5,
+            "win_stake": 68.0,
+            "win_return": 47.625,
+            "place_stake": 68.0,
+            "place_return": 64.0,
+            "halves": [
+              {
+                "n": 58,
+                "roi": -40.474137931034484
+              },
+              {
+                "n": 78,
+                "roi": -1.153846153846157
+              }
+            ],
+            "quarters": [
+              {
+                "n": 32,
+                "roi": -47.1875
+              },
+              {
+                "n": 26,
+                "roi": -32.21153846153846
+              },
+              {
+                "n": 27,
+                "roi": 61.62037037037035
+              },
+              {
+                "n": 51,
+                "roi": -34.38725490196079
+              }
+            ],
+            "positive_quarters": 1,
+            "profit_without_best": -31.575,
+            "ranking_lower": -43.93339203749973,
+            "longest_nonprofit_run": 9,
+            "roi_low": -40.29345104053425,
+            "roi_high": 11.4816955061983,
+            "adjusted_lower": -37.326113153594775
+          },
+          "confirmation_baseline": {
+            "n": 147,
+            "stake": 147.0,
+            "returned": 106.3125,
+            "profit": -40.68750000000001,
+            "roi": -27.678571428571434,
+            "wins": 12,
+            "placed": 48,
+            "win_pct": 8.16326530612245,
+            "place_pct": 32.6530612244898,
+            "win_stake": 73.5,
+            "win_return": 47.25,
+            "place_stake": 73.5,
+            "place_return": 59.0625,
+            "halves": [
+              {
+                "n": 73,
+                "roi": 1.900684931506846
+              },
+              {
+                "n": 74,
+                "roi": -56.858108108108105
+              }
+            ],
+            "quarters": [
+              {
+                "n": 41,
+                "roi": 19.69512195121951
+              },
+              {
+                "n": 32,
+                "roi": -20.8984375
+              },
+              {
+                "n": 15,
+                "roi": -51.666666666666664
+              },
+              {
+                "n": 59,
+                "roi": -58.17796610169492
+              }
+            ],
+            "positive_quarters": 1,
+            "profit_without_best": -47.8875,
+            "ranking_lower": -52.08966582600404,
+            "longest_nonprofit_run": 14,
+            "roi_low": -53.10407838983051,
+            "roi_high": 5.37160852713173,
+            "adjusted_lower": -50.067058498896245
+          },
+          "active": false,
+          "stronger": false,
+          "status": "No stable profitable pre-test rule",
+          "frozen_rules": 0,
+          "active_rules": 0,
+          "min_bets": 100
+        },
+        {
+          "band": "mid_ew",
+          "race_type": "Hurdle Chase",
+          "handicap_type": "Non-Handicap",
+          "development_baseline": {
+            "n": 0,
+            "stake": 0.0,
+            "returned": 0.0,
+            "profit": 0.0,
+            "roi": null,
+            "wins": 0,
+            "placed": 0,
+            "win_pct": null,
+            "place_pct": null,
+            "win_stake": 0.0,
+            "win_return": 0.0,
+            "place_stake": 0.0,
+            "place_return": 0.0,
+            "halves": [
+              {
+                "n": 0,
+                "roi": null
+              },
+              {
+                "n": 0,
+                "roi": null
+              }
+            ],
+            "quarters": [
+              {
+                "n": 0,
+                "roi": null
+              },
+              {
+                "n": 0,
+                "roi": null
+              },
+              {
+                "n": 0,
+                "roi": null
+              },
+              {
+                "n": 0,
+                "roi": null
+              }
+            ],
+            "positive_quarters": 0,
+            "profit_without_best": null,
+            "ranking_lower": null,
+            "longest_nonprofit_run": 0,
+            "roi_low": null,
+            "roi_high": null,
+            "adjusted_lower": null
+          },
+          "confirmation_baseline": {
+            "n": 0,
+            "stake": 0.0,
+            "returned": 0.0,
+            "profit": 0.0,
+            "roi": null,
+            "wins": 0,
+            "placed": 0,
+            "win_pct": null,
+            "place_pct": null,
+            "win_stake": 0.0,
+            "win_return": 0.0,
+            "place_stake": 0.0,
+            "place_return": 0.0,
+            "halves": [
+              {
+                "n": 0,
+                "roi": null
+              },
+              {
+                "n": 0,
+                "roi": null
+              }
+            ],
+            "quarters": [
+              {
+                "n": 0,
+                "roi": null
+              },
+              {
+                "n": 0,
+                "roi": null
+              },
+              {
+                "n": 0,
+                "roi": null
+              },
+              {
+                "n": 0,
+                "roi": null
+              }
+            ],
+            "positive_quarters": 0,
+            "profit_without_best": null,
+            "ranking_lower": null,
+            "longest_nonprofit_run": 0,
+            "roi_low": null,
+            "roi_high": null,
+            "adjusted_lower": null
+          },
+          "active": false,
+          "stronger": false,
+          "status": "Insufficient samples",
+          "frozen_rules": 0,
+          "active_rules": 0,
+          "min_bets": 100
+        }
+      ],
+      "frozen_rules": 0,
+      "active_rules": 0,
+      "excluded_development": 29,
+      "excluded_confirmation": 25
+    },
+    {
+      "key": "long_ew",
+      "heading": "c) Each-way long range \u00b7 above 12/1",
+      "stake": "50p win + 50p place (\u00a31 total)",
+      "min_bets": 100,
+      "min_half": 30,
+      "active": false,
+      "reason": "No race-type/handicap group qualified in this price band",
+      "development_baseline": {
+        "n": 308,
+        "stake": 308.0,
+        "returned": 187.125,
+        "profit": -120.87499999999999,
+        "roi": -39.245129870129865,
+        "wins": 7,
+        "placed": 50,
+        "win_pct": 2.272727272727273,
+        "place_pct": 16.233766233766232,
+        "win_stake": 154.0,
+        "win_return": 65.5,
+        "place_stake": 154.0,
+        "place_return": 121.625,
+        "halves": [
+          {
+            "n": 134,
+            "roi": -47.014925373134325
+          },
+          {
+            "n": 174,
+            "roi": -33.26149425287356
+          }
+        ],
+        "quarters": [
+          {
+            "n": 44,
+            "roi": -39.20454545454545
+          },
+          {
+            "n": 90,
+            "roi": -50.833333333333336
+          },
+          {
+            "n": 69,
+            "roi": -44.49275362318841
+          },
+          {
+            "n": 105,
+            "roi": -25.880952380952376
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": -134.625,
+        "ranking_lower": -61.33460481043136,
+        "longest_nonprofit_run": 27,
+        "roi_low": -57.41854369588744,
+        "roi_high": -22.57676528659828,
+        "adjusted_lower": -54.42606667843692
+      },
+      "confirmation_baseline": {
+        "n": 288,
+        "stake": 288.0,
+        "returned": 190.05,
+        "profit": -97.95,
+        "roi": -34.010416666666664,
+        "wins": 9,
+        "placed": 43,
+        "win_pct": 3.125,
+        "place_pct": 14.930555555555555,
+        "win_stake": 144.0,
+        "win_return": 84.0,
+        "place_stake": 144.0,
+        "place_return": 106.05000000000001,
+        "halves": [
+          {
+            "n": 125,
+            "roi": -30.819999999999993
+          },
+          {
+            "n": 163,
+            "roi": -36.45705521472393
+          }
+        ],
+        "quarters": [
+          {
+            "n": 42,
+            "roi": -81.78571428571429
+          },
+          {
+            "n": 83,
+            "roi": -5.030120481927709
+          },
+          {
+            "n": 65,
+            "roi": -38.61538461538461
+          },
+          {
+            "n": 98,
+            "roi": -35.025510204081634
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": -118.575,
+        "ranking_lower": -60.312662424033626,
+        "longest_nonprofit_run": 24,
+        "roi_low": -60.973709537213345,
+        "roi_high": 1.2514666064981705,
+        "adjusted_lower": -57.71849321500681
+      },
+      "qualified_development": {
+        "n": 0,
+        "stake": 0.0,
+        "returned": 0.0,
+        "profit": 0.0,
+        "roi": null,
+        "wins": 0,
+        "placed": 0,
+        "win_pct": null,
+        "place_pct": null,
+        "win_stake": 0.0,
+        "win_return": 0.0,
+        "place_stake": 0.0,
+        "place_return": 0.0,
+        "halves": [
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          }
+        ],
+        "quarters": [
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": null,
+        "ranking_lower": null,
+        "longest_nonprofit_run": 0,
+        "roi_low": null,
+        "roi_high": null,
+        "adjusted_lower": null
+      },
+      "qualified_confirmation": {
+        "n": 0,
+        "stake": 0.0,
+        "returned": 0.0,
+        "profit": 0.0,
+        "roi": null,
+        "wins": 0,
+        "placed": 0,
+        "win_pct": null,
+        "place_pct": null,
+        "win_stake": 0.0,
+        "win_return": 0.0,
+        "place_stake": 0.0,
+        "place_return": 0.0,
+        "halves": [
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          }
+        ],
+        "quarters": [
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": null,
+        "ranking_lower": null,
+        "longest_nonprofit_run": 0,
+        "roi_low": null,
+        "roi_high": null,
+        "adjusted_lower": null
+      },
+      "strata": [
+        {
+          "band": "long_ew",
+          "race_type": "Chase",
+          "handicap_type": "Handicap",
+          "development_baseline": {
+            "n": 41,
+            "stake": 41.0,
+            "returned": 4.75,
+            "profit": -36.25,
+            "roi": -88.41463414634147,
+            "wins": 0,
+            "placed": 2,
+            "win_pct": 0.0,
+            "place_pct": 4.878048780487805,
+            "win_stake": 20.5,
+            "win_return": 0.0,
+            "place_stake": 20.5,
+            "place_return": 4.75,
+            "halves": [
+              {
+                "n": 20,
+                "roi": -100.0
+              },
+              {
+                "n": 21,
+                "roi": -77.38095238095238
+              }
+            ],
+            "quarters": [
+              {
+                "n": 11,
+                "roi": -100.0
+              },
+              {
+                "n": 9,
+                "roi": -100.0
+              },
+              {
+                "n": 4,
+                "roi": -37.5
+              },
+              {
+                "n": 17,
+                "roi": -86.76470588235294
+              }
+            ],
+            "positive_quarters": 0,
+            "profit_without_best": -37.75,
+            "ranking_lower": -104.29222396399354,
+            "longest_nonprofit_run": 21,
+            "roi_low": -100.0,
+            "roi_high": -67.76315789473684,
+            "adjusted_lower": -100.0
+          },
+          "confirmation_baseline": {
+            "n": 34,
+            "stake": 34.0,
+            "returned": 47.9,
+            "profit": 13.9,
+            "roi": 40.88235294117647,
+            "wins": 2,
+            "placed": 7,
+            "win_pct": 5.882352941176471,
+            "place_pct": 20.58823529411765,
+            "win_stake": 17.0,
+            "win_return": 26.5,
+            "place_stake": 17.0,
+            "place_return": 21.4,
+            "halves": [
+              {
+                "n": 16,
+                "roi": 96.875
+              },
+              {
+                "n": 18,
+                "roi": -8.888888888888888
+              }
+            ],
+            "quarters": [
+              {
+                "n": 7,
+                "roi": -60.714285714285715
+              },
+              {
+                "n": 9,
+                "roi": 219.44444444444446
+              },
+              {
+                "n": 2,
+                "roi": -100.0
+              },
+              {
+                "n": 16,
+                "roi": 2.500000000000002
+              }
+            ],
+            "positive_quarters": 2,
+            "profit_without_best": -6.725,
+            "ranking_lower": -101.7401305879323,
+            "longest_nonprofit_run": 6,
+            "roi_low": -72.29166666666667,
+            "roi_high": 190.6291118421052,
+            "adjusted_lower": -63.057539682539684
+          },
+          "active": false,
+          "stronger": false,
+          "status": "Insufficient samples",
+          "frozen_rules": 0,
+          "active_rules": 0,
+          "min_bets": 100
+        },
+        {
+          "band": "long_ew",
+          "race_type": "Chase",
+          "handicap_type": "Non-Handicap",
+          "development_baseline": {
+            "n": 8,
+            "stake": 8.0,
+            "returned": 18.549999999999997,
+            "profit": 10.55,
+            "roi": 131.875,
+            "wins": 1,
+            "placed": 3,
+            "win_pct": 12.5,
+            "place_pct": 37.5,
+            "win_stake": 4.0,
+            "win_return": 11.5,
+            "place_stake": 4.0,
+            "place_return": 7.050000000000001,
+            "halves": [
+              {
+                "n": 4,
+                "roi": -52.49999999999999
+              },
+              {
+                "n": 4,
+                "roi": 316.25
+              }
+            ],
+            "quarters": [
+              {
+                "n": 0,
+                "roi": null
+              },
+              {
+                "n": 4,
+                "roi": -52.49999999999999
+              },
+              {
+                "n": 1,
+                "roi": 90.00000000000001
+              },
+              {
+                "n": 3,
+                "roi": 391.6666666666667
+              }
+            ],
+            "positive_quarters": 2,
+            "profit_without_best": -3.1999999999999993,
+            "ranking_lower": -221.2453840406272,
+            "longest_nonprofit_run": 3,
+            "roi_low": -100.0,
+            "roi_high": 661.25,
+            "adjusted_lower": -72.85714285714285
+          },
+          "confirmation_baseline": {
+            "n": 4,
+            "stake": 4.0,
+            "returned": 0.0,
+            "profit": -4.0,
+            "roi": -100.0,
+            "wins": 0,
+            "placed": 0,
+            "win_pct": 0.0,
+            "place_pct": 0.0,
+            "win_stake": 2.0,
+            "win_return": 0.0,
+            "place_stake": 2.0,
+            "place_return": 0.0,
+            "halves": [
+              {
+                "n": 2,
+                "roi": -100.0
+              },
+              {
+                "n": 2,
+                "roi": -100.0
+              }
+            ],
+            "quarters": [
+              {
+                "n": 1,
+                "roi": -100.0
+              },
+              {
+                "n": 1,
+                "roi": -100.0
+              },
+              {
+                "n": 0,
+                "roi": null
+              },
+              {
+                "n": 2,
+                "roi": -100.0
+              }
+            ],
+            "positive_quarters": 0,
+            "profit_without_best": -3.0,
+            "ranking_lower": -100.0,
+            "longest_nonprofit_run": 4,
+            "roi_low": -100.0,
+            "roi_high": -100.0,
+            "adjusted_lower": -100.0
+          },
+          "active": false,
+          "stronger": false,
+          "status": "Insufficient samples",
+          "frozen_rules": 0,
+          "active_rules": 0,
+          "min_bets": 100
+        },
+        {
+          "band": "long_ew",
+          "race_type": "Flat",
+          "handicap_type": "Handicap",
+          "development_baseline": {
+            "n": 137,
+            "stake": 137.0,
+            "returned": 104.89999999999999,
+            "profit": -32.099999999999994,
+            "roi": -23.430656934306565,
+            "wins": 5,
+            "placed": 26,
+            "win_pct": 3.6496350364963503,
+            "place_pct": 18.978102189781023,
+            "win_stake": 68.5,
+            "win_return": 42.5,
+            "place_stake": 68.5,
+            "place_return": 62.400000000000006,
+            "halves": [
+              {
+                "n": 53,
+                "roi": -22.547169811320753
+              },
+              {
+                "n": 84,
+                "roi": -23.988095238095234
+              }
+            ],
+            "quarters": [
+              {
+                "n": 11,
+                "roi": -11.363636363636363
+              },
+              {
+                "n": 42,
+                "roi": -25.476190476190474
+              },
+              {
+                "n": 39,
+                "roi": -30.76923076923077
+              },
+              {
+                "n": 45,
+                "roi": -18.11111111111111
+              }
+            ],
+            "positive_quarters": 0,
+            "profit_without_best": -45.849999999999994,
+            "ranking_lower": -60.47883354263186,
+            "longest_nonprofit_run": 10,
+            "roi_low": -45.91274668829413,
+            "roi_high": -2.879875000000001,
+            "adjusted_lower": -42.206912084498285
+          },
+          "confirmation_baseline": {
+            "n": 141,
+            "stake": 141.0,
+            "returned": 95.15,
+            "profit": -45.849999999999994,
+            "roi": -32.51773049645389,
+            "wins": 5,
+            "placed": 23,
+            "win_pct": 3.5460992907801416,
+            "place_pct": 16.31205673758865,
+            "win_stake": 70.5,
+            "win_return": 42.5,
+            "place_stake": 70.5,
+            "place_return": 52.650000000000006,
+            "halves": [
+              {
+                "n": 58,
+                "roi": -49.05172413793104
+              },
+              {
+                "n": 83,
+                "roi": -20.963855421686745
+              }
+            ],
+            "quarters": [
+              {
+                "n": 14,
+                "roi": -100.0
+              },
+              {
+                "n": 44,
+                "roi": -32.84090909090909
+              },
+              {
+                "n": 41,
+                "roi": -17.926829268292682
+              },
+              {
+                "n": 42,
+                "roi": -23.92857142857143
+              }
+            ],
+            "positive_quarters": 0,
+            "profit_without_best": -57.099999999999994,
+            "ranking_lower": -67.57755902541359,
+            "longest_nonprofit_run": 27,
+            "roi_low": -67.18240455358918,
+            "roi_high": -0.6957506471095896,
+            "adjusted_lower": -61.555248965257746
+          },
+          "active": false,
+          "stronger": false,
+          "status": "No stable profitable pre-test rule",
+          "frozen_rules": 0,
+          "active_rules": 0,
+          "min_bets": 100
+        },
+        {
+          "band": "long_ew",
+          "race_type": "Flat",
+          "handicap_type": "Non-Handicap",
+          "development_baseline": {
+            "n": 37,
+            "stake": 37.0,
+            "returned": 30.35,
+            "profit": -6.6499999999999995,
+            "roi": -17.972972972972972,
+            "wins": 1,
+            "placed": 8,
+            "win_pct": 2.7027027027027026,
+            "place_pct": 21.62162162162162,
+            "win_stake": 18.5,
+            "win_return": 11.5,
+            "place_stake": 18.5,
+            "place_return": 18.849999999999998,
+            "halves": [
+              {
+                "n": 18,
+                "roi": 18.055555555555546
+              },
+              {
+                "n": 19,
+                "roi": -52.10526315789474
+              }
+            ],
+            "quarters": [
+              {
+                "n": 6,
+                "roi": 145.83333333333334
+              },
+              {
+                "n": 12,
+                "roi": -45.833333333333336
+              },
+              {
+                "n": 8,
+                "roi": -47.5
+              },
+              {
+                "n": 11,
+                "roi": -55.45454545454545
+              }
+            ],
+            "positive_quarters": 1,
+            "profit_without_best": -20.4,
+            "ranking_lower": -99.11480932967041,
+            "longest_nonprofit_run": 6,
+            "roi_low": -73.84756097560975,
+            "roi_high": 65.14182692307686,
+            "adjusted_lower": -68.7929292929293
+          },
+          "confirmation_baseline": {
+            "n": 36,
+            "stake": 36.0,
+            "returned": 6.800000000000001,
+            "profit": -29.2,
+            "roi": -81.11111111111111,
+            "wins": 0,
+            "placed": 3,
+            "win_pct": 0.0,
+            "place_pct": 8.333333333333334,
+            "win_stake": 18.0,
+            "win_return": 0.0,
+            "place_stake": 18.0,
+            "place_return": 6.800000000000001,
+            "halves": [
+              {
+                "n": 24,
+                "roi": -71.66666666666667
+              },
+              {
+                "n": 12,
+                "roi": -100.0
+              }
+            ],
+            "quarters": [
+              {
+                "n": 7,
+                "roi": -29.999999999999996
+              },
+              {
+                "n": 17,
+                "roi": -88.82352941176471
+              },
+              {
+                "n": 8,
+                "roi": -100.0
+              },
+              {
+                "n": 4,
+                "roi": -100.0
+              }
+            ],
+            "positive_quarters": 0,
+            "profit_without_best": -31.2,
+            "ranking_lower": -102.45047599920375,
+            "longest_nonprofit_run": 27,
+            "roi_low": -100.0,
+            "roi_high": -53.103448275862064,
+            "adjusted_lower": -100.0
+          },
+          "active": false,
+          "stronger": false,
+          "status": "Insufficient samples",
+          "frozen_rules": 0,
+          "active_rules": 0,
+          "min_bets": 100
+        },
+        {
+          "band": "long_ew",
+          "race_type": "Hurdle",
+          "handicap_type": "Handicap",
+          "development_baseline": {
+            "n": 61,
+            "stake": 61.0,
+            "returned": 21.875,
+            "profit": -39.125,
+            "roi": -64.13934426229508,
+            "wins": 0,
+            "placed": 8,
+            "win_pct": 0.0,
+            "place_pct": 13.114754098360656,
+            "win_stake": 30.5,
+            "win_return": 0.0,
+            "place_stake": 30.5,
+            "place_return": 21.875,
+            "halves": [
+              {
+                "n": 28,
+                "roi": -75.71428571428571
+              },
+              {
+                "n": 33,
+                "roi": -54.31818181818182
+              }
+            ],
+            "quarters": [
+              {
+                "n": 11,
+                "roi": -79.54545454545455
+              },
+              {
+                "n": 17,
+                "roi": -73.23529411764706
+              },
+              {
+                "n": 13,
+                "roi": -79.23076923076923
+              },
+              {
+                "n": 20,
+                "roi": -38.125
+              }
+            ],
+            "positive_quarters": 0,
+            "profit_without_best": -42.75,
+            "ranking_lower": -88.50533501436811,
+            "longest_nonprofit_run": 12,
+            "roi_low": -87.71332455336693,
+            "roi_high": -27.22446986607146,
+            "adjusted_lower": -85.08568135245902
+          },
+          "confirmation_baseline": {
+            "n": 45,
+            "stake": 45.0,
+            "returned": 26.4,
+            "profit": -18.6,
+            "roi": -41.333333333333336,
+            "wins": 1,
+            "placed": 7,
+            "win_pct": 2.2222222222222223,
+            "place_pct": 15.555555555555555,
+            "win_stake": 22.5,
+            "win_return": 7.5,
+            "place_stake": 22.5,
+            "place_return": 18.9,
+            "halves": [
+              {
+                "n": 19,
+                "roi": -62.5
+              },
+              {
+                "n": 26,
+                "roi": -25.865384615384617
+              }
+            ],
+            "quarters": [
+              {
+                "n": 10,
+                "roi": -100.0
+              },
+              {
+                "n": 9,
+                "roi": -20.833333333333332
+              },
+              {
+                "n": 8,
+                "roi": -21.874999999999996
+              },
+              {
+                "n": 18,
+                "roi": -27.638888888888886
+              }
+            ],
+            "positive_quarters": 0,
+            "profit_without_best": -27.0,
+            "ranking_lower": -90.92092837300208,
+            "longest_nonprofit_run": 14,
+            "roi_low": -77.97619047619048,
+            "roi_high": 19.522103658536547,
+            "adjusted_lower": -73.75
+          },
+          "active": false,
+          "stronger": false,
+          "status": "Insufficient samples",
+          "frozen_rules": 0,
+          "active_rules": 0,
+          "min_bets": 100
+        },
+        {
+          "band": "long_ew",
+          "race_type": "Hurdle",
+          "handicap_type": "Non-Handicap",
+          "development_baseline": {
+            "n": 24,
+            "stake": 24.0,
+            "returned": 6.7,
+            "profit": -17.299999999999997,
+            "roi": -72.08333333333333,
+            "wins": 0,
+            "placed": 3,
+            "win_pct": 0.0,
+            "place_pct": 12.5,
+            "win_stake": 12.0,
+            "win_return": 0.0,
+            "place_stake": 12.0,
+            "place_return": 6.7,
+            "halves": [
+              {
+                "n": 11,
+                "roi": -100.0
+              },
+              {
+                "n": 13,
+                "roi": -48.46153846153845
+              }
+            ],
+            "quarters": [
+              {
+                "n": 5,
+                "roi": -100.0
+              },
+              {
+                "n": 6,
+                "roi": -100.0
+              },
+              {
+                "n": 4,
+                "roi": -100.0
+              },
+              {
+                "n": 9,
+                "roi": -25.555555555555557
+              }
+            ],
+            "positive_quarters": 0,
+            "profit_without_best": -18.599999999999998,
+            "ranking_lower": -102.3,
+            "longest_nonprofit_run": 16,
+            "roi_low": -100.0,
+            "roi_high": -47.64705882352942,
+            "adjusted_lower": -100.0
+          },
+          "confirmation_baseline": {
+            "n": 28,
+            "stake": 28.0,
+            "returned": 13.8,
+            "profit": -14.2,
+            "roi": -50.714285714285715,
+            "wins": 1,
+            "placed": 3,
+            "win_pct": 3.5714285714285716,
+            "place_pct": 10.714285714285714,
+            "win_stake": 14.0,
+            "win_return": 7.5,
+            "place_stake": 14.0,
+            "place_return": 6.3,
+            "halves": [
+              {
+                "n": 6,
+                "roi": 91.66666666666667
+              },
+              {
+                "n": 22,
+                "roi": -89.54545454545455
+              }
+            ],
+            "quarters": [
+              {
+                "n": 3,
+                "roi": -100.0
+              },
+              {
+                "n": 3,
+                "roi": 283.3333333333333
+              },
+              {
+                "n": 6,
+                "roi": -100.0
+              },
+              {
+                "n": 16,
+                "roi": -85.625
+              }
+            ],
+            "positive_quarters": 1,
+            "profit_without_best": -22.6,
+            "ranking_lower": -118.81191715185781,
+            "longest_nonprofit_run": 19,
+            "roi_low": -100.0,
+            "roi_high": 47.28208556149719,
+            "adjusted_lower": -93.03030303030303
+          },
+          "active": false,
+          "stronger": false,
+          "status": "Insufficient samples",
+          "frozen_rules": 0,
+          "active_rules": 0,
+          "min_bets": 100
+        },
+        {
+          "band": "long_ew",
+          "race_type": "Hurdle Chase",
+          "handicap_type": "Non-Handicap",
+          "development_baseline": {
+            "n": 0,
+            "stake": 0.0,
+            "returned": 0.0,
+            "profit": 0.0,
+            "roi": null,
+            "wins": 0,
+            "placed": 0,
+            "win_pct": null,
+            "place_pct": null,
+            "win_stake": 0.0,
+            "win_return": 0.0,
+            "place_stake": 0.0,
+            "place_return": 0.0,
+            "halves": [
+              {
+                "n": 0,
+                "roi": null
+              },
+              {
+                "n": 0,
+                "roi": null
+              }
+            ],
+            "quarters": [
+              {
+                "n": 0,
+                "roi": null
+              },
+              {
+                "n": 0,
+                "roi": null
+              },
+              {
+                "n": 0,
+                "roi": null
+              },
+              {
+                "n": 0,
+                "roi": null
+              }
+            ],
+            "positive_quarters": 0,
+            "profit_without_best": null,
+            "ranking_lower": null,
+            "longest_nonprofit_run": 0,
+            "roi_low": null,
+            "roi_high": null,
+            "adjusted_lower": null
+          },
+          "confirmation_baseline": {
+            "n": 0,
+            "stake": 0.0,
+            "returned": 0.0,
+            "profit": 0.0,
+            "roi": null,
+            "wins": 0,
+            "placed": 0,
+            "win_pct": null,
+            "place_pct": null,
+            "win_stake": 0.0,
+            "win_return": 0.0,
+            "place_stake": 0.0,
+            "place_return": 0.0,
+            "halves": [
+              {
+                "n": 0,
+                "roi": null
+              },
+              {
+                "n": 0,
+                "roi": null
+              }
+            ],
+            "quarters": [
+              {
+                "n": 0,
+                "roi": null
+              },
+              {
+                "n": 0,
+                "roi": null
+              },
+              {
+                "n": 0,
+                "roi": null
+              },
+              {
+                "n": 0,
+                "roi": null
+              }
+            ],
+            "positive_quarters": 0,
+            "profit_without_best": null,
+            "ranking_lower": null,
+            "longest_nonprofit_run": 0,
+            "roi_low": null,
+            "roi_high": null,
+            "adjusted_lower": null
+          },
+          "active": false,
+          "stronger": false,
+          "status": "Insufficient samples",
+          "frozen_rules": 0,
+          "active_rules": 0,
+          "min_bets": 100
+        }
+      ],
+      "frozen_rules": 0,
+      "active_rules": 0,
+      "excluded_development": 1,
+      "excluded_confirmation": 1
+    }
+  ],
+  "rules": [
+    {
+      "id": "win|Hurdle|Non-Handicap|60|10",
+      "band": "win",
+      "race_type": "Hurdle",
+      "handicap_type": "Non-Handicap",
+      "index_min": 60,
+      "yes_min": 10,
+      "development": {
+        "n": 319,
+        "stake": 319.0,
+        "returned": 338.927985894,
+        "profit": 19.927985894000003,
+        "roi": 6.247017521630095,
+        "wins": 161,
+        "placed": 0,
+        "win_pct": 50.470219435736674,
+        "place_pct": 0.0,
+        "win_stake": 319.0,
+        "win_return": 338.927985894,
+        "place_stake": 0.0,
+        "place_return": 0.0,
+        "halves": [
+          {
+            "n": 201,
+            "roi": 8.485437996517412
+          },
+          {
+            "n": 118,
+            "roi": 2.434114848305086
+          }
+        ],
+        "quarters": [
+          {
+            "n": 116,
+            "roi": 8.555486655172412
+          },
+          {
+            "n": 85,
+            "roi": 8.38984218
+          },
+          {
+            "n": 44,
+            "roi": 3.045798897727273
+          },
+          {
+            "n": 74,
+            "roi": 2.07041081891892
+          }
+        ],
+        "positive_quarters": 4,
+        "profit_without_best": 15.427985894000003,
+        "ranking_lower": -7.228096886234368,
+        "longest_nonprofit_run": 7,
+        "roi_low": -6.765450866238342,
+        "roi_high": 17.200347726484935,
+        "adjusted_lower": -4.555791812427326
+      },
+      "confirmation": {
+        "n": 316,
+        "stake": 316.0,
+        "returned": 263.09941806899997,
+        "profit": -52.900581931,
+        "roi": -16.74069048449367,
+        "wins": 143,
+        "placed": 0,
+        "win_pct": 45.25316455696203,
+        "place_pct": 0.0,
+        "win_stake": 316.0,
+        "win_return": 263.09941806899997,
+        "place_stake": 0.0,
+        "place_return": 0.0,
+        "halves": [
+          {
+            "n": 179,
+            "roi": -15.238700936871508
+          },
+          {
+            "n": 137,
+            "roi": -18.703143981021896
+          }
+        ],
+        "quarters": [
+          {
+            "n": 100,
+            "roi": -21.721377237000002
+          },
+          {
+            "n": 79,
+            "roi": -7.0327815696202505
+          },
+          {
+            "n": 57,
+            "roi": -26.8480885631579
+          },
+          {
+            "n": 80,
+            "roi": -12.89987096625
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": -56.400581931,
+        "ranking_lower": -28.16197085179882,
+        "longest_nonprofit_run": 9,
+        "roi_low": -26.114129404625682,
+        "roi_high": -7.338709479459207,
+        "adjusted_lower": -24.674755165569525
+      },
+      "active": false,
+      "stronger": false,
+      "status": "Failed confirmation"
+    }
+  ],
+  "strata": [
+    {
+      "band": "win",
+      "race_type": "Chase",
+      "handicap_type": "Handicap",
+      "development_baseline": {
+        "n": 959,
+        "stake": 959.0,
+        "returned": 794.754470522,
+        "profit": -164.245529478,
+        "roi": -17.126749684880085,
+        "wins": 253,
+        "placed": 0,
+        "win_pct": 26.38164754953076,
+        "place_pct": 0.0,
+        "win_stake": 959.0,
+        "win_return": 794.754470522,
+        "place_stake": 0.0,
+        "place_return": 0.0,
+        "halves": [
+          {
+            "n": 524,
+            "roi": -14.674763850190837
+          },
+          {
+            "n": 435,
+            "roi": -20.080406184597695
+          }
+        ],
+        "quarters": [
+          {
+            "n": 313,
+            "roi": -14.4238083543131
+          },
+          {
+            "n": 211,
+            "roi": -15.047034325118481
+          },
+          {
+            "n": 105,
+            "roi": -27.96536796571429
+          },
+          {
+            "n": 330,
+            "roi": -17.57155470878788
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": -168.745529478,
+        "ranking_lower": -26.61496696100032,
+        "longest_nonprofit_run": 17,
+        "roi_low": -25.40151450412012,
+        "roi_high": -9.100996290194637,
+        "adjusted_lower": -23.981479942501064
+      },
+      "confirmation_baseline": {
+        "n": 931,
+        "stake": 931.0,
+        "returned": 762.262676205,
+        "profit": -168.737323795,
+        "roi": -18.124309752416757,
+        "wins": 240,
+        "placed": 0,
+        "win_pct": 25.778732545649838,
+        "place_pct": 0.0,
+        "win_stake": 931.0,
+        "win_return": 762.262676205,
+        "place_stake": 0.0,
+        "place_return": 0.0,
+        "halves": [
+          {
+            "n": 517,
+            "roi": -21.556506035203096
+          },
+          {
+            "n": 414,
+            "roi": -13.83820956352657
+          }
+        ],
+        "quarters": [
+          {
+            "n": 292,
+            "roi": -30.4646951229452
+          },
+          {
+            "n": 225,
+            "roi": -9.995656196888891
+          },
+          {
+            "n": 112,
+            "roi": -9.68366702857143
+          },
+          {
+            "n": 302,
+            "roi": -15.378967059933776
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": -173.237323795,
+        "ranking_lower": -27.866295560491736,
+        "longest_nonprofit_run": 32,
+        "roi_low": -25.270412632911814,
+        "roi_high": -10.414011654668904,
+        "adjusted_lower": -24.15575684842927
+      },
+      "active": false,
+      "stronger": false,
+      "status": "No stable profitable pre-test rule",
+      "frozen_rules": 0,
+      "active_rules": 0,
+      "min_bets": 200
+    },
+    {
+      "band": "win",
+      "race_type": "Chase",
+      "handicap_type": "Non-Handicap",
+      "development_baseline": {
+        "n": 298,
+        "stake": 298.0,
+        "returned": 264.94139193700005,
+        "profit": -33.058608062999994,
+        "roi": -11.093492638590602,
+        "wins": 111,
+        "placed": 0,
+        "win_pct": 37.24832214765101,
+        "place_pct": 0.0,
+        "win_stake": 298.0,
+        "win_return": 264.94139193700005,
+        "place_stake": 0.0,
+        "place_return": 0.0,
+        "halves": [
+          {
+            "n": 176,
+            "roi": -15.06672147443182
+          },
+          {
+            "n": 122,
+            "roi": -5.361621531147541
+          }
+        ],
+        "quarters": [
+          {
+            "n": 96,
+            "roi": -22.123151734375
+          },
+          {
+            "n": 80,
+            "roi": -6.599005162499999
+          },
+          {
+            "n": 29,
+            "roi": 38.87931034482758
+          },
+          {
+            "n": 93,
+            "roi": -19.157180933333326
+          }
+        ],
+        "positive_quarters": 1,
+        "profit_without_best": -37.558608062999994,
+        "ranking_lower": -26.242089983646146,
+        "longest_nonprofit_run": 17,
+        "roi_low": -29.43241161692787,
+        "roi_high": 5.337368762292603,
+        "adjusted_lower": -25.975787370493492
+      },
+      "confirmation_baseline": {
+        "n": 338,
+        "stake": 338.0,
+        "returned": 319.358220103,
+        "profit": -18.641779896999996,
+        "roi": -5.515319496153845,
+        "wins": 139,
+        "placed": 0,
+        "win_pct": 41.124260355029584,
+        "place_pct": 0.0,
+        "win_stake": 338.0,
+        "win_return": 319.358220103,
+        "place_stake": 0.0,
+        "place_return": 0.0,
+        "halves": [
+          {
+            "n": 181,
+            "roi": -8.494786064640884
+          },
+          {
+            "n": 157,
+            "roi": -2.0803930700636943
+          }
+        ],
+        "quarters": [
+          {
+            "n": 94,
+            "roi": 4.704990631914892
+          },
+          {
+            "n": 87,
+            "roi": -22.75661375977011
+          },
+          {
+            "n": 39,
+            "roi": -11.327468828205129
+          },
+          {
+            "n": 118,
+            "roi": 0.9758438330508474
+          }
+        ],
+        "positive_quarters": 2,
+        "profit_without_best": -23.141779896999996,
+        "ranking_lower": -19.41019710383484,
+        "longest_nonprofit_run": 11,
+        "roi_low": -20.10921223882953,
+        "roi_high": 8.134281613103147,
+        "adjusted_lower": -17.67311672726488
+      },
+      "active": false,
+      "stronger": false,
+      "status": "No stable profitable pre-test rule",
+      "frozen_rules": 0,
+      "active_rules": 0,
+      "min_bets": 200
+    },
+    {
+      "band": "win",
+      "race_type": "Flat",
+      "handicap_type": "Handicap",
+      "development_baseline": {
+        "n": 3606,
+        "stake": 3606.0,
+        "returned": 3304.642951451,
+        "profit": -301.35704854899996,
+        "roi": -8.357100625318912,
+        "wins": 981,
+        "placed": 0,
+        "win_pct": 27.204658901830282,
+        "place_pct": 0.0,
+        "win_stake": 3606.0,
+        "win_return": 3304.642951451,
+        "place_stake": 0.0,
+        "place_return": 0.0,
+        "halves": [
+          {
+            "n": 1661,
+            "roi": -12.208139209662852
+          },
+          {
+            "n": 1945,
+            "roi": -5.068373073341902
+          }
+        ],
+        "quarters": [
+          {
+            "n": 610,
+            "roi": -8.408854807622951
+          },
+          {
+            "n": 1051,
+            "roi": -14.413242430637487
+          },
+          {
+            "n": 1275,
+            "roi": -0.1680844222352929
+          },
+          {
+            "n": 670,
+            "roi": -14.393549237761194
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": -305.85704854899996,
+        "ranking_lower": -13.602018621061923,
+        "longest_nonprofit_run": 25,
+        "roi_low": -15.149027940708189,
+        "roi_high": -1.3041046833325303,
+        "adjusted_lower": -14.23821650249597
+      },
+      "confirmation_baseline": {
+        "n": 3765,
+        "stake": 3765.0,
+        "returned": 3394.844702485,
+        "profit": -370.155297515,
+        "roi": -9.831482005710491,
+        "wins": 1025,
+        "placed": 0,
+        "win_pct": 27.224435590969456,
+        "place_pct": 0.0,
+        "win_stake": 3765.0,
+        "win_return": 3394.844702485,
+        "place_stake": 0.0,
+        "place_return": 0.0,
+        "halves": [
+          {
+            "n": 1764,
+            "roi": -3.7502661746031745
+          },
+          {
+            "n": 2001,
+            "roi": -15.192433892803596
+          }
+        ],
+        "quarters": [
+          {
+            "n": 608,
+            "roi": 0.2185091034539481
+          },
+          {
+            "n": 1156,
+            "roi": -5.837649711851211
+          },
+          {
+            "n": 1302,
+            "roi": -13.219767944201228
+          },
+          {
+            "n": 699,
+            "roi": -18.86684171123033
+          }
+        ],
+        "positive_quarters": 1,
+        "profit_without_best": -374.655297515,
+        "ranking_lower": -14.899267064086487,
+        "longest_nonprofit_run": 19,
+        "roi_low": -13.675152218904119,
+        "roi_high": -5.9272516951977785,
+        "adjusted_lower": -12.9970148206099
+      },
+      "active": false,
+      "stronger": false,
+      "status": "No stable profitable pre-test rule",
+      "frozen_rules": 0,
+      "active_rules": 0,
+      "min_bets": 200
+    },
+    {
+      "band": "win",
+      "race_type": "Flat",
+      "handicap_type": "Non-Handicap",
+      "development_baseline": {
+        "n": 2457,
+        "stake": 2457.0,
+        "returned": 2273.636976573,
+        "profit": -183.36302342699997,
+        "roi": -7.462882516361415,
+        "wins": 928,
+        "placed": 0,
+        "win_pct": 37.76963776963777,
+        "place_pct": 0.0,
+        "win_stake": 2457.0,
+        "win_return": 2273.636976573,
+        "place_stake": 0.0,
+        "place_return": 0.0,
+        "halves": [
+          {
+            "n": 1095,
+            "roi": -3.746972334885844
+          },
+          {
+            "n": 1362,
+            "roi": -10.450343345080762
+          }
+        ],
+        "quarters": [
+          {
+            "n": 330,
+            "roi": 3.238693542727273
+          },
+          {
+            "n": 765,
+            "roi": -6.760396831111109
+          },
+          {
+            "n": 858,
+            "roi": -12.710008719813517
+          },
+          {
+            "n": 504,
+            "roi": -6.6035320523809515
+          }
+        ],
+        "positive_quarters": 1,
+        "profit_without_best": -187.86302342699997,
+        "ranking_lower": -12.796426764396136,
+        "longest_nonprofit_run": 19,
+        "roi_low": -12.470523062909324,
+        "roi_high": -2.2922895569950708,
+        "adjusted_lower": -11.732974979246551
+      },
+      "confirmation_baseline": {
+        "n": 2539,
+        "stake": 2539.0,
+        "returned": 2341.2194860150003,
+        "profit": -197.780513985,
+        "roi": -7.789701220362347,
+        "wins": 991,
+        "placed": 0,
+        "win_pct": 39.03111461205199,
+        "place_pct": 0.0,
+        "win_stake": 2539.0,
+        "win_return": 2341.2194860150003,
+        "place_stake": 0.0,
+        "place_return": 0.0,
+        "halves": [
+          {
+            "n": 1159,
+            "roi": -5.395252339085418
+          },
+          {
+            "n": 1380,
+            "roi": -9.800691259057972
+          }
+        ],
+        "quarters": [
+          {
+            "n": 359,
+            "roi": -12.100030116991643
+          },
+          {
+            "n": 800,
+            "roi": -2.3864833112499992
+          },
+          {
+            "n": 875,
+            "roi": -8.018720170285714
+          },
+          {
+            "n": 505,
+            "roi": -12.888264927722771
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": -202.280513985,
+        "ranking_lower": -12.911287397658942,
+        "longest_nonprofit_run": 12,
+        "roi_low": -12.394720950178453,
+        "roi_high": -4.46162667703453,
+        "adjusted_lower": -11.548676574110358
+      },
+      "active": false,
+      "stronger": false,
+      "status": "No stable profitable pre-test rule",
+      "frozen_rules": 0,
+      "active_rules": 0,
+      "min_bets": 200
+    },
+    {
+      "band": "win",
+      "race_type": "Hurdle",
+      "handicap_type": "Handicap",
+      "development_baseline": {
+        "n": 1015,
+        "stake": 1015.0,
+        "returned": 923.879359518,
+        "profit": -91.12064048199998,
+        "roi": -8.977403003152707,
+        "wins": 280,
+        "placed": 0,
+        "win_pct": 27.586206896551722,
+        "place_pct": 0.0,
+        "win_stake": 1015.0,
+        "win_return": 923.879359518,
+        "place_stake": 0.0,
+        "place_return": 0.0,
+        "halves": [
+          {
+            "n": 584,
+            "roi": -6.1779307082191774
+          },
+          {
+            "n": 431,
+            "roi": -12.770655486310904
+          }
+        ],
+        "quarters": [
+          {
+            "n": 293,
+            "roi": 2.4908453310580203
+          },
+          {
+            "n": 291,
+            "roi": -14.906285964261166
+          },
+          {
+            "n": 151,
+            "roi": -13.599083037086093
+          },
+          {
+            "n": 280,
+            "roi": -12.323896342857143
+          }
+        ],
+        "positive_quarters": 1,
+        "profit_without_best": -95.62064048199998,
+        "ranking_lower": -18.780232855789205,
+        "longest_nonprofit_run": 26,
+        "roi_low": -17.269726648188716,
+        "roi_high": -0.36378551145764354,
+        "adjusted_lower": -15.961853255935713
+      },
+      "confirmation_baseline": {
+        "n": 1127,
+        "stake": 1127.0,
+        "returned": 1036.425299688,
+        "profit": -90.57470031199998,
+        "roi": -8.036796833362908,
+        "wins": 319,
+        "placed": 0,
+        "win_pct": 28.305235137533273,
+        "place_pct": 0.0,
+        "win_stake": 1127.0,
+        "win_return": 1036.425299688,
+        "place_stake": 0.0,
+        "place_return": 0.0,
+        "halves": [
+          {
+            "n": 620,
+            "roi": -9.446827367419353
+          },
+          {
+            "n": 507,
+            "roi": -6.312499138856015
+          }
+        ],
+        "quarters": [
+          {
+            "n": 303,
+            "roi": -8.682731827392738
+          },
+          {
+            "n": 317,
+            "roi": -10.17717736309148
+          },
+          {
+            "n": 160,
+            "roi": 9.833806817500001
+          },
+          {
+            "n": 347,
+            "roi": -13.757481712391929
+          }
+        ],
+        "positive_quarters": 1,
+        "profit_without_best": -95.07470031199998,
+        "ranking_lower": -17.303831424633017,
+        "longest_nonprofit_run": 20,
+        "roi_low": -16.241398579820316,
+        "roi_high": 1.9642915830745304,
+        "adjusted_lower": -15.03552585135005
+      },
+      "active": false,
+      "stronger": false,
+      "status": "No stable profitable pre-test rule",
+      "frozen_rules": 0,
+      "active_rules": 0,
+      "min_bets": 200
+    },
+    {
+      "band": "win",
+      "race_type": "Hurdle",
+      "handicap_type": "Non-Handicap",
+      "development_baseline": {
+        "n": 1128,
+        "stake": 1128.0,
+        "returned": 1039.539263484,
+        "profit": -88.460736516,
+        "roi": -7.8422638755319145,
+        "wins": 482,
+        "placed": 0,
+        "win_pct": 42.730496453900706,
+        "place_pct": 0.0,
+        "win_stake": 1128.0,
+        "win_return": 1039.539263484,
+        "place_stake": 0.0,
+        "place_return": 0.0,
+        "halves": [
+          {
+            "n": 557,
+            "roi": -4.76902361849192
+          },
+          {
+            "n": 571,
+            "roi": -10.840153233099823
+          }
+        ],
+        "quarters": [
+          {
+            "n": 335,
+            "roi": -6.69482756358209
+          },
+          {
+            "n": 222,
+            "roi": -1.8629681157657638
+          },
+          {
+            "n": 150,
+            "roi": -15.557239059999999
+          },
+          {
+            "n": 421,
+            "roi": -9.15948132327791
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": -92.960736516,
+        "ranking_lower": -15.047975987762463,
+        "longest_nonprofit_run": 9,
+        "roi_low": -12.602142012882206,
+        "roi_high": -2.94310823624674,
+        "adjusted_lower": -11.841486416480059
+      },
+      "confirmation_baseline": {
+        "n": 1121,
+        "stake": 1121.0,
+        "returned": 1023.524657801,
+        "profit": -97.475342199,
+        "roi": -8.695391810793932,
+        "wins": 484,
+        "placed": 0,
+        "win_pct": 43.175735950044604,
+        "place_pct": 0.0,
+        "win_stake": 1121.0,
+        "win_return": 1023.524657801,
+        "place_stake": 0.0,
+        "place_return": 0.0,
+        "halves": [
+          {
+            "n": 555,
+            "roi": -10.851023204504504
+          },
+          {
+            "n": 566,
+            "roi": -6.581654313427562
+          }
+        ],
+        "quarters": [
+          {
+            "n": 327,
+            "roi": -15.126887641896024
+          },
+          {
+            "n": 228,
+            "roi": -4.718533419298247
+          },
+          {
+            "n": 158,
+            "roi": -6.351937448101264
+          },
+          {
+            "n": 408,
+            "roi": -6.670613295588235
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": -101.975342199,
+        "ranking_lower": -15.837360367306424,
+        "longest_nonprofit_run": 13,
+        "roi_low": -14.422323288880575,
+        "roi_high": -2.5581871360419104,
+        "adjusted_lower": -13.637252424908155
+      },
+      "active": false,
+      "stronger": false,
+      "status": "Pre-test rule failed confirmation",
+      "frozen_rules": 1,
+      "active_rules": 0,
+      "min_bets": 200
+    },
+    {
+      "band": "win",
+      "race_type": "Hurdle Chase",
+      "handicap_type": "Non-Handicap",
+      "development_baseline": {
+        "n": 1,
+        "stake": 1.0,
+        "returned": 0.0,
+        "profit": -1.0,
+        "roi": -100.0,
+        "wins": 0,
+        "placed": 0,
+        "win_pct": 0.0,
+        "place_pct": 0.0,
+        "win_stake": 1.0,
+        "win_return": 0.0,
+        "place_stake": 0.0,
+        "place_return": 0.0,
+        "halves": [
+          {
+            "n": 1,
+            "roi": -100.0
+          },
+          {
+            "n": 0,
+            "roi": null
+          }
+        ],
+        "quarters": [
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 1,
+            "roi": -100.0
+          },
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": 0.0,
+        "ranking_lower": null,
+        "longest_nonprofit_run": 1,
+        "roi_low": -100.0,
+        "roi_high": -100.0,
+        "adjusted_lower": -100.0
+      },
+      "confirmation_baseline": {
+        "n": 0,
+        "stake": 0.0,
+        "returned": 0.0,
+        "profit": 0.0,
+        "roi": null,
+        "wins": 0,
+        "placed": 0,
+        "win_pct": null,
+        "place_pct": null,
+        "win_stake": 0.0,
+        "win_return": 0.0,
+        "place_stake": 0.0,
+        "place_return": 0.0,
+        "halves": [
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          }
+        ],
+        "quarters": [
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": null,
+        "ranking_lower": null,
+        "longest_nonprofit_run": 0,
+        "roi_low": null,
+        "roi_high": null,
+        "adjusted_lower": null
+      },
+      "active": false,
+      "stronger": false,
+      "status": "Insufficient samples",
+      "frozen_rules": 0,
+      "active_rules": 0,
+      "min_bets": 200
+    },
+    {
+      "band": "mid_ew",
+      "race_type": "Chase",
+      "handicap_type": "Handicap",
+      "development_baseline": {
+        "n": 343,
+        "stake": 343.0,
+        "returned": 247.9375,
+        "profit": -95.0625,
+        "roi": -27.715014577259474,
+        "wins": 31,
+        "placed": 102,
+        "win_pct": 9.037900874635568,
+        "place_pct": 29.737609329446062,
+        "win_stake": 171.5,
+        "win_return": 118.0,
+        "place_stake": 171.5,
+        "place_return": 129.9375,
+        "halves": [
+          {
+            "n": 169,
+            "roi": -19.785502958579883
+          },
+          {
+            "n": 174,
+            "roi": -35.416666666666664
+          }
+        ],
+        "quarters": [
+          {
+            "n": 82,
+            "roi": -12.164634146341465
+          },
+          {
+            "n": 87,
+            "roi": -26.9683908045977
+          },
+          {
+            "n": 50,
+            "roi": -29.075000000000003
+          },
+          {
+            "n": 124,
+            "roi": -37.97379032258065
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": -102.2625,
+        "ranking_lower": -43.534718766570585,
+        "longest_nonprofit_run": 11,
+        "roi_low": -42.002326818368985,
+        "roi_high": -11.06929764594796,
+        "adjusted_lower": -39.91049274902085
+      },
+      "confirmation_baseline": {
+        "n": 375,
+        "stake": 375.0,
+        "returned": 347.73749999999995,
+        "profit": -27.262500000000003,
+        "roi": -7.270000000000001,
+        "wins": 52,
+        "placed": 119,
+        "win_pct": 13.866666666666667,
+        "place_pct": 31.733333333333334,
+        "win_stake": 187.5,
+        "win_return": 197.0,
+        "place_stake": 187.5,
+        "place_return": 150.7375,
+        "halves": [
+          {
+            "n": 193,
+            "roi": -13.050518134715025
+          },
+          {
+            "n": 182,
+            "roi": -1.14010989010989
+          }
+        ],
+        "quarters": [
+          {
+            "n": 117,
+            "roi": -11.356837606837605
+          },
+          {
+            "n": 76,
+            "roi": -15.657894736842108
+          },
+          {
+            "n": 52,
+            "roi": -1.995192307692307
+          },
+          {
+            "n": 130,
+            "roi": -0.7980769230769241
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": -34.462500000000006,
+        "ranking_lower": -25.195314449370358,
+        "longest_nonprofit_run": 16,
+        "roi_low": -19.899403819896982,
+        "roi_high": 4.387026051518857,
+        "adjusted_lower": -17.76166973540644
+      },
+      "active": false,
+      "stronger": false,
+      "status": "No stable profitable pre-test rule",
+      "frozen_rules": 0,
+      "active_rules": 0,
+      "min_bets": 100
+    },
+    {
+      "band": "mid_ew",
+      "race_type": "Chase",
+      "handicap_type": "Non-Handicap",
+      "development_baseline": {
+        "n": 50,
+        "stake": 50.0,
+        "returned": 39.337500000000006,
+        "profit": -10.6625,
+        "roi": -21.325,
+        "wins": 4,
+        "placed": 18,
+        "win_pct": 8.0,
+        "place_pct": 36.0,
+        "win_stake": 25.0,
+        "win_return": 16.0,
+        "place_stake": 25.0,
+        "place_return": 23.3375,
+        "halves": [
+          {
+            "n": 27,
+            "roi": -15.370370370370372
+          },
+          {
+            "n": 23,
+            "roi": -28.315217391304344
+          }
+        ],
+        "quarters": [
+          {
+            "n": 12,
+            "roi": 38.33333333333333
+          },
+          {
+            "n": 15,
+            "roi": -58.333333333333336
+          },
+          {
+            "n": 8,
+            "roi": -70.3125
+          },
+          {
+            "n": 15,
+            "roi": -5.916666666666662
+          }
+        ],
+        "positive_quarters": 1,
+        "profit_without_best": -16.0625,
+        "ranking_lower": -62.32321836372893,
+        "longest_nonprofit_run": 13,
+        "roi_low": -62.5829559178744,
+        "roi_high": 23.73241847826076,
+        "adjusted_lower": -56.81079430592992
+      },
+      "confirmation_baseline": {
+        "n": 37,
+        "stake": 37.0,
+        "returned": 34.75,
+        "profit": -2.25,
+        "roi": -6.081081081081081,
+        "wins": 4,
+        "placed": 15,
+        "win_pct": 10.81081081081081,
+        "place_pct": 40.54054054054054,
+        "win_stake": 18.5,
+        "win_return": 15.75,
+        "place_stake": 18.5,
+        "place_return": 19.0,
+        "halves": [
+          {
+            "n": 22,
+            "roi": 5.511363636363634
+          },
+          {
+            "n": 15,
+            "roi": -23.083333333333336
+          }
+        ],
+        "quarters": [
+          {
+            "n": 15,
+            "roi": 13.916666666666668
+          },
+          {
+            "n": 7,
+            "roi": -12.5
+          },
+          {
+            "n": 2,
+            "roi": -100.0
+          },
+          {
+            "n": 13,
+            "roi": -11.250000000000002
+          }
+        ],
+        "positive_quarters": 1,
+        "profit_without_best": -8.25,
+        "ranking_lower": -59.41925823834835,
+        "longest_nonprofit_run": 7,
+        "roi_low": -55.46170033670033,
+        "roi_high": 71.875,
+        "adjusted_lower": -50.079545454545446
+      },
+      "active": false,
+      "stronger": false,
+      "status": "Insufficient samples",
+      "frozen_rules": 0,
+      "active_rules": 0,
+      "min_bets": 100
+    },
+    {
+      "band": "mid_ew",
+      "race_type": "Flat",
+      "handicap_type": "Handicap",
+      "development_baseline": {
+        "n": 1589,
+        "stake": 1589.0,
+        "returned": 1208.775,
+        "profit": -380.225,
+        "roi": -23.928571428571427,
+        "wins": 150,
+        "placed": 504,
+        "win_pct": 9.439899307740717,
+        "place_pct": 31.718061674008812,
+        "win_stake": 794.5,
+        "win_return": 575.5,
+        "place_stake": 794.5,
+        "place_return": 633.2750000000001,
+        "halves": [
+          {
+            "n": 691,
+            "roi": -36.49602026049204
+          },
+          {
+            "n": 898,
+            "roi": -14.258073496659243
+          }
+        ],
+        "quarters": [
+          {
+            "n": 215,
+            "roi": -25.703488372093023
+          },
+          {
+            "n": 476,
+            "roi": -41.37079831932773
+          },
+          {
+            "n": 537,
+            "roi": -17.998137802607076
+          },
+          {
+            "n": 361,
+            "roi": -8.694598337950138
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": -387.725,
+        "ranking_lower": -31.470307218738103,
+        "longest_nonprofit_run": 25,
+        "roi_low": -34.395660556432155,
+        "roi_high": -13.990814561563793,
+        "adjusted_lower": -32.58013819019049
+      },
+      "confirmation_baseline": {
+        "n": 1407,
+        "stake": 1407.0,
+        "returned": 1127.5375,
+        "profit": -279.4625,
+        "roi": -19.862295664534468,
+        "wins": 141,
+        "placed": 462,
+        "win_pct": 10.021321961620469,
+        "place_pct": 32.83582089552239,
+        "win_stake": 703.5,
+        "win_return": 535.625,
+        "place_stake": 703.5,
+        "place_return": 591.9125,
+        "halves": [
+          {
+            "n": 565,
+            "roi": -24.254424778761067
+          },
+          {
+            "n": 842,
+            "roi": -16.915083135391924
+          }
+        ],
+        "quarters": [
+          {
+            "n": 164,
+            "roi": -46.6844512195122
+          },
+          {
+            "n": 401,
+            "roi": -15.081047381546135
+          },
+          {
+            "n": 523,
+            "roi": -22.134321223709364
+          },
+          {
+            "n": 319,
+            "roi": -8.358150470219437
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": -286.9625,
+        "ranking_lower": -28.00920383781522,
+        "longest_nonprofit_run": 14,
+        "roi_low": -29.620119129938317,
+        "roi_high": -11.708618593479036,
+        "adjusted_lower": -27.975421398916335
+      },
+      "active": false,
+      "stronger": false,
+      "status": "No stable profitable pre-test rule",
+      "frozen_rules": 0,
+      "active_rules": 0,
+      "min_bets": 100
+    },
+    {
+      "band": "mid_ew",
+      "race_type": "Flat",
+      "handicap_type": "Non-Handicap",
+      "development_baseline": {
+        "n": 402,
+        "stake": 402.0,
+        "returned": 350.07500000000005,
+        "profit": -51.925,
+        "roi": -12.916666666666666,
+        "wins": 43,
+        "placed": 143,
+        "win_pct": 10.696517412935323,
+        "place_pct": 35.57213930348259,
+        "win_stake": 201.0,
+        "win_return": 172.25,
+        "place_stake": 201.0,
+        "place_return": 177.825,
+        "halves": [
+          {
+            "n": 204,
+            "roi": -28.64583333333333
+          },
+          {
+            "n": 198,
+            "roi": 3.2891414141414135
+          }
+        ],
+        "quarters": [
+          {
+            "n": 72,
+            "roi": -39.60069444444444
+          },
+          {
+            "n": 132,
+            "roi": -22.670454545454547
+          },
+          {
+            "n": 126,
+            "roi": -2.986111111111113
+          },
+          {
+            "n": 72,
+            "roi": 14.270833333333336
+          }
+        ],
+        "positive_quarters": 1,
+        "profit_without_best": -59.125,
+        "ranking_lower": -29.175869900373975,
+        "longest_nonprofit_run": 11,
+        "roi_low": -29.80023841961853,
+        "roi_high": 2.3208461977925485,
+        "adjusted_lower": -26.760499529552646
+      },
+      "confirmation_baseline": {
+        "n": 391,
+        "stake": 391.0,
+        "returned": 314.71250000000003,
+        "profit": -76.28750000000001,
+        "roi": -19.510869565217394,
+        "wins": 35,
+        "placed": 141,
+        "win_pct": 8.951406649616368,
+        "place_pct": 36.0613810741688,
+        "win_stake": 195.5,
+        "win_return": 140.25,
+        "place_stake": 195.5,
+        "place_return": 174.4625,
+        "halves": [
+          {
+            "n": 195,
+            "roi": -26.038461538461544
+          },
+          {
+            "n": 196,
+            "roi": -13.01658163265306
+          }
+        ],
+        "quarters": [
+          {
+            "n": 76,
+            "roi": -10.805921052631582
+          },
+          {
+            "n": 119,
+            "roi": -35.766806722689076
+          },
+          {
+            "n": 122,
+            "roi": -20.102459016393443
+          },
+          {
+            "n": 74,
+            "roi": -1.3344594594594616
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": -83.48750000000001,
+        "ranking_lower": -34.77004670722549,
+        "longest_nonprofit_run": 12,
+        "roi_low": -29.29137613644305,
+        "roi_high": -9.614507108689265,
+        "adjusted_lower": -27.519867178103087
+      },
+      "active": false,
+      "stronger": false,
+      "status": "No stable profitable pre-test rule",
+      "frozen_rules": 0,
+      "active_rules": 0,
+      "min_bets": 100
+    },
+    {
+      "band": "mid_ew",
+      "race_type": "Hurdle",
+      "handicap_type": "Handicap",
+      "development_baseline": {
+        "n": 554,
+        "stake": 554.0,
+        "returned": 401.8625,
+        "profit": -152.1375,
+        "roi": -27.461642599277976,
+        "wins": 46,
+        "placed": 173,
+        "win_pct": 8.303249097472925,
+        "place_pct": 31.227436823104693,
+        "win_stake": 277.0,
+        "win_return": 176.5,
+        "place_stake": 277.0,
+        "place_return": 225.3625,
+        "halves": [
+          {
+            "n": 254,
+            "roi": -35.29035433070866
+          },
+          {
+            "n": 300,
+            "roi": -20.83333333333333
+          }
+        ],
+        "quarters": [
+          {
+            "n": 110,
+            "roi": -40.30681818181819
+          },
+          {
+            "n": 144,
+            "roi": -31.458333333333332
+          },
+          {
+            "n": 112,
+            "roi": -17.656249999999996
+          },
+          {
+            "n": 188,
+            "roi": -22.72606382978723
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": -159.6375,
+        "ranking_lower": -39.637911979252664,
+        "longest_nonprofit_run": 15,
+        "roi_low": -41.45010144671842,
+        "roi_high": -13.553629994036987,
+        "adjusted_lower": -39.30519419950183
+      },
+      "confirmation_baseline": {
+        "n": 511,
+        "stake": 511.0,
+        "returned": 439.40000000000003,
+        "profit": -71.60000000000001,
+        "roi": -14.011741682974561,
+        "wins": 53,
+        "placed": 178,
+        "win_pct": 10.371819960861057,
+        "place_pct": 34.833659491193735,
+        "win_stake": 255.5,
+        "win_return": 209.5,
+        "place_stake": 255.5,
+        "place_return": 229.89999999999998,
+        "halves": [
+          {
+            "n": 253,
+            "roi": -12.475296442687748
+          },
+          {
+            "n": 258,
+            "roi": -15.518410852713178
+          }
+        ],
+        "quarters": [
+          {
+            "n": 135,
+            "roi": -24.231481481481485
+          },
+          {
+            "n": 118,
+            "roi": 0.9745762711864425
+          },
+          {
+            "n": 109,
+            "roi": -4.690366972477063
+          },
+          {
+            "n": 149,
+            "roi": -23.439597315436238
+          }
+        ],
+        "positive_quarters": 1,
+        "profit_without_best": -79.10000000000001,
+        "ranking_lower": -28.300621154607313,
+        "longest_nonprofit_run": 21,
+        "roi_low": -28.261767967157674,
+        "roi_high": 4.021108429018786,
+        "adjusted_lower": -26.535902353336564
+      },
+      "active": false,
+      "stronger": false,
+      "status": "No stable profitable pre-test rule",
+      "frozen_rules": 0,
+      "active_rules": 0,
+      "min_bets": 100
+    },
+    {
+      "band": "mid_ew",
+      "race_type": "Hurdle",
+      "handicap_type": "Non-Handicap",
+      "development_baseline": {
+        "n": 136,
+        "stake": 136.0,
+        "returned": 111.625,
+        "profit": -24.375,
+        "roi": -17.922794117647058,
+        "wins": 12,
+        "placed": 51,
+        "win_pct": 8.823529411764707,
+        "place_pct": 37.5,
+        "win_stake": 68.0,
+        "win_return": 47.625,
+        "place_stake": 68.0,
+        "place_return": 64.0,
+        "halves": [
+          {
+            "n": 58,
+            "roi": -40.474137931034484
+          },
+          {
+            "n": 78,
+            "roi": -1.153846153846157
+          }
+        ],
+        "quarters": [
+          {
+            "n": 32,
+            "roi": -47.1875
+          },
+          {
+            "n": 26,
+            "roi": -32.21153846153846
+          },
+          {
+            "n": 27,
+            "roi": 61.62037037037035
+          },
+          {
+            "n": 51,
+            "roi": -34.38725490196079
+          }
+        ],
+        "positive_quarters": 1,
+        "profit_without_best": -31.575,
+        "ranking_lower": -43.93339203749973,
+        "longest_nonprofit_run": 9,
+        "roi_low": -40.29345104053425,
+        "roi_high": 11.4816955061983,
+        "adjusted_lower": -37.326113153594775
+      },
+      "confirmation_baseline": {
+        "n": 147,
+        "stake": 147.0,
+        "returned": 106.3125,
+        "profit": -40.68750000000001,
+        "roi": -27.678571428571434,
+        "wins": 12,
+        "placed": 48,
+        "win_pct": 8.16326530612245,
+        "place_pct": 32.6530612244898,
+        "win_stake": 73.5,
+        "win_return": 47.25,
+        "place_stake": 73.5,
+        "place_return": 59.0625,
+        "halves": [
+          {
+            "n": 73,
+            "roi": 1.900684931506846
+          },
+          {
+            "n": 74,
+            "roi": -56.858108108108105
+          }
+        ],
+        "quarters": [
+          {
+            "n": 41,
+            "roi": 19.69512195121951
+          },
+          {
+            "n": 32,
+            "roi": -20.8984375
+          },
+          {
+            "n": 15,
+            "roi": -51.666666666666664
+          },
+          {
+            "n": 59,
+            "roi": -58.17796610169492
+          }
+        ],
+        "positive_quarters": 1,
+        "profit_without_best": -47.8875,
+        "ranking_lower": -52.08966582600404,
+        "longest_nonprofit_run": 14,
+        "roi_low": -53.10407838983051,
+        "roi_high": 5.37160852713173,
+        "adjusted_lower": -50.067058498896245
+      },
+      "active": false,
+      "stronger": false,
+      "status": "No stable profitable pre-test rule",
+      "frozen_rules": 0,
+      "active_rules": 0,
+      "min_bets": 100
+    },
+    {
+      "band": "mid_ew",
+      "race_type": "Hurdle Chase",
+      "handicap_type": "Non-Handicap",
+      "development_baseline": {
+        "n": 0,
+        "stake": 0.0,
+        "returned": 0.0,
+        "profit": 0.0,
+        "roi": null,
+        "wins": 0,
+        "placed": 0,
+        "win_pct": null,
+        "place_pct": null,
+        "win_stake": 0.0,
+        "win_return": 0.0,
+        "place_stake": 0.0,
+        "place_return": 0.0,
+        "halves": [
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          }
+        ],
+        "quarters": [
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": null,
+        "ranking_lower": null,
+        "longest_nonprofit_run": 0,
+        "roi_low": null,
+        "roi_high": null,
+        "adjusted_lower": null
+      },
+      "confirmation_baseline": {
+        "n": 0,
+        "stake": 0.0,
+        "returned": 0.0,
+        "profit": 0.0,
+        "roi": null,
+        "wins": 0,
+        "placed": 0,
+        "win_pct": null,
+        "place_pct": null,
+        "win_stake": 0.0,
+        "win_return": 0.0,
+        "place_stake": 0.0,
+        "place_return": 0.0,
+        "halves": [
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          }
+        ],
+        "quarters": [
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": null,
+        "ranking_lower": null,
+        "longest_nonprofit_run": 0,
+        "roi_low": null,
+        "roi_high": null,
+        "adjusted_lower": null
+      },
+      "active": false,
+      "stronger": false,
+      "status": "Insufficient samples",
+      "frozen_rules": 0,
+      "active_rules": 0,
+      "min_bets": 100
+    },
+    {
+      "band": "long_ew",
+      "race_type": "Chase",
+      "handicap_type": "Handicap",
+      "development_baseline": {
+        "n": 41,
+        "stake": 41.0,
+        "returned": 4.75,
+        "profit": -36.25,
+        "roi": -88.41463414634147,
+        "wins": 0,
+        "placed": 2,
+        "win_pct": 0.0,
+        "place_pct": 4.878048780487805,
+        "win_stake": 20.5,
+        "win_return": 0.0,
+        "place_stake": 20.5,
+        "place_return": 4.75,
+        "halves": [
+          {
+            "n": 20,
+            "roi": -100.0
+          },
+          {
+            "n": 21,
+            "roi": -77.38095238095238
+          }
+        ],
+        "quarters": [
+          {
+            "n": 11,
+            "roi": -100.0
+          },
+          {
+            "n": 9,
+            "roi": -100.0
+          },
+          {
+            "n": 4,
+            "roi": -37.5
+          },
+          {
+            "n": 17,
+            "roi": -86.76470588235294
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": -37.75,
+        "ranking_lower": -104.29222396399354,
+        "longest_nonprofit_run": 21,
+        "roi_low": -100.0,
+        "roi_high": -67.76315789473684,
+        "adjusted_lower": -100.0
+      },
+      "confirmation_baseline": {
+        "n": 34,
+        "stake": 34.0,
+        "returned": 47.9,
+        "profit": 13.9,
+        "roi": 40.88235294117647,
+        "wins": 2,
+        "placed": 7,
+        "win_pct": 5.882352941176471,
+        "place_pct": 20.58823529411765,
+        "win_stake": 17.0,
+        "win_return": 26.5,
+        "place_stake": 17.0,
+        "place_return": 21.4,
+        "halves": [
+          {
+            "n": 16,
+            "roi": 96.875
+          },
+          {
+            "n": 18,
+            "roi": -8.888888888888888
+          }
+        ],
+        "quarters": [
+          {
+            "n": 7,
+            "roi": -60.714285714285715
+          },
+          {
+            "n": 9,
+            "roi": 219.44444444444446
+          },
+          {
+            "n": 2,
+            "roi": -100.0
+          },
+          {
+            "n": 16,
+            "roi": 2.500000000000002
+          }
+        ],
+        "positive_quarters": 2,
+        "profit_without_best": -6.725,
+        "ranking_lower": -101.7401305879323,
+        "longest_nonprofit_run": 6,
+        "roi_low": -72.29166666666667,
+        "roi_high": 190.6291118421052,
+        "adjusted_lower": -63.057539682539684
+      },
+      "active": false,
+      "stronger": false,
+      "status": "Insufficient samples",
+      "frozen_rules": 0,
+      "active_rules": 0,
+      "min_bets": 100
+    },
+    {
+      "band": "long_ew",
+      "race_type": "Chase",
+      "handicap_type": "Non-Handicap",
+      "development_baseline": {
+        "n": 8,
+        "stake": 8.0,
+        "returned": 18.549999999999997,
+        "profit": 10.55,
+        "roi": 131.875,
+        "wins": 1,
+        "placed": 3,
+        "win_pct": 12.5,
+        "place_pct": 37.5,
+        "win_stake": 4.0,
+        "win_return": 11.5,
+        "place_stake": 4.0,
+        "place_return": 7.050000000000001,
+        "halves": [
+          {
+            "n": 4,
+            "roi": -52.49999999999999
+          },
+          {
+            "n": 4,
+            "roi": 316.25
+          }
+        ],
+        "quarters": [
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 4,
+            "roi": -52.49999999999999
+          },
+          {
+            "n": 1,
+            "roi": 90.00000000000001
+          },
+          {
+            "n": 3,
+            "roi": 391.6666666666667
+          }
+        ],
+        "positive_quarters": 2,
+        "profit_without_best": -3.1999999999999993,
+        "ranking_lower": -221.2453840406272,
+        "longest_nonprofit_run": 3,
+        "roi_low": -100.0,
+        "roi_high": 661.25,
+        "adjusted_lower": -72.85714285714285
+      },
+      "confirmation_baseline": {
+        "n": 4,
+        "stake": 4.0,
+        "returned": 0.0,
+        "profit": -4.0,
+        "roi": -100.0,
+        "wins": 0,
+        "placed": 0,
+        "win_pct": 0.0,
+        "place_pct": 0.0,
+        "win_stake": 2.0,
+        "win_return": 0.0,
+        "place_stake": 2.0,
+        "place_return": 0.0,
+        "halves": [
+          {
+            "n": 2,
+            "roi": -100.0
+          },
+          {
+            "n": 2,
+            "roi": -100.0
+          }
+        ],
+        "quarters": [
+          {
+            "n": 1,
+            "roi": -100.0
+          },
+          {
+            "n": 1,
+            "roi": -100.0
+          },
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 2,
+            "roi": -100.0
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": -3.0,
+        "ranking_lower": -100.0,
+        "longest_nonprofit_run": 4,
+        "roi_low": -100.0,
+        "roi_high": -100.0,
+        "adjusted_lower": -100.0
+      },
+      "active": false,
+      "stronger": false,
+      "status": "Insufficient samples",
+      "frozen_rules": 0,
+      "active_rules": 0,
+      "min_bets": 100
+    },
+    {
+      "band": "long_ew",
+      "race_type": "Flat",
+      "handicap_type": "Handicap",
+      "development_baseline": {
+        "n": 137,
+        "stake": 137.0,
+        "returned": 104.89999999999999,
+        "profit": -32.099999999999994,
+        "roi": -23.430656934306565,
+        "wins": 5,
+        "placed": 26,
+        "win_pct": 3.6496350364963503,
+        "place_pct": 18.978102189781023,
+        "win_stake": 68.5,
+        "win_return": 42.5,
+        "place_stake": 68.5,
+        "place_return": 62.400000000000006,
+        "halves": [
+          {
+            "n": 53,
+            "roi": -22.547169811320753
+          },
+          {
+            "n": 84,
+            "roi": -23.988095238095234
+          }
+        ],
+        "quarters": [
+          {
+            "n": 11,
+            "roi": -11.363636363636363
+          },
+          {
+            "n": 42,
+            "roi": -25.476190476190474
+          },
+          {
+            "n": 39,
+            "roi": -30.76923076923077
+          },
+          {
+            "n": 45,
+            "roi": -18.11111111111111
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": -45.849999999999994,
+        "ranking_lower": -60.47883354263186,
+        "longest_nonprofit_run": 10,
+        "roi_low": -45.91274668829413,
+        "roi_high": -2.879875000000001,
+        "adjusted_lower": -42.206912084498285
+      },
+      "confirmation_baseline": {
+        "n": 141,
+        "stake": 141.0,
+        "returned": 95.15,
+        "profit": -45.849999999999994,
+        "roi": -32.51773049645389,
+        "wins": 5,
+        "placed": 23,
+        "win_pct": 3.5460992907801416,
+        "place_pct": 16.31205673758865,
+        "win_stake": 70.5,
+        "win_return": 42.5,
+        "place_stake": 70.5,
+        "place_return": 52.650000000000006,
+        "halves": [
+          {
+            "n": 58,
+            "roi": -49.05172413793104
+          },
+          {
+            "n": 83,
+            "roi": -20.963855421686745
+          }
+        ],
+        "quarters": [
+          {
+            "n": 14,
+            "roi": -100.0
+          },
+          {
+            "n": 44,
+            "roi": -32.84090909090909
+          },
+          {
+            "n": 41,
+            "roi": -17.926829268292682
+          },
+          {
+            "n": 42,
+            "roi": -23.92857142857143
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": -57.099999999999994,
+        "ranking_lower": -67.57755902541359,
+        "longest_nonprofit_run": 27,
+        "roi_low": -67.18240455358918,
+        "roi_high": -0.6957506471095896,
+        "adjusted_lower": -61.555248965257746
+      },
+      "active": false,
+      "stronger": false,
+      "status": "No stable profitable pre-test rule",
+      "frozen_rules": 0,
+      "active_rules": 0,
+      "min_bets": 100
+    },
+    {
+      "band": "long_ew",
+      "race_type": "Flat",
+      "handicap_type": "Non-Handicap",
+      "development_baseline": {
+        "n": 37,
+        "stake": 37.0,
+        "returned": 30.35,
+        "profit": -6.6499999999999995,
+        "roi": -17.972972972972972,
+        "wins": 1,
+        "placed": 8,
+        "win_pct": 2.7027027027027026,
+        "place_pct": 21.62162162162162,
+        "win_stake": 18.5,
+        "win_return": 11.5,
+        "place_stake": 18.5,
+        "place_return": 18.849999999999998,
+        "halves": [
+          {
+            "n": 18,
+            "roi": 18.055555555555546
+          },
+          {
+            "n": 19,
+            "roi": -52.10526315789474
+          }
+        ],
+        "quarters": [
+          {
+            "n": 6,
+            "roi": 145.83333333333334
+          },
+          {
+            "n": 12,
+            "roi": -45.833333333333336
+          },
+          {
+            "n": 8,
+            "roi": -47.5
+          },
+          {
+            "n": 11,
+            "roi": -55.45454545454545
+          }
+        ],
+        "positive_quarters": 1,
+        "profit_without_best": -20.4,
+        "ranking_lower": -99.11480932967041,
+        "longest_nonprofit_run": 6,
+        "roi_low": -73.84756097560975,
+        "roi_high": 65.14182692307686,
+        "adjusted_lower": -68.7929292929293
+      },
+      "confirmation_baseline": {
+        "n": 36,
+        "stake": 36.0,
+        "returned": 6.800000000000001,
+        "profit": -29.2,
+        "roi": -81.11111111111111,
+        "wins": 0,
+        "placed": 3,
+        "win_pct": 0.0,
+        "place_pct": 8.333333333333334,
+        "win_stake": 18.0,
+        "win_return": 0.0,
+        "place_stake": 18.0,
+        "place_return": 6.800000000000001,
+        "halves": [
+          {
+            "n": 24,
+            "roi": -71.66666666666667
+          },
+          {
+            "n": 12,
+            "roi": -100.0
+          }
+        ],
+        "quarters": [
+          {
+            "n": 7,
+            "roi": -29.999999999999996
+          },
+          {
+            "n": 17,
+            "roi": -88.82352941176471
+          },
+          {
+            "n": 8,
+            "roi": -100.0
+          },
+          {
+            "n": 4,
+            "roi": -100.0
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": -31.2,
+        "ranking_lower": -102.45047599920375,
+        "longest_nonprofit_run": 27,
+        "roi_low": -100.0,
+        "roi_high": -53.103448275862064,
+        "adjusted_lower": -100.0
+      },
+      "active": false,
+      "stronger": false,
+      "status": "Insufficient samples",
+      "frozen_rules": 0,
+      "active_rules": 0,
+      "min_bets": 100
+    },
+    {
+      "band": "long_ew",
+      "race_type": "Hurdle",
+      "handicap_type": "Handicap",
+      "development_baseline": {
+        "n": 61,
+        "stake": 61.0,
+        "returned": 21.875,
+        "profit": -39.125,
+        "roi": -64.13934426229508,
+        "wins": 0,
+        "placed": 8,
+        "win_pct": 0.0,
+        "place_pct": 13.114754098360656,
+        "win_stake": 30.5,
+        "win_return": 0.0,
+        "place_stake": 30.5,
+        "place_return": 21.875,
+        "halves": [
+          {
+            "n": 28,
+            "roi": -75.71428571428571
+          },
+          {
+            "n": 33,
+            "roi": -54.31818181818182
+          }
+        ],
+        "quarters": [
+          {
+            "n": 11,
+            "roi": -79.54545454545455
+          },
+          {
+            "n": 17,
+            "roi": -73.23529411764706
+          },
+          {
+            "n": 13,
+            "roi": -79.23076923076923
+          },
+          {
+            "n": 20,
+            "roi": -38.125
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": -42.75,
+        "ranking_lower": -88.50533501436811,
+        "longest_nonprofit_run": 12,
+        "roi_low": -87.71332455336693,
+        "roi_high": -27.22446986607146,
+        "adjusted_lower": -85.08568135245902
+      },
+      "confirmation_baseline": {
+        "n": 45,
+        "stake": 45.0,
+        "returned": 26.4,
+        "profit": -18.6,
+        "roi": -41.333333333333336,
+        "wins": 1,
+        "placed": 7,
+        "win_pct": 2.2222222222222223,
+        "place_pct": 15.555555555555555,
+        "win_stake": 22.5,
+        "win_return": 7.5,
+        "place_stake": 22.5,
+        "place_return": 18.9,
+        "halves": [
+          {
+            "n": 19,
+            "roi": -62.5
+          },
+          {
+            "n": 26,
+            "roi": -25.865384615384617
+          }
+        ],
+        "quarters": [
+          {
+            "n": 10,
+            "roi": -100.0
+          },
+          {
+            "n": 9,
+            "roi": -20.833333333333332
+          },
+          {
+            "n": 8,
+            "roi": -21.874999999999996
+          },
+          {
+            "n": 18,
+            "roi": -27.638888888888886
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": -27.0,
+        "ranking_lower": -90.92092837300208,
+        "longest_nonprofit_run": 14,
+        "roi_low": -77.97619047619048,
+        "roi_high": 19.522103658536547,
+        "adjusted_lower": -73.75
+      },
+      "active": false,
+      "stronger": false,
+      "status": "Insufficient samples",
+      "frozen_rules": 0,
+      "active_rules": 0,
+      "min_bets": 100
+    },
+    {
+      "band": "long_ew",
+      "race_type": "Hurdle",
+      "handicap_type": "Non-Handicap",
+      "development_baseline": {
+        "n": 24,
+        "stake": 24.0,
+        "returned": 6.7,
+        "profit": -17.299999999999997,
+        "roi": -72.08333333333333,
+        "wins": 0,
+        "placed": 3,
+        "win_pct": 0.0,
+        "place_pct": 12.5,
+        "win_stake": 12.0,
+        "win_return": 0.0,
+        "place_stake": 12.0,
+        "place_return": 6.7,
+        "halves": [
+          {
+            "n": 11,
+            "roi": -100.0
+          },
+          {
+            "n": 13,
+            "roi": -48.46153846153845
+          }
+        ],
+        "quarters": [
+          {
+            "n": 5,
+            "roi": -100.0
+          },
+          {
+            "n": 6,
+            "roi": -100.0
+          },
+          {
+            "n": 4,
+            "roi": -100.0
+          },
+          {
+            "n": 9,
+            "roi": -25.555555555555557
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": -18.599999999999998,
+        "ranking_lower": -102.3,
+        "longest_nonprofit_run": 16,
+        "roi_low": -100.0,
+        "roi_high": -47.64705882352942,
+        "adjusted_lower": -100.0
+      },
+      "confirmation_baseline": {
+        "n": 28,
+        "stake": 28.0,
+        "returned": 13.8,
+        "profit": -14.2,
+        "roi": -50.714285714285715,
+        "wins": 1,
+        "placed": 3,
+        "win_pct": 3.5714285714285716,
+        "place_pct": 10.714285714285714,
+        "win_stake": 14.0,
+        "win_return": 7.5,
+        "place_stake": 14.0,
+        "place_return": 6.3,
+        "halves": [
+          {
+            "n": 6,
+            "roi": 91.66666666666667
+          },
+          {
+            "n": 22,
+            "roi": -89.54545454545455
+          }
+        ],
+        "quarters": [
+          {
+            "n": 3,
+            "roi": -100.0
+          },
+          {
+            "n": 3,
+            "roi": 283.3333333333333
+          },
+          {
+            "n": 6,
+            "roi": -100.0
+          },
+          {
+            "n": 16,
+            "roi": -85.625
+          }
+        ],
+        "positive_quarters": 1,
+        "profit_without_best": -22.6,
+        "ranking_lower": -118.81191715185781,
+        "longest_nonprofit_run": 19,
+        "roi_low": -100.0,
+        "roi_high": 47.28208556149719,
+        "adjusted_lower": -93.03030303030303
+      },
+      "active": false,
+      "stronger": false,
+      "status": "Insufficient samples",
+      "frozen_rules": 0,
+      "active_rules": 0,
+      "min_bets": 100
+    },
+    {
+      "band": "long_ew",
+      "race_type": "Hurdle Chase",
+      "handicap_type": "Non-Handicap",
+      "development_baseline": {
+        "n": 0,
+        "stake": 0.0,
+        "returned": 0.0,
+        "profit": 0.0,
+        "roi": null,
+        "wins": 0,
+        "placed": 0,
+        "win_pct": null,
+        "place_pct": null,
+        "win_stake": 0.0,
+        "win_return": 0.0,
+        "place_stake": 0.0,
+        "place_return": 0.0,
+        "halves": [
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          }
+        ],
+        "quarters": [
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": null,
+        "ranking_lower": null,
+        "longest_nonprofit_run": 0,
+        "roi_low": null,
+        "roi_high": null,
+        "adjusted_lower": null
+      },
+      "confirmation_baseline": {
+        "n": 0,
+        "stake": 0.0,
+        "returned": 0.0,
+        "profit": 0.0,
+        "roi": null,
+        "wins": 0,
+        "placed": 0,
+        "win_pct": null,
+        "place_pct": null,
+        "win_stake": 0.0,
+        "win_return": 0.0,
+        "place_stake": 0.0,
+        "place_return": 0.0,
+        "halves": [
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          }
+        ],
+        "quarters": [
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          },
+          {
+            "n": 0,
+            "roi": null
+          }
+        ],
+        "positive_quarters": 0,
+        "profit_without_best": null,
+        "ranking_lower": null,
+        "longest_nonprofit_run": 0,
+        "roi_low": null,
+        "roi_high": null,
+        "adjusted_lower": null
+      },
+      "active": false,
+      "stronger": false,
+      "status": "Insufficient samples",
+      "frozen_rules": 0,
+      "active_rules": 0,
+      "min_bets": 100
+    }
+  ],
+  "race_eligibility": [
+    {
+      "race_type": "Chase",
+      "handicap_type": "Handicap",
+      "eligible": false,
+      "eligible_bands": [],
+      "status": "Excluded across all three bands: no rule qualified"
+    },
+    {
+      "race_type": "Chase",
+      "handicap_type": "Non-Handicap",
+      "eligible": false,
+      "eligible_bands": [],
+      "status": "Excluded across all three bands: no rule qualified"
+    },
+    {
+      "race_type": "Flat",
+      "handicap_type": "Handicap",
+      "eligible": false,
+      "eligible_bands": [],
+      "status": "Excluded across all three bands: no rule qualified"
+    },
+    {
+      "race_type": "Flat",
+      "handicap_type": "Non-Handicap",
+      "eligible": false,
+      "eligible_bands": [],
+      "status": "Excluded across all three bands: no rule qualified"
+    },
+    {
+      "race_type": "Hurdle",
+      "handicap_type": "Handicap",
+      "eligible": false,
+      "eligible_bands": [],
+      "status": "Excluded across all three bands: no rule qualified"
+    },
+    {
+      "race_type": "Hurdle",
+      "handicap_type": "Non-Handicap",
+      "eligible": false,
+      "eligible_bands": [],
+      "status": "Excluded across all three bands: no rule qualified"
+    },
+    {
+      "race_type": "Hurdle Chase",
+      "handicap_type": "Non-Handicap",
+      "eligible": false,
+      "eligible_bands": [],
+      "status": "Excluded across all three bands: no rule qualified"
+    }
+  ],
+  "qualification_uses_test": true,
+  "pooling_allowed": false,
+  "rule_selection": "One best development ranking-lower-score rule per price band and race-type/handicap group; no pooled strategy and no confirmation-period runner-up",
+  "support": "Positive overall and in both halves; at least three profitable quarters; profitable without best-returning bet; 200/60 win support or 100/30 EW support per year/half within the same race-type/handicap group",
+  "uncertainty": "Indicative calendar-month block-bootstrap ROI intervals; 12 months resampled with replacement; not a forecast interval or proof of a sustainable edge",
+  "stronger": "Confirmation one-sided 5% lower bootstrap bound above zero, adjusted across all submitted subgroup rules; no pooled band veto",
+  "limitation": "Confirmation accepts/rejects this additional selection layer; accepted-subset returns are not another independent test. Historical prices may be SP. Future results must confirm any selections."
+}

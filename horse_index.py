@@ -654,8 +654,12 @@ def run(args):
     from shortlist_rules import write_shortlist_rules
     write_shortlist_rules(out,d,report,development_yes)
     from candidates import write_candidates
-    today,candidate_summary=write_candidates(out,today,pd.read_csv(out/'tables/shortlist_rules.csv'),report)
+    from bet_types import build_policy
+    bet_policy=build_policy(out,d,report,development_yes,heldout_yes,history_sha)
+    today,candidate_summary=write_candidates(out,today,bet_policy,report)
     manifest['candidates']={'count':candidate_summary['count'],'thresholds_use_test':False,
+        'qualification_uses_test':True,'bet_policy_signature':bet_policy['signature'],
+        'bet_policy_source_sha256':hashlib.sha256(Path(__file__).with_name('bet_types.py').read_bytes()).hexdigest(),
         'policy_source_sha256':hashlib.sha256(Path(__file__).with_name('candidates.py').read_bytes()).hexdigest()}
     (out/'run_manifest.json').write_text(json.dumps(manifest,indent=2,default=str))
     today.to_csv(out/'tables/today_index.csv',index=False)

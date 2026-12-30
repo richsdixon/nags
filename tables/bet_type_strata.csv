@@ -1,0 +1,43 @@
+band,race_type,handicap_type,phase,n,roi,roi_low,roi_high,stake,returned,wins,placed,longest_nonprofit_run,qualified,status
+win,Chase,Handicap,development,959,-17.126749684880085,-25.40151450412012,-9.100996290194637,959.0,794.754470522,253,0,17,False,No stable profitable pre-test rule
+win,Chase,Handicap,confirmation,931,-18.124309752416757,-25.270412632911814,-10.414011654668904,931.0,762.262676205,240,0,32,False,No stable profitable pre-test rule
+win,Chase,Non-Handicap,development,298,-11.093492638590602,-29.43241161692787,5.337368762292603,298.0,264.94139193700005,111,0,17,False,No stable profitable pre-test rule
+win,Chase,Non-Handicap,confirmation,338,-5.515319496153845,-20.10921223882953,8.134281613103147,338.0,319.358220103,139,0,11,False,No stable profitable pre-test rule
+win,Flat,Handicap,development,3606,-8.357100625318912,-15.149027940708189,-1.3041046833325303,3606.0,3304.642951451,981,0,25,False,No stable profitable pre-test rule
+win,Flat,Handicap,confirmation,3765,-9.831482005710491,-13.675152218904119,-5.9272516951977785,3765.0,3394.844702485,1025,0,19,False,No stable profitable pre-test rule
+win,Flat,Non-Handicap,development,2457,-7.462882516361415,-12.470523062909324,-2.2922895569950708,2457.0,2273.636976573,928,0,19,False,No stable profitable pre-test rule
+win,Flat,Non-Handicap,confirmation,2539,-7.789701220362347,-12.394720950178453,-4.46162667703453,2539.0,2341.2194860150003,991,0,12,False,No stable profitable pre-test rule
+win,Hurdle,Handicap,development,1015,-8.977403003152707,-17.269726648188716,-0.36378551145764354,1015.0,923.879359518,280,0,26,False,No stable profitable pre-test rule
+win,Hurdle,Handicap,confirmation,1127,-8.036796833362908,-16.241398579820316,1.9642915830745304,1127.0,1036.425299688,319,0,20,False,No stable profitable pre-test rule
+win,Hurdle,Non-Handicap,development,1128,-7.8422638755319145,-12.602142012882206,-2.94310823624674,1128.0,1039.539263484,482,0,9,False,Pre-test rule failed confirmation
+win,Hurdle,Non-Handicap,confirmation,1121,-8.695391810793932,-14.422323288880575,-2.5581871360419104,1121.0,1023.524657801,484,0,13,False,Pre-test rule failed confirmation
+win,Hurdle Chase,Non-Handicap,development,1,-100.0,-100.0,-100.0,1.0,0.0,0,0,1,False,Insufficient samples
+win,Hurdle Chase,Non-Handicap,confirmation,0,,,,0.0,0.0,0,0,0,False,Insufficient samples
+mid_ew,Chase,Handicap,development,343,-27.715014577259474,-42.002326818368985,-11.06929764594796,343.0,247.9375,31,102,11,False,No stable profitable pre-test rule
+mid_ew,Chase,Handicap,confirmation,375,-7.270000000000001,-19.899403819896982,4.387026051518857,375.0,347.73749999999995,52,119,16,False,No stable profitable pre-test rule
+mid_ew,Chase,Non-Handicap,development,50,-21.325,-62.5829559178744,23.73241847826076,50.0,39.337500000000006,4,18,13,False,Insufficient samples
+mid_ew,Chase,Non-Handicap,confirmation,37,-6.081081081081081,-55.46170033670033,71.875,37.0,34.75,4,15,7,False,Insufficient samples
+mid_ew,Flat,Handicap,development,1589,-23.928571428571427,-34.395660556432155,-13.990814561563793,1589.0,1208.775,150,504,25,False,No stable profitable pre-test rule
+mid_ew,Flat,Handicap,confirmation,1407,-19.862295664534468,-29.620119129938317,-11.708618593479036,1407.0,1127.5375,141,462,14,False,No stable profitable pre-test rule
+mid_ew,Flat,Non-Handicap,development,402,-12.916666666666666,-29.80023841961853,2.3208461977925485,402.0,350.07500000000005,43,143,11,False,No stable profitable pre-test rule
+mid_ew,Flat,Non-Handicap,confirmation,391,-19.510869565217394,-29.29137613644305,-9.614507108689265,391.0,314.71250000000003,35,141,12,False,No stable profitable pre-test rule
+mid_ew,Hurdle,Handicap,development,554,-27.461642599277976,-41.45010144671842,-13.553629994036987,554.0,401.8625,46,173,15,False,No stable profitable pre-test rule
+mid_ew,Hurdle,Handicap,confirmation,511,-14.011741682974561,-28.261767967157674,4.021108429018786,511.0,439.40000000000003,53,178,21,False,No stable profitable pre-test rule
+mid_ew,Hurdle,Non-Handicap,development,136,-17.922794117647058,-40.29345104053425,11.4816955061983,136.0,111.625,12,51,9,False,No stable profitable pre-test rule
+mid_ew,Hurdle,Non-Handicap,confirmation,147,-27.678571428571434,-53.10407838983051,5.37160852713173,147.0,106.3125,12,48,14,False,No stable profitable pre-test rule
+mid_ew,Hurdle Chase,Non-Handicap,development,0,,,,0.0,0.0,0,0,0,False,Insufficient samples
+mid_ew,Hurdle Chase,Non-Handicap,confirmation,0,,,,0.0,0.0,0,0,0,False,Insufficient samples
+long_ew,Chase,Handicap,development,41,-88.41463414634147,-100.0,-67.76315789473684,41.0,4.75,0,2,21,False,Insufficient samples
+long_ew,Chase,Handicap,confirmation,34,40.88235294117647,-72.29166666666667,190.6291118421052,34.0,47.9,2,7,6,False,Insufficient samples
+long_ew,Chase,Non-Handicap,development,8,131.875,-100.0,661.25,8.0,18.549999999999997,1,3,3,False,Insufficient samples
+long_ew,Chase,Non-Handicap,confirmation,4,-100.0,-100.0,-100.0,4.0,0.0,0,0,4,False,Insufficient samples
+long_ew,Flat,Handicap,development,137,-23.430656934306565,-45.91274668829413,-2.879875000000001,137.0,104.89999999999999,5,26,10,False,No stable profitable pre-test rule
+long_ew,Flat,Handicap,confirmation,141,-32.51773049645389,-67.18240455358918,-0.6957506471095896,141.0,95.15,5,23,27,False,No stable profitable pre-test rule
+long_ew,Flat,Non-Handicap,development,37,-17.972972972972972,-73.84756097560975,65.14182692307686,37.0,30.35,1,8,6,False,Insufficient samples
+long_ew,Flat,Non-Handicap,confirmation,36,-81.11111111111111,-100.0,-53.103448275862064,36.0,6.800000000000001,0,3,27,False,Insufficient samples
+long_ew,Hurdle,Handicap,development,61,-64.13934426229508,-87.71332455336693,-27.22446986607146,61.0,21.875,0,8,12,False,Insufficient samples
+long_ew,Hurdle,Handicap,confirmation,45,-41.333333333333336,-77.97619047619048,19.522103658536547,45.0,26.4,1,7,14,False,Insufficient samples
+long_ew,Hurdle,Non-Handicap,development,24,-72.08333333333333,-100.0,-47.64705882352942,24.0,6.7,0,3,16,False,Insufficient samples
+long_ew,Hurdle,Non-Handicap,confirmation,28,-50.714285714285715,-100.0,47.28208556149719,28.0,13.8,1,3,19,False,Insufficient samples
+long_ew,Hurdle Chase,Non-Handicap,development,0,,,,0.0,0.0,0,0,0,False,Insufficient samples
+long_ew,Hurdle Chase,Non-Handicap,confirmation,0,,,,0.0,0.0,0,0,0,False,Insufficient samples

@@ -2,7 +2,7 @@
   "input_sha256": "4db74a3f75843030ea141c3db1838a2b4bcc284d62a24c806cd612bbe5804205",
   "history_sha256": "33d178d602e73a4e9ce0dfe6a4675227d9f309943af4e409d8f2288cead8d842",
   "feature_source_sha256": "72bb95520eaf3349e0914ee941e28275fcac87a664c91b1e7b31180a4554b647",
-  "source_file_sha256": "777c4e5b34cbabe0604280a59f6ebde29d311d79ce7cf27be7cfb5948b75f145",
+  "source_file_sha256": "7b84380d63b105931d339d9ca9bbec0bcbb764cd6c7780b4d5fe5689e30ecb5e",
   "learning_source_sha256": "c3adfc2b1c7add009782a3400f355f9d9b4d3edef536e1b74e9c856e900024e7",
   "training_signature": "ba8938018f428f9936967d5a42ac33b840e2c3523be8db48294be96649773897",
   "model_parameters": {
@@ -95,8 +95,11 @@
     }
   },
   "candidates": {
-    "count": 4,
+    "count": 0,
     "thresholds_use_test": false,
-    "policy_source_sha256": "aec97f06e82c7b0c1ee29f5499127488c864ebd61a9e1977e766045b04334ce9"
+    "qualification_uses_test": true,
+    "bet_policy_signature": "e8005df0061dcad8fdb6e218a31029a76e987c58645107267e29651d62919ae6",
+    "bet_policy_source_sha256": "2ee4ec271da891ca121524916d90aae28c78cacc5b83e4245c46b4511d0ca4e6",
+    "policy_source_sha256": "cd460615486e8165cb09497b92dfb6113699ef6c4da33972f01e39ec4add47f1"
   }
 }
