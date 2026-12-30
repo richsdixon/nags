@@ -216,11 +216,11 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 </tr>
 <tr>
 <td>London clock date at execution</td>
-<td>2026-12-29</td>
+<td>2026-12-30</td>
 </tr>
 <tr>
 <td>Card date matched that clock date</td>
-<td>Yes</td>
+<td>No</td>
 </tr>
 </tbody>
 </table></div>
@@ -333,15 +333,15 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 <tbody>
 <tr>
 <td>Tune</td>
-<td>Before 2025-01-01</td>
-<td>2025-01-01 to before 2026-01-01</td>
+<td>Before 2024-01-01</td>
+<td>2024-01-01 to before 2025-01-01</td>
 <td>Choose a window for each distance/type segment.</td>
 </tr>
 <tr>
 <td>Test</td>
-<td>Before 2026-01-01</td>
-<td>2026-01-01 through 2026-12-27</td>
-<td>Evaluate the frozen window choices on untouched results.</td>
+<td>Before 2025-01-01</td>
+<td>2025-01-01 through 2025-12-31</td>
+<td>Assess frozen models, windows, Yes rules and shortlist thresholds.</td>
 </tr>
 <tr>
 <td>Production</td>
@@ -352,13 +352,14 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 </tbody>
 </table></div>
 <p>Window selection uses each group's squared prediction error, <strong>shrunk towards pooled error with 1,000 runners</strong>. This reduces the influence of noisy results in small groups. Test results do not choose the windows.</p>
-<p>The validation calendar is anchored to the day after the latest eligible historical result. If that calendar year contains fewer than 1,000 historical runners, the pipeline uses the preceding full rolling year for testing and the year before that for tuning. Advancing Today alone leaves these dates, window choices and validation results unchanged, including across New Year.</p>
+<p>The test is the <strong>latest complete calendar year</strong> supported by the latest eligible historical date: 1 January through 31 December. An unfinished historical year is excluded from testing, but remains available for today's production models. A latest result dated 31 December completes that year; otherwise the preceding year is selected. Thus a file ending 27 December 2026 tests 2025, not the incomplete 2026 season. The preceding calendar year (2024-01-01 through 2024-12-31) is development data. At least 1,000 development and 1,000 test runners are required; insufficient coverage fails rather than falling back to a partial or rolling year. Year boundaries do not prove the source contains every race. Advancing Today alone leaves these dates and training decisions unchanged, including across New Year.</p>
+<p>Windows, Yes qualification and shortlist thresholds use only development data and earlier history. <strong>No test-year or later outcome chooses any of them.</strong> The season was inspected in earlier project iterations; this rebuild enforces separation within the pipeline, rather than claiming a never-seen dataset. A future holdout remains valuable.</p>
 <h3 id="a-daily-forecast-not-a-whole-year-forecast">A daily forecast, not a whole-year forecast</h3>
 <p>Historical features always stop <strong>strictly before the race date</strong>. Same-day results are excluded, including trainer and jockey results.</p>
 <p>An earlier result within a held-out period may therefore inform a later race in that period. The fitted model and window choices remain frozen. This represents sequential daily forecasts using known previous-day results, not a forecast of the entire year made on January 1.</p>
 <h2 id="4-what-validation-found">4. What validation found</h2>
 <h3 id="overall-test-performance">Overall test performance</h3>
-<p>The test covers <strong>12,791 races</strong> and <strong>118,174 runners</strong>.</p>
+<p>The test covers <strong>13,004 races</strong> and <strong>119,497 runners</strong>.</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -370,13 +371,13 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 <tbody>
 <tr>
 <td>PRB prediction error: RMSE, lower is better</td>
-<td style="text-align: right;">0.3071</td>
-<td style="text-align: right;">0.3296 for a neutral PRB prediction of 0.5</td>
+<td style="text-align: right;">0.3066</td>
+<td style="text-align: right;">0.3291 for a neutral PRB prediction of 0.5</td>
 </tr>
 <tr>
 <td>Winner rate of the top-ranked horse</td>
-<td style="text-align: right;">27.7%</td>
-<td style="text-align: right;">34.7% for the historical market favourite</td>
+<td style="text-align: right;">27.0%</td>
+<td style="text-align: right;">34.8% for the historical market favourite</td>
 </tr>
 </tbody>
 </table></div>
@@ -384,7 +385,7 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 <p><strong>The market comparison has an information-timing limitation:</strong> historical odds may be starting prices, giving that benchmark later information than a pre-race snapshot. These measures are predictive diagnostics, not a return-on-investment backtest.</p>
 <p>Full segment results are in <a href="tables/validation_by_group.csv">validation_by_group.csv</a>. Overall results are in <a href="tables/validation_summary.csv">validation_summary.csv</a>.</p>
 <h3 id="comparison-with-official-ratings">Comparison with official ratings</h3>
-<p>This comparison uses the <strong>same 8,996 test races</strong> for both methods, with an official rating available for every runner. Unrated fields are excluded.</p>
+<p>This comparison uses the <strong>same 9,102 test races</strong> for both methods, with an official rating available for every runner. Unrated fields are excluded.</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -396,19 +397,19 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 <tbody>
 <tr>
 <td>Mean PRB achieved</td>
-<td style="text-align: right;">0.649</td>
-<td style="text-align: right;">0.549</td>
+<td style="text-align: right;">0.644</td>
+<td style="text-align: right;">0.545</td>
 </tr>
 <tr>
 <td>Winner rate</td>
-<td style="text-align: right;">23.5%</td>
-<td style="text-align: right;">17.3%</td>
+<td style="text-align: right;">23.0%</td>
+<td style="text-align: right;">16.5%</td>
 </tr>
 </tbody>
 </table></div>
 <p>When several horses share the top official rating, their results are averaged within the race. This represents a random choice among those tied horses.</p>
 <h3 id="success-win-place-and-each-way-returns">Success: win, place and each-way returns</h3>
-<p>The <strong>Success</strong> tab uses the frozen held-out predictions from 2026-01-01 through 2026-12-27. The Index rank filter defaults to <strong>Top ranked only</strong>, selecting one horse per race by highest unrounded predicted PRB. <strong>Rank within places</strong> selects every horse whose rounded Card Index rank is between 1 and the supplied Places count. Card ranks use minimum ranks for ties, so a cutoff tie can include more horses than the place count. Missing place counts cannot qualify for this mode. Exact prediction ties use horse-name order; neither price nor outcome breaks a tie. The rounded Index remains in the audit export. Ranks and eligibility are fixed across the complete race before race-type, handicap, Index, chance or price filters, so filtering never promotes or reranks a horse. Each qualifying horse is a separate bet; multiple horses in a race therefore increase that race’s total stake in within-places mode. The race count is distinct races, while Selections counts bets.</p>
+<p>The <strong>Success</strong> tab uses the frozen held-out predictions from 2025-01-01 through 2025-12-31. The Index rank filter defaults to <strong>Top ranked only</strong>, selecting one horse per race by highest unrounded predicted PRB. <strong>Rank within places</strong> selects every horse whose rounded Card Index rank is between 1 and the supplied Places count. Card ranks use minimum ranks for ties, so a cutoff tie can include more horses than the place count. Missing place counts cannot qualify for this mode. Exact prediction ties use horse-name order; neither price nor outcome breaks a tie. The rounded Index remains in the audit export. Ranks and eligibility are fixed across the complete race before race-type, handicap, Index, chance or price filters, so filtering never promotes or reranks a horse. Each qualifying horse is a separate bet; multiple horses in a race therefore increase that race’s total stake in within-places mode. The race count is distinct races, while Selections counts bets.</p>
 <p>Prices are grouped into integer bands using the floor of the actual fractional quote: <code>0–&lt;1</code>, <code>1–&lt;2</code>, <code>2–&lt;3</code>, and so on. Lower bounds are included; upper bounds are excluded. Every recorded price is included, including odds-on quotes. Stakes and settlement still use the exact quote, not a band representative. Missing prices are excluded from returns, without selecting a replacement horse. Race-type and handicap selectors start at All and preserve other recorded race types. Filters recompute totals from the selected stakes and returns, rather than averaging row percentages. Success-only minimum/maximum inputs select the two-decimal Card Index and <code>100 × Places / Run</code>. Both endpoints are inclusive. Place chance is field coverage from the supplied count, rather than a horse-specific model probability; it uses full precision. Missing place chances remain in the default full range and are excluded when that range is narrowed. Filters apply after the selected rank rule and before grouping into odds bands, and never rerank a race. Compact individual settlement records embedded in the page allow the controls to work offline.</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
@@ -488,7 +489,9 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 <p>Dead-heat settlement divides the relevant returned stake: win credit is one divided by the winner count; place credit is the number of remaining paid positions divided by the number tied at that position, capped at one. Full race results are used for these calculations. Win and place frequencies count qualifying outcomes, while cash returns use the fractional credit.</p>
 <p>These are <strong>estimated historical returns</strong> at the recorded quote, which may be a starting price with an unknown capture time. Rule 4, commission, promotions and bookmaker payout rounding are not reconstructed. Implied win % is the average of <code>100 / (1 + actual fractional odds)</code> over the selected horses in each band, before bookmaker margin; it is not computed from the band midpoint or lower bound. Fewer than 30 selections is marked as a small sample, without asserting statistical significance.</p>
 <p>The Success <strong>Yes count</strong> sliders select an inclusive integer range of confirmed factor advantages and combine with both rank modes, Index, place chance, race type and Success odds. Reset restores the full range. Historical counts use the saved <strong>test-period models trained before the test period</strong>, their original window choices and strictly prior features. Family SHAP effects are centred across complete race fields and passed through the same <code>factor_rules.py</code> thresholds, support requirements, observed-measurement checks and reserve exclusions as the Card. They are not reconstructed using production models trained on the test outcomes.</p>
-<p>The family-evidence gate still follows the Card definition: confirmation in <strong>both</strong> the tuning and test holdouts. Consequently, Yes-filtered Success results are retrospective exploration of this dataset, not a fresh untouched validation of a Yes cutoff. Historical labels are cached against the training signature, held-out model files, test predictions, evidence and rule source. Changing Today alone reuses those counts without repeating historical SHAP or fitting any models. Selection audit CSVs include <code>Factors_in_favour</code>.</p>
+<p>The family-evidence gate follows the Card definition: confirmation in <strong>both halves of the earlier development year</strong>, using the development models trained before that year. It never reads test-year outcomes. Historical labels are cached against the training signature, held-out model files, predictions, evidence and rule source. Changing Today alone reuses those counts without repeating historical SHAP or fitting models. Selection audit CSVs include <code>Factors_in_favour</code>. The Success Yes slider now applies a rule established before the test year; searching for a favourable slider cutoff after seeing test returns remains exploratory.</p>
+<h3 id="frozen-about-shortlist-combinations">Frozen About shortlist combinations</h3>
+<p>The About table derives separate upper-quartile Index and Yes cutoffs from one top horse per development race, rounds each cutoff up, and requires both. Only race-type/handicap groups with at least 100 development top picks qualify. The procedure is fixed in advance and does not optimise returns. The values in <a href="tables/shortlist_rules.csv">shortlist_rules.csv</a> are learned from 2024-01-01 through 2024-12-31; <a href="tables/shortlist_test_results.csv">shortlist_test_results.csv</a> applies them unchanged to 2025-01-01 through 2025-12-31. Test win rates and profit % measure the rule, including losses; they do not choose or revise it. Development predictions and held-out-model Yes counts are computed separately from test predictions. These exploratory shortlisting aids do not establish future profitability.</p>
 <p>This is post-processing of existing test predictions, not model fitting or lookback selection. The daily script refreshes the tables automatically. The runner export includes place terms, dead-heat credits, component stakes, returns and profit for audit.</p>
 <h2 id="5-which-predictors-are-used">5. Which predictors are used?</h2>
 <p>Every supplied column is handled. Identifiers and results have different roles from information available before a race.</p>
@@ -667,8 +670,8 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 <ol>
 <li>Race conditions</li>
 <li>Form</li>
-<li>Trainer</li>
 <li>Partnerships</li>
+<li>Trainer</li>
 <li>Race type</li>
 <li>Rating</li>
 <li>Jockey</li>
@@ -696,7 +699,7 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 </tr>
 <tr>
 <td>Held-out evidence</td>
-<td>Jointly shuffling the family's runner features within held-out races must worsen mean squared error by more than <strong>1.96 race-level standard errors</strong>, in <strong>both tuning and test periods</strong>.</td>
+<td>Jointly shuffling the family's runner features within held-out races must worsen mean squared error by more than <strong>1.96 race-level standard errors</strong>, in <strong>both halves of the pre-test development year</strong>. The models used for this evidence were trained before that development year; test outcomes never enter the gate.</td>
 </tr>
 <tr>
 <td>Supporting history</td>
@@ -754,12 +757,12 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 <p>If a family contains several contexts, support is the <strong>maximum</strong> of their counts, not the sum of overlapping records.</p>
 <h3 id="how-much-confidence-should-you-put-in-a-yes">How much confidence should you put in a Yes?</h3>
 <p>The evidence diagnostic uses up to <strong>1,200 complete, reproducibly sampled races per window and period</strong>. Evidence is pooled across segments assigned to that window; it is not a separate predictive claim for every small distance/type segment.</p>
-<p>The checks are exploratory. They use <strong>one permutation</strong>, with <strong>no multiple-testing correction</strong>. The reported test score measures the unchanged Index, while the explanation labels use test evidence. Those test-informed labels need confirmation on a future holdout.</p>
+<p>The development checks use <strong>one permutation</strong>, with <strong>no multiple-testing correction</strong>. Each window/family must pass separately in January–June and July–December of the development year. The gate is then frozen before the test year. Provenance columns record actual sampled validation dates and the model training cutoff; the code rejects evidence from the test year or later. These checks support prediction rather than causality, and future confirmation remains valuable. Small groups with no evidence in one half cannot qualify.</p>
 <h3 id="no-does-not-automatically-mean-bad">No does not automatically mean bad</h3>
 <p>No means <strong>no demonstrated advantage under this rule</strong>. The reason distinguishes:</p>
 <ul>
 <li>No positive comparative contribution.</li>
-<li>A predictor family not confirmed in both holdouts.</li>
+<li>A predictor family not confirmed in both pre-test development halves.</li>
 <li>Insufficient context runs.</li>
 <li>An unavailable current measurement.</li>
 <li>Reserve status.</li>
@@ -840,6 +843,18 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><a href="tables/shortlist_rules.csv">shortlist_rules.csv</a></td>
+<td>Frozen pre-test Index/Yes combinations and development coverage.</td>
+</tr>
+<tr>
+<td><a href="tables/shortlist_test_results.csv">shortlist_test_results.csv</a></td>
+<td>Unchanged shortlist combinations assessed in the complete test year.</td>
+</tr>
+<tr>
+<td><a href="tables/tune_predictions.csv.gz">tune_predictions.csv.gz</a></td>
+<td>Earlier development predictions used for selecting windows and shortlist thresholds.</td>
+</tr>
 <tr>
 <td><a href="tables/today_index.csv">today_index.csv</a></td>
 <td>Card declarations, scores, ranks, supporting history and market comparison.</td>
@@ -1022,7 +1037,11 @@ python -m http.server 8000
 </tr>
 <tr>
 <td>Holdout</td>
-<td>A later period reserved for evaluation rather than model fitting or window choice at that stage.</td>
+<td>Races excluded from fitting the model that predicts them. Development holdouts can guide choices; the final test year only assesses frozen choices.</td>
+</tr>
+<tr>
+<td>Evidence gate</td>
+<td>A pass/fail rule for whether a factor family is allowed to qualify for Yes. Here it must pass the permutation check in both pre-test development halves.</td>
 </tr>
 </tbody>
 </table></div><footer>This guide explains the saved snapshot. Use the linked tables for exact predictor values, results and audit records.</footer></article></div>

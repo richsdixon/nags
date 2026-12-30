@@ -27,6 +27,8 @@ def write_readable_notes(out,report,audit):
         'clock_matches':'Yes' if audit['date_matches_clock'] else 'No',
         'historical_start':audit['date_range'][0],'historical_end':audit['date_range'][1],
         'tuning_start':report['tuning_start'],'test_start':report['test_start'],
+        'tuning_end':report.get('tuning_end',str((pd.Timestamp(report['test_start'])-pd.Timedelta(days=1)).date())),
+        'test_end':report.get('test_end',report.get('history_end',audit['date_range'][1])),
         'model_rmse':f"{score['prb_rmse']:.4f}",'neutral_rmse':f"{score['neutral_prb_rmse']:.4f}",
         'model_win':f"{score['top_pick_win_rate']:.1%}",'market_win':f"{score['market_favourite_win_rate']:.1%}",
         'rated_races':f"{score.get('fully_rated_races',0):,}",

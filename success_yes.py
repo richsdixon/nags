@@ -12,24 +12,25 @@ import pandas as pd
 import factor_rules
 
 
-def historical_yes_counts(out,d,report,get_features,model_dir,signature,threads,factors,contexts,log):
+def historical_yes_counts(out,d,report,get_features,model_dir,signature,threads,factors,contexts,log,phase='test'):
+    if phase not in {'tune','test'}:raise ValueError('Unknown historical prediction phase')
     out=Path(out);model_dir=Path(model_dir)
-    predictions=pd.read_csv(out/'tables/test_predictions.csv.gz')
+    predictions=pd.read_csv(out/('tables/'+phase+'_predictions.csv.gz'))
     selection=pd.read_csv(out/'tables/lookback_selection.csv')
     lookup=selection.set_index('segment').selected_window.to_dict()
     chosen=predictions.segment.map(lookup).fillna(report['default_window'])
     windows=sorted(chosen.unique())
     digest=hashlib.sha256((signature+Path(__file__).read_text()+inspect.getsource(factor_rules)+repr(factors)+repr(contexts)).encode())
-    for name in ['test_predictions.csv.gz','lookback_selection.csv','factor_validation.csv']:
+    for name in [phase+'_predictions.csv.gz','lookback_selection.csv','factor_validation.csv']:
         digest.update((out/'tables'/name).read_bytes())
     for window in windows:
-        path=model_dir/(window+'_test.cbm')
+        path=model_dir/(window+'_'+phase+'.cbm')
         if not path.exists():
             raise RuntimeError(f'Historical Yes counts need the saved held-out model: {path}')
         if json.loads(path.with_suffix('.json').read_text()).get('signature')!=signature:
             raise RuntimeError(f'Held-out model has an incompatible training signature: {path}')
         digest.update(path.read_bytes())
-    cache=out/'.cache'/('success_yes_'+digest.hexdigest()+'.parquet')
+    cache=out/'.cache'/('success_yes_'+phase+'_'+digest.hexdigest()+'.parquet')
     keys=['race_key','Horse']
     if cache.exists():
         saved=pd.read_parquet(cache)
@@ -41,7 +42,7 @@ def historical_yes_counts(out,d,report,get_features,model_dir,signature,threads,
     if not np.array_equal(test[keys].to_numpy(dtype=str),predictions[keys].to_numpy(dtype=str)):
         raise ValueError('Historical feature rows do not match the frozen held-out prediction order')
     evidence=pd.read_csv(out/'tables/factor_validation.csv')
-    reliable=evidence.groupby(['window','factor']).positive_evidence.agg(lambda rows:len(rows)==2 and rows.all()).to_dict()
+    reliable=factor_rules.evidence_gate(evidence,report['test_start'])
     counts=np.zeros(len(test),dtype=np.int16)
     contributions=np.zeros((len(test),len(factors)),dtype=float)
     supports=np.zeros((len(test),len(factors)),dtype=float)
@@ -51,10 +52,10 @@ def historical_yes_counts(out,d,report,get_features,model_dir,signature,threads,
         features=full.loc[mask].reset_index(drop=True).loc[take].reset_index(drop=True)
         frame=test.loc[take].reset_index(drop=True)
         del full;gc.collect()
-        model=CatBoostRegressor();model.load_model(str(model_dir/(window+'_test.cbm')))
+        model=CatBoostRegressor();model.load_model(str(model_dir/(window+'_'+phase+'.cbm')))
         expected=predictions.loc[take,'predicted_prb'].to_numpy()
         np.testing.assert_allclose(model.predict(features,thread_count=threads),expected,atol=1e-8,rtol=1e-8)
-        log(f'Calculating held-out Yes counts: {window}, {len(frame):,} test runners')
+        log(f'Calculating held-out Yes counts: {window}, {len(frame):,} {phase} runners')
         raw=model.get_feature_importance(Pool(features,cat_features=cats),type='ShapValues',thread_count=threads)
         np.testing.assert_allclose(raw.sum(axis=1),expected,atol=1e-6,rtol=1e-6)
         for j,factor in enumerate(factors):
@@ -71,5 +72,5 @@ def historical_yes_counts(out,d,report,get_features,model_dir,signature,threads,
         counts+=factor_rules.yes_mask(test,factor,centered.to_numpy(),supports[:,j],validated)
     result=predictions[keys].copy();result['Factors_in_favour']=counts
     temporary=cache.with_suffix('.tmp.parquet');result.to_parquet(temporary,index=False);temporary.replace(cache)
-    log(f'Saved held-out Yes counts for {len(result):,} test runners')
+    log(f'Saved held-out Yes counts for {len(result):,} {phase} runners')
     return result

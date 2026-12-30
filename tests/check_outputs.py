@@ -6,6 +6,8 @@ import sys
 from pathlib import Path
 import pandas as pd
 
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+
 
 def main():
     out=Path(sys.argv[1] if len(sys.argv)>1 else '.')
@@ -45,6 +47,20 @@ def main():
     test=pd.read_csv(out/'tables/test_predictions.csv.gz')
     assert len(test)==manifest['validation']['test']['runners']
     assert pd.to_datetime(test.RaceDate).lt(pd.Timestamp(audit['card_date'])).all()
+    report=manifest['validation']
+    assert report['validation_policy']=='latest_complete_calendar_year'
+    start=pd.Timestamp(report['test_start']);end=pd.Timestamp(report['test_end'])
+    assert start.month==1 and start.day==1 and end.month==12 and end.day==31 and start.year==end.year
+    assert pd.to_datetime(test.RaceDate).between(start,end).all()
+    development=pd.read_csv(out/'tables/tune_predictions.csv.gz')
+    assert pd.to_datetime(development.RaceDate).between(pd.Timestamp(report['tuning_start']),start-pd.Timedelta(days=1)).all()
+    from factor_rules import evidence_gate
+    evidence=pd.read_csv(out/'tables/factor_validation.csv')
+    gate=evidence_gate(evidence,report['test_start'])
+    assert all(bool(row.validated)==gate.get((row.window,row.factor),False) for row in f.itertuples())
+    rules=pd.read_csv(out/'tables/shortlist_rules.csv')
+    assert pd.to_datetime(rules.development_end).lt(start).all()
+    assert rules.development_top_picks.ge(100).all()
     success=pd.read_csv(out/'tables/success_by_odds.csv')
     top=pd.read_csv(out/'tables/test_top_index.csv.gz')
     summary=json.loads((out/'tables/success_summary.json').read_text())
@@ -53,7 +69,7 @@ def main():
     assert top.Rank.eq(1).all() and len(top)==summary['meta']['top_index_runners']==test.race_key.nunique()
     assert not top.race_key.duplicated().any()
     within=pd.read_csv(out/'tables/test_rank_within_places.csv.gz')
-    assert summary['meta']['yes_available'] and summary['meta']['yes_evidence_uses_test']
+    assert summary['meta']['yes_available'] and not summary['meta']['yes_evidence_uses_test']
     assert top.Factors_in_favour.between(0,summary['meta']['yes_factor_count']).all()
     assert within.Factors_in_favour.between(0,summary['meta']['yes_factor_count']).all()
     yes_column=summary['observations']['columns'].index('Factors_in_favour')
@@ -76,6 +92,14 @@ def main():
     assert top.loc[top.ew_bets.eq(1),'win_stake'].eq(.5).all() and top.loc[top.ew_bets.eq(1),'place_stake'].eq(.5).all()
     assert top.strategy_stake.eq(top.win_stake+top.place_stake).all()
     assert all(math.isclose(a,b,abs_tol=1e-9) for a,b in zip(top.strategy_return,top.win_return+top.place_return))
+    from shortlist_rules import evaluate_shortlist
+    expected_rules=evaluate_shortlist(top,rules,report['test_start'])
+    actual_rules=pd.read_csv(out/'tables/shortlist_test_results.csv')
+    for expected_rule,actual_rule in zip(expected_rules,actual_rules.to_dict('records')):
+        for key in ['race_type','handicap_type','index_min','yes_min','top_index_runners','wins']:
+            assert expected_rule[key]==actual_rule[key]
+        if expected_rule['strategy_profit_pct'] is not None:
+            assert math.isclose(expected_rule['strategy_profit_pct'],actual_rule['strategy_profit_pct'],abs_tol=1e-8)
     totals=summary['meta']['totals']
     assert math.isclose(top.strategy_stake.sum(),totals['strategy_stake'],abs_tol=1e-7)
     assert math.isclose(top.strategy_return.sum(),totals['strategy_return'],abs_tol=1e-7)

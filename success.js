@@ -66,7 +66,8 @@ function successVisibleRows(selections=successMatchingSelections()){
 function renderSuccess(){
     const selections=successMatchingSelections(),meta=DATA.success?.meta||{},rows=successVisibleRows(selections),total=successTotals(rows),ewRows=rows.filter(row=>row.odds_band>=5);
     const within=$('success-rank-mode').value==='within_places';
-    total.races=new Set(selections.filter(row=>Number.isFinite(row.odds_fractional)&&row.odds_fractional>=0).map(row=>row.race_index)).size;
+    total.races=new Set(selections.map(row=>row.race_index)).size;
+    total.top_index_runners=selections.length;
     $('success-csv-link').href='tables/'+(within?'success_within_places_by_odds.csv':'success_by_odds.csv');
     $('success-audit-link').href='tables/'+(within?'test_rank_within_places.csv.gz':'test_top_index.csv.gz');
     $('success-type-link').href='tables/'+(within?'success_within_places_by_race_type.csv':'success_by_race_type.csv');

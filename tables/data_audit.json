@@ -35,8 +35,8 @@
     "DistGroup"
   ],
   "card_date": "2026-12-29",
-  "system_date_london": "2026-12-29",
-  "date_matches_clock": true,
+  "system_date_london": "2026-12-30",
+  "date_matches_clock": false,
   "historical_rows_on_or_after_card": 0,
   "exact_duplicates_removed": 2199,
   "conflicting_duplicate_races_removed": 6,

@@ -1,0 +1,7 @@
+race_type,handicap_type,index_min,yes_min,development_start,development_end,development_top_picks,development_matches,rule
+Chase,Handicap,63,10,2024-01-01,2024-12-31,1350,199,"Separate upper quartiles, rounded up; both required; at least 100 development top picks"
+Chase,Non-Handicap,67,9,2024-01-01,2024-12-31,362,40,"Separate upper quartiles, rounded up; both required; at least 100 development top picks"
+Flat,Handicap,67,11,2024-01-01,2024-12-31,5338,773,"Separate upper quartiles, rounded up; both required; at least 100 development top picks"
+Flat,Non-Handicap,73,10,2024-01-01,2024-12-31,2899,278,"Separate upper quartiles, rounded up; both required; at least 100 development top picks"
+Hurdle,Handicap,65,10,2024-01-01,2024-12-31,1633,275,"Separate upper quartiles, rounded up; both required; at least 100 development top picks"
+Hurdle,Non-Handicap,76,10,2024-01-01,2024-12-31,1293,137,"Separate upper quartiles, rounded up; both required; at least 100 development top picks"

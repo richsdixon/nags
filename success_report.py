@@ -192,7 +192,7 @@ def write_success(out, history, report, yes_counts=None):
     dates = pd.to_datetime(predictions.RaceDate)
     if not dates.ge(pd.Timestamp(report['test_start'])).all():
         raise ValueError('Success predictions precede the frozen test period')
-    if 'history_end' in report and not dates.le(pd.Timestamp(report['history_end'])).all():
+    if ('test_end' in report or 'history_end' in report) and not dates.le(pd.Timestamp(report.get('test_end',report.get('history_end')))).all():
         raise ValueError('Success predictions extend beyond the historical test period')
     candidates, metadata = settle_selections(predictions,history,'candidates')
     if yes_counts is not None:
@@ -204,13 +204,30 @@ def write_success(out, history, report, yes_counts=None):
     metadata['yes_available']=yes_counts is not None
     dictionary=out/'tables/feature_dictionary.csv'
     metadata['yes_factor_count']=int(pd.read_csv(dictionary).factor.nunique()) if dictionary.exists() else 16
-    metadata['yes_definition']='Held-out test models; Card rules; factor evidence confirmed in both holdouts'
-    metadata['yes_evidence_uses_test']=True
+    metadata['yes_definition']='Frozen test models; Card rules; evidence confirmed in both pre-test development halves'
+    metadata['yes_evidence_uses_test']=False
+    metadata['validation_policy']=report.get('validation_policy','specified_holdout')
+    metadata['observed_test_start']=metadata['test_start']
+    metadata['observed_test_end']=metadata['test_end']
+    if 'test_end' in report:
+        metadata['test_start']=report['test_start']
+        metadata['test_end']=report['test_end']
+    metadata['development_start']=report.get('tuning_start')
+    metadata['development_end']=report.get('tuning_end')
     top = candidates.loc[candidates.top_pick.eq(1)].copy()
     within = candidates.loc[candidates.within_places.eq(1)].copy()
     metadata.update(rank_mode='top',top_index_runners=len(top),
         missing_odds_runners=int((~np.isfinite(top.odds_fractional)|top.odds_fractional.lt(0)).sum()),
         unverified_ew_runners=int((top.odds_fractional.ge(5)&top.settled_bets.eq(0)).sum()))
+    rules_path=out/'tables/shortlist_rules.csv'
+    if rules_path.exists():
+        from shortlist_rules import evaluate_shortlist
+        rules=pd.read_csv(rules_path)
+        results=evaluate_shortlist(top,rules,report['test_start'])
+        result_columns=[*rules.columns,*summary_record(top.iloc[:0]).keys()]
+        pd.DataFrame(results,columns=result_columns).to_csv(out/'tables/shortlist_test_results.csv',index=False)
+        metadata['shortlist_rules']=rules.to_dict('records')
+        metadata['shortlist_results']=json.loads(pd.DataFrame(results).to_json(orient='records',double_precision=15))
     table, meta, top = analyse_settled(top,metadata)
     within_table, within_meta, _ = analyse_settled(within,dict(metadata,rank_mode='within_places',top_index_runners=len(within)))
     meta.update(candidate_runners=len(candidates),within_places_runners=len(within),

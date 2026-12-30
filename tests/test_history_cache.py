@@ -71,7 +71,7 @@ class HistoryIdentityTests(unittest.TestCase):
 
 def synthetic_races():
     rows=[]
-    for year in [2024,2025,2026]:
+    for year in [2023,2024,2025,2026]:
         for race in range(90):
             for horse in range(12):
                 position=(horse+race)%12+1
@@ -136,5 +136,19 @@ class HistoryCacheIntegrationTests(unittest.TestCase):
             self.assertGreater(len(calls),1)
             self.assertEqual(forced['training']['reason'],'forced_rebuild')
 
+
+
+
+
+class CompleteSeasonTests(unittest.TestCase):
+    def dates(self,last):
+        return validation_dates(pd.DataFrame({'Type':['Hist','Today'],'RaceDate':pd.to_datetime([last,'2027-01-03'])}))
+
+    def test_unfinished_year_uses_previous_calendar_season(self):
+        self.assertEqual(self.dates('2026-12-27'),tuple(pd.to_datetime(['2024-01-01','2025-01-01','2026-01-01'])))
+        self.assertEqual(self.dates('2026-01-02'),self.dates('2026-12-27'))
+
+    def test_december_31_completes_the_season(self):
+        self.assertEqual(self.dates('2026-12-31'),tuple(pd.to_datetime(['2025-01-01','2026-01-01','2027-01-01'])))
 
 if __name__=='__main__':unittest.main()

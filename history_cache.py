@@ -13,7 +13,7 @@ LEGACY_SOURCE_SHA256='e7983e5e8cd0a450efc286c06aad09366d4a7655eb8ac46f4f8f091158
 LEGACY_ALGORITHM_SHA256='3f0dda6ed407f2730b77b53afa47569c5433140887c62eff6fd0734ad206f208'
 TRAINING_TABLES=(
     'lookback_selection.csv','validation_summary.csv','validation_by_group.csv',
-    'factor_validation.csv','feature_importance.csv','feature_dictionary.csv','test_predictions.csv.gz',
+    'factor_validation.csv','feature_importance.csv','feature_dictionary.csv','test_predictions.csv.gz','tune_predictions.csv.gz',
 )
 
 
@@ -56,13 +56,15 @@ def history_identity(path,as_of=None):
 
 
 def validation_dates(d):
-    """Freeze the validation policy against history's last date, not the moving card."""
-    hist=d.Type.eq('Hist')
-    anchor=d.loc[hist,'RaceDate'].max()+pd.Timedelta(days=1)
-    test_start=pd.Timestamp(year=anchor.year,month=1,day=1)
-    if (hist&d.RaceDate.ge(test_start)).sum()<1000:
-        test_start=anchor-pd.DateOffset(years=1)
-    return test_start-pd.DateOffset(years=1),test_start,anchor
+    """Latest calendar year completed by history's last date; independent of Today."""
+    last = d.loc[d.Type.eq('Hist'), 'RaceDate'].max()
+    if pd.isna(last):
+        raise ValueError('No historical dates for calendar-year validation')
+    # Dec 31 completes that year; an unfinished year never becomes the test season.
+    completed_through = last.normalize() + pd.Timedelta(days=1)
+    test_end = pd.Timestamp(year=completed_through.year, month=1, day=1)
+    test_start = test_end - pd.DateOffset(years=1)
+    return test_start - pd.DateOffset(years=1), test_start, test_end
 
 
 def training_identity(history_sha,feature_sha,algorithm_sha,parameters,version,dates):

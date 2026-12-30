@@ -394,86 +394,9 @@ def permutation_evidence(m, x, d, families, seed):
 
 
 def write_notes(out, audit, report, selection, importance, families):
-    top = importance.groupby("factor").importance.sum().sort_values(ascending=False).head(8)
-    score=report['test']
-    rating_note=''
-    if score.get('fully_rated_races',0):
-        rating_note=(f"On {score['fully_rated_races']:,} test races with an official rating for every runner, the model's top horse achieved mean PRB "
-            f"{score['model_mean_prb_fully_rated']:.3f}, versus {score['top_OR_mean_prb_fully_rated']:.3f} for the top official rating. "
-            f"Corresponding winner rates: {score['model_win_rate_fully_rated']:.1%} and {score['top_OR_win_rate_fully_rated']:.1%}. "
-            "Joint top official ratings are averaged within each race, representing a random choice among ties. This is a matched-field comparison; unrated fields are excluded.")
-    notes = f'''# Horse index — iteration 1
-
-Card date: **{audit['card_date']}**. `Type == Today` is authoritative; `--as-of` optionally verifies the date. London clock at execution: {audit['system_date_london']} (match: {audit['date_matches_clock']}).
-
-## What the number means
-
-`Index = 100 × clip(predicted PRB, 0, 1)`. PRB is percentage of rivals beaten, so 70 means a model expectation of beating about 70% of the field. It is **not a win probability**. Rank is within each race; reserves receive provisional scores but are excluded from rank, field comparisons and leader selection. No staking or profitability claim is made.
-
-## Learning and validation
-
-A CatBoost regression (depth 5, learning rate 0.07, 128 numeric borders, L2 8) learns nonlinear relationships and interactions, including `DistGroup × Race Group`, from every eligible historical row. All six race groups share a pooled model: segments have their own historical contexts and validation-selected lookbacks, rather than unreliable separate models for tiny groups. The repeated `Race Type + Handicap` column is also supplied. Three candidate models use entity records from: recent = 180 days / last 3 horse appearances; medium = 730 days / last 6; long = all prior dates / last 20. Non-horse contexts use the time horizon without a last-N cap. Model training always uses all eligible prior training rows; horizon selection limits form/context memory, not the training corpus. A last-20 cap is a search boundary, not proof that older horse runs have no value.
-
-Models trained before {report['tuning_start']} predict the tuning year up to {report['test_start']}. Group squared error, shrunk towards pooled error with 1,000 runners, chooses the window. Models then trained before {report['test_start']} predict the untouched test period through {audit['date_range'][1]}. Window choices never use test results. When an early-year card has fewer than 1,000 results in the current year, the pipeline uses the preceding full rolling year as the test period and the year before it for tuning. Production models needed by today's segments are finally fitted to all eligible history through {audit['date_range'][1]}. Features for each held-out race may use earlier results within that period; models/selection remain frozen. This represents a sequential daily forecast with known previous-day results, not a forecast of the whole year on January 1.
-
-Test PRB RMSE: **{report['test']['prb_rmse']:.4f}**, neutral 0.5 predictor: **{report['test']['neutral_prb_rmse']:.4f}**. Model top-ranked winner rate: **{report['test']['top_pick_win_rate']:.1%}**; historical market-favourite rate: **{report['test']['market_favourite_win_rate']:.1%}**. Market odds may be starting prices, so that comparison has a later information advantage. Metrics are predictive diagnostics, not a return-on-investment backtest. Full group metrics, tuning results and feature importance are in `tables/`.
-
-{rating_note}
-
-`tables/today_features.csv` contains the exact predictor values supplied to the selected model for every card runner. `tables/factor_profile_by_group.csv` summarises today's absolute contribution sizes and yes fractions by distance/type group; it describes current-card attribution, not separately validated predictive importance for that group.
-
-## Predictor coverage
-
-Every supplied column is handled, but identifiers and outcomes are not legitimate same-race predictors:
-
-| Source | Treatment |
-| --- | --- |
-| RaceID | Date + course + time + ID form a race key for grouping, audit and output; never fitted numerically. |
-| Type | Historical/training vs card partition only. |
-| RaceDate, Time | Chronological cutoff; calendar month/year and scheduled minutes as race context. |
-| Course, Race, Class, AgeLimit, Prize, Run, Dist, Going, Race Type + Handicap, Race Group, DistGroup, Places | Pre-race features, with context records and nonlinear interactions. Run uses active declarations for today's field, excluding explicitly named reserves. Invalid class 0/47/50 becomes missing. Race name is categorical plus maiden/novice/graded/etc indicators. |
-| Horse, Trainer, Jockey | Categorical identities plus strictly prior entity and combination performance. No fuzzy name matching. |
-| Draw | Raw/relative stall and course × segment × going × stall-third history. |
-| Age, Weight, Allow, OR | Numeric, field-relative age/weight/rating and ranks; historical weight/rating changes; segment-conditioned age, weight and allowance records. Weight is taken as carried lbs as supplied; allowance is separate, not subtracted a second time. Missing allowance assumes zero. |
-| Aid | Normalised whitespace; current code, first-use marker, horse-with-aid, trainer-with-aid and aid-in-segment history. |
-| Days | Reconstructed from prior observed horse dates for both train and card because history is almost entirely missing. Supplied card Days is exported for comparison, not substituted into the trained feature. Missing history remains missing. |
-| FPos, TotalBtn, PRB | PRB is target; finishing position, placed/win flags and beaten lengths enter only strictly prior horse records. TotalBtn is treated as supplied beaten lengths; integer rounding and source ambiguity limit precision. It is also scaled per furlong. |
-| Odds, Favs | Only prior horse average odds, favourite flag and performance minus odds-implied pairwise PRB enter the primary index. Current odds are a separate card/CSV market comparison. Numeric source odds are fractional profit odds (decimal return = 1 + value); fractional strings and evens also supported. Favs is an historical first/second-favourite indicator; today's market rank is computed from available odds. |
-| No | Saddlecloth number is displayed and used for identification, not fitted: it often encodes weight/rating ordering and is not an independent performance measurement. |
-
-For horse, distance, race group, distance × race group, course, going, trainer, jockey, trainer/course, trainer/going, trainer/segment, jockey/course, jockey/going, jockey/segment, horse/trainer, horse/jockey, trainer/jockey, draw context, age context, weight context, allowance context, rest context and headgear contexts, we compute prior PRB, win/place rates and support. Horse contexts shrink towards fixed PRB 0.5/win 0.1/place 0.3 priors using 5–8 pseudo-runners; larger contexts use 20–40. These are regularisers, not estimates of the race's win probability. Counts accompany rates so the model can learn their reliability. Unknown categories are explicit; missing numbers use -999, outside normal ranges.
-
-## What “Yes” means
-
-The factor table groups exact CatBoost SHAP contributions into 16 readable families. Contributions sum to the raw prediction minus the model baseline. Each factor's contribution is centred across active rivals in that race; a positive number is a comparative advantage measured in PRB index points. It does not prove a causal effect (in particular for weight, rating, jockey and trainer).
-
-“Yes” requires a positive race-relative contribution above 0.10 index points and held-out evidence: jointly shuffling that family's runner features within held-out races must worsen mean squared error by more than 1.96 race-level standard errors in **both** tuning and test periods. Minimum context support is also required: form 2 runs; horse distance/course/going/type 1; trainer/jockey 20; partnerships 3; draw 30; aids 10. Where a family has several contexts, support is the maximum of its context counts, not their overlapping sum. Rating, weight, age, allowance, freshness and general race-condition families have no additional context minimum because they also contain direct pre-race measurements. The diagnostic uses up to 1,200 complete, reproducibly sampled races per window/period. Evidence is pooled across the segments assigned that window, not asserted separately for every small segment. “No” means no demonstrated advantage under this rule; the reason distinguishes unfavourable contribution, unvalidated predictor, insufficient context and reserve status. No does not necessarily mean harmful. SHAP attribution is model-specific and correlated families can share importance. The evidence checks are exploratory, use one permutation, and have no multiple-testing correction. The reported test score measures the unchanged index; the test-informed explanation labels need confirmation on a future holdout.
-
-Rating, weight, age, draw and freshness cannot receive Yes when the corresponding current measurement is unavailable, even if the model assigns a positive contribution to missingness.
-
-Top model importance families: {', '.join(top.index)}. Model importance measures split/prediction contribution, not independent or causal significance.
-
-## Data hygiene and limitations
-
-Input: {audit['input_rows']:,} rows. Exact duplicates removed: {audit['exact_duplicates_removed']:,}; conflicting-duplicate races removed: {audit['conflicting_duplicate_races_removed']:,}; incomplete/invalid result races removed: {audit['incomplete_or_invalid_result_races_removed']:,}. Eligible history: {audit['historical_rows_used']:,} runners in {audit['historical_races_used']:,} races. Card: {audit['today_rows']} rows including {audit['reserves']} explicitly labelled reserves. Dead heats with multiple winners are retained. Historical fields must have unique horses, matching Run and at least one winner; no attempts are made to invent missing results. Original non-finisher codes have already been converted to numeric last positions in the source and cannot be recovered.
-
-Missing distance bands were recovered for {audit['distance_bands_inferred_history']:,} historical and {audit['distance_bands_inferred_today']} card runners. Existing supplied bands are preserved. Missing values use parsed miles/furlongs/yards and the observed source boundaries: Sprint below 7f; 7f from 7 to below 8; Mile 8 to below 10; Middle 10 to below 13; Long 13 to below 16; Long2m 16 to below 20; Long2m3 20 to below 24; new Long3m 24f and above. The original band is retained as `DistGroup_source` and imputation is flagged. Remaining unresolved bands: {audit['distance_bands_still_missing']}. Thus three-mile-and-further races are explicitly modelled as a distance group.
-
-All history bounds end strictly before the prediction date, including same-day trainer/jockey records. Prior sums never see future records. Historic race fields are assumed to describe actual runners; a pre-race declared field may differ. Names are exact after whitespace normalisation, so spelling changes/syndicate changes can fragment histories. No pedigree, sectional time, speed, track configuration, weather or paddock information is available. There is no proof of the timestamp at which historical race attributes, ratings, going or market data were captured. Source quality and the finite candidate horizon grid limit conclusions. The file spans a long period; backtest stability is shown by segment but should also be checked on future real daily snapshots. Reserves require rerunning the pipeline if promoted and withdrawn horses must be removed in the source. Snapshot odds coverage can be incomplete; market shares use available odds and are not calibrated win probabilities.
-
-## Reproduce / update
-
-```bash
-python -m venv .venv
-.venv/bin/pip install -r requirements.txt
-.venv/bin/python horse_index.py --input dildex2.parquet --output . --as-of {audit['card_date']}
-python -m http.server 8000
-```
-
-Open `dildex2.html` directly or via the local server (`index.html` redirects there). All card data is embedded, so direct file viewing works. Updating is a manual rerun after replacing the parquet; publication is not automatically scheduled. Dependencies actually used are recorded in `run_manifest.json` and `requirements-lock.txt`; a new environment may produce slightly different models. Caches and model binaries are local/ignored; data SHA-256 and feature source hash invalidate feature caches, and model parameters also invalidate fitted-model caches. `--rebuild` forces a fresh run. `--iterations` and `--threads` control runtime. This run used {report['iterations']} trees and seed 417. `tests/test_index.py` checks same-date/future exclusion, odds and distance conversion, entity isolation, quarantine and chronology/window selection contracts. No original parquet or fitted model is published.
-'''
-    (out/"notes.md").write_text(notes)
-    pd.DataFrame([{"feature":c,"factor":f} for c,f in families.items()]).to_csv(out/"tables/feature_dictionary.csv",index=False)
+    """Use the same current methodology guide for Markdown and HTML outputs."""
+    from model_notes import write_readable_notes
+    write_readable_notes(out, report, audit)
 
 
 def refresh_training(d,out,model_dir,bundle,signature,dates,args,get_features,history_sha,source_hash,model_parameters,trained_models):
@@ -508,7 +431,10 @@ def refresh_training(d,out,model_dir,bundle,signature,dates,args,get_features,hi
         chosen=frame.segment.map(lookup).fillna(default)
         blended[phase]=np.array([predictions[phase][w][i] for i,w in enumerate(chosen)])
     report={'tuning_start':str(tune_start.date()),'test_start':str(test_start.date()),'iterations':args.iterations,
-        'default_window':default,'trained_as_of':str(anchor.date()),'history_end':str((anchor-pd.Timedelta(days=1)).date()),
+        'default_window':default,'trained_as_of':str((d.loc[hist,'RaceDate'].max()+pd.Timedelta(days=1)).date()),
+        'history_end':str(d.loc[hist,'RaceDate'].max().date()),'test_end':str((anchor-pd.Timedelta(days=1)).date()),
+        'tuning_end':str((test_start-pd.Timedelta(days=1)).date()),
+        'validation_policy':'latest_complete_calendar_year','yes_evidence_policy':'two_pretest_half_years',
         'tune':metrics(tune,blended['tune']),'test':metrics(test,blended['test'])}
     log(f"Untouched test: {json.dumps(report['test'])}")
     groups=[{'segment':seg,'window':lookup.get(seg,default),**metrics(test.iloc[ix],blended['test'][ix])} for seg,ix in test.groupby('segment').indices.items()]
@@ -518,17 +444,21 @@ def refresh_training(d,out,model_dir,bundle,signature,dates,args,get_features,hi
     evidence=[];importance=[]
     for window in WINDOWS:
         x,cats,families=get_features(window)
-        for phase,frame,mask in [('tune',tune,tune_mask),('test',test,test_mask)]:
-            assigned=frame.segment.map(lookup).fillna(default).eq(window)
+        for phase,begin,end in [('pretest_h1',tune_start,tune_start+pd.DateOffset(months=6)),
+                                ('pretest_h2',tune_start+pd.DateOffset(months=6),test_start)]:
+            frame=tune
+            assigned=frame.segment.map(lookup).fillna(default).eq(window) & frame.RaceDate.ge(begin) & frame.RaceDate.lt(end)
             keys=frame.loc[assigned,'race_key'].drop_duplicates()
             if not len(keys):continue
             selected=keys.sample(n=min(1200,len(keys)),random_state=417)
             take=frame.race_key.isin(selected)
-            xv=x.loc[mask].reset_index(drop=True).loc[take].reset_index(drop=True)
+            xv=x.loc[tune_mask].reset_index(drop=True).loc[take].reset_index(drop=True)
             dv=frame.loc[take].reset_index(drop=True)
-            m=CatBoostRegressor();m.load_model(str(model_dir/(window+'_'+phase+'.cbm')))
+            m=CatBoostRegressor();m.load_model(str(model_dir/(window+'_tune.cbm')))
             log(f'Checking factor evidence {window} / {phase}: {dv.race_key.nunique()} races')
-            evidence.extend({'window':window,'phase':phase,**row} for row in permutation_evidence(m,xv,dv,families,417))
+            evidence.extend({'window':window,'phase':phase,'validation_start':str(dv.RaceDate.min().date()),
+                'validation_end':str(dv.RaceDate.max().date()),'model_training_end':str((tune_start-pd.Timedelta(days=1)).date()),
+                **row} for row in permutation_evidence(m,xv,dv,families,417))
             del m,xv,dv;gc.collect()
         if window in production_windows:
             mp=model_dir/(window+'_production.cbm')
@@ -547,13 +477,14 @@ def refresh_training(d,out,model_dir,bundle,signature,dates,args,get_features,hi
     evidence.to_csv(out/'tables/factor_validation.csv',index=False)
     pd.DataFrame(importance).to_csv(out/'tables/feature_importance.csv',index=False)
     pd.DataFrame([{'feature':c,'factor':f} for c,f in families.items()]).to_csv(out/'tables/feature_dictionary.csv',index=False)
-    test_out=test[['RaceDate','RaceID','race_key','Course','Time','Horse','segment','PRB','win','market_share']].copy()
-    test_out['predicted_prb']=blended['test']
-    test_out.to_csv(out/'tables/test_predictions.csv.gz',index=False,compression='gzip')
+    for phase,frame in [('tune',tune),('test',test)]:
+        predictions_out=frame[['RaceDate','RaceID','race_key','Course','Time','Horse','segment','PRB','win','market_share']].copy()
+        predictions_out['predicted_prb']=blended[phase]
+        predictions_out.to_csv(out/('tables/'+phase+'_predictions.csv.gz'),index=False,compression={'method':'gzip','mtime':0})
     state={'signature':signature,'history_sha256':history_sha,'feature_source_sha256':source_hash,'report':report,
         'required_models':[window+'_production.cbm' for window in sorted(production_windows)],
         'model_parameters':model_parameters,'families':families,'cats':cats,
-        'historical_rows':int(hist.sum()),'trained_as_of':str(anchor.date())}
+        'historical_rows':int(hist.sum()),'trained_as_of':report['trained_as_of']}
     save_training_bundle(bundle,out,state)
     return state
 
@@ -587,7 +518,8 @@ def run(args):
     dates=validation_dates(d)
     algorithm_code=''.join(inspect.getsource(f) for f in [model,fit_predict,select_windows,permutation_evidence,metrics])+repr(FACTORS)
     algorithm_sha=hashlib.sha256(algorithm_code.encode()).hexdigest()
-    learning_code=algorithm_sha+inspect.getsource(validation_dates)+inspect.getsource(refresh_training)
+    import factor_rules
+    learning_code=algorithm_sha+inspect.getsource(validation_dates)+inspect.getsource(refresh_training)+inspect.getsource(factor_rules)
     learning_sha=hashlib.sha256(learning_code.encode()).hexdigest()
     training_signature=training_identity(history_sha,source_hash,learning_sha,model_parameters,CATBOOST_VERSION,dates)
     model_dir=out/'models'/training_signature;model_dir.mkdir(exist_ok=True)
@@ -629,7 +561,8 @@ def run(args):
     lookup=selection.set_index('segment').selected_window.to_dict()
     default=report['default_window']
     evidence=pd.read_csv(out/'tables/factor_validation.csv')
-    reliable=evidence.groupby(['window','factor']).positive_evidence.agg(lambda a:len(a)==2 and a.all()).to_dict()
+    from factor_rules import evidence_gate
+    reliable=evidence_gate(evidence,report['test_start'])
     importance=pd.read_csv(out/'tables/feature_importance.csv')
     choices=today.segment.map(lookup).fillna(default)
     feature_records=[];today_pred=np.full(len(today),np.nan);shap=np.zeros((len(today),len(FACTORS)))
@@ -672,7 +605,7 @@ def run(args):
             validated=reliable.get((row.Lookback,f),False)
             effect=float(contribution.iloc[i])
             reason="Positive comparative contribution" if effect>MIN_EFFECT else "No positive comparative contribution"
-            if not validated: reason="Predictive family not confirmed in both holdouts"
+            if not validated: reason="Predictive family not confirmed in both pre-test development halves"
             min_support=MIN_SUPPORT.get(f,0)
             if factor_support[i,j]<min_support:
                 reason="Insufficient prior context runs in chosen window"
@@ -715,6 +648,9 @@ def run(args):
     from success_report import write_success
     from success_yes import historical_yes_counts
     heldout_yes=historical_yes_counts(out,d,report,get_features,model_dir,training_signature,args.threads,FACTORS,CONTEXTS,log)
+    development_yes=historical_yes_counts(out,d,report,get_features,model_dir,training_signature,args.threads,FACTORS,CONTEXTS,log,phase='tune')
+    from shortlist_rules import write_shortlist_rules
+    write_shortlist_rules(out,d,report,development_yes)
     write_success(out,d,report,yes_counts=heldout_yes)
     write_notes(out,audit,report,selection,importance,families)
     render(out,today,factors,report,audit)

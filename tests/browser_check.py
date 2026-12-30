@@ -259,13 +259,16 @@ moveOdds('success-yes-min',9);moveOdds('success-yes-max',9);const exactYes=audit
 check('Success supports exact Yes counts',successMatchingSelections().length===exactYes.length);checkOverall('Exact Yes uses original individual stakes',auditMoney(exactYes));
 moveOdds('success-yes-min',successYesLimit);check('Success Yes handles cannot cross',Number($('success-yes-min').value)===9);
 $('reset').click();
-check('Success explains the retrospective evidence gate',$('view-success').textContent.includes('Yes-filtered results are exploratory'));
+check('Success explains pre-test evidence gate',!DATA.success.meta.yes_evidence_uses_test&&$('view-success').textContent.includes('earlier development year'));
+check('Model shows complete test year',$('model-content').textContent.includes(DATA.report.test_end));
+check('About uses frozen development thresholds',$('view-about').textContent.includes('Development matches / total')&&$('view-about').textContent.includes('Test profit %')&&DATA.success.meta.shortlist_rules.every(row=>row.development_end<DATA.report.test_start));
 check('Success rank filter defaults to top only',$('success-rank-mode').value==='top'&&successMatchingSelections().length===DATA.success.meta.top_index_runners);
 $('success-rank-mode').value='within_places';$('success-rank-mode').dispatchEvent(new Event('change'));
 const withinAudit=auditCandidates.filter(row=>Number.isFinite(row.Places)&&row.Rank>=1&&row.Rank<=row.Places);
 check('Success rank within places includes every original qualifying rank',successMatchingSelections().length===withinAudit.length&&withinAudit.length===DATA.success.meta.within_places_runners&&successMatchingSelections().some(row=>row.Rank>1)&&successMatchingSelections().every(row=>row.Rank<=row.Places));
 checkOverall('Within places stakes and returns count each qualifying horse',auditMoney(withinAudit));
 check('Within places keeps distinct race counts',$('success-period').textContent.includes(new Set(withinAudit.map(row=>row.race_index)).size.toLocaleString()+' selected test races')&&money(overall('selections').textContent)===withinAudit.length);
+check('Unpriced selections remain counted but have no stake',withinAudit.filter(row=>!Number.isFinite(row.odds_fractional)||row.odds_fractional<0).every(row=>row.win_stake+row.place_stake===0));
 check('Within places selects matching audit downloads',$('success-csv-link').getAttribute('href')==='tables/success_within_places_by_odds.csv'&&$('success-audit-link').getAttribute('href')==='tables/test_rank_within_places.csv.gz'&&$('success-type-link').getAttribute('href')==='tables/success_within_places_by_race_type.csv');
 setSuccessNumber('success-index-min',50);setSuccessNumber('success-index-max',85);setSuccessNumber('success-chance-min',25);setSuccessNumber('success-chance-max',50);
 $('success-race-type').value='Chase';$('success-handicap').value='Handicap';$('success-race-type').dispatchEvent(new Event('change'));

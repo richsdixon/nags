@@ -101,12 +101,14 @@ The last-20 limit is a search boundary, not evidence that a horse's older runs h
 | Stage | Model training data | Prediction period | Purpose |
 | --- | --- | --- | --- |
 | Tune | Before $tuning_start | $tuning_start to before $test_start | Choose a window for each distance/type segment. |
-| Test | Before $test_start | $test_start through $historical_end | Evaluate the frozen window choices on untouched results. |
+| Test | Before $test_start | $test_start through $test_end | Assess frozen models, windows, Yes rules and shortlist thresholds. |
 | Production | All eligible history through $historical_end | The card dated $card_date | Fit the models for every selected window when history changes; reuse them for subsequent cards. |
 
 Window selection uses each group's squared prediction error, **shrunk towards pooled error with 1,000 runners**. This reduces the influence of noisy results in small groups. Test results do not choose the windows.
 
-The validation calendar is anchored to the day after the latest eligible historical result. If that calendar year contains fewer than 1,000 historical runners, the pipeline uses the preceding full rolling year for testing and the year before that for tuning. Advancing Today alone leaves these dates, window choices and validation results unchanged, including across New Year.
+The test is the **latest complete calendar year** supported by the latest eligible historical date: 1 January through 31 December. An unfinished historical year is excluded from testing, but remains available for today's production models. A latest result dated 31 December completes that year; otherwise the preceding year is selected. Thus a file ending 27 December 2026 tests 2025, not the incomplete 2026 season. The preceding calendar year ($tuning_start through $tuning_end) is development data. At least 1,000 development and 1,000 test runners are required; insufficient coverage fails rather than falling back to a partial or rolling year. Year boundaries do not prove the source contains every race. Advancing Today alone leaves these dates and training decisions unchanged, including across New Year.
+
+Windows, Yes qualification and shortlist thresholds use only development data and earlier history. **No test-year or later outcome chooses any of them.** The season was inspected in earlier project iterations; this rebuild enforces separation within the pipeline, rather than claiming a never-seen dataset. A future holdout remains valuable.
 
 ### A daily forecast, not a whole-year forecast
 
@@ -144,7 +146,7 @@ When several horses share the top official rating, their results are averaged wi
 
 ### Success: win, place and each-way returns
 
-The **Success** tab uses the frozen held-out predictions from $test_start through $historical_end. The Index rank filter defaults to **Top ranked only**, selecting one horse per race by highest unrounded predicted PRB. **Rank within places** selects every horse whose rounded Card Index rank is between 1 and the supplied Places count. Card ranks use minimum ranks for ties, so a cutoff tie can include more horses than the place count. Missing place counts cannot qualify for this mode. Exact prediction ties use horse-name order; neither price nor outcome breaks a tie. The rounded Index remains in the audit export. Ranks and eligibility are fixed across the complete race before race-type, handicap, Index, chance or price filters, so filtering never promotes or reranks a horse. Each qualifying horse is a separate bet; multiple horses in a race therefore increase that race’s total stake in within-places mode. The race count is distinct races, while Selections counts bets.
+The **Success** tab uses the frozen held-out predictions from $test_start through $test_end. The Index rank filter defaults to **Top ranked only**, selecting one horse per race by highest unrounded predicted PRB. **Rank within places** selects every horse whose rounded Card Index rank is between 1 and the supplied Places count. Card ranks use minimum ranks for ties, so a cutoff tie can include more horses than the place count. Missing place counts cannot qualify for this mode. Exact prediction ties use horse-name order; neither price nor outcome breaks a tie. The rounded Index remains in the audit export. Ranks and eligibility are fixed across the complete race before race-type, handicap, Index, chance or price filters, so filtering never promotes or reranks a horse. Each qualifying horse is a separate bet; multiple horses in a race therefore increase that race’s total stake in within-places mode. The race count is distinct races, while Selections counts bets.
 
 Prices are grouped into integer bands using the floor of the actual fractional quote: `0–<1`, `1–<2`, `2–<3`, and so on. Lower bounds are included; upper bounds are excluded. Every recorded price is included, including odds-on quotes. Stakes and settlement still use the exact quote, not a band representative. Missing prices are excluded from returns, without selecting a replacement horse. Race-type and handicap selectors start at All and preserve other recorded race types. Filters recompute totals from the selected stakes and returns, rather than averaging row percentages. Success-only minimum/maximum inputs select the two-decimal Card Index and `100 × Places / Run`. Both endpoints are inclusive. Place chance is field coverage from the supplied count, rather than a horse-specific model probability; it uses full precision. Missing place chances remain in the default full range and are excluded when that range is narrowed. Filters apply after the selected rank rule and before grouping into odds bands, and never rerank a race. Compact individual settlement records embedded in the page allow the controls to work offline.
 
@@ -174,7 +176,11 @@ These are **estimated historical returns** at the recorded quote, which may be a
 
 The Success **Yes count** sliders select an inclusive integer range of confirmed factor advantages and combine with both rank modes, Index, place chance, race type and Success odds. Reset restores the full range. Historical counts use the saved **test-period models trained before the test period**, their original window choices and strictly prior features. Family SHAP effects are centred across complete race fields and passed through the same `factor_rules.py` thresholds, support requirements, observed-measurement checks and reserve exclusions as the Card. They are not reconstructed using production models trained on the test outcomes.
 
-The family-evidence gate still follows the Card definition: confirmation in **both** the tuning and test holdouts. Consequently, Yes-filtered Success results are retrospective exploration of this dataset, not a fresh untouched validation of a Yes cutoff. Historical labels are cached against the training signature, held-out model files, test predictions, evidence and rule source. Changing Today alone reuses those counts without repeating historical SHAP or fitting any models. Selection audit CSVs include `Factors_in_favour`.
+The family-evidence gate follows the Card definition: confirmation in **both halves of the earlier development year**, using the development models trained before that year. It never reads test-year outcomes. Historical labels are cached against the training signature, held-out model files, predictions, evidence and rule source. Changing Today alone reuses those counts without repeating historical SHAP or fitting models. Selection audit CSVs include `Factors_in_favour`. The Success Yes slider now applies a rule established before the test year; searching for a favourable slider cutoff after seeing test returns remains exploratory.
+
+### Frozen About shortlist combinations
+
+The About table derives separate upper-quartile Index and Yes cutoffs from one top horse per development race, rounds each cutoff up, and requires both. Only race-type/handicap groups with at least 100 development top picks qualify. The procedure is fixed in advance and does not optimise returns. The values in [shortlist_rules.csv](tables/shortlist_rules.csv) are learned from $tuning_start through $tuning_end; [shortlist_test_results.csv](tables/shortlist_test_results.csv) applies them unchanged to $test_start through $test_end. Test win rates and profit % measure the rule, including losses; they do not choose or revise it. Development predictions and held-out-model Yes counts are computed separately from test predictions. These exploratory shortlisting aids do not establish future profitability.
 
 This is post-processing of existing test predictions, not model fitting or lookback selection. The daily script refreshes the tables automatically. The runner export includes place terms, dead-heat credits, component stakes, returns and profit for audit.
 
@@ -266,7 +272,7 @@ This is an explanation of the model, not proof that changing weight, rating, tra
 | Check | Requirement for Yes |
 | --- | --- |
 | Comparative advantage | Race-relative contribution **above 0.10 Index points**. |
-| Held-out evidence | Jointly shuffling the family's runner features within held-out races must worsen mean squared error by more than **1.96 race-level standard errors**, in **both tuning and test periods**. |
+| Held-out evidence | Jointly shuffling the family's runner features within held-out races must worsen mean squared error by more than **1.96 race-level standard errors**, in **both halves of the pre-test development year**. The models used for this evidence were trained before that development year; test outcomes never enter the gate. |
 | Supporting history | Meet the family-specific minimum below. |
 | Current information | Rating, weight, age, draw and freshness cannot receive Yes if their corresponding current measurement is unavailable—even if missingness has a positive model contribution. |
 | Declaration status | The horse must not be a reserve. |
@@ -289,14 +295,14 @@ If a family contains several contexts, support is the **maximum** of their count
 
 The evidence diagnostic uses up to **1,200 complete, reproducibly sampled races per window and period**. Evidence is pooled across segments assigned to that window; it is not a separate predictive claim for every small distance/type segment.
 
-The checks are exploratory. They use **one permutation**, with **no multiple-testing correction**. The reported test score measures the unchanged Index, while the explanation labels use test evidence. Those test-informed labels need confirmation on a future holdout.
+The development checks use **one permutation**, with **no multiple-testing correction**. Each window/family must pass separately in January–June and July–December of the development year. The gate is then frozen before the test year. Provenance columns record actual sampled validation dates and the model training cutoff; the code rejects evidence from the test year or later. These checks support prediction rather than causality, and future confirmation remains valuable. Small groups with no evidence in one half cannot qualify.
 
 ### No does not automatically mean bad
 
 No means **no demonstrated advantage under this rule**. The reason distinguishes:
 
 - No positive comparative contribution.
-- A predictor family not confirmed in both holdouts.
+- A predictor family not confirmed in both pre-test development halves.
 - Insufficient context runs.
 - An unavailable current measurement.
 - Reserve status.
@@ -347,6 +353,9 @@ The original band is retained in `DistGroup_source`; inference is flagged in `Di
 
 | File | What it contains |
 | --- | --- |
+| [shortlist_rules.csv](tables/shortlist_rules.csv) | Frozen pre-test Index/Yes combinations and development coverage. |
+| [shortlist_test_results.csv](tables/shortlist_test_results.csv) | Unchanged shortlist combinations assessed in the complete test year. |
+| [tune_predictions.csv.gz](tables/tune_predictions.csv.gz) | Earlier development predictions used for selecting windows and shortlist thresholds. |
 | [today_index.csv](tables/today_index.csv) | Card declarations, scores, ranks, supporting history and market comparison. |
 | [today_factors_yes_no.csv](tables/today_factors_yes_no.csv) | The wide yes/no table. |
 | [today_factors.csv](tables/today_factors.csv) | Contributions, validation status and reasons for each horse/factor. |
@@ -418,4 +427,5 @@ If history is refreshed weekly, scores between those updates use the last suppli
 | Shrinkage | Pulling a sparse estimate towards a common prior to reduce noise. |
 | SHAP contribution | A model-specific attribution of part of a prediction to a feature or family. |
 | Permutation check | Shuffling related features and checking whether held-out prediction error worsens. |
-| Holdout | A later period reserved for evaluation rather than model fitting or window choice at that stage. |
+| Holdout | Races excluded from fitting the model that predicts them. Development holdouts can guide choices; the final test year only assesses frozen choices. |
+| Evidence gate | A pass/fail rule for whether a factor family is allowed to qualify for Yes. Here it must pass the permutation check in both pre-test development halves. |
