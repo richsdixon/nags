@@ -10,7 +10,7 @@ const svgNumber = value => Number(Number(value).toPrecision(4)).toString();
 
 function scatterLabel(r){
     return r.Horse+' · '+timeText(r.Time)+' · '+r.Course+' · Jockey: '+r.Jockey+' · Trainer: '+r.Trainer+
-        ' · Odds: '+(Number.isFinite(r.odds_fractional)?svgNumber(r.odds_fractional):'Unavailable')+' · Index: '+r.Index.toFixed(2)+' · Yes: '+r.Factors_in_favour+' · Rank/runners/places: '+(r.Rank??'—')+'/'+r.field_size+'/'+r.Places+(flagLabel(r)?' · '+flagLabel(r):'');
+        ' · Odds: '+(Number.isFinite(r.odds_fractional)?svgNumber(r.odds_fractional):'Unavailable')+' · Index: '+r.Index.toFixed(2)+' · Yes: '+r.Factors_in_favour+' · Rank/runners/places: '+(r.Rank??'—')+'/'+r.field_size+'/'+r.Places+(candidateLabel(r)?' · '+candidateLabel(r):'');
 }
 
 function oddsBand(odds){
@@ -92,8 +92,8 @@ function renderScatter(runners,mode='odds'){
 
 function showScatterTooltip(point,event){
     const r=R[Number(point.dataset.point)],tip=$('scatter-tooltip');
-    tip.innerHTML='<strong class="'+flagClass(r)+'" data-tooltip-field="horse">'+esc(r.Horse)+'</strong><div>'+esc(timeText(r.Time))+' · '+esc(r.Course)+'</div><div>Jockey: '+esc(r.Jockey)+'</div><div>Trainer: '+esc(r.Trainer)+'</div><div data-tooltip-field="odds">Odds: <strong>'+esc(Number.isFinite(r.odds_fractional)?svgNumber(r.odds_fractional):'Unavailable')+'</strong></div><div>Index: '+r.Index.toFixed(2)+' · Yes: '+esc(r.Factors_in_favour)+'</div><div>Rank / runners / places: <strong>'+esc((r.Rank??'—')+'/'+r.field_size+'/'+r.Places)+'</strong></div>';
-    if(flagLabel(r))tip.innerHTML+='<div class="'+flagClass(r)+'">'+esc(flagLabel(r))+'</div>';
+    tip.innerHTML='<strong class="'+candidateClass(r)+'" data-tooltip-field="horse">'+esc(r.Horse)+'</strong><div>'+esc(timeText(r.Time))+' · '+esc(r.Course)+'</div><div>Jockey: '+esc(r.Jockey)+'</div><div>Trainer: '+esc(r.Trainer)+'</div><div data-tooltip-field="odds">Odds: <strong>'+esc(Number.isFinite(r.odds_fractional)?svgNumber(r.odds_fractional):'Unavailable')+'</strong></div><div>Index: '+r.Index.toFixed(2)+' · Yes: '+esc(r.Factors_in_favour)+'</div><div>Rank / runners / places: <strong>'+esc((r.Rank??'—')+'/'+r.field_size+'/'+r.Places)+'</strong></div>';
+    if(candidateLabel(r))tip.innerHTML+='<div class="'+candidateClass(r)+'">'+esc(candidateLabel(r))+'</div>';
     tip.hidden=false;
     const box=point.getBoundingClientRect(),px=event?.clientX??box.right,py=event?.clientY??box.top;
     tip.style.left=Math.max(8,Math.min(px+14,window.innerWidth-tip.offsetWidth-8))+'px';

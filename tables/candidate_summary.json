@@ -1,0 +1,79 @@
+{
+  "count": 4,
+  "colour": "#08705d",
+  "definition": "One top raw-prediction horse per race meeting both race-type/handicap Index and Yes cutoffs; at least two active runners; reserves excluded",
+  "order": "Index descending; ties: Yes descending, Index lead descending, Course, Time, Horse",
+  "ordering_is": "Descriptive model-score order, not a winning-probability or profit estimate",
+  "thresholds_source": "tables/shortlist_rules.csv",
+  "thresholds_use_test": false,
+  "development_start": "2024-01-01",
+  "development_end": "2024-12-31",
+  "rules": [
+    {
+      "race_type": "Chase",
+      "handicap_type": "Handicap",
+      "index_min": 63,
+      "yes_min": 10,
+      "development_start": "2024-01-01",
+      "development_end": "2024-12-31",
+      "development_top_picks": 1350,
+      "development_matches": 199,
+      "rule": "Separate upper quartiles, rounded up; both required; at least 100 development top picks"
+    },
+    {
+      "race_type": "Chase",
+      "handicap_type": "Non-Handicap",
+      "index_min": 67,
+      "yes_min": 9,
+      "development_start": "2024-01-01",
+      "development_end": "2024-12-31",
+      "development_top_picks": 362,
+      "development_matches": 40,
+      "rule": "Separate upper quartiles, rounded up; both required; at least 100 development top picks"
+    },
+    {
+      "race_type": "Flat",
+      "handicap_type": "Handicap",
+      "index_min": 67,
+      "yes_min": 11,
+      "development_start": "2024-01-01",
+      "development_end": "2024-12-31",
+      "development_top_picks": 5338,
+      "development_matches": 773,
+      "rule": "Separate upper quartiles, rounded up; both required; at least 100 development top picks"
+    },
+    {
+      "race_type": "Flat",
+      "handicap_type": "Non-Handicap",
+      "index_min": 73,
+      "yes_min": 10,
+      "development_start": "2024-01-01",
+      "development_end": "2024-12-31",
+      "development_top_picks": 2899,
+      "development_matches": 278,
+      "rule": "Separate upper quartiles, rounded up; both required; at least 100 development top picks"
+    },
+    {
+      "race_type": "Hurdle",
+      "handicap_type": "Handicap",
+      "index_min": 65,
+      "yes_min": 10,
+      "development_start": "2024-01-01",
+      "development_end": "2024-12-31",
+      "development_top_picks": 1633,
+      "development_matches": 275,
+      "rule": "Separate upper quartiles, rounded up; both required; at least 100 development top picks"
+    },
+    {
+      "race_type": "Hurdle",
+      "handicap_type": "Non-Handicap",
+      "index_min": 76,
+      "yes_min": 10,
+      "development_start": "2024-01-01",
+      "development_end": "2024-12-31",
+      "development_top_picks": 1293,
+      "development_matches": 137,
+      "rule": "Separate upper quartiles, rounded up; both required; at least 100 development top picks"
+    }
+  ]
+}

@@ -309,24 +309,17 @@ No means **no demonstrated advantage under this rule**. The reason distinguishes
 
 [Factor evidence](tables/factor_validation.csv) · [Today's contributions and reasons](tables/today_factors.csv) · [Yes/no matrix](tables/today_factors_yes_no.csv)
 
-### Horse-name colours: a separate profit-pattern overlay
+### Strong model-score candidates
 
-Horse names can be **mid orange** for an ordinary historical profit pattern, or **darker red (Must check)** for stronger historical evidence. Colours are consistent across Card, Factors, horse details and both scatter hovers. Plot marker colours retain their odds-band meaning. A colour is a prompt to inspect the race and price, not a guarantee or an automatic bet. No colour is shown when no rule qualifies.
+The **Candidates** tab sits immediately below Card. It uses the same compact table layout, horse details, numerical sorting and shared course, race, race-group, distance, search and odds filters. **Teal underlined horse names** identify the same candidates on Card, Factors, details and both scatter hovers. Scatter marker colours continue to show odds bands. The previous orange/red profit flags have been replaced.
 
-The overlay considers **one highest raw-prediction horse per complete race**, with exact ties resolved by horse name, matching Success's default mode. Rounded Card ties do not create extra selections. Reserves, non-leaders and horses without usable odds are never coloured. Red takes priority over orange.
+A candidate is the single highest **raw-prediction** horse in a race, meeting both its race-type/handicap Index and Yes thresholds from [shortlist_rules.csv](tables/shortlist_rules.csv). The thresholds are the same pre-test development upper quartiles described above. Exact prediction ties use horse-name order; rounded Card ties do not create extra candidates. Reserves and races with fewer than two active runners cannot qualify. Missing odds do not invalidate a strong model score; the shared odds slider can still narrow which candidates are shown. An unsupported race group has no candidate threshold.
 
-Only $tuning_start–$tuning_end development predictions choose the Index/Yes cutoffs. The fixed grid is Index 50–90 in steps of two and Yes 5–14, grouped by race type and handicap status. At most one candidate per tier/group is selected using the largest approximate 95% lower profit bound, then sample size and higher cutoffs as deterministic ties. These searched bounds are diagnostics, not proof of a profitable edge. All failed candidates remain in the audit.
+The Candidates table shows Index to two decimal places so close scores are distinguishable. The default strength order is **Index descending**, then **Yes descending** for equal Index values, then the **Index lead over the next active runner** descending. Lead uses the displayed two-decimal Index, with a rounded tie giving zero. Course, time and horse name resolve any remaining exact ties. The Order column records position across the complete candidate list; filtering does not change eligibility or promote a different horse. Candidate table sorting is independent of Card/Factors sorting, and Reset in Candidates restores the default strength order. [candidates.csv](tables/candidates.csv) exports that full list in default order; [candidate_summary.json](tables/candidate_summary.json) records the definition and thresholds.
 
-| Tier | Required in both development and confirmation |
-| --- | --- |
-| Orange | At least 100 settled bets and 30 in each half-year; positive overall profit and positive profit in each half. |
-| Red: Must check | At least 200 settled bets and 60 in each half; overall profit at least 10%, each half at least 5%; a positive search-adjusted approximate lower profit bound; and still profitable after removing the best-returning bet. |
+**This is model-score strength, not calibrated win probability or predicted profit.** Index measures expected rivals beaten; Yes is an explanatory count of qualifying factor families whose contributions already help form Index. Yes is a gate and tie-break, not an independent score added to Index. The table of 2025 returns remains visible, including losses.
 
-Returns use the same £1 win / 50p each-way convention and limitations as Success. The lower bounds use normal approximations to per-bet profit; they are not distribution-free guarantees. Red uses a Bonferroni-adjusted one-sided 5% bound across the fixed development grid; confirmation adjusts across all submitted candidates, including failures. Small or volatile samples can fail even when their point estimate is profitable.
-
-The fixed candidates are assessed on $test_start–$test_end. Confirmation is **pass/fail only**: a failed candidate is disabled, and no runner-up is chosen after looking at test returns. This confirmation year now also qualifies the colour overlay; the return of the accepted subset is not an additional independent evaluation. It does not change the Index predictions, pre-test Yes gates, window choices or distribution-based About shortlist thresholds. Forward results are needed to confirm any deployed flags. If all candidates fail, zero coloured horses is the correct output.
-
-[Colour rules and results](tables/horse_colour_rules.csv) · [Full policy, sample counts and half-year diagnostics](tables/horse_colour_rules.json)
+Form, conditions, official ratings, draw, weight, trainer/jockey contexts and available support are already assessed by the model. Users are not asked to rescore those same inputs by hand. Details explain the existing assessment. Remaining limitations include late changes absent from the file and the absence of a calibrated winning probability/fair-price model; the Index alone cannot establish value at an offered price.
 
 ## 7. How missing distance bands were recovered
 

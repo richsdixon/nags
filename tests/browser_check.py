@@ -349,25 +349,65 @@ document.querySelector('[data-view="success"]').click();$('reset').click();
 document.querySelector('[data-view="card"]').click();$('reset').click();$('reserves').checked=true;$('reserves').dispatchEvent(new Event('change'));
 check('reserve toggle',count()===R.length);
 
-const flaggedRunner=R.find(row=>!row.reserve&&Number.isFinite(row.odds_fractional)&&row.odds_fractional>0);
-const originalFlag=flaggedRunner.Profit_flag,originalRule=flaggedRunner.Profit_rule;
-for(const [tier,expectedColour] of [['orange','rgb(163, 76, 0)'],['red','rgb(161, 36, 50)']]){
- flaggedRunner.Profit_flag=tier;flaggedRunner.Profit_rule='Presentation check';render();
- const findHorse=table=>[...$(table).querySelectorAll('[data-horse]')].find(button=>button.dataset.horse===flaggedRunner.Horse&&button.dataset.race===String(flaggedRunner.RaceID));
- check(tier+' horse-name colour on Card',getComputedStyle(findHorse('card-table')).color===expectedColour);
- findHorse('card-table').click();check(tier+' horse-name colour in details',getComputedStyle($('detail-title').querySelector('span')).color===expectedColour);$('close-detail').click();
- document.querySelector('[data-view="factors"]').click();check(tier+' horse-name colour on Factors',getComputedStyle(findHorse('factor-table')).color===expectedColour);
- for(const tab of ['scatter','yes-scatter']){
+
+const expectedModelCandidates=R.filter(r=>r.Is_candidate===true).sort((a,b)=>a.Candidate_rank-b.Candidate_rank);
+const candidateButtons=()=>[...$('candidate-table').querySelectorAll('tbody [data-horse]')];
+const candidateOrder=()=>candidateButtons().map(button=>button.dataset.race+'|'+button.dataset.horse);
+const candidateKeys=rows=>rows.map(r=>r.RaceID+'|'+r.Horse);
+check('Candidates is directly below Card',[...document.querySelectorAll('.sidebar [data-view]')].slice(0,2).map(node=>node.dataset.view).join(',')==='card,candidates');
+check('Candidate thresholds remain pre-test',DATA.success.meta.candidates.thresholds_use_test===false&&DATA.success.meta.candidates.count===expectedModelCandidates.length);
+check('Retired profit colours removed',document.querySelector('.flag-orange,.flag-red,#profit-legend')===null&&!Object.hasOwn(DATA.success.meta,'profit_flags'));
+$('reset').click();document.querySelector('[data-view="candidates"]').click();
+check('Candidates opens with runner controls',$('view-candidates').classList.contains('active')&&!$('filters').hidden&&$('success-filters').hidden);
+check('Candidates has Card columns and Order heading',$('candidate-table').tHead.rows[0].cells.length===cols.length&&$('candidate-table').tHead.textContent.includes('Order'));
+check('Candidates defaults to complete-card strength order',JSON.stringify(candidateOrder())===JSON.stringify(candidateKeys(expectedModelCandidates)));
+check('Candidates table contains only qualifying leaders',candidateButtons().length===expectedModelCandidates.length&&candidateRows().every(row=>row.Is_top_pick&&!row.reserve&&row.Index>=row.Candidate_index_min&&row.Factors_in_favour>=row.Candidate_yes_min));
+check('Candidates status and download available',$('candidate-status').textContent.includes(expectedModelCandidates.length+' of '+expectedModelCandidates.length)&&$('view-candidates').querySelector('a[download]').getAttribute('href')==='tables/candidates.csv');
+if(expectedModelCandidates.length){
+ check('Candidates displays Index precisely for strength ordering',$('candidate-table').tBodies[0].rows[0].cells[5].textContent===expectedModelCandidates[0].Index.toFixed(2));
+ check('Candidates rows are compact',$('candidate-table').tBodies[0].rows[0].getBoundingClientRect().height<=24);
+ const modelCandidate=expectedModelCandidates.find(r=>Number.isFinite(r.odds_fractional)&&r.odds_fractional>0)||expectedModelCandidates[0];
+ const findCandidateButton=table=>[...$(table).querySelectorAll('[data-horse]')].find(button=>button.dataset.horse===modelCandidate.Horse&&button.dataset.race===String(modelCandidate.RaceID));
+ const teal='rgb(8, 112, 93)';
+ for(const tab of ['card','candidates','factors']){
   document.querySelector('[data-view="'+tab+'"]').click();
-  const point=$(tab+'-plot').querySelector('[data-point="'+runnerIds.get(flaggedRunner)+'"]');
-  check(tier+' flag is accessible in '+tab,point.getAttribute('aria-label').includes(flagLabel(flaggedRunner)));
-  point.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:180,clientY:180}));
-  check(tier+' horse-name colour in '+tab+' hover',getComputedStyle($('scatter-tooltip').querySelector('[data-tooltip-field="horse"]')).color===expectedColour);
+  const table=tab==='card'?'card-table':tab==='candidates'?'candidate-table':'factor-table';
+  check('Candidate highlight on '+tab,getComputedStyle(findCandidateButton(table)).color===teal&&findCandidateButton(table).getAttribute('aria-label').includes('Strong model-score candidate'));
  }
- document.querySelector('[data-view="card"]').click();
-}
-flaggedRunner.Profit_flag=originalFlag;flaggedRunner.Profit_rule=originalRule;render();
-check('Flag legend reports evidence honestly',$('profit-legend').textContent.includes('Must check')&&((DATA.success.meta.profit_flags.rules.some(rule=>rule.active))||$('profit-status').textContent.includes('No colour rules')));
+ findCandidateButton('factor-table').click();check('Candidate highlight and criteria in details',getComputedStyle($('detail-title').querySelector('span')).color===teal&&$('detail-summary').textContent.includes('Index ≥'));$('close-detail').click();
+ if(Number.isFinite(modelCandidate.odds_fractional)&&modelCandidate.odds_fractional>0){
+  for(const tab of ['scatter','yes-scatter']){
+   document.querySelector('[data-view="'+tab+'"]').click();
+   const point=$(tab+'-plot').querySelector('[data-point="'+runnerIds.get(modelCandidate)+'"]');
+   check('Accessible candidate label in '+tab,point.getAttribute('aria-label').includes('Strong model-score candidate'));
+   point.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:180,clientY:180}));
+   check('Candidate highlight in '+tab+' hover',getComputedStyle($('scatter-tooltip').querySelector('[data-tooltip-field="horse"]')).color===teal);
+  }
+ }
+ document.querySelector('[data-view="candidates"]').click();
+ const previousCardSort=sortKey,previousCardDirection=sortDir;
+ $('candidate-table').querySelector('[data-sort="odds_fractional"]').click();
+ const priced=candidateRows().map(row=>row.odds_fractional).filter(Number.isFinite);
+ check('Candidates Odds sorts numerically',priced.every((value,i)=>i===0||priced[i-1]<=value));
+ check('Candidate sorting does not change Card sorting',sortKey===previousCardSort&&sortDir===previousCardDirection);
+ $('course').value=modelCandidate.Course;$('course').dispatchEvent(new Event('change'));
+ check('Candidates shares course filter',candidateRows().every(row=>row.Course===modelCandidate.Course)&&candidateButtons().length===expectedModelCandidates.filter(row=>row.Course===modelCandidate.Course).length);
+ check('Filtering retains original candidate positions',candidateRows().every(row=>expectedModelCandidates.find(original=>original.race_key===row.race_key&&original.Horse===row.Horse).Candidate_rank===row.Candidate_rank));
+ $('search').value='ZZZ_NO_CANDIDATE';$('search').dispatchEvent(new Event('input'));
+ check('Candidates empty state',candidateButtons().length===0&&$('candidate-table').tBodies[0].textContent.includes('No strong model-score candidates')&&$('candidate-table').tBodies[0].rows[0].cells[0].colSpan===cols.length);
+ $('reset').click();
+ check('Candidates Reset restores strength order',candidateSortKey==='Candidate_rank'&&candidateSortDir===1&&JSON.stringify(candidateOrder())===JSON.stringify(candidateKeys(expectedModelCandidates)));
+ const quoted=expectedModelCandidates.find(r=>Number.isFinite(r.odds_fractional)&&r.odds_fractional>=0);
+ if(quoted){
+  const quoteIndex=oddsValues.indexOf(Number(quoted.odds_fractional.toFixed(8)));
+  moveOdds('odds-max',quoteIndex);moveOdds('odds-min',quoteIndex);
+  check('Candidates shares odds slider',candidateRows().every(row=>Math.abs(row.odds_fractional-quoted.odds_fractional)<1e-8)&&candidateRows().length===expectedModelCandidates.filter(row=>Math.abs(row.odds_fractional-quoted.odds_fractional)<1e-8).length);
+ }
+ $('reset').click();
+}else{check('Candidates can be empty without replacing thresholds',$('candidate-table').tBodies[0].textContent.includes('No strong model-score candidates'));}
+check('About explains evidence is already in model',$('view-about').textContent.includes('You do not need to score those factors again')&&$('view-about').textContent.includes('not added to Index'));
+check('Candidate legend explains score meaning',$('candidate-legend').textContent.includes('strong model-score candidates'));
+document.querySelector('[data-view="card"]').click();
 }catch(error){checks.push({name:'exception',ok:false,message:error.message})}
 const node=document.createElement('pre');node.id='qa-results';node.textContent=JSON.stringify(checks);document.body.append(node);
 },500);</script>'''

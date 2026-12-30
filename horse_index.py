@@ -589,7 +589,7 @@ def run(args):
         history_support[take]=xt.horse_n.to_numpy()
         del m,x,xt,raw;gc.collect()
     if not np.isfinite(today_pred).all():raise RuntimeError('Not every declaration received a finite prediction')
-    from profit_flags import mark_top_picks
+    from candidates import mark_top_picks
     today=mark_top_picks(today,today_pred)
     today["Index"]=(100*np.clip(today_pred,0,1)).round(2)
     today["Rank"]=today.Index.where(~today.reserve).groupby(today.race_key).rank(method="min",ascending=False).astype("Int64")
@@ -653,13 +653,11 @@ def run(args):
     development_yes=historical_yes_counts(out,d,report,get_features,model_dir,training_signature,args.threads,FACTORS,CONTEXTS,log,phase='tune')
     from shortlist_rules import write_shortlist_rules
     write_shortlist_rules(out,d,report,development_yes)
-    from profit_flags import write_profit_flags, apply_profit_flags
-    colour_report=write_profit_flags(out,d,report,development_yes,heldout_yes)
-    manifest['profit_flags']={'policy_signature':colour_report['signature'],
-        'qualified_rules':sum(r['active'] for r in colour_report['rules']),
-        'confirmation_uses_test':True,'policy_source_sha256':hashlib.sha256(Path(__file__).with_name('profit_flags.py').read_bytes()).hexdigest()}
+    from candidates import write_candidates
+    today,candidate_summary=write_candidates(out,today,pd.read_csv(out/'tables/shortlist_rules.csv'),report)
+    manifest['candidates']={'count':candidate_summary['count'],'thresholds_use_test':False,
+        'policy_source_sha256':hashlib.sha256(Path(__file__).with_name('candidates.py').read_bytes()).hexdigest()}
     (out/'run_manifest.json').write_text(json.dumps(manifest,indent=2,default=str))
-    today=apply_profit_flags(today,colour_report)
     today.to_csv(out/'tables/today_index.csv',index=False)
     write_success(out,d,report,yes_counts=heldout_yes)
     write_notes(out,audit,report,selection,importance,families)

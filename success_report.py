@@ -257,8 +257,8 @@ def write_success(out, history, report, yes_counts=None):
     group_lookup = {(group['race_type'],group['handicap_type']):i for i,group in enumerate(groups)}
     observations = candidates.assign(group_index=[group_lookup[(a,b)] for a,b in zip(candidates.race_type,candidates.handicap_type)])
     values = json.loads(observations[OBSERVATION_COLUMNS].to_json(orient='values',double_precision=15))
-    colour_path=out/'tables/horse_colour_rules.json'
-    if colour_path.exists():meta['profit_flags']=json.loads(colour_path.read_text())
+    candidate_path=out/'tables/candidate_summary.json'
+    if candidate_path.exists():meta['candidates']=json.loads(candidate_path.read_text())
     payload = dict(rows=json.loads(table.to_json(orient='records')),meta=meta,groups=groups,
         observations=dict(columns=OBSERVATION_COLUMNS,values=values))
     (out/'tables/success_summary.json').write_text(json.dumps(payload,separators=(',',':'),allow_nan=False))
