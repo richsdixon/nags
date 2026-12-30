@@ -346,6 +346,14 @@ Form, conditions and supporting records are already assessed by the Index and Ye
 
 [Current candidates](tables/candidates.csv) · [Race-type performance](tables/bet_type_strata.csv) · [Whole-type eligibility](tables/bet_type_race_eligibility.csv) · [Frozen rule checks](tables/bet_type_rules.csv) · [Full policy and intervals](tables/bet_type_policy.json) · [Pooled descriptive totals](tables/bet_type_performance.csv)
 
+### Card ordering, reserves and visual score bars
+
+The two rank filters are stacked vertically. Reserves no longer have a separate visibility toggle: their names are mid-grey throughout Card, Factors, details and scatter hovers. They remain provisional and unranked, excluded from active-field comparisons and Candidates. Rank filters keep reserves visible alongside the qualifying active horses; ordinary course/race/search/odds filters still apply.
+
+Card and Factors start with **race time ascending**, then **odds ascending within each complete race**, then **Index descending** for equal odds. Race-time ties use Course and race identity for deterministic ordering. Top-panel controls choose the race field/direction, primary runner field/direction and a secondary runner tie-break. Races stay together unless Keep races together is turned off; that switch permits whole-card multicolumn sorting. Missing values remain last in either direction. Column headings update the appropriate race/runner level, and Reset restores the default hierarchy. Candidates keep their independent evidence-based order; their header sorting remains available. Success filters and Reset remain independent.
+
+Index and Yes cells retain their numerical values with a slim blue bar beneath, rather than a solid blue Index background. Historical Index reference points use all 119,497 frozen test-period runner predictions from 2025-01-01 through 2025-12-31, clipped to 0–100 and rounded to the exported two-decimal Index. Bars map percentile 1 to 0% width, percentile 50 to 50%, and percentile 99 to 100%, interpolating between the 99 percentile knots and clipping outside them. This is **linear in historical percentile**, so the actual median Index is half-full; it is not a linear raw-Index scale or a win probability. Yes bars map zero to no fill and the complete snapshot factor-family count to full width (currently 16). These are visual indicators only and do not change Index, Yes, ranks, forecasts or candidate qualification. Reference values and sample dates are exported in [score_display_scale.json](tables/score_display_scale.json).
+
 ## 7. How missing distance bands were recovered
 
 Missing bands were recovered for **68,904 historical runners** and **43 card runners**. Existing supplied bands are preserved.

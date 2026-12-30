@@ -20,7 +20,7 @@ check('Figtree upright and italic font files actually loaded',figtreeFaces.lengt
 check('Figtree is enforced on every HTML element',[...document.querySelectorAll('body *')].every(figtree));
 check('Bold headings use an upright Figtree face',getComputedStyle(document.querySelector('h1')).fontStyle==='normal'&&Number(getComputedStyle(document.querySelector('h1')).fontWeight)>=700);
 const count=()=>document.querySelectorAll('#card-table tbody [data-horse]').length;
-const active=R.filter(r=>!r.reserve).length;
+const active=R.length;
 check('initial viewport starts at heading',scrollY===0);
 check('active declarations',count()===active);
 check('compact card rows',document.querySelector('#card-table tbody tr').getBoundingClientRect().height<=24);
@@ -29,7 +29,7 @@ check('intro moved off card',document.querySelectorAll('main > .intro').length==
 document.querySelector('[data-view="about"]').click();
 check('about tab contains introduction',$('view-about').textContent.includes('Compare each horse with its rivals')&&$('filters').hidden);
 document.querySelector('[data-view="scatter"]').click();
-const plot=$('scatter-plot'), valid=R.filter(r=>!r.reserve&&Number.isFinite(r.odds_fractional)&&r.odds_fractional>0&&Number.isFinite(r.Index));
+const plot=$('scatter-plot'), valid=R.filter(r=>Number.isFinite(r.odds_fractional)&&r.odds_fractional>0&&Number.isFinite(r.Index));
 check('scatter marker count',plot.querySelectorAll('.runner-dot').length===valid.length);
 check('Scatter axes and labels use Figtree',[...plot.querySelectorAll('text')].every(figtree));
 check('hybrid Odds on X and linear Index on Y',plot.dataset.xScale==='hybrid'&&plot.dataset.xMetric==='odds'&&plot.dataset.yMetric==='index'&&plot.dataset.yScale==='linear'&&plot.textContent.includes('Odds (fractional, hybrid scale)'));
@@ -85,7 +85,7 @@ check('scatter shares race filters',plot.querySelectorAll('.runner-dot').length=
 $('search').value='ZZZ_NO_SUCH_RUNNER_123';$('search').dispatchEvent(new Event('input'));
 check('scatter empty state',plot.querySelectorAll('.runner-dot').length===0&&plot.textContent.includes('No plottable runners'));
 $('reset').click();document.querySelector('[data-view="yes-scatter"]').click();
-const yesPlot=$('yes-scatter-plot'),yesRows=R.filter(r=>!r.reserve&&Number.isFinite(r.Factors_in_favour)&&Number.isFinite(r.Index));
+const yesPlot=$('yes-scatter-plot'),yesRows=R.filter(r=>Number.isFinite(r.Factors_in_favour)&&Number.isFinite(r.Index));
 check('second scatter uses linear Yes and Index axes',yesPlot.dataset.xMetric==='yes'&&yesPlot.dataset.xScale==='linear'&&yesPlot.dataset.yMetric==='index'&&yesPlot.dataset.yScale==='linear');
 check('second scatter includes all valid Yes counts',yesPlot.querySelectorAll('.runner-dot').length===yesRows.length);
 check('Yes scatter axes and labels use Figtree',[...yesPlot.querySelectorAll('text')].every(figtree));
@@ -142,30 +142,30 @@ $('search').value='ZZZ_NO_SUCH_RUNNER_123';$('search').dispatchEvent(new Event('
 check('second scatter empty state',yesPlot.querySelectorAll('.runner-dot').length===0&&yesPlot.textContent.includes('No plottable runners'));
 $('reset').click();document.querySelector('[data-view="card"]').click();
 $('course').value=R[0].Course;$('course').dispatchEvent(new Event('change'));
-check('course filter',count()===R.filter(r=>!r.reserve&&r.Course===R[0].Course).length);
+check('course filter',count()===R.filter(r=>r.Course===R[0].Course).length);
 $('race').selectedIndex=1;$('race').dispatchEvent(new Event('change'));
-check('race filter',count()===R.filter(r=>!r.reserve&&r.race_key===$('race').value).length);
+check('race filter',count()===R.filter(r=>r.race_key===$('race').value).length);
 $('search').value='ZZZ_NO_SUCH_RUNNER_123';$('search').dispatchEvent(new Event('input'));
 check('search empty state',count()===0&&$('card-table').textContent.includes('No runners match'));
 $('reset').click();check('reset',count()===active);
 $('leaders').checked=true;$('leaders').dispatchEvent(new Event('change'));
-check('top rank filter',count()===R.filter(r=>!r.reserve&&r.Rank===1).length);
+check('top rank filter',count()===R.filter(r=>r.reserve||r.Rank===1).length);
 $('within-places').checked=true;$('within-places').dispatchEvent(new Event('change'));
-const placeRanked=R.filter(r=>!r.reserve&&Number.isFinite(r.Rank)&&r.Rank>=1&&r.Rank<=r.Places);
+const placeRanked=R.filter(r=>Number.isFinite(r.Rank)&&r.Rank>=1&&r.Rank<=r.Places);
 check('place rank uses each races places',count()===placeRanked.length);
 check('place rank switches off top only',!$('leaders').checked);
-$('reserves').checked=true;$('reserves').dispatchEvent(new Event('change'));
-check('unranked reserves excluded by place filter',count()===placeRanked.length);
-$('reserves').checked=false;$('reserves').dispatchEvent(new Event('change'));
+
+check('reserves remain visible alongside place-filtered runners',count()===placeRanked.length);
+
 document.querySelector('[data-view="scatter"]').click();
 check('place filter applies to scatter',$('scatter-plot').querySelectorAll('.runner-dot').length===placeRanked.filter(r=>r.odds_fractional>0&&Number.isFinite(r.Index)).length);
 document.querySelector('[data-view="card"]').click();
 $('leaders').checked=true;$('leaders').dispatchEvent(new Event('change'));
-check('top only switches off place rank',!$('within-places').checked&&count()===R.filter(r=>!r.reserve&&r.Rank===1).length);
+check('top only switches off place rank',!$('within-places').checked&&count()===R.filter(r=>r.reserve||r.Rank===1).length);
 $('within-places').checked=true;$('within-places').dispatchEvent(new Event('change'));$('reset').click();
 check('reset clears both rank filters',!$('within-places').checked&&!$('leaders').checked&&count()===active);
 
-$('reset').click();document.querySelector('[data-sort="Index"]').click();
+$('reset').click();$('sort-group-races').checked=false;$('sort-group-races').dispatchEvent(new Event('change'));document.querySelector('[data-sort="Index"]').click();
 const values=[...document.querySelectorAll('#card-table tbody .index')].map(e=>Number(e.textContent));
 check('numeric sort',values.every((x,i)=>i===0||x>=values[i-1]));
 document.querySelector('#card-table [data-horse]').click();
@@ -181,7 +181,7 @@ check('Yes counts equal visible positive factors',[...factorTable.tBodies[0].row
 function numericCells(table,key){const index=table.querySelector('[data-sort="'+key+'"]').closest('th').cellIndex;return [...table.tBodies[0].rows].map(row=>row.cells[index].textContent.trim()==='—'?null:Number(row.cells[index].textContent))}
 function ordered(values,direction){let missing=false;return values.every((value,i)=>{if(value===null){missing=true;return true}return !missing&&(i===0||direction*(value-values[i-1])>=0)})}
 for(const key of ['Index','Factors_in_favour','odds_fractional']){
-  $('reset').click();factorTable.querySelector('[data-sort="'+key+'"]').click();
+  $('reset').click();$('sort-group-races').checked=false;$('sort-group-races').dispatchEvent(new Event('change'));if(sortKey!==key||sortDir!==1)factorTable.querySelector('[data-sort="'+key+'"]').click();
   check('Factors numeric ascending '+key,ordered(numericCells(factorTable,key),1)&&factorTable.querySelector('[data-sort="'+key+'"]').closest('th').getAttribute('aria-sort')==='ascending');
   factorTable.querySelector('[data-sort="'+key+'"]').click();
   check('Factors numeric descending '+key,ordered(numericCells(factorTable,key),-1)&&factorTable.querySelector('[data-sort="'+key+'"]').closest('th').getAttribute('aria-sort')==='descending');
@@ -192,13 +192,13 @@ check('Odds range defaults to all rows including missing',count()===active&&$('o
 const lowOddsIndex=oddsValues.findIndex(value=>value>=5),highOddsIndex=oddsValues.findLastIndex(value=>value<=14);
 function moveOdds(id,value){$(id).value=value;$(id).dispatchEvent(new Event('input',{bubbles:true}))}
 moveOdds('odds-max',highOddsIndex);moveOdds('odds-min',lowOddsIndex);
-const oddsRows=R.filter(r=>!r.reserve&&Number.isFinite(r.odds_fractional)&&r.odds_fractional>=oddsValues[lowOddsIndex]&&r.odds_fractional<=oddsValues[highOddsIndex]);
+const oddsRows=R.filter(r=>Number.isFinite(r.odds_fractional)&&r.odds_fractional>=oddsValues[lowOddsIndex]&&r.odds_fractional<=oddsValues[highOddsIndex]);
 check('Odds endpoints filter inclusively',filtered().length===oddsRows.length&&filtered().every(r=>oddsRows.includes(r))&&oddsRows.some(r=>r.odds_fractional===oddsValues[lowOddsIndex])&&oddsRows.some(r=>r.odds_fractional===oddsValues[highOddsIndex]));
 check('Odds range display uses actual fractional values',$('odds-range-value').textContent===oddsText(oddsValues[lowOddsIndex])+' to '+oddsText(oddsValues[highOddsIndex]));
 check('Odds slider exposes actual values to assistive technology',$('odds-min').getAttribute('aria-valuetext')===oddsText(oddsValues[lowOddsIndex])&&$('odds-max').getAttribute('aria-valuetext')===oddsText(oddsValues[highOddsIndex]));
 check('Odds range filters Factors',factorTable.querySelectorAll('tbody [data-horse]').length===oddsRows.length);
 document.querySelector('[data-view="card"]').click();check('Odds range retained on Card',count()===oddsRows.length&&Number($('odds-min').value)===lowOddsIndex);
-$('card-table').querySelector('[data-sort="odds_fractional"]').click();check('Card odds sorting works within slider range',ordered(numericCells($('card-table'),'odds_fractional'),1));
+$('sort-group-races').checked=false;$('sort-group-races').dispatchEvent(new Event('change'));$('card-table').querySelector('[data-sort="odds_fractional"]').click();check('Card odds sorting works within slider range',ordered(numericCells($('card-table'),'odds_fractional'),sortDir));
 document.querySelector('[data-view="scatter"]').click();check('Odds range filters Odds scatter',plot.querySelectorAll('.runner-dot').length===oddsRows.filter(r=>r.odds_fractional>0).length);
 document.querySelector('[data-view="yes-scatter"]').click();check('Odds range filters Yes scatter',yesPlot.querySelectorAll('.runner-dot').length===oddsRows.length);
 document.querySelector('[data-yes-band="orange"]').click();check('Odds range combines with Yes scatter band toggles',yesPlot.querySelectorAll('.runner-dot').length===0);
@@ -346,7 +346,7 @@ moveOdds('success-odds-max',successOddsValues.indexOf(14));moveOdds('success-odd
 document.querySelector('[data-view="card"]').click();$('reset').click();
 check('Card Reset leaves Success range intact',count()===active&&successOddsRangeActive()&&Number($('success-odds-min').value)===successOddsValues.indexOf(5)&&Number($('success-odds-max').value)===successOddsValues.indexOf(14));
 document.querySelector('[data-view="success"]').click();$('reset').click();
-document.querySelector('[data-view="card"]').click();$('reset').click();$('reserves').checked=true;$('reserves').dispatchEvent(new Event('change'));
+document.querySelector('[data-view="card"]').click();$('reset').click();
 check('reserve toggle',count()===R.length);
 
 
@@ -412,6 +412,62 @@ check('Real data restored after presentation fixtures',betButtons().length===exp
 check('About retains no-double-counting explanation',$('view-about').textContent.includes('You do not need to score those factors again')&&$('view-about').textContent.includes('not added to Index'));
 check('About explains independent race-type qualification',$('view-about').textContent.includes('no pooled')&&$('view-about').textContent.includes('entire combination is excluded'));
 document.querySelector('[data-view="card"]').click();
+
+$('reset').click();document.querySelector('[data-view="card"]').click();
+check('Reserve toggle removed',$('reserves')===null);
+const leaderBox=$('leaders').closest('label').getBoundingClientRect(),placeBox=$('within-places').closest('label').getBoundingClientRect();
+check('Rank filters stacked vertically',placeBox.top>=leaderBox.bottom&&Math.abs(placeBox.left-leaderBox.left)<1);
+check('Default hierarchy is time then odds',$('sort-group-races').checked&&$('sort-race').value==='Time'&&$('sort-race-dir').value==='1'&&sortKey==='odds_fractional'&&sortDir===1&&$('sort-then').value==='Index'&&$('sort-then-dir').value==='-1');
+const baseRow=R[0];
+const fakeRows=[
+ {...baseRow,race_key:'qa-late',Course:'B',Time:1400,Horse:'late-cheap',odds_fractional:1,Index:60},
+ {...baseRow,race_key:'qa-early',Course:'A',Time:1100,Horse:'early-expensive',odds_fractional:3,Index:90},
+ {...baseRow,race_key:'qa-early',Course:'A',Time:1100,Horse:'early-low',odds_fractional:2,Index:60},
+ {...baseRow,race_key:'qa-early',Course:'A',Time:1100,Horse:'early-high',odds_fractional:2,Index:80},
+ {...baseRow,race_key:'qa-late',Course:'B',Time:1400,Horse:'late-missing',odds_fractional:null,Index:90}];
+check('Hierarchy keeps race blocks and applies secondary tie-break',fakeRows.slice().sort(compareTableRows).map(row=>row.Horse).join(',')==='early-high,early-low,early-expensive,late-cheap,late-missing');
+$('sort-race').value='Course';$('sort-race-dir').value='-1';$('sort-race').dispatchEvent(new Event('change'));
+check('Race hierarchy direction is configurable',fakeRows.slice().sort(compareTableRows)[0].race_key==='qa-late');
+$('sort-group-races').checked=false;$('sort-group-races').dispatchEvent(new Event('change'));
+check('Whole-card sort available',fakeRows.slice().sort(compareTableRows)[0].Horse==='late-cheap');
+$('reset').click();
+const orderedRows=filtered(),seenRaceKeys=new Set();let previousRace=null;
+for(const row of orderedRows){if(row.race_key!==previousRace){check('Race block remains contiguous '+row.race_key,!seenRaceKeys.has(row.race_key));seenRaceKeys.add(row.race_key);previousRace=row.race_key}}
+const starts=orderedRows.filter((row,i)=>i===0||row.race_key!==orderedRows[i-1].race_key);
+check('Card defaults to chronological races',starts.every((row,i)=>i===0||Number(row.Time)>=Number(starts[i-1].Time)));
+check('Odds ascend within each race',orderedRows.every((row,i)=>i===0||row.race_key!==orderedRows[i-1].race_key||row.odds_fractional==null||orderedRows[i-1].odds_fractional!=null&&row.odds_fractional>=orderedRows[i-1].odds_fractional));
+$('card-table').querySelector('[data-sort="Index"]').click();
+check('Index heading changes runner level without dropping grouping',$('sort-group-races').checked&&$('sort-race').value==='Time'&&$('sort-runner').value==='Index');
+$('card-table').querySelector('[data-sort="Course"]').click();
+check('Course heading changes race level',$('sort-race').value==='Course'&&$('sort-runner').value==='Index');
+$('reset').click();
+check('Reset restores chronological odds hierarchy',$('sort-race').value==='Time'&&sortKey==='odds_fractional'&&sortDir===1&&$('sort-group-races').checked);
+const knots=DATA.display.index_values;
+check('Historical Index reference has full percentile knots',knots.length===99&&DATA.display.reference_runners===DATA.report.test.runners);
+check('Index endpoint and median bars',indexBarWidth(knots[0])===0&&Math.abs(indexBarWidth(knots[49])-50)<1e-6&&indexBarWidth(knots[98])===100&&indexBarWidth(-1)===0&&indexBarWidth(101)===100);
+const midKnot=(knots[23]+knots[24])/2;
+check('Index bar is linear between percentile knots',Math.abs(historicalIndexPercentile(midKnot)-24.5)<1e-6);
+const scoreHolder=document.createElement('div');scoreHolder.innerHTML=scoreMarkup({Factors_in_favour:0},'Factors_in_favour');
+check('Zero Yes has no blue bar',scoreHolder.querySelector('.score-fill').hidden&&parseFloat(scoreHolder.querySelector('.score-fill').style.width)===0);
+scoreHolder.innerHTML=scoreMarkup({Factors_in_favour:DATA.display.yes_max},'Factors_in_favour');
+check('All Yes families give full bar',parseFloat(scoreHolder.querySelector('.score-fill').style.width)===100&&DATA.display.yes_max===factorNames.length);
+scoreHolder.innerHTML=scoreMarkup({Factors_in_favour:DATA.display.yes_max/2},'Factors_in_favour');
+check('Half Yes families give half bar',parseFloat(scoreHolder.querySelector('.score-fill').style.width)===50);
+check('Card and Factors show blue score bars',$('card-table').querySelectorAll('[data-score="Index"]').length===R.length&&$('factor-table').querySelectorAll('[data-score="Factors_in_favour"]').length===R.length);
+check('Index cell uses bar rather than solid blue background',getComputedStyle($('card-table').querySelector('.index')).backgroundColor!=='rgb(14, 134, 200)'&&getComputedStyle($('card-table').querySelector('.score-fill:not([hidden])')).backgroundColor==='rgb(14, 134, 200)');
+const reserveDemo=R.find(row=>!row.reserve&&Number.isFinite(row.odds_fractional)&&row.odds_fractional>0),reserveBackup={...reserveDemo};
+reserveDemo.reserve=true;reserveDemo.Rank=null;reserveDemo.Is_candidate=false;render();
+const reserveButton=table=>[...$(table).querySelectorAll('[data-horse]')].find(button=>button.dataset.horse===reserveDemo.Horse&&button.dataset.race===String(reserveDemo.RaceID));
+check('Reserve names grey on Card',getComputedStyle(reserveButton('card-table')).color==='rgb(112, 112, 112)');
+$('leaders').checked=true;$('leaders').dispatchEvent(new Event('change'));
+check('Reserves remain visible alongside top-ranked horses',reserveButton('card-table')!==undefined&&filtered().includes(reserveDemo));
+$('within-places').checked=true;$('within-places').dispatchEvent(new Event('change'));
+check('Reserves remain visible alongside place-ranked horses',reserveButton('card-table')!==undefined&&reserveDemo.Rank===null);
+document.querySelector('[data-view="factors"]').click();check('Reserve names grey on Factors',getComputedStyle(reserveButton('factor-table')).color==='rgb(112, 112, 112)');
+reserveButton('factor-table').click();check('Reserve name grey in details',getComputedStyle($('detail-title').querySelector('span')).color==='rgb(112, 112, 112)');$('close-detail').click();
+for(const tab of ['scatter','yes-scatter']){document.querySelector('[data-view="'+tab+'"]').click();const point=$(tab+'-plot').querySelector('[data-point="'+runnerIds.get(reserveDemo)+'"]');point.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:160,clientY:160}));check('Reserve grey hover '+tab,getComputedStyle($('scatter-tooltip').querySelector('[data-tooltip-field="horse"]')).color==='rgb(112, 112, 112)')}
+Object.assign(reserveDemo,reserveBackup);document.querySelector('[data-view="card"]').click();$('reset').click();
+check('About documents reserves and percentile bars',$('view-about').textContent.includes('mid-grey')&&$('view-about').textContent.includes('half-full at the median'));
 }catch(error){checks.push({name:'exception',ok:false,message:error.message})}
 const node=document.createElement('pre');node.id='qa-results';node.textContent=JSON.stringify(checks);document.body.append(node);
 },500);</script>'''
