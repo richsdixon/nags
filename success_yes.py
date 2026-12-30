@@ -10,17 +10,20 @@ import numpy as np
 import pandas as pd
 
 import factor_rules
+import yes_thresholds
 
 
-def historical_yes_counts(out,d,report,get_features,model_dir,signature,threads,factors,contexts,log,phase='test'):
+def historical_yes_counts(out,d,report,get_features,model_dir,signature,threads,factors,contexts,log,phase='test',policy=None):
     if phase not in {'tune','test'}:raise ValueError('Unknown historical prediction phase')
+    if phase=='test' and (not policy or pd.Timestamp(policy['development_end'])>=pd.Timestamp(report['test_start'])):
+        raise ValueError('Test Yes needs thresholds fitted before the test period')
     out=Path(out);model_dir=Path(model_dir)
     predictions=pd.read_csv(out/('tables/'+phase+'_predictions.csv.gz'))
     selection=pd.read_csv(out/'tables/lookback_selection.csv')
     lookup=selection.set_index('segment').selected_window.to_dict()
     chosen=predictions.segment.map(lookup).fillna(report['default_window'])
     windows=sorted(chosen.unique())
-    digest=hashlib.sha256((signature+Path(__file__).read_text()+inspect.getsource(factor_rules)+repr(factors)+repr(contexts)).encode())
+    digest=hashlib.sha256((signature+Path(__file__).read_text()+inspect.getsource(factor_rules)+inspect.getsource(yes_thresholds)+json.dumps(policy,sort_keys=True)+repr(factors)+repr(contexts)).encode())
     for name in [phase+'_predictions.csv.gz','lookback_selection.csv','factor_validation.csv']:
         digest.update((out/'tables'/name).read_bytes())
     for window in windows:
@@ -32,9 +35,11 @@ def historical_yes_counts(out,d,report,get_features,model_dir,signature,threads,
         digest.update(path.read_bytes())
     cache=out/'.cache'/('success_yes_'+phase+'_'+digest.hexdigest()+'.parquet')
     keys=['race_key','Horse']
-    if cache.exists():
+    metadata=cache.with_suffix('.json')
+    if cache.exists() and metadata.exists():
         saved=pd.read_parquet(cache)
         if np.array_equal(saved[keys].to_numpy(dtype=str),predictions[keys].to_numpy(dtype=str)) and saved.Factors_in_favour.between(0,len(factors)).all():
+            saved.attrs.update(json.loads(metadata.read_text()))
             log('Reusing cached held-out Yes counts')
             return saved
     mask=d.Type.eq('Hist')&d.race_key.isin(predictions.race_key)
@@ -44,6 +49,7 @@ def historical_yes_counts(out,d,report,get_features,model_dir,signature,threads,
     evidence=pd.read_csv(out/'tables/factor_validation.csv')
     reliable=factor_rules.evidence_gate(evidence,report['test_start'])
     counts=np.zeros(len(test),dtype=np.int16)
+    legacy=counts.copy()
     contributions=np.zeros((len(test),len(factors)),dtype=float)
     supports=np.zeros((len(test),len(factors)),dtype=float)
     for window in windows:
@@ -65,12 +71,26 @@ def historical_yes_counts(out,d,report,get_features,model_dir,signature,threads,
             if support_columns:supports[take,j]=features[support_columns].max(axis=1).to_numpy()
         log(f'Finished held-out Yes counts: {window}')
         del model,features,raw,frame;gc.collect()
+    effects=np.column_stack([yes_thresholds.centered_effects(test,contributions[:,j]) for j in range(len(factors))])
+    if phase=='tune':
+        policy=yes_thresholds.fit_thresholds(test,chosen,factors,effects,supports,reliable,report)
+    diagnostics=[]
     for j,factor in enumerate(factors):
-        values=pd.Series(contributions[:,j])
-        centered=(values-values.where(~test.reserve).groupby(test.race_key).transform('mean'))*100
         validated=np.array([reliable.get((window,factor),False) for window in chosen])
-        counts+=factor_rules.yes_mask(test,factor,centered.to_numpy(),supports[:,j],validated)
-    result=predictions[keys].copy();result['Factors_in_favour']=counts
+        old=factor_rules.yes_mask(test,factor,effects[:,j],supports[:,j],validated)
+        cut=yes_thresholds.threshold_values(policy,chosen,factor)
+        new=old & (effects[:,j]>cut)
+        legacy+=old
+        counts+=new
+        for window in windows:
+            take=chosen.eq(window).to_numpy()
+            diagnostics.append({'phase':phase,'window':window,'factor':factor,'runners':int(take.sum()),
+                'threshold_points':float(cut[take][0]),'legacy_yes':int(old[take].sum()),'relative_yes':int(new[take].sum())})
+    result=predictions[keys].copy()
+    result['Factors_in_favour']=counts
+    result['Legacy_factors_in_favour']=legacy
     temporary=cache.with_suffix('.tmp.parquet');result.to_parquet(temporary,index=False);temporary.replace(cache)
+    result.attrs.update({'yes_policy':policy,'yes_diagnostics':diagnostics})
+    metadata.write_text(json.dumps(result.attrs))
     log(f'Saved held-out Yes counts for {len(result):,} {phase} runners')
     return result

@@ -609,17 +609,22 @@ def run(args):
     today["Lookback"]=choices
     today["Prior_runs_in_window"]=history_support.astype(int)
     today["Market_rank"]=today.odds_fractional.where(~today.reserve).groupby(today.race_key).rank(method="min").astype("Int64")
-    from factor_rules import yes_mask, MIN_SUPPORT, MEASUREMENT_FIELDS, MIN_EFFECT
+    from success_yes import historical_yes_counts
+    development_yes=historical_yes_counts(out,d,report,get_features,model_dir,training_signature,args.threads,FACTORS,CONTEXTS,log,phase='tune')
+    yes_policy=development_yes.attrs['yes_policy']
+    pd.DataFrame(yes_policy['records']).to_csv(out/'tables/yes_thresholds.csv',index=False)
+    from yes_thresholds import calibrated_mask, centered_effects, threshold_values
+    from factor_rules import MIN_SUPPORT, MEASUREMENT_FIELDS
     factor_rows=[]
     for j,f in enumerate(FACTORS):
-        s=pd.Series(shap[:,j])
-        contribution=(s-s.where(~today.reserve).groupby(today.race_key).transform("mean"))*100
+        contribution=centered_effects(today,shap[:,j])
+        cut=threshold_values(yes_policy,today.Lookback,f)
         valid_flags=np.array([reliable.get((window,f),False) for window in today.Lookback])
-        yes_flags=yes_mask(today,f,contribution.to_numpy(),factor_support[:,j],valid_flags)
+        yes_flags=calibrated_mask(today,f,contribution,factor_support[:,j],valid_flags,cut)
         for i,row in today.iterrows():
             validated=reliable.get((row.Lookback,f),False)
-            effect=float(contribution.iloc[i])
-            reason="Positive comparative contribution" if effect>MIN_EFFECT else "No positive comparative contribution"
+            effect=float(contribution[i])
+            reason="Contribution above development threshold" if effect>cut[i] else "Contribution below development threshold"
             if not validated: reason="Predictive family not confirmed in both pre-test development halves"
             min_support=MIN_SUPPORT.get(f,0)
             if factor_support[i,j]<min_support:
@@ -630,7 +635,7 @@ def run(args):
             if row.reserve:reason="Reserve: provisional score"
             yes=bool(yes_flags[i])
             factor_rows.append({"RaceID":row.RaceID,"Course":row.Course,"Time":row.Time,"Horse":row.Horse,"factor":f,
-                "In_favour":"Yes" if yes else "No","contribution_points":round(effect,3),"validated":bool(validated),"reason":reason,
+                "In_favour":"Yes" if yes else "No","contribution_points":round(effect,3),"threshold_points":round(float(cut[i]),3),"validated":bool(validated),"reason":reason,
                 "window":row.Lookback,"prior_horse_runs":int(row.Prior_runs_in_window),"context_runs":int(factor_support[i,j])})
     factors=pd.DataFrame(factor_rows)
     pd.concat(feature_records,ignore_index=True).to_csv(out/'tables/today_features.csv',index=False)
@@ -662,9 +667,9 @@ def run(args):
         'packages':{p:metadata.version(p) for p in ['pandas','numpy','pyarrow','catboost','scipy']},'validation':report}
     (out/'run_manifest.json').write_text(json.dumps(manifest,indent=2,default=str))
     from success_report import write_success
-    from success_yes import historical_yes_counts
-    heldout_yes=historical_yes_counts(out,d,report,get_features,model_dir,training_signature,args.threads,FACTORS,CONTEXTS,log)
-    development_yes=historical_yes_counts(out,d,report,get_features,model_dir,training_signature,args.threads,FACTORS,CONTEXTS,log,phase='tune')
+    heldout_yes=historical_yes_counts(out,d,report,get_features,model_dir,training_signature,args.threads,FACTORS,CONTEXTS,log,policy=yes_policy)
+    pd.DataFrame(development_yes.attrs['yes_diagnostics']+heldout_yes.attrs['yes_diagnostics']).to_csv(
+        out/'tables/yes_factor_comparison.csv',index=False)
     from shortlist_rules import write_shortlist_rules
     write_shortlist_rules(out,d,report,development_yes)
     from candidate_review import build_review, write_review_candidates
@@ -678,7 +683,10 @@ def run(args):
         rows=assigned.index[assigned.eq(window)]
         class_changes.loc[rows,'Class_change']=column.loc[rows].replace(-999,np.nan)
     review=build_review(out,d,report,development_yes,heldout_yes,class_changes,history_sha)
-    today,candidate_summary=write_review_candidates(out,today,today_pred,review)
+    from yes_comparison import compare_policies
+    comparison=compare_policies(out,d,report,development_yes,heldout_yes,class_changes,history_sha,review)
+    today,candidate_summary=write_review_candidates(out,today,today_pred,{**review,'yes_comparison':comparison})
+    manifest['yes_rule']={key:yes_policy[key] for key in ['percentile','minimum_reference','absolute_floor','development_end']}
     manifest['candidates']={'count':candidate_summary['count'],'thresholds_use_test':False,
         'qualification_uses_test':False,'candidate_review_signature':review['signature']}
     (out/'run_manifest.json').write_text(json.dumps(manifest,indent=2,default=str))

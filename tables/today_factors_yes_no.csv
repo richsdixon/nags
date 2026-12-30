@@ -1,230 +1,230 @@
 RaceID,Course,Time,Horse,Age in favour,Aids in favour,Allowance in favour,Course in favour,Distance in favour,Draw in favour,Form in favour,Freshness in favour,Going in favour,Jockey in favour,Partnerships in favour,Race conditions in favour,Race type in favour,Rating in favour,Trainer in favour,Weight in favour
-1,Haydock,1215,Aire Spray,Yes,No,No,No,No,No,Yes,No,Yes,No,No,No,Yes,Yes,No,Yes
-1,Haydock,1215,Biglesisback,Yes,No,No,No,No,No,Yes,No,Yes,No,Yes,No,No,No,No,No
-1,Haydock,1215,Clondaw Royale,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No,No,No
-1,Haydock,1215,Crack Ops,Yes,No,No,No,No,No,Yes,No,No,No,Yes,No,No,No,No,No
-1,Haydock,1215,Doctor Midas (FR),Yes,No,No,No,No,No,No,No,No,No,Yes,No,Yes,No,No,No
-1,Haydock,1215,La Zoubida (FR),Yes,Yes,No,No,No,No,No,No,No,No,Yes,No,No,Yes,Yes,Yes
-1,Haydock,1215,Lost Frequencies,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes,Yes,Yes
-1,Haydock,1215,Monaco Rules,Yes,No,No,No,No,No,Yes,No,No,Yes,No,No,Yes,No,No,No
-1,Haydock,1215,Supreme Force,Yes,Yes,No,No,No,No,No,No,No,No,Yes,No,No,Yes,Yes,Yes
-2,Haydock,1245,A Likeable Rogue,No,No,No,No,No,No,Yes,Yes,No,Yes,Yes,Yes,No,No,No,No
-2,Haydock,1245,Abbey Farmer,No,Yes,No,No,No,No,No,No,No,No,Yes,No,No,No,Yes,No
-2,Haydock,1245,Brave Bard,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No
-2,Haydock,1245,Common People,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No
+1,Haydock,1215,Aire Spray,No,No,No,No,No,No,Yes,No,No,No,No,No,Yes,No,No,No
+1,Haydock,1215,Biglesisback,No,No,No,No,No,No,Yes,No,No,No,Yes,No,No,No,No,No
+1,Haydock,1215,Clondaw Royale,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+1,Haydock,1215,Crack Ops,No,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No
+1,Haydock,1215,Doctor Midas (FR),No,No,No,No,No,No,No,No,No,No,No,No,Yes,No,No,No
+1,Haydock,1215,La Zoubida (FR),No,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+1,Haydock,1215,Lost Frequencies,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+1,Haydock,1215,Monaco Rules,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No,No,No
+1,Haydock,1215,Supreme Force,No,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+2,Haydock,1245,A Likeable Rogue,No,No,No,No,No,No,Yes,No,No,No,Yes,No,No,No,No,No
+2,Haydock,1245,Abbey Farmer,No,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+2,Haydock,1245,Brave Bard,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+2,Haydock,1245,Common People,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
 2,Haydock,1245,Cool Ocean,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
 2,Haydock,1245,Foxy In The Park,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
-2,Haydock,1245,Littlebobbydazzler,No,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No
+2,Haydock,1245,Littlebobbydazzler,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
 2,Haydock,1245,Lord Des Fresnes (FR),No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
 2,Haydock,1245,Moonrise Monarch,No,Yes,No,No,No,No,No,No,No,Yes,No,No,No,No,Yes,No
 2,Haydock,1245,Musical Chairs,No,Yes,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No
-2,Haydock,1245,Rockatansky,No,No,No,No,No,No,No,No,No,Yes,Yes,No,No,No,Yes,No
-2,Haydock,1245,Twentysixsoldiers,No,Yes,No,No,No,No,No,No,No,Yes,Yes,No,No,Yes,No,Yes
-3,Haydock,1315,Blackthorn (FR),No,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes,Yes
-3,Haydock,1315,Bump And Run,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes
+2,Haydock,1245,Rockatansky,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No,Yes,No
+2,Haydock,1245,Twentysixsoldiers,No,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes
+3,Haydock,1315,Blackthorn (FR),No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+3,Haydock,1315,Bump And Run,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
 3,Haydock,1315,Charlie Burnside (FR),No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
-3,Haydock,1315,Fiery Logic,No,Yes,No,No,No,No,No,No,No,Yes,Yes,No,No,No,Yes,Yes
-3,Haydock,1315,Invino Honnetete (FR),No,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,Yes
-3,Haydock,1315,Nichoir (FR),No,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,Yes
-3,Haydock,1315,Nik Maraudeur (FR),No,Yes,No,No,No,No,No,No,No,No,No,No,No,No,Yes,Yes
-4,Haydock,1345,Bo Cruz,Yes,No,No,No,No,No,No,No,No,No,Yes,No,Yes,No,Yes,No
-4,Haydock,1345,Heeztheboy,No,Yes,No,No,No,No,Yes,No,Yes,Yes,Yes,No,Yes,No,No,No
-4,Haydock,1345,Il Ridoto (FR),No,No,No,No,No,No,Yes,No,No,Yes,No,No,No,Yes,No,Yes
-4,Haydock,1345,Luron D'oudairies (FR),Yes,No,No,No,No,No,No,No,No,No,Yes,No,No,No,Yes,No
-4,Haydock,1345,Modern Man,Yes,Yes,No,No,No,No,Yes,No,Yes,No,No,No,No,Yes,Yes,Yes
-4,Haydock,1345,Mount Tempest,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No,Yes
-4,Haydock,1345,Ned Tanner,No,No,No,No,No,No,Yes,No,No,Yes,No,No,No,No,Yes,No
-4,Haydock,1345,Rodney,Yes,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No,Yes
-4,Haydock,1345,The Dog Thief,Yes,Yes,No,No,No,No,No,No,No,No,Yes,No,No,Yes,Yes,No
-4,Haydock,1345,Walking On A Dream,Yes,Yes,No,No,No,No,Yes,No,No,Yes,Yes,No,Yes,No,No,Yes
+3,Haydock,1315,Fiery Logic,No,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+3,Haydock,1315,Invino Honnetete (FR),No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+3,Haydock,1315,Nichoir (FR),No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+3,Haydock,1315,Nik Maraudeur (FR),No,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+4,Haydock,1345,Bo Cruz,Yes,No,No,No,No,No,No,No,No,No,No,No,Yes,No,No,No
+4,Haydock,1345,Heeztheboy,No,Yes,No,No,No,No,Yes,No,No,No,No,No,No,No,No,No
+4,Haydock,1345,Il Ridoto (FR),No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+4,Haydock,1345,Luron D'oudairies (FR),Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+4,Haydock,1345,Modern Man,Yes,Yes,No,No,No,No,Yes,No,Yes,No,No,No,No,Yes,Yes,No
+4,Haydock,1345,Mount Tempest,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+4,Haydock,1345,Ned Tanner,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No
+4,Haydock,1345,Rodney,Yes,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No,No
+4,Haydock,1345,The Dog Thief,Yes,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+4,Haydock,1345,Walking On A Dream,Yes,No,No,No,No,No,No,No,No,No,Yes,No,Yes,No,No,No
 4,Haydock,1345,Yealand,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
-5,Haydock,1418,Coolanna,No,No,No,No,No,No,No,No,No,Yes,No,No,No,Yes,Yes,Yes
-5,Haydock,1418,Green Book (FR),No,Yes,No,No,No,No,No,No,No,No,No,Yes,No,Yes,No,Yes
-5,Haydock,1418,Laganhill,No,No,No,Yes,Yes,No,Yes,No,No,No,Yes,Yes,Yes,Yes,No,Yes
-5,Haydock,1418,Largy Go,No,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No
-5,Haydock,1418,President Scottie,No,Yes,No,Yes,Yes,No,Yes,No,No,Yes,No,Yes,Yes,No,Yes,No
-5,Haydock,1418,Roi Du Risk (FR),No,Yes,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No
-5,Haydock,1418,Senator (FR),No,No,No,No,No,No,No,No,No,Yes,No,No,No,Yes,Yes,No
-5,Haydock,1418,Skuna Bay,No,Yes,No,No,No,No,Yes,No,Yes,Yes,Yes,Yes,No,No,No,Yes
-5,Haydock,1418,The Burren Man,No,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No
-6,Haydock,1453,Art Decco,No,Yes,No,No,Yes,No,Yes,No,No,Yes,Yes,No,No,Yes,Yes,No
-6,Haydock,1453,Cadell,No,No,No,No,Yes,No,Yes,No,Yes,Yes,No,Yes,No,Yes,No,No
+5,Haydock,1418,Coolanna,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+5,Haydock,1418,Green Book (FR),No,No,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No
+5,Haydock,1418,Laganhill,No,No,No,No,No,No,No,No,No,No,No,Yes,Yes,No,No,No
+5,Haydock,1418,Largy Go,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+5,Haydock,1418,President Scottie,No,No,No,No,Yes,No,No,No,No,No,No,No,No,No,No,No
+5,Haydock,1418,Roi Du Risk (FR),No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+5,Haydock,1418,Senator (FR),No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+5,Haydock,1418,Skuna Bay,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+5,Haydock,1418,The Burren Man,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+6,Haydock,1453,Art Decco,No,No,No,No,Yes,No,No,No,No,No,No,No,No,No,No,No
+6,Haydock,1453,Cadell,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No,No
 6,Haydock,1453,Chase The Moon,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
-6,Haydock,1453,Egbert,No,Yes,No,Yes,Yes,No,Yes,No,No,No,No,Yes,No,Yes,Yes,Yes
-6,Haydock,1453,Famous Bridge,No,Yes,No,No,Yes,No,Yes,No,Yes,No,No,Yes,No,No,Yes,No
-6,Haydock,1453,Git Maker (FR),No,No,No,Yes,Yes,No,Yes,Yes,No,Yes,No,Yes,Yes,Yes,Yes,Yes
-6,Haydock,1453,Hawthorn Street,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No,No
-6,Haydock,1453,Hillcrest,No,No,No,No,No,No,No,Yes,No,No,No,Yes,No,Yes,Yes,Yes
-6,Haydock,1453,House Of Habsburg,No,Yes,No,No,No,No,No,No,No,No,Yes,No,Yes,No,No,Yes
-6,Haydock,1453,Hudson De Grugy (FR),No,Yes,No,No,No,No,Yes,No,No,No,No,No,Yes,Yes,Yes,No
-6,Haydock,1453,I Wish You (FR),No,Yes,No,No,No,No,Yes,No,Yes,No,Yes,No,Yes,No,Yes,Yes
-6,Haydock,1453,Jachar (FR),No,No,No,No,No,No,No,No,No,Yes,No,Yes,No,Yes,No,Yes
-6,Haydock,1453,Jupiter Des Bordes (FR),No,No,No,No,No,No,No,No,No,No,Yes,No,Yes,No,No,No
-6,Haydock,1453,Red Delta,No,No,No,No,Yes,No,No,No,Yes,Yes,No,No,Yes,No,No,Yes
-6,Haydock,1453,Val Dancer,No,Yes,No,Yes,Yes,No,Yes,No,Yes,No,Yes,Yes,Yes,No,No,No
-7,Haydock,1528,Alsakib,Yes,Yes,No,No,No,No,Yes,No,No,Yes,Yes,No,No,No,Yes,No
-7,Haydock,1528,Bucephalus (GER),No,No,No,No,No,No,No,Yes,No,No,No,No,No,Yes,No,Yes
-7,Haydock,1528,Carthusian,Yes,No,No,No,No,No,Yes,No,No,No,No,No,No,No,Yes,No
-7,Haydock,1528,Ito Ditto (FR),No,Yes,No,No,No,No,No,Yes,No,No,No,No,Yes,No,No,No
-7,Haydock,1528,Secret Vino,Yes,Yes,No,No,No,No,No,No,No,No,Yes,No,Yes,No,Yes,No
-7,Haydock,1528,Slugger,Yes,No,No,No,No,No,No,No,No,Yes,No,No,No,Yes,No,Yes
-7,Haydock,1528,Static (FR),Yes,No,No,No,No,No,No,No,Yes,No,No,No,No,Yes,Yes,Yes
-8,Newcastle,1520,Circle Of Trust,Yes,No,No,No,No,No,Yes,No,No,Yes,No,No,Yes,No,Yes,No
-8,Newcastle,1520,Clansman,No,Yes,No,No,No,No,No,No,No,Yes,No,No,No,Yes,No,Yes
-8,Newcastle,1520,High Point,Yes,Yes,No,No,No,Yes,Yes,No,No,No,No,No,Yes,No,Yes,No
+6,Haydock,1453,Egbert,No,No,No,Yes,No,No,No,No,No,No,No,No,No,No,No,No
+6,Haydock,1453,Famous Bridge,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+6,Haydock,1453,Git Maker (FR),No,No,No,No,Yes,No,No,No,No,No,No,No,No,No,No,No
+6,Haydock,1453,Hawthorn Street,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+6,Haydock,1453,Hillcrest,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+6,Haydock,1453,House Of Habsburg,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+6,Haydock,1453,Hudson De Grugy (FR),No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+6,Haydock,1453,I Wish You (FR),No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+6,Haydock,1453,Jachar (FR),No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+6,Haydock,1453,Jupiter Des Bordes (FR),No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+6,Haydock,1453,Red Delta,No,No,No,No,Yes,No,No,No,Yes,No,No,No,No,No,No,No
+6,Haydock,1453,Val Dancer,No,No,No,No,Yes,No,No,No,No,No,Yes,No,No,No,No,No
+7,Haydock,1528,Alsakib,Yes,No,No,No,No,No,Yes,No,No,Yes,Yes,No,No,No,No,No
+7,Haydock,1528,Bucephalus (GER),No,No,No,No,No,No,No,Yes,No,No,No,No,No,Yes,No,No
+7,Haydock,1528,Carthusian,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+7,Haydock,1528,Ito Ditto (FR),No,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+7,Haydock,1528,Secret Vino,No,Yes,No,No,No,No,No,No,No,No,Yes,No,Yes,No,No,No
+7,Haydock,1528,Slugger,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No,No
+7,Haydock,1528,Static (FR),Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+8,Newcastle,1520,Circle Of Trust,No,No,No,No,No,No,No,No,No,Yes,No,No,Yes,No,No,No
+8,Newcastle,1520,Clansman,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes
+8,Newcastle,1520,High Point,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
 8,Newcastle,1520,It's All About You,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No,Yes
-8,Newcastle,1520,Jujubella,Yes,No,No,No,No,Yes,Yes,No,No,Yes,No,No,No,No,Yes,No
-8,Newcastle,1520,Titainium,Yes,Yes,No,No,No,No,No,Yes,No,No,No,No,No,No,Yes,No
-8,Newcastle,1520,West Tyrone,Yes,Yes,No,No,No,Yes,Yes,No,No,No,No,No,Yes,Yes,No,Yes
-9,Newcastle,1555,Bullrider,No,No,No,No,No,No,No,No,No,Yes,Yes,No,No,No,No,No
-9,Newcastle,1555,Court Legend,No,No,No,No,No,No,No,No,No,No,Yes,No,No,No,Yes,No
-9,Newcastle,1555,Friendly Force,No,Yes,No,No,No,No,No,No,No,No,Yes,No,No,Yes,Yes,Yes
-9,Newcastle,1555,Huwa Baree (USA),No,No,No,No,No,No,No,No,No,Yes,No,Yes,No,Yes,Yes,Yes
-9,Newcastle,1555,Lion's Den,No,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No
-9,Newcastle,1555,Longshanks Luke,No,No,No,No,No,No,No,No,No,Yes,No,No,No,Yes,No,Yes
-9,Newcastle,1555,Mad Jack,No,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No
-9,Newcastle,1555,One Flash,No,No,No,No,No,No,No,No,No,Yes,Yes,No,No,Yes,Yes,Yes
-9,Newcastle,1555,Thai Ginger,No,Yes,No,No,No,No,No,No,No,No,No,Yes,No,No,Yes,No
-10,Newcastle,1625,Achromat,No,Yes,No,No,No,No,No,No,No,No,No,No,No,No,Yes,Yes
-10,Newcastle,1625,Arcella,No,Yes,No,No,No,No,No,No,No,Yes,Yes,Yes,No,No,Yes,Yes
-10,Newcastle,1625,Big Richard,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes
+8,Newcastle,1520,Jujubella,No,No,No,No,No,No,Yes,No,No,No,No,No,No,No,No,No
+8,Newcastle,1520,Titainium,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+8,Newcastle,1520,West Tyrone,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+9,Newcastle,1555,Bullrider,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+9,Newcastle,1555,Court Legend,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+9,Newcastle,1555,Friendly Force,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes
+9,Newcastle,1555,Huwa Baree (USA),No,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,Yes
+9,Newcastle,1555,Lion's Den,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+9,Newcastle,1555,Longshanks Luke,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes
+9,Newcastle,1555,Mad Jack,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+9,Newcastle,1555,One Flash,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes
+9,Newcastle,1555,Thai Ginger,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+10,Newcastle,1625,Achromat,No,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+10,Newcastle,1625,Arcella,No,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No
+10,Newcastle,1625,Big Richard,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
 10,Newcastle,1625,Kalyra,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
-10,Newcastle,1625,Miami To Ibiza,No,No,No,No,No,No,No,No,No,Yes,Yes,No,No,No,Yes,Yes
-11,Newcastle,1655,Abruzzo Mia,No,Yes,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No
-11,Newcastle,1655,Atmosphere,Yes,Yes,No,No,No,No,No,Yes,No,Yes,Yes,No,Yes,No,Yes,No
-11,Newcastle,1655,Benacre,No,No,No,Yes,No,Yes,Yes,No,No,Yes,Yes,No,Yes,No,No,No
-11,Newcastle,1655,Bowfell,Yes,Yes,No,Yes,No,Yes,No,No,Yes,No,No,No,No,Yes,No,Yes
-11,Newcastle,1655,Dagger Strike,Yes,No,No,No,No,Yes,No,No,No,No,No,No,No,Yes,Yes,Yes
-11,Newcastle,1655,Flowstate,Yes,No,No,Yes,No,No,Yes,Yes,Yes,Yes,No,No,Yes,Yes,No,Yes
-11,Newcastle,1655,Grand Traverse,No,No,No,No,No,No,Yes,No,No,No,No,No,No,Yes,Yes,Yes
-11,Newcastle,1655,Hassaniya,Yes,No,No,No,No,Yes,No,Yes,No,No,No,No,No,No,No,No
-11,Newcastle,1655,Jkr Cobbler,No,No,No,No,No,No,Yes,Yes,No,No,Yes,No,No,No,No,No
-11,Newcastle,1655,Lord Capulet,Yes,Yes,No,No,No,No,No,No,No,Yes,Yes,No,No,Yes,Yes,Yes
-11,Newcastle,1655,Packetofbiscuits,Yes,Yes,No,No,No,No,No,Yes,No,No,No,No,No,No,No,No
-11,Newcastle,1655,Philanthropist,Yes,Yes,No,No,No,No,Yes,No,Yes,No,No,No,Yes,Yes,Yes,Yes
-12,Newcastle,1725,Age Of Baroque (FR),Yes,No,No,No,No,No,No,No,No,No,Yes,No,No,Yes,Yes,Yes
-12,Newcastle,1725,Bobby Joe Leg,No,Yes,No,No,No,No,Yes,No,No,No,No,No,No,Yes,Yes,Yes
-12,Newcastle,1725,Concert Boy,No,Yes,No,Yes,No,Yes,Yes,No,Yes,Yes,Yes,No,Yes,Yes,Yes,Yes
-12,Newcastle,1725,Front Gunner,Yes,No,No,Yes,No,No,Yes,No,Yes,No,No,No,Yes,No,No,No
-12,Newcastle,1725,Joud,Yes,Yes,No,No,No,Yes,No,No,No,No,No,No,No,No,Yes,No
-12,Newcastle,1725,Lorr's Girl,Yes,No,No,No,No,Yes,No,No,No,No,No,No,No,No,Yes,No
-12,Newcastle,1725,Mythical Isle,Yes,No,No,No,No,No,No,No,No,Yes,Yes,No,No,Yes,No,Yes
-12,Newcastle,1725,Saeculamation,Yes,Yes,No,No,No,Yes,Yes,No,Yes,No,No,No,Yes,No,No,No
-12,Newcastle,1725,Sovereign Class,Yes,No,No,Yes,No,No,Yes,No,No,No,No,No,No,No,Yes,No
-12,Newcastle,1725,Tomorrow Day,Yes,No,No,No,No,No,No,Yes,No,Yes,No,No,No,Yes,No,Yes
-13,Newcastle,1755,Battle Borne,Yes,No,No,No,No,No,No,No,No,Yes,No,No,No,Yes,Yes,Yes
-13,Newcastle,1755,Brave Empire,Yes,No,No,Yes,No,Yes,Yes,No,No,No,Yes,No,No,No,No,No
-13,Newcastle,1755,Electric Avenue,Yes,Yes,No,Yes,No,Yes,Yes,No,Yes,No,No,No,Yes,Yes,Yes,Yes
-13,Newcastle,1755,Marcello Si,No,Yes,No,No,No,No,Yes,No,No,No,No,No,No,No,Yes,No
-13,Newcastle,1755,March Ahead,Yes,No,No,No,No,Yes,No,No,No,No,No,No,No,Yes,Yes,Yes
-13,Newcastle,1755,Oscar's Sister,Yes,No,No,No,No,Yes,No,No,No,No,No,No,No,No,Yes,No
-13,Newcastle,1755,Ottawa,Yes,Yes,No,No,No,No,No,No,Yes,No,No,No,No,Yes,No,No
-13,Newcastle,1755,Pallas Lord,No,No,No,No,No,No,Yes,No,No,No,No,No,No,No,No,No
+10,Newcastle,1625,Miami To Ibiza,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No
+11,Newcastle,1655,Abruzzo Mia,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+11,Newcastle,1655,Atmosphere,Yes,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No
+11,Newcastle,1655,Benacre,No,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No
+11,Newcastle,1655,Bowfell,Yes,No,No,Yes,No,No,No,No,No,No,No,No,No,Yes,No,No
+11,Newcastle,1655,Dagger Strike,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+11,Newcastle,1655,Flowstate,Yes,No,No,Yes,No,No,Yes,No,No,No,No,No,No,No,No,No
+11,Newcastle,1655,Grand Traverse,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+11,Newcastle,1655,Hassaniya,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+11,Newcastle,1655,Jkr Cobbler,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+11,Newcastle,1655,Lord Capulet,Yes,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No
+11,Newcastle,1655,Packetofbiscuits,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+11,Newcastle,1655,Philanthropist,Yes,No,No,No,No,No,No,No,No,No,No,No,Yes,No,No,No
+12,Newcastle,1725,Age Of Baroque (FR),No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes
+12,Newcastle,1725,Bobby Joe Leg,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes
+12,Newcastle,1725,Concert Boy,No,Yes,No,No,No,No,Yes,No,No,Yes,Yes,No,No,No,No,No
+12,Newcastle,1725,Front Gunner,No,No,No,No,No,No,Yes,No,No,No,No,No,Yes,No,No,No
+12,Newcastle,1725,Joud,No,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No
+12,Newcastle,1725,Lorr's Girl,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+12,Newcastle,1725,Mythical Isle,No,No,No,No,No,No,No,No,No,Yes,No,No,No,Yes,No,No
+12,Newcastle,1725,Saeculamation,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No,No,No
+12,Newcastle,1725,Sovereign Class,No,No,No,No,No,No,Yes,No,No,No,No,No,No,No,No,No
+12,Newcastle,1725,Tomorrow Day,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,Yes
+13,Newcastle,1755,Battle Borne,Yes,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,Yes
+13,Newcastle,1755,Brave Empire,Yes,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No
+13,Newcastle,1755,Electric Avenue,No,Yes,No,No,No,No,Yes,No,No,No,No,No,Yes,No,No,No
+13,Newcastle,1755,Marcello Si,No,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+13,Newcastle,1755,March Ahead,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+13,Newcastle,1755,Oscar's Sister,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+13,Newcastle,1755,Ottawa,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+13,Newcastle,1755,Pallas Lord,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
 13,Newcastle,1755,Sanditon,Yes,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No
-13,Newcastle,1755,Tasever,Yes,No,No,Yes,No,No,Yes,No,Yes,Yes,Yes,No,Yes,Yes,Yes,Yes
-14,Newcastle,1825,Eagle Thunder,Yes,Yes,No,No,No,Yes,No,No,No,Yes,Yes,No,No,No,Yes,No
-14,Newcastle,1825,Ephron,Yes,No,No,No,No,Yes,No,No,No,No,No,No,No,Yes,No,No
-14,Newcastle,1825,Fozzie,Yes,No,No,No,No,Yes,No,No,No,No,No,No,No,Yes,No,Yes
-14,Newcastle,1825,Hilltop,No,Yes,No,Yes,No,Yes,Yes,No,Yes,Yes,Yes,No,Yes,No,No,Yes
-14,Newcastle,1825,Keogie,Yes,No,No,No,No,Yes,No,No,No,Yes,No,No,No,Yes,Yes,Yes
-14,Newcastle,1825,Paroda Diva,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
-14,Newcastle,1825,You Sexy Thing,Yes,Yes,No,No,No,No,Yes,No,No,Yes,Yes,No,Yes,No,Yes,No
-15,Newcastle,1855,Dicko The Legend,No,Yes,No,No,No,No,Yes,No,No,Yes,Yes,No,Yes,No,No,No
-15,Newcastle,1855,Generous Rascal,Yes,Yes,No,No,No,No,No,No,No,No,No,No,No,Yes,Yes,Yes
-15,Newcastle,1855,Jimmy Knocker,Yes,Yes,No,No,No,Yes,Yes,No,No,No,Yes,No,Yes,No,No,No
-15,Newcastle,1855,Judgment Call,No,No,No,Yes,No,Yes,Yes,No,No,No,Yes,No,Yes,No,No,No
-15,Newcastle,1855,Justmyluck,Yes,No,No,Yes,No,Yes,No,No,Yes,Yes,No,No,No,No,No,No
-15,Newcastle,1855,Kats Bob,No,No,No,No,No,No,Yes,No,No,No,Yes,No,Yes,Yes,Yes,Yes
-15,Newcastle,1855,Kimbara,Yes,Yes,No,No,No,Yes,No,No,No,Yes,No,No,No,Yes,Yes,Yes
-15,Newcastle,1855,Massimo Blue,Yes,No,No,No,No,No,Yes,No,No,Yes,Yes,No,No,Yes,Yes,Yes
-15,Newcastle,1855,Mattice,No,Yes,No,Yes,No,Yes,Yes,No,Yes,Yes,No,No,Yes,No,Yes,No
-15,Newcastle,1855,Mythical Phoenix,No,No,No,No,No,No,No,Yes,No,No,No,No,No,Yes,Yes,Yes
-15,Newcastle,1855,Ormolulu,No,No,No,No,No,No,Yes,No,Yes,No,No,No,Yes,Yes,No,Yes
+13,Newcastle,1755,Tasever,No,No,No,No,No,No,Yes,No,Yes,Yes,Yes,No,No,No,No,Yes
+14,Newcastle,1825,Eagle Thunder,No,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+14,Newcastle,1825,Ephron,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+14,Newcastle,1825,Fozzie,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No,Yes
+14,Newcastle,1825,Hilltop,No,No,No,No,No,No,Yes,No,No,Yes,No,No,Yes,No,No,No
+14,Newcastle,1825,Keogie,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No,Yes
+14,Newcastle,1825,Paroda Diva,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+14,Newcastle,1825,You Sexy Thing,No,No,No,No,No,No,No,No,No,Yes,No,No,Yes,No,No,No
+15,Newcastle,1855,Dicko The Legend,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+15,Newcastle,1855,Generous Rascal,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+15,Newcastle,1855,Jimmy Knocker,Yes,No,No,No,No,No,Yes,No,No,No,No,No,No,No,No,No
+15,Newcastle,1855,Judgment Call,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+15,Newcastle,1855,Justmyluck,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+15,Newcastle,1855,Kats Bob,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+15,Newcastle,1855,Kimbara,Yes,Yes,No,No,No,No,No,No,No,Yes,No,No,No,No,Yes,No
+15,Newcastle,1855,Massimo Blue,Yes,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No
+15,Newcastle,1855,Mattice,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+15,Newcastle,1855,Mythical Phoenix,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No,No,Yes
+15,Newcastle,1855,Ormolulu,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
 15,Newcastle,1855,Tactical Blitz,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
-15,Newcastle,1855,Yorkshire Glory,Yes,Yes,No,Yes,No,No,Yes,No,Yes,No,Yes,No,Yes,Yes,No,Yes
-16,Newcastle,1925,Aspire To Glory,Yes,No,No,No,No,Yes,Yes,No,No,No,No,No,Yes,No,Yes,No
-16,Newcastle,1925,Auntie Jo,Yes,Yes,No,No,No,Yes,No,No,No,No,No,No,No,No,Yes,No
-16,Newcastle,1925,Believe In Lies,Yes,Yes,No,No,No,No,Yes,No,No,Yes,Yes,No,Yes,Yes,No,Yes
-16,Newcastle,1925,Drish Samphire,Yes,No,No,No,No,Yes,No,No,No,No,No,No,No,Yes,No,Yes
-16,Newcastle,1925,Heathers Feather,Yes,No,No,No,No,Yes,No,No,No,Yes,No,No,No,No,No,No
-16,Newcastle,1925,Lord Abama,No,No,No,No,No,No,Yes,No,No,Yes,Yes,No,No,Yes,Yes,Yes
-16,Newcastle,1925,Orbital Chime,No,No,No,Yes,No,No,Yes,No,Yes,Yes,No,No,Yes,Yes,No,Yes
-16,Newcastle,1925,Park Lane Penny,Yes,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No,Yes
-16,Newcastle,1925,Penny Mountain,Yes,Yes,No,No,No,No,Yes,No,No,No,Yes,No,No,No,No,No
-16,Newcastle,1925,Siviez,Yes,Yes,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No
-16,Newcastle,1925,Teddy Shaw,Yes,Yes,No,No,No,Yes,No,No,No,Yes,Yes,No,No,Yes,Yes,Yes
-16,Newcastle,1925,Tickets,No,No,No,No,No,No,Yes,No,No,No,No,No,No,No,Yes,No
-16,Newcastle,1925,Wait For It,Yes,Yes,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No
-16,Newcastle,1925,Winter Crown,No,No,No,Yes,No,No,Yes,No,No,No,No,No,No,Yes,No,Yes
-17,Taunton,1230,Abdulhamid,No,Yes,No,No,No,No,No,No,No,Yes,Yes,Yes,No,No,Yes,No
-17,Taunton,1230,Accelereight (FR),No,Yes,No,No,No,No,No,No,No,No,Yes,No,No,No,Yes,No
-17,Taunton,1230,Gypsy Beat (GER),No,Yes,No,No,No,No,No,No,No,No,No,No,No,No,Yes,Yes
+15,Newcastle,1855,Yorkshire Glory,Yes,No,No,Yes,No,No,Yes,No,No,No,No,No,No,No,No,No
+16,Newcastle,1925,Aspire To Glory,Yes,No,No,No,No,No,Yes,No,No,No,No,No,Yes,No,No,No
+16,Newcastle,1925,Auntie Jo,Yes,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+16,Newcastle,1925,Believe In Lies,No,No,No,No,No,No,No,No,No,No,Yes,No,Yes,No,No,No
+16,Newcastle,1925,Drish Samphire,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+16,Newcastle,1925,Heathers Feather,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+16,Newcastle,1925,Lord Abama,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,Yes
+16,Newcastle,1925,Orbital Chime,No,No,No,No,No,No,Yes,No,No,No,No,No,Yes,No,No,No
+16,Newcastle,1925,Park Lane Penny,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+16,Newcastle,1925,Penny Mountain,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+16,Newcastle,1925,Siviez,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+16,Newcastle,1925,Teddy Shaw,No,Yes,No,No,No,No,No,No,No,Yes,No,No,No,No,No,Yes
+16,Newcastle,1925,Tickets,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+16,Newcastle,1925,Wait For It,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+16,Newcastle,1925,Winter Crown,No,No,No,No,No,No,Yes,No,No,No,No,No,No,No,No,Yes
+17,Taunton,1230,Abdulhamid,No,Yes,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No
+17,Taunton,1230,Accelereight (FR),No,Yes,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No
+17,Taunton,1230,Gypsy Beat (GER),No,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes
 17,Taunton,1230,Hey Stella,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
 17,Taunton,1230,Mick The Hat,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
 17,Taunton,1230,Mississippi Shine,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
-17,Taunton,1230,Nicomede (FR),No,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No
-17,Taunton,1230,Pantile's Gift,No,Yes,No,No,No,No,No,No,No,No,No,Yes,No,Yes,Yes,No
-17,Taunton,1230,Pass The Buck,No,Yes,No,No,No,No,No,No,No,No,No,No,No,Yes,Yes,No
-17,Taunton,1230,Plan C,No,No,No,No,No,No,Yes,No,No,Yes,Yes,Yes,No,No,No,No
-17,Taunton,1230,Poetry Of Time,No,No,No,No,No,No,Yes,No,Yes,No,No,No,No,Yes,No,Yes
-17,Taunton,1230,Valpovo,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No
-17,Taunton,1230,Yo Soy (FR),No,Yes,No,No,No,No,No,No,No,Yes,No,Yes,No,No,Yes,No
+17,Taunton,1230,Nicomede (FR),No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+17,Taunton,1230,Pantile's Gift,No,Yes,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No
+17,Taunton,1230,Pass The Buck,No,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No
+17,Taunton,1230,Plan C,No,No,No,No,No,No,Yes,No,No,No,No,No,No,No,No,No
+17,Taunton,1230,Poetry Of Time,No,No,No,No,No,No,Yes,No,Yes,No,No,No,No,No,No,Yes
+17,Taunton,1230,Valpovo,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+17,Taunton,1230,Yo Soy (FR),No,Yes,No,No,No,No,No,No,No,Yes,No,No,No,No,Yes,No
 18,Taunton,1300,Baddy Wood,No,Yes,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No
-18,Taunton,1300,He's Happy,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No
-18,Taunton,1300,Honest John,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No
-18,Taunton,1300,Just Billy,No,Yes,No,No,No,No,No,No,No,No,Yes,No,No,No,Yes,No
+18,Taunton,1300,He's Happy,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+18,Taunton,1300,Honest John,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+18,Taunton,1300,Just Billy,No,Yes,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No
 18,Taunton,1300,Le Cold Grey (FR),No,Yes,No,No,No,No,No,No,No,Yes,No,No,No,No,Yes,No
-18,Taunton,1300,Moore Brion (FR),No,Yes,No,No,No,No,No,No,No,Yes,Yes,No,No,No,Yes,Yes
+18,Taunton,1300,Moore Brion (FR),No,Yes,No,No,No,No,No,No,No,No,Yes,No,No,No,No,Yes
 18,Taunton,1300,Queen Alice,No,Yes,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No
-18,Taunton,1300,Red Wine Supernova,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No,No,No
-18,Taunton,1300,Savvy Stellar,No,No,No,No,No,No,Yes,No,No,No,No,No,No,No,No,No
-18,Taunton,1300,Skeeter Rock,No,No,No,No,No,No,No,No,No,No,Yes,No,No,No,Yes,Yes
+18,Taunton,1300,Red Wine Supernova,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+18,Taunton,1300,Savvy Stellar,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+18,Taunton,1300,Skeeter Rock,No,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes,Yes
 18,Taunton,1300,Soldier In Defence,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
-18,Taunton,1300,Tayant Blue (BEL),No,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No
-18,Taunton,1300,Trooper Bisdee,No,Yes,No,No,No,No,Yes,No,Yes,Yes,Yes,Yes,No,No,Yes,No
+18,Taunton,1300,Tayant Blue (BEL),No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+18,Taunton,1300,Trooper Bisdee,No,No,No,No,No,No,No,No,Yes,No,No,Yes,No,No,No,No
 18,Taunton,1300,West End Jeff,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
-19,Taunton,1330,Get In Order,Yes,Yes,No,No,No,No,No,Yes,No,No,Yes,No,No,No,No,No
-19,Taunton,1330,Havefunontherun,Yes,No,No,No,No,No,Yes,No,No,Yes,No,No,No,Yes,No,Yes
-19,Taunton,1330,Ignore The Door,Yes,No,No,No,No,No,No,No,Yes,No,No,No,No,Yes,Yes,Yes
-19,Taunton,1330,No Boundaries (FR),Yes,Yes,No,Yes,No,No,Yes,No,Yes,Yes,Yes,No,No,No,Yes,No
-19,Taunton,1330,Noble Blue (FR),No,Yes,No,No,No,No,No,No,No,No,No,No,No,Yes,Yes,Yes
-19,Taunton,1330,Patriotik (FR),No,Yes,No,No,No,No,No,Yes,No,No,No,No,No,Yes,No,Yes
-20,Taunton,1400,Babs,No,Yes,No,No,No,No,Yes,No,Yes,No,Yes,No,No,No,No,Yes
-20,Taunton,1400,Great Dance (FR),No,No,No,No,No,No,Yes,No,No,No,No,No,No,No,No,No
-20,Taunton,1400,Kamille Au Kanada (FR),No,Yes,No,No,No,No,No,No,No,Yes,No,Yes,No,Yes,No,Yes
-20,Taunton,1400,Marvelous Dragones (FR),No,No,No,No,No,No,No,No,No,Yes,No,Yes,No,No,Yes,Yes
-20,Taunton,1400,Mets Ta Ceinture (FR),No,Yes,No,No,No,No,No,No,No,Yes,Yes,No,No,No,Yes,Yes
-20,Taunton,1400,Our Peggy,No,No,No,No,No,No,No,No,No,No,Yes,Yes,No,No,Yes,Yes
-20,Taunton,1400,Sorgean (FR),No,No,No,No,No,No,No,No,No,No,No,Yes,No,No,No,Yes
-21,Taunton,1435,Absolut Grey (FR),Yes,Yes,No,No,No,No,No,Yes,No,No,No,No,Yes,No,No,No
-21,Taunton,1435,An Buachaill Rua,Yes,Yes,No,No,No,No,Yes,No,No,No,No,No,Yes,No,No,No
-21,Taunton,1435,Ashdown Forest,Yes,Yes,No,No,No,No,Yes,No,No,No,No,No,No,Yes,No,Yes
-21,Taunton,1435,Ashpriors,Yes,Yes,No,No,No,No,No,Yes,No,No,No,No,No,No,Yes,No
-21,Taunton,1435,Charlies Jetaway,Yes,No,No,No,No,No,No,Yes,No,No,No,No,No,No,No,No
-21,Taunton,1435,Cooler Than Me,No,No,No,No,No,No,No,Yes,No,No,No,No,No,Yes,No,No
-21,Taunton,1435,Dalcassian Girl,Yes,Yes,No,No,No,No,No,Yes,No,No,No,No,No,No,No,No
-21,Taunton,1435,Golden Wings,Yes,Yes,No,No,No,No,No,No,No,Yes,No,No,No,Yes,Yes,Yes
-21,Taunton,1435,Lady Kluck,Yes,Yes,No,No,No,No,No,No,No,No,No,No,No,Yes,Yes,Yes
-21,Taunton,1435,Ocean Walz (FR),Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
-21,Taunton,1435,Sky Blue Ribbon,Yes,No,No,No,No,No,No,No,No,Yes,No,No,No,Yes,No,Yes
-21,Taunton,1435,Super Saint (FR),No,Yes,No,No,No,No,No,No,No,Yes,No,No,No,Yes,Yes,Yes
-21,Taunton,1435,Time In A Bottle,Yes,No,No,No,No,No,Yes,No,No,Yes,Yes,No,No,Yes,Yes,No
-21,Taunton,1435,Tracking Treasure,Yes,No,No,No,No,No,Yes,No,Yes,Yes,Yes,No,Yes,No,No,Yes
-21,Taunton,1435,Ugo Bingo (FR),No,Yes,No,No,No,No,Yes,No,Yes,Yes,Yes,No,Yes,Yes,Yes,No
-22,Taunton,1510,Anytrixwilldo,No,No,No,Yes,Yes,No,Yes,No,No,No,No,No,No,Yes,No,No
-22,Taunton,1510,Carrigmoorna Rowan,No,Yes,No,No,No,No,Yes,No,No,Yes,No,Yes,Yes,Yes,Yes,No
-22,Taunton,1510,Deadly Missile,No,Yes,No,No,Yes,No,Yes,No,Yes,No,Yes,No,Yes,No,No,Yes
-22,Taunton,1510,Jukebox D'eddy (FR),No,No,No,No,No,No,No,No,No,Yes,No,No,No,Yes,No,Yes
-22,Taunton,1510,Kayf Baha,No,Yes,No,No,No,No,No,No,Yes,No,No,Yes,Yes,No,No,Yes
-22,Taunton,1510,Kit's Coty,No,No,No,No,No,No,No,No,No,No,Yes,Yes,No,No,Yes,Yes
-22,Taunton,1510,Lady Pacifico,No,No,No,No,Yes,No,Yes,No,No,No,No,No,Yes,No,No,Yes
-22,Taunton,1510,Mahler Moon,No,No,No,Yes,Yes,No,Yes,No,No,Yes,No,Yes,Yes,Yes,No,No
-22,Taunton,1510,Royal Time,No,Yes,No,No,No,No,No,No,No,No,No,No,No,Yes,No,No
-22,Taunton,1510,U Asking Me,No,No,No,No,No,No,Yes,No,Yes,Yes,Yes,No,Yes,No,Yes,Yes
-23,Taunton,1545,Clear Storm,Yes,No,No,No,No,No,Yes,No,No,No,Yes,No,Yes,No,No,No
-23,Taunton,1545,Colonel Nelson,Yes,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No,No
-23,Taunton,1545,Gold Cast (FR),Yes,Yes,No,No,No,No,No,Yes,No,No,No,No,No,Yes,Yes,Yes
-23,Taunton,1545,Poet Laureate (FR),Yes,No,No,No,No,No,Yes,Yes,Yes,No,Yes,No,Yes,Yes,Yes,Yes
-23,Taunton,1545,Siam Park,Yes,Yes,No,No,No,No,Yes,No,Yes,No,No,No,No,No,Yes,No
-23,Taunton,1545,Son Of Hypnos,No,No,No,No,No,No,Yes,No,No,No,No,No,Yes,No,No,No
-23,Taunton,1545,Walkadina (FR),Yes,Yes,No,No,No,No,Yes,Yes,No,No,Yes,No,Yes,Yes,Yes,Yes
+19,Taunton,1330,Get In Order,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+19,Taunton,1330,Havefunontherun,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+19,Taunton,1330,Ignore The Door,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,Yes,No
+19,Taunton,1330,No Boundaries (FR),No,No,No,No,No,No,No,No,No,Yes,Yes,No,No,No,No,No
+19,Taunton,1330,Noble Blue (FR),No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+19,Taunton,1330,Patriotik (FR),No,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No,No
+20,Taunton,1400,Babs,No,No,No,No,No,No,Yes,No,Yes,No,Yes,No,No,No,No,No
+20,Taunton,1400,Great Dance (FR),No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+20,Taunton,1400,Kamille Au Kanada (FR),No,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No,No
+20,Taunton,1400,Marvelous Dragones (FR),No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+20,Taunton,1400,Mets Ta Ceinture (FR),No,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+20,Taunton,1400,Our Peggy,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+20,Taunton,1400,Sorgean (FR),No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+21,Taunton,1435,Absolut Grey (FR),No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+21,Taunton,1435,An Buachaill Rua,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+21,Taunton,1435,Ashdown Forest,No,No,No,No,No,No,Yes,No,No,No,No,No,No,No,No,No
+21,Taunton,1435,Ashpriors,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No,Yes,No
+21,Taunton,1435,Charlies Jetaway,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+21,Taunton,1435,Cooler Than Me,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No,No
+21,Taunton,1435,Dalcassian Girl,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No,No,No
+21,Taunton,1435,Golden Wings,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes
+21,Taunton,1435,Lady Kluck,No,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes,Yes
+21,Taunton,1435,Ocean Walz (FR),No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+21,Taunton,1435,Sky Blue Ribbon,No,No,No,No,No,No,No,No,No,Yes,No,No,No,Yes,No,No
+21,Taunton,1435,Super Saint (FR),No,No,No,No,No,No,No,No,No,Yes,No,No,No,No,Yes,No
+21,Taunton,1435,Time In A Bottle,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No,Yes,No
+21,Taunton,1435,Tracking Treasure,No,No,No,No,No,No,Yes,No,No,No,Yes,No,Yes,No,No,No
+21,Taunton,1435,Ugo Bingo (FR),No,Yes,No,No,No,No,Yes,No,No,No,Yes,No,Yes,No,Yes,No
+22,Taunton,1510,Anytrixwilldo,No,No,No,Yes,No,No,No,No,No,No,No,No,No,No,No,No
+22,Taunton,1510,Carrigmoorna Rowan,No,Yes,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+22,Taunton,1510,Deadly Missile,No,No,No,No,Yes,No,No,No,No,No,Yes,No,No,No,No,No
+22,Taunton,1510,Jukebox D'eddy (FR),No,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No
+22,Taunton,1510,Kayf Baha,No,No,No,No,No,No,No,No,Yes,No,No,No,Yes,No,No,No
+22,Taunton,1510,Kit's Coty,No,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No
+22,Taunton,1510,Lady Pacifico,No,No,No,No,Yes,No,No,No,No,No,No,No,No,No,No,No
+22,Taunton,1510,Mahler Moon,No,No,No,No,Yes,No,No,No,No,No,No,No,No,No,No,No
+22,Taunton,1510,Royal Time,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+22,Taunton,1510,U Asking Me,No,No,No,No,No,No,No,No,No,Yes,No,No,No,No,No,No
+23,Taunton,1545,Clear Storm,Yes,No,No,No,No,No,Yes,No,No,No,No,No,No,No,No,No
+23,Taunton,1545,Colonel Nelson,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+23,Taunton,1545,Gold Cast (FR),No,Yes,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No
+23,Taunton,1545,Poet Laureate (FR),No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No
+23,Taunton,1545,Siam Park,No,No,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No
+23,Taunton,1545,Son Of Hypnos,No,No,No,No,No,No,No,No,No,No,No,No,Yes,No,No,No
+23,Taunton,1545,Walkadina (FR),No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No

@@ -368,6 +368,8 @@ $('search').value='ZZZ_NO_BET_CANDIDATE';$('search').dispatchEvent(new Event('in
 check('Search filters both candidate sections',countCandidates()===0);
 $('reset').click();check('Reset restores both sections',countCandidates()===meta.count&&candidateSortKey==='Candidate_rank');
 check('No explanations on Card',!$('view-card').querySelector('.footnote')&&!$('candidate-legend'));
+check('The detail table shows the threshold next to the factor contribution',$('detail-table').tHead.textContent.includes('Yes threshold'));
+check('About shows the side-by-side Yes comparison',$('view-about').textContent.includes('Same betting screens, two Yes definitions'));
 check('About explains the withheld year and both strategies',$('view-about').textContent.includes('reserved for testing')&&$('view-about').textContent.includes('50p win plus 50p place'));
 for(const row of R.filter(r=>r.Is_candidate).slice(0,3)){
  const button=[...$('view-candidates').querySelectorAll('[data-horse]')].find(x=>x.dataset.horse===row.Horse&&x.dataset.race===String(row.RaceID));

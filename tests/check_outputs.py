@@ -28,8 +28,9 @@ def main():
     assert len(f)==len(d)*f.factor.nunique()
     assert f.In_favour.isin(['Yes','No']).all()
     yes=f.loc[f.In_favour.eq('Yes')]
-    # Contributions are exported to three decimals; a raw value just above .1 rounds to .100.
-    assert yes.validated.all() and yes.contribution_points.ge(.1).all()
+    # A raw advantage just above the threshold can round to the same three decimals.
+    assert f.threshold_points.ge(.1).all()
+    assert yes.validated.all() and yes.contribution_points.ge(yes.threshold_points).all()
     joined=yes.merge(d,on=['RaceID','Horse'],validate='many_to_one')
     assert not joined.reserve.any()
     for family,column in {'Rating':'OR','Weight':'Weight','Age':'Age','Draw':'Draw','Freshness':'rest_days'}.items():
@@ -53,6 +54,11 @@ def main():
     assert start==(end+pd.Timedelta(days=1))-pd.DateOffset(years=1)
     assert pd.Timestamp(report['training_end'])==start-pd.Timedelta(days=1)
     assert pd.Timestamp(audit['date_range'][1])==end
+    thresholds=pd.read_csv(out/'tables/yes_thresholds.csv')
+    assert pd.to_datetime(thresholds.development_end).lt(start).all()
+    assert not thresholds.duplicated(['window','factor']).any()
+    comparison=pd.read_csv(out/'tables/yes_factor_comparison.csv')
+    assert comparison.relative_yes.le(comparison.legacy_yes).all()
     assert pd.to_datetime(test.RaceDate).between(start,end).all()
     development=pd.read_csv(out/'tables/tune_predictions.csv.gz')
     assert pd.to_datetime(development.RaceDate).between(pd.Timestamp(report['tuning_start']),start-pd.Timedelta(days=1)).all()

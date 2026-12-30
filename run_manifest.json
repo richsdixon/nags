@@ -2,7 +2,7 @@
   "input_sha256": "c00d1a2df14b7bedc6e207f63aa9a691c6d904e3057428366e6d78984220792a",
   "history_sha256": "33d178d602e73a4e9ce0dfe6a4675227d9f309943af4e409d8f2288cead8d842",
   "feature_source_sha256": "af82f764687a5089b8df35f4eb460111d9566cdaa565ec201e97fc4d16edb3e6",
-  "source_file_sha256": "c7920da6eceef76a86f09a6078e2696da50d7ce0fded3ac84013a4e2d195dbdb",
+  "source_file_sha256": "8be1966b4ae53e7168d0570b3833034f7b140efc1cbd083014725925fb5ec4b9",
   "learning_source_sha256": "b0f329270c42d1d48544cfd13175cf89b97c6263a272f70f64e354a16f92e8ca",
   "training_signature": "5d6fead7c203b7099161409195b2d3da336d0cf13aab4af5b175acfcbca355d5",
   "model_parameters": {
@@ -97,10 +97,16 @@
       "model_mean_prb_fully_rated": 0.5968416166436741
     }
   },
+  "yes_rule": {
+    "percentile": 0.75,
+    "minimum_reference": 200,
+    "absolute_floor": 0.1,
+    "development_end": "2025-12-27"
+  },
   "candidates": {
-    "count": 11,
+    "count": 9,
     "thresholds_use_test": false,
     "qualification_uses_test": false,
-    "candidate_review_signature": "852a4aeebdcef1fb9b628b484077f066eed2886fee7baa3d17f1c95b2d249c80"
+    "candidate_review_signature": "0058cccce04f08149b8fe1004d575bd30dc37b797c7c1b0664c4d46ab5d15569"
   }
 }
