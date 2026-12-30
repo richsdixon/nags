@@ -15,7 +15,7 @@ COUNT_COLUMNS = ['settled_bets', 'win_only_bets', 'ew_bets', 'placed', 'quarter_
     'fifth_bets', 'all_to_win_bets', 'excluded_bets']
 OBSERVATION_COLUMNS = ['odds_fractional','Index','place_chance_pct','group_index','win',
     'win_stake','win_return','place_stake','place_return','place_fraction','placed','settled_bets',
-    'Rank','Places','top_pick','within_places','race_index','Factors_in_favour']
+    'Rank','Places','favourite_pick','top_pick','within_places','race_index','Factors_in_favour']
 
 
 def price_label(value):
@@ -254,6 +254,15 @@ def write_success(out, history, report, yes_counts=None):
     within_table.to_csv(out/'tables/success_within_places_by_odds.csv',index=False)
     pd.DataFrame(within_detailed,columns=['race_type','handicap_type',*table.columns]).to_csv(out/'tables/success_within_places_by_race_type.csv',index=False)
     within.to_csv(out/'tables/test_rank_within_places.csv.gz',index=False,compression={'method':'gzip','mtime':0})
+    # A joint lowest recorded price does not produce a favourite selection.
+    priced = candidates.odds_fractional.where(candidates.odds_fractional.ge(0))
+    lowest = priced.groupby(candidates.race_key).transform('min')
+    favourite = priced.notna() & priced.eq(lowest)
+    joint = favourite.groupby(candidates.race_key).transform('sum').gt(1)
+    candidates['favourite_pick'] = (favourite & ~joint).astype(int)
+    meta['joint_favourite_races_excluded'] = int(candidates.loc[favourite & joint,'race_key'].nunique())
+    candidates.loc[candidates.favourite_pick.eq(1)].to_csv(out/'tables/test_favourite_pick.csv.gz',index=False,
+        compression={'method':'gzip','mtime':0})
     group_lookup = {(group['race_type'],group['handicap_type']):i for i,group in enumerate(groups)}
     observations = candidates.assign(group_index=[group_lookup[(a,b)] for a,b in zip(candidates.race_type,candidates.handicap_type)])
     values = json.loads(observations[OBSERVATION_COLUMNS].to_json(orient='values',double_precision=15))

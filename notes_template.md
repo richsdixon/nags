@@ -131,6 +131,10 @@ $neutral_comparison $market_comparison
 
 Full segment results are in [validation_by_group.csv](tables/validation_by_group.csv). Overall results are in [validation_summary.csv](tables/validation_summary.csv).
 
+### Favourite Pick comparison on Success
+
+The right-hand summary selects one horse with the unique lowest recorded fractional odds in each complete test race. Any race tied for lowest odds has no Favourite Pick. At prices below 5/1 it stakes £1 win. At 5/1 and above it stakes 50p win plus 50p place if standard terms can be verified. The same race type, handicap, odds, Index, Yes and place-chance filters apply to each pick's own horse. The Index rank control applies only to Index Pick. All, Win and Place (E/W) summaries report separate stakes and returns using the underlying settled rows. The Favourite Pick CSV lists the distinct selected horses, including any with unavailable each-way settlement.
+
 ### Comparison with official ratings
 
 This comparison uses the **same $rated_races test races** for both methods, with an official rating available for every runner. Unrated fields are excluded.

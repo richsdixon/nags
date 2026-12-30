@@ -217,12 +217,16 @@ check('model tab and controls',$('view-validation').classList.contains('active')
 
 document.querySelector('[data-view="success"]').click();
 const money=text=>Number(text.replace(/[^0-9.-]/g,''));
-const overall=key=>$('success-overall').querySelector('[data-overall="'+key+'"]');
+const overall=key=>{const cells=$('success-index-summary').querySelectorAll('.success-result-grid>div');return ({selections:cells[7],stake:cells[8],return:cells[9],'profit-pct':cells[11]})[key]};
 const sumField=(rows,key)=>rows.reduce((sum,row)=>sum+(row[key]||0),0);
 function checkOverall(name,rows){const stake=sumField(rows,'strategy_stake'),returned=sumField(rows,'strategy_return');check(name,Math.abs(money(overall('stake').textContent)-stake)<.011&&Math.abs(money(overall('return').textContent)-returned)<.011&&(!stake?overall('profit-pct').textContent==='—':Math.abs(parseFloat(overall('profit-pct').textContent)-100*(returned-stake)/stake)<.011))}
 const packedAudit=DATA.success.observations;
 const auditCandidates=packedAudit.values.map(values=>Object.fromEntries(packedAudit.columns.map((key,i)=>[key,values[i]])));
 const auditTop=auditCandidates.filter(row=>row.top_pick===1);
+const favouriteRows=auditCandidates.filter(row=>row.favourite_pick===1);
+check('One unique favourite per race',new Set(favouriteRows.map(row=>row.race_index)).size===favouriteRows.length);
+check('Favourite and Index summaries have aligned rows',$('success-index-summary').children.length===24&&$('success-favourite-summary').children.length===24);
+check('Favourite summary matches settled selection count',Number($('success-favourite-summary').children[7].textContent.replaceAll(',',''))===favouriteRows.length);
 const auditMoney=rows=>rows.map(row=>({strategy_stake:row.win_stake+row.place_stake,strategy_return:row.win_return+row.place_return}));
 function setSuccessNumber(id,value){$(id).value=value;$(id).dispatchEvent(new Event('input',{bubbles:true}))}
 check('Success starts with all races and all handicap types',$('view-success').classList.contains('active')&&!$('filters').hidden&&!$('success-filters').hidden&&$('success-race-type').value===''&&$('success-handicap').value==='');

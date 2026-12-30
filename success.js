@@ -31,13 +31,13 @@ for(const prefix of ['success-index','success-chance'])for(const side of ['min',
     function updateRange(){if(input.value==='')return;let value=Number(input.value);if(!Number.isFinite(value))return;input.value=Math.min(100,Math.max(0,value));const [low,high]=successBounds(prefix);if(low>high)input.value=side==='min'?high:low;renderSuccess()}
     input.addEventListener('input',updateRange);input.addEventListener('change',()=>{if(input.value==='')input.value=side==='min'?0:100;updateRange()});
 }
-function successMatchingSelections(){
+function successMatchingSelections(ignoreRank=false){
     const [lowIndex,highIndex]=successBounds('success-index'),[lowChance,highChance]=successBounds('success-chance');
     const lowYes=Number($('success-yes-min').value),highYes=Number($('success-yes-max').value),yesActive=successYesRangeActive();
     const chanceActive=lowChance>0||highChance<100,within=$('success-rank-mode').value==='within_places';
     const raceType=$('success-race-type').value,handicap=$('success-handicap').value,oddsActive=successOddsRangeActive();
     const lowOdds=successOddsValues[Number($('success-odds-min').value)],highOdds=successOddsValues[Number($('success-odds-max').value)];
-    return successObservations.filter(row=>{const group=successGroups[row.group_index];const rankOK=within?Number.isFinite(row.Places)&&row.Rank>=1&&row.Rank<=row.Places:row.top_pick===1;return rankOK&&group&&(!yesActive||(Number.isInteger(row.Factors_in_favour)&&row.Factors_in_favour>=lowYes&&row.Factors_in_favour<=highYes))&&(!raceType||group.race_type===raceType)&&(!handicap||group.handicap_type===handicap)&&row.Index>=lowIndex-1e-8&&row.Index<=highIndex+1e-8&&(!chanceActive||(Number.isFinite(row.place_chance_pct)&&row.place_chance_pct>=lowChance-1e-8&&row.place_chance_pct<=highChance+1e-8))&&(!oddsActive||(Number.isFinite(row.odds_fractional)&&row.odds_fractional>=lowOdds-1e-8&&row.odds_fractional<=highOdds+1e-8))});
+    return successObservations.filter(row=>{const group=successGroups[row.group_index];const rankOK=within?Number.isFinite(row.Places)&&row.Rank>=1&&row.Rank<=row.Places:row.top_pick===1;return (ignoreRank||rankOK)&&group&&(!yesActive||(Number.isInteger(row.Factors_in_favour)&&row.Factors_in_favour>=lowYes&&row.Factors_in_favour<=highYes))&&(!raceType||group.race_type===raceType)&&(!handicap||group.handicap_type===handicap)&&row.Index>=lowIndex-1e-8&&row.Index<=highIndex+1e-8&&(!chanceActive||(Number.isFinite(row.place_chance_pct)&&row.place_chance_pct>=lowChance-1e-8&&row.place_chance_pct<=highChance+1e-8))&&(!oddsActive||(Number.isFinite(row.odds_fractional)&&row.odds_fractional>=lowOdds-1e-8&&row.odds_fractional<=highOdds+1e-8))});
 }
 ['success-race-type','success-handicap','success-rank-mode'].forEach(id=>$(id).addEventListener('change',renderSuccess));
 function successSelectedGroups(){return successGroups.filter(group=>(!$('success-race-type').value||group.race_type===$('success-race-type').value)&&(!$('success-handicap').value||group.handicap_type===$('success-handicap').value))}
@@ -77,14 +77,22 @@ function renderSuccess(){
     const cell=(value,field)=>'<td class="num"'+(field?' data-success="'+field+'"':'')+'>'+value+'</td>';
     const price=row=>'<th scope="row">'+esc(row.price)+(row.top_index_runners<30?'<span class="success-small" title="Fewer than 30 selections"> *</span>':'')+'</th>';
     $('success-period').textContent=meta.test_races?meta.test_start+' to '+meta.test_end+' · '+n(total.races)+' selected test races · '+n(total.top_index_runners)+' selections · '+(within?'Index rank within places':'one top-index horse per race'):'';
-    const cards=[['Selections',n(total.top_index_runners),'selections'],['Staked',cash(total.strategy_stake),'stake'],['Returned',cash(total.strategy_return),'return'],['Profit',cash(total.strategy_profit),'profit'],['Profit %',pct(total.strategy_profit_pct),'profit-pct']];
-    $('success-overall').innerHTML=cards.map(([label,value,key])=>'<div><span>'+label+'</span><strong data-overall="'+key+'"'+(key.startsWith('profit')?' class="'+(total.strategy_profit<0?'loss':'gain')+'"':'')+'>'+value+'</strong></div>').join('');
-    const split=[['Win bets',total.win_only_bets,total.strategy_stake-total.ew_stake,total.strategy_return-total.ew_return],['Each-way bets',total.ew_bets,total.ew_stake,total.ew_return]];
-    $('success-breakdown').innerHTML=split.map(([label,count,stake,returned])=>{
-        const profit=returned-stake,rate=stake?100*profit/stake:null;
-        const values=[['Bets',n(count)],['Staked',cash(stake)],['Returned',cash(returned)],['Profit',cash(profit)],['Profit %',pct(rate)]];
-        return '<div data-bet-type="'+(label==='Win bets'?'win':'ew')+'"><h3>'+label+'</h3><dl>'+values.map(([name,value])=>'<div><dt>'+name+'</dt><dd'+(name.startsWith('Profit')?' class="'+(profit<0?'loss':'gain')+'"':'')+'>'+value+'</dd></div>').join('')+'</dl></div>';
-    }).join('');
+    const favouriteSelections=successMatchingSelections(true).filter(row=>row.favourite_pick===1);
+    const favouriteTotal=successTotals(successVisibleRows(favouriteSelections));
+    function summaryGrid(target,summary){
+        const headings=['Bet','Selections','Staked','Returned','Profit','Profit %'];
+        const categories=[['All',summary.top_index_runners,summary.strategy_stake,summary.strategy_return],
+            ['Win',summary.win_only_bets,summary.strategy_stake-summary.ew_stake,summary.strategy_return-summary.ew_return],
+            ['Place (E/W)',summary.ew_bets,summary.ew_stake,summary.ew_return]];
+        $(target).innerHTML=headings.map(label=>'<div class="success-grid-head">'+label+'</div>').join('')+
+            categories.map(([label,count,stake,returned])=>{
+                const profit=returned-stake,rate=stake?100*profit/stake:null;
+                const values=[n(count),cash(stake),cash(returned),cash(profit),pct(rate)];
+                return '<div class="success-grid-label">'+label+'</div>'+values.map((value,i)=>'<div><strong'+(i>=3?' class="'+(profit<0?'loss':'gain')+'"':'')+'>'+value+'</strong></div>').join('');
+            }).join('');
+    }
+    summaryGrid('success-index-summary',total);
+    summaryGrid('success-favourite-summary',favouriteTotal);
     $('success-table').tBodies[0].innerHTML=rows.map(row=>'<tr data-band="'+row.odds_band+'">'+price(row)+cell(n(row.top_index_runners),'runners')+cell(n(row.wins),'wins')+cell(pct(row.win_pct),'observed')+cell(pct(row.expected_win_pct),'expected')+cell(cash(row.win_stake),'win-stake')+cell(cash(row.win_return),'win-return')+cell(pct(row.win_profit_pct),'win-profit')+'</tr>').join('')||'<tr><td colspan="8" class="empty">No selections match these filters.</td></tr>';
     $('success-place-table').tBodies[0].innerHTML=ewRows.map(row=>{const terms=[[row.quarter_bets,'1/4'],[row.fifth_bets,'1/5'],[row.all_to_win_bets,'Win']].filter(([count])=>count).map(([count,label])=>label+' × '+n(count)).join(' · ');return '<tr data-band="'+row.odds_band+'">'+price(row)+cell(n(row.ew_bets),'ew-bets')+cell(n(row.placed),'placed')+cell(pct(row.place_pct),'place-pct')+cell(row.ew_bets?cash(row.place_return):'—','place-return')+cell(row.ew_bets?cash(row.ew_return):'—','ew-return')+cell(pct(row.ew_profit_pct),'ew-profit')+'<td class="success-terms">'+esc(terms||'Unverified')+'</td></tr>'}).join('')||'<tr><td colspan="8" class="empty">No selections at 5/1 or above match these filters.</td></tr>';
     $('success-win-totals').textContent='Win component: '+cash(total.win_stake)+' staked · '+cash(total.win_return)+' returned · '+pct(total.win_profit_pct)+' profit.';
