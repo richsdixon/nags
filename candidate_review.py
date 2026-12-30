@@ -14,12 +14,15 @@ MIN_BETS = 60
 MIN_ROI = -15.0
 MIN_WIN_LEAD = 3.0
 MAX_EW_GAP = 12.0
+STANDOUT_INDEX = 10.0
+STANDOUT_YES = 3
+MIN_PLACE_LEAD = 3.0
 KEYS = ['race_key', 'Horse']
 GROUPS = ['Bet_type', 'race_type', 'handicap_type']
 BETS = ('Win', 'Each-way')
 
 
-def screen(frame):
+def signal_rows(frame):
     """Pick at most one horse per bet type from the full active field."""
     active = frame.loc[~frame.reserve].copy()
     active = active.sort_values(['race_key', 'raw_prediction', 'Horse'], ascending=[True, False, True])
@@ -29,10 +32,15 @@ def screen(frame):
     active['Index_gap'] = (group.Index.transform('first') - active.Index).round(2)
     active['Yes_above_median'] = active.Factors_in_favour - group.Factors_in_favour.transform('median')
     active['market_rank'] = group.odds_fractional.rank(method='min')
+    outside = active.loc[active.model_order.gt(active.Places)].groupby('race_key')
+    active['Place_index_lead'] = (active.Index - active.race_key.map(outside.Index.max())).round(2)
+    active['Place_yes_lead'] = active.Factors_in_favour - active.race_key.map(outside.Factors_in_favour.max())
     leaders = active.loc[active.model_order.eq(1)].copy()
     seconds = active.loc[active.model_order.eq(2)].set_index('race_key')
     leaders['Index_lead'] = (leaders.Index - leaders.race_key.map(seconds.Index)).round(2)
     leaders['Yes_lead'] = leaders.Factors_in_favour - leaders.race_key.map(seconds.Factors_in_favour)
+    best_other_yes = active.loc[active.model_order.gt(1)].groupby('race_key').Factors_in_favour.max()
+    leaders['Win_yes_lead'] = leaders.Factors_in_favour - leaders.race_key.map(best_other_yes)
     win = leaders.loc[leaders.odds_fractional.gt(0)&leaders.odds_fractional.lt(5)].copy()
     win['Bet_type'] = 'Win'
     win['Screen'] = win.Index_lead.ge(MIN_WIN_LEAD) & win.Yes_lead.ge(0)
@@ -43,10 +51,46 @@ def screen(frame):
     ew['Screen'] = ew.Index_gap.le(MAX_EW_GAP) & ew.Yes_above_median.gt(0)
     # Baseline picks the strongest Index among priced runners within places.
     # The screen may choose a different runner when that runner fails the Yes check.
-    possible = pd.concat([win, ew], ignore_index=True)
-    baseline = possible.drop_duplicates(['race_key','Bet_type'])
-    selected = possible.loc[possible.Screen].drop_duplicates(['race_key','Bet_type'])
-    return baseline.copy(), selected.copy()
+    win['Signal_index'] = win.Index_lead
+    win['Signal_yes'] = win.Win_yes_lead
+    ew['Signal_index'] = ew.Place_index_lead
+    ew['Signal_yes'] = ew.Place_yes_lead
+    return pd.concat([win, ew], ignore_index=True)
+
+
+def screen_sets(frame):
+    possible = signal_rows(frame)
+    keys = ['race_key','Bet_type']
+    baseline = possible.drop_duplicates(keys).copy()
+    selected = possible.loc[possible.Screen].copy()
+    a = selected.Signal_index.ge(STANDOUT_INDEX)
+    b = selected.Signal_yes.ge(STANDOUT_YES)
+    clear = selected.Signal_index.ge(MIN_PLACE_LEAD)
+    selected['Signal'] = np.select([a&b,a,b&clear], ['Both leads','Index lead','Yes lead'], default='Ordinary')
+    ordinary = selected.drop_duplicates(keys).copy()
+    standouts = selected.loc[selected.Signal.ne('Ordinary')].copy()
+    standouts['Signal_order'] = np.where(standouts.Signal.eq('Both leads'),0,1)
+    standouts = standouts.sort_values(['Signal_order','raw_prediction','Horse'],ascending=[True,False,True]).drop_duplicates(keys)
+    return baseline, ordinary, standouts
+
+
+def screen(frame):
+    baseline, ordinary, _ = screen_sets(frame)
+    return baseline, ordinary
+
+
+def combine_routes(ordinary, standouts, base_groups, standout_groups):
+    """Use the supported standout route first, then the regular route within each race."""
+    ordinary = ordinary.copy()
+    standouts = standouts.copy()
+    ordinary['Candidate_route'] = 'Regular'
+    standouts['Candidate_route'] = 'Standout'
+    ordinary['support'] = [base_groups.get(tuple(row)) for row in ordinary[GROUPS].to_numpy()]
+    standouts['support'] = [standout_groups.get(tuple(row)) for row in standouts[GROUPS].to_numpy()]
+    keys = ['race_key','Bet_type']
+    accepted = pd.concat([standouts.loc[standouts.support.notna()],ordinary.loc[ordinary.support.notna()]]).drop_duplicates(keys)
+    watch = standouts.loc[standouts.support.isna() & ~pd.MultiIndex.from_frame(standouts[KEYS]).isin(pd.MultiIndex.from_frame(accepted[KEYS]))].copy()
+    return accepted, watch
 
 
 def outcome_stats(frame):
@@ -107,25 +151,36 @@ def build_review(out, history, report, yes_dev, yes_test, class_changes, history
         digest.update(pd.util.hash_pandas_object(yes[KEYS+['Factors_in_favour']],index=False).to_numpy().tobytes())
     digest.update(pd.util.hash_pandas_object(class_changes,index=False).to_numpy().tobytes())
     signature = digest.hexdigest()
-    if path.exists() and (out/'tables/candidate_diagnostics.csv').exists() and (out/'tables/candidate_test_bets.csv.gz').exists():
+    if path.exists() and (out/'tables/candidate_diagnostics.csv').exists() and (out/'tables/candidate_test_bets.csv.gz').exists() and all((out/'tables'/f).exists() for f in ['standout_backtest.csv.gz','standout_diagnostics.csv']):
         saved = json.loads(path.read_text())
         if saved.get('signature') == signature:
             return saved
-    dev_base, dev = screen(historical_frame(out,history,'tune',yes_dev,class_changes))
-    dev_groups = {key:outcome_stats(group) for key,group in dev.groupby(GROUPS)}
-    allowed = {key for key,stats in dev_groups.items()
-               if stats['bets']>=MIN_BETS and stats['profit_pct']>=MIN_ROI}
-    # Only the already fixed strategy is applied to the held-out outcomes.
-    test_base, test = screen(historical_frame(out,history,'test',yes_test,class_changes))
-    test_groups = {key:outcome_stats(group) for key,group in test.groupby(GROUPS)}
-    groups = []
-    for key in sorted(dev_groups.keys() | test_groups.keys()):
-        groups.append(dict(zip(GROUPS,key), eligible=key in allowed,
-                           development=dev_groups.get(key,outcome_stats(dev.iloc[:0])),
-                           test=test_groups.get(key,outcome_stats(test.iloc[:0]))))
-    test['development_eligible'] = pd.MultiIndex.from_frame(test[GROUPS]).isin(allowed)
-    deployed = test.loc[test.development_eligible]
-    test.to_csv(out/'tables/candidate_test_bets.csv.gz',index=False,compression={'method':'gzip','mtime':0})
+    dev_base, dev, dev_standout = screen_sets(historical_frame(out,history,'tune',yes_dev,class_changes))
+    test_base, test, test_standout = screen_sets(historical_frame(out,history,'test',yes_test,class_changes))
+
+    def evidence(development, heldout):
+        early = {key:outcome_stats(group) for key,group in development.groupby(GROUPS)}
+        late = {key:outcome_stats(group) for key,group in heldout.groupby(GROUPS)}
+        empty = outcome_stats(heldout.iloc[:0])
+        return [dict(zip(GROUPS,key), eligible=key in early and early[key]['bets']>=MIN_BETS
+                     and early[key]['profit_pct']>=MIN_ROI,
+                     development=early.get(key,empty), test=late.get(key,empty))
+                for key in sorted(early.keys() | late.keys())]
+
+    groups = evidence(dev,test)
+    standout_groups = evidence(dev_standout,test_standout)
+    deployed, _ = combine_routes(test,test_standout,eligible_groups(groups),eligible_groups(standout_groups))
+    deployed = deployed.drop(columns='support').assign(development_eligible=True)
+    deployed.to_csv(out/'tables/candidate_test_bets.csv.gz',index=False,compression={'method':'gzip','mtime':0})
+    standout_audit = pd.concat([dev_standout.assign(period='Development'),test_standout.assign(period='Test')])
+    standout_audit.to_csv(out/'tables/standout_backtest.csv.gz',index=False,compression={'method':'gzip','mtime':0})
+    comparisons = []
+    for period, regular, standout in [('Development',dev,dev_standout),('Test',test,test_standout)]:
+        for label, cohort in [('Regular baseline',regular),('Ordinary signal',regular.loc[regular.Signal.eq('Ordinary')]),('All standouts',standout),
+                              *list(standout.groupby('Signal'))]:
+            for key, group in cohort.groupby(GROUPS):
+                comparisons.append(dict(zip(GROUPS,key),period=period,signal=label,**outcome_stats(group)))
+    pd.DataFrame(comparisons).to_csv(out/'tables/standout_diagnostics.csv',index=False)
     diagnostics = split_diagnostics(dev_base,dev,'Development') + split_diagnostics(test_base,test,'Test')
     pd.DataFrame(diagnostics).to_csv(out/'tables/candidate_diagnostics.csv',index=False)
     by_distance = {(r['period'], *(r[k] for k in GROUPS), r['breakdown']):r for r in diagnostics
@@ -137,7 +192,7 @@ def build_review(out, history, report, yes_dev, yes_test, class_changes, history
                  'distance':a['breakdown'].split('=',1)[1], 'development_bets':a['bets'],
                  'development_profit':a['profit_pct'], 'test_bets':b['bets'], 'test_profit':b['profit_pct']}
                 for a,b in covered if a['profit_pct']>0 and b['profit_pct']>0]
-    result = {'signature':signature, 'version':3, 'minimum_bets':MIN_BETS,'minimum_development_roi':MIN_ROI,
+    result = {'signature':signature, 'version':4,'standout_groups':standout_groups, 'minimum_bets':MIN_BETS,'minimum_development_roi':MIN_ROI,
               'development_start':report['tuning_start'],'development_end':report['tuning_end'],
               'test_start':report['test_start'],'test_end':report['test_end'], 'groups':groups,
               'test_races':report['test']['races'], 'test_selected_races':int(deployed.race_key.nunique()),
@@ -148,16 +203,26 @@ def build_review(out, history, report, yes_dev, yes_test, class_changes, history
     return result
 
 
+def eligible_groups(groups):
+    return {tuple(g[key] for key in GROUPS):g for g in groups if g['eligible']}
+
+
 def write_review_candidates(out, today, raw_predictions, review):
     today = today.copy()
     today['raw_prediction'] = pd.Series(raw_predictions)
     classes = [classify_race(a,b) for a,b in zip(today['Race Type + Handicap'],today['Race Group'])]
     today[['race_type','handicap_type']] = pd.DataFrame(classes,index=today.index)
     today['place_fraction'] = [place_terms(a,b,c)[0] for a,b,c in zip(today.field_size,today.Places,today.handicap_type)]
-    _, proposed = screen(today)
-    groups = {(g['Bet_type'],g['race_type'],g['handicap_type']):g for g in review['groups'] if g['eligible']}
-    proposed['support'] = [groups.get(tuple(row)) for row in proposed[GROUPS].to_numpy()]
-    picks = proposed.loc[proposed.support.notna()].copy()
+    _, ordinary, standouts = screen_sets(today)
+    picks, watch = combine_routes(ordinary,standouts,eligible_groups(review['groups']),eligible_groups(review['standout_groups']))
+    all_evidence = {tuple(g[key] for key in GROUPS):g for g in review['standout_groups']}
+    watch['support'] = [all_evidence.get(tuple(row)) for row in watch[GROUPS].to_numpy()]
+    watch['Test_bets'] = [g['test']['bets'] if g else 0 for g in watch.support]
+    watch['Test_profit_pct'] = [g['test']['profit_pct'] if g else None for g in watch.support]
+    watch_columns = KEYS+['RaceID','Course','Time','Bet_type','Race Group','Index','Factors_in_favour','odds_fractional',
+                           'model_order','Places','Signal','Signal_index','Signal_yes','Test_bets','Test_profit_pct']
+    watch = watch.sort_values(['Signal_order','Signal_index','Signal_yes'],ascending=[True,False,False])
+    watch[watch_columns].to_csv(out/'tables/standouts_to_review.csv',index=False)
     picks['Candidate_band'] = np.where(picks.Bet_type.eq('Win'),'win','each_way')
     picks['Candidate_scope'] = picks.race_type+' / '+picks.handicap_type
     picks['Candidate_development_n'] = [g['development']['bets'] for g in picks.support]
@@ -165,17 +230,18 @@ def write_review_candidates(out, today, raw_predictions, review):
     picks['Candidate_test_n'] = [g['test']['bets'] for g in picks.support]
     picks['Candidate_test_roi'] = [g['test']['profit_pct'] for g in picks.support]
     picks['Candidate_test_profitable_pct'] = [g['test']['profitable_pct'] for g in picks.support]
-    picks = picks.sort_values(['Candidate_band','Index','Factors_in_favour','Course','Time','Horse'],
-                              ascending=[False,False,False,True,True,True])
+    picks = picks.sort_values(['Candidate_band','Candidate_route','Index','Factors_in_favour','Course','Time','Horse'],
+                              ascending=[False,False,False,False,True,True,True])
     picks['Candidate_rank'] = picks.groupby('Candidate_band').cumcount()+1
     picks['Is_candidate'] = True
     columns = ['Candidate_band','Candidate_scope','Candidate_rank','Candidate_development_n','Candidate_development_roi',
-               'Candidate_test_n','Candidate_test_roi','Candidate_test_profitable_pct','Index_lead','Index_gap','Is_candidate']
+               'Candidate_test_n','Candidate_test_roi','Candidate_test_profitable_pct','Index_lead','Index_gap','Candidate_route','Signal','Signal_index','Signal_yes','Is_candidate']
     picks.drop(columns=['support','raw_prediction']).to_csv(out/'tables/candidates.csv',index=False)
     today = today.drop(columns=['raw_prediction','race_type','handicap_type','place_fraction']).merge(
         picks[KEYS+columns],how='left',on=KEYS,validate='one_to_one')
     today['Is_candidate'] = today.Is_candidate.eq(True)
-    summary = {**review,'count':len(picks),'card_races':int(today.race_key.nunique()),
+    today['Is_standout_review'] = pd.MultiIndex.from_frame(today[KEYS]).isin(pd.MultiIndex.from_frame(watch[KEYS]))
+    summary = {**review,'standouts_to_review':json.loads(watch[watch_columns].to_json(orient='records')),'count':len(picks),'card_races':int(today.race_key.nunique()),
                'card_selected_races':int(picks.race_key.nunique()),
                'thresholds_use_test':False,'qualification_uses_test':False}
     (out/'tables/candidate_summary.json').write_text(json.dumps(summary,indent=2))

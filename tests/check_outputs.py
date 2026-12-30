@@ -119,6 +119,13 @@ def main():
     assert win.Is_top_pick.all() and win.Index_lead.ge(3).all() and win.Yes_lead.ge(0).all()
     assert ew.odds_fractional.ge(5).all() and ew.model_order.le(ew.Places).all()
     assert ew.Index_gap.le(12).all() and ew.Yes_above_median.gt(0).all()
+    watch=pd.read_csv(out/'tables/standouts_to_review.csv')
+    assert set(zip(watch.race_key,watch.Horse))==set(zip(d.loc[d.Is_standout_review,'race_key'],d.loc[d.Is_standout_review,'Horse']))
+    assert not set(zip(watch.race_key,watch.Horse)) & set(zip(candidates.race_key,candidates.Horse))
+    assert (watch.Signal_index.ge(10) | (watch.Signal_yes.ge(3)&watch.Signal_index.ge(3))).all()
+    for g in candidate_summary['standout_groups']:
+        dev=g['development']
+        assert g['eligible']==(dev['bets']>=candidate_summary['minimum_bets'] and dev['profit_pct']>=candidate_summary['minimum_development_roi'])
     bets=pd.read_csv(out/'tables/candidate_test_bets.csv.gz')
     assert not bets.duplicated(['race_key','Bet_type']).any()
     assert pd.to_datetime(bets.RaceDate).between(start,end).all()

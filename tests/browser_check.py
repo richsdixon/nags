@@ -352,12 +352,14 @@ check('reserve toggle',count()===R.length);
 
 
 const meta=DATA.success.meta.candidates;
-const countCandidates=()=>[...$('view-candidates').querySelectorAll('tbody [data-horse]')].length;
+const countCandidates=()=>[...$('view-candidates').querySelectorAll('[id^=candidate-table-] tbody [data-horse]')].length;
 check('Candidates remains below Card',[...document.querySelectorAll('.sidebar [data-view]')].slice(0,2).map(node=>node.dataset.view).join(',')==='card,candidates');
 check('Test cannot change candidate eligibility',meta.thresholds_use_test===false&&meta.qualification_uses_test===false);
 $('reset').click();document.querySelector('.sidebar [data-view="candidates"]').click();
 check('Win and each-way sections are present',Boolean($('candidate-table-win')&&$('candidate-table-each_way')));
 check('Candidate count matches data',countCandidates()===meta.count);
+check('Unsupported standouts appear in a separate review table',$('standout-table').querySelectorAll('tbody .review-horse').length===meta.standouts_to_review.length);
+check('Review names appear on card without red candidate styling',meta.standouts_to_review.every(w=>R.some(r=>r.race_key===w.race_key&&r.Horse===w.Horse&&candidateClass(r)==='review-horse')));
 check('Candidates show historical bet counts and returns', $('candidate-table-each_way').tHead.textContent.includes('Test bets')&&$('candidate-table-win').tHead.textContent.includes('Test profit %'));
 const originalSort=sortKey,originalDirection=sortDir;
 $('candidate-table-win').querySelector('[data-sort="odds_fractional"]').click();

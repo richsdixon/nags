@@ -39,7 +39,7 @@ def shortlist_guide(success):
 
 def bet_candidate_guide(success):
     meta = success.get('meta', {}).get('candidates', {})
-    if meta.get('version') != 3:
+    if meta.get('version') not in (3,4):
         return ''
     def stats(record):
         roi = record['profit_pct']
@@ -58,6 +58,14 @@ def bet_candidate_guide(success):
         'Class_move=Similar class':'Similar class',
         'Class_move=Unclassified or no prior class':'Unclassified or no prior class',
     }
+    standout_rows = ''.join(f"<tr><td>{escape(r['Bet_type'])}</td><td>{escape(r['race_type'])}</td>"
+        f"<td>{escape(r['handicap_type'])}</td><td>{stats(r['development'])}</td><td>{stats(r['test'])}</td>"
+        f"<td>{'Yes' if r['eligible'] else 'No'}</td></tr>" for r in meta.get('standout_groups',[]))
+    standouts = f'''<h3>Standouts with a large lead</h3>
+<p>Standouts first pass the race and price checks. A lead of 10 Index points, or at least three more Yeses with a lead of at least three Index points, flags a horse. For win, the Index comparison is the second-ranked horse and the Yes comparison is the highest other Yes count. For each-way, the comparisons are the highest Index and highest Yes among horses ranked outside the paid places. Both leads are preferred when several runners qualify.</p>
+<p>Each standout group has its own development results and can earn a shortlist place independently of the regular group. The same 60-bet and −15% development limits apply. The betting shortlist takes a supported standout first, then checks the regular route, with a maximum of one pick per bet type. Purple names are standouts to review when their separate group has insufficient development support. Red names are shortlisted candidates. The historical test year shows the returns for both routes and played no part in their eligibility.</p>
+<div class="table-wrap"><table class="guide-table"><caption>Standout screen by race type · selections / profit %</caption><thead><tr><th>Bet</th><th>Race type</th><th>Handicap</th><th>Development</th><th>Rolling test</th><th>Eligible from development</th></tr></thead><tbody>{standout_rows}</tbody></table></div>
+<p><a href="tables/standout_diagnostics.csv" download>Compare regular, Index-only, Yes-only and combined-lead results</a> · <a href="tables/standout_backtest.csv.gz" download>Standout bet audit</a></p>''' if standout_rows else ''
     distance = meta.get('distance_review', {})
     distance_text = ''
     if distance.get('paired'):
@@ -88,6 +96,7 @@ def bet_candidate_guide(success):
 <li><strong>Each-way.</strong> The horse is priced at 5/1 or longer, ranks within the paid places on raw Index, is within 12 Index points of the leader and has more Yeses than the field median. The highest Index among those horses gets the slot. The race needs at least five runners, a supplied place count and standard place terms. Stakes are 50p win plus 50p place.</li></ul>
 <p>Each screen is checked separately by race type and handicap status. To appear on the Card, its group needs at least {meta['minimum_bets']} bets and a return of at least {meta['minimum_development_roi']:+.0f}% in development. That floor permits modest historical losses and removes the requirement for proof of profit. The rolling test measures returns and the share of bets that made a profit. A negative result is visible in the tables. These historical results use recorded prices, which may be starting prices. The test dates overlap earlier analyses, so future bets provide a fresh check.</p>
 <div class="table-wrap"><table class="guide-table"><caption>Candidate screens by race type · selections / profit %</caption><thead><tr><th>Bet</th><th>Race type</th><th>Handicap</th><th>Development</th><th>Rolling test</th><th>Eligible from development</th></tr></thead><tbody>{group_rows}</tbody></table></div>
+{standouts}
 <h3>Close races, outsiders, class and distance</h3>
 <p>The baseline takes the Index leader below 5/1 for win bets, or the highest Index among runners at 5/1 or above within the paid places for each-way. The screen adds the checks above. The each-way search considers runners behind the Index leader, with the actual place count setting its rank limit. The diagnostics CSV splits returns by places, market position, odds band, class movement and distance band, within race type and handicap status. Smaller groups are marked and distance does not set another eligibility rule.</p>
 <p>Class is already in the Index, including the difference between today’s class and the horse’s average in its form window. Lower class numbers indicate a higher grade. The comparison uses a half-class difference to distinguish moves and keeps missing class separate, including unclassified Irish races. Class stays within the Race conditions factor.</p>

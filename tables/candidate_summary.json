@@ -1,6 +1,344 @@
 {
-  "signature": "7e4a97f62a3e2c45086b117daa117f883272517764af93e30fe2e9fba540a30a",
-  "version": 3,
+  "signature": "852a4aeebdcef1fb9b628b484077f066eed2886fee7baa3d17f1c95b2d249c80",
+  "version": 4,
+  "standout_groups": [
+    {
+      "Bet_type": "Each-way",
+      "race_type": "Chase",
+      "handicap_type": "Handicap",
+      "eligible": false,
+      "development": {
+        "bets": 198,
+        "wins": 18,
+        "places": 63,
+        "stake": 198.0,
+        "returned": 158.7875,
+        "profit_pct": -19.8043,
+        "profitable_pct": 28.2828
+      },
+      "test": {
+        "bets": 231,
+        "wins": 20,
+        "places": 70,
+        "stake": 231.0,
+        "returned": 179.6375,
+        "profit_pct": -22.2348,
+        "profitable_pct": 29.4372
+      }
+    },
+    {
+      "Bet_type": "Each-way",
+      "race_type": "Chase",
+      "handicap_type": "Non-Handicap",
+      "eligible": false,
+      "development": {
+        "bets": 24,
+        "wins": 3,
+        "places": 10,
+        "stake": 24.0,
+        "returned": 25.1125,
+        "profit_pct": 4.6354,
+        "profitable_pct": 41.6667
+      },
+      "test": {
+        "bets": 34,
+        "wins": 0,
+        "places": 8,
+        "stake": 34.0,
+        "returned": 10.85,
+        "profit_pct": -68.0882,
+        "profitable_pct": 17.6471
+      }
+    },
+    {
+      "Bet_type": "Each-way",
+      "race_type": "Flat",
+      "handicap_type": "Handicap",
+      "eligible": false,
+      "development": {
+        "bets": 850,
+        "wins": 84,
+        "places": 291,
+        "stake": 850.0,
+        "returned": 697.2125,
+        "profit_pct": -17.975,
+        "profitable_pct": 31.4118
+      },
+      "test": {
+        "bets": 1194,
+        "wins": 120,
+        "places": 373,
+        "stake": 1194.0,
+        "returned": 1047.175,
+        "profit_pct": -12.2969,
+        "profitable_pct": 28.5595
+      }
+    },
+    {
+      "Bet_type": "Each-way",
+      "race_type": "Flat",
+      "handicap_type": "Non-Handicap",
+      "eligible": true,
+      "development": {
+        "bets": 426,
+        "wins": 39,
+        "places": 162,
+        "stake": 426.0,
+        "returned": 365.575,
+        "profit_pct": -14.1843,
+        "profitable_pct": 34.9765
+      },
+      "test": {
+        "bets": 520,
+        "wins": 56,
+        "places": 196,
+        "stake": 520.0,
+        "returned": 483.575,
+        "profit_pct": -7.0048,
+        "profitable_pct": 34.8077
+      }
+    },
+    {
+      "Bet_type": "Each-way",
+      "race_type": "Hurdle",
+      "handicap_type": "Handicap",
+      "eligible": true,
+      "development": {
+        "bets": 296,
+        "wins": 31,
+        "places": 107,
+        "stake": 296.0,
+        "returned": 260.825,
+        "profit_pct": -11.8834,
+        "profitable_pct": 33.1081
+      },
+      "test": {
+        "bets": 392,
+        "wins": 42,
+        "places": 137,
+        "stake": 392.0,
+        "returned": 411.8875,
+        "profit_pct": 5.0733,
+        "profitable_pct": 32.6531
+      }
+    },
+    {
+      "Bet_type": "Each-way",
+      "race_type": "Hurdle",
+      "handicap_type": "Non-Handicap",
+      "eligible": false,
+      "development": {
+        "bets": 209,
+        "wins": 17,
+        "places": 80,
+        "stake": 209.0,
+        "returned": 159.3,
+        "profit_pct": -23.7799,
+        "profitable_pct": 34.9282
+      },
+      "test": {
+        "bets": 272,
+        "wins": 20,
+        "places": 90,
+        "stake": 272.0,
+        "returned": 201.6875,
+        "profit_pct": -25.8502,
+        "profitable_pct": 30.1471
+      }
+    },
+    {
+      "Bet_type": "Each-way",
+      "race_type": "Hurdle Chase",
+      "handicap_type": "Non-Handicap",
+      "eligible": false,
+      "development": {
+        "bets": 0,
+        "wins": 0,
+        "places": 0,
+        "stake": 0.0,
+        "returned": 0.0,
+        "profit_pct": null,
+        "profitable_pct": null
+      },
+      "test": {
+        "bets": 1,
+        "wins": 0,
+        "places": 0,
+        "stake": 1.0,
+        "returned": 0.0,
+        "profit_pct": -100.0,
+        "profitable_pct": 0.0
+      }
+    },
+    {
+      "Bet_type": "Win",
+      "race_type": "Chase",
+      "handicap_type": "Handicap",
+      "eligible": false,
+      "development": {
+        "bets": 185,
+        "wins": 60,
+        "places": 0,
+        "stake": 185.0,
+        "returned": 155.2057,
+        "profit_pct": -16.105,
+        "profitable_pct": 32.4324
+      },
+      "test": {
+        "bets": 174,
+        "wins": 56,
+        "places": 0,
+        "stake": 174.0,
+        "returned": 163.7712,
+        "profit_pct": -5.8786,
+        "profitable_pct": 32.1839
+      }
+    },
+    {
+      "Bet_type": "Win",
+      "race_type": "Chase",
+      "handicap_type": "Non-Handicap",
+      "eligible": false,
+      "development": {
+        "bets": 89,
+        "wins": 39,
+        "places": 0,
+        "stake": 89.0,
+        "returned": 68.2712,
+        "profit_pct": -23.2908,
+        "profitable_pct": 43.8202
+      },
+      "test": {
+        "bets": 106,
+        "wins": 45,
+        "places": 0,
+        "stake": 106.0,
+        "returned": 86.9177,
+        "profit_pct": -18.0021,
+        "profitable_pct": 42.4528
+      }
+    },
+    {
+      "Bet_type": "Win",
+      "race_type": "Flat",
+      "handicap_type": "Handicap",
+      "eligible": true,
+      "development": {
+        "bets": 711,
+        "wins": 237,
+        "places": 0,
+        "stake": 711.0,
+        "returned": 670.9682,
+        "profit_pct": -5.6304,
+        "profitable_pct": 33.3333
+      },
+      "test": {
+        "bets": 405,
+        "wins": 128,
+        "places": 0,
+        "stake": 405.0,
+        "returned": 400.7169,
+        "profit_pct": -1.0576,
+        "profitable_pct": 31.6049
+      }
+    },
+    {
+      "Bet_type": "Win",
+      "race_type": "Flat",
+      "handicap_type": "Non-Handicap",
+      "eligible": true,
+      "development": {
+        "bets": 882,
+        "wins": 428,
+        "places": 0,
+        "stake": 882.0,
+        "returned": 867.287,
+        "profit_pct": -1.6681,
+        "profitable_pct": 48.5261
+      },
+      "test": {
+        "bets": 644,
+        "wins": 288,
+        "places": 0,
+        "stake": 644.0,
+        "returned": 592.9702,
+        "profit_pct": -7.9239,
+        "profitable_pct": 44.7205
+      }
+    },
+    {
+      "Bet_type": "Win",
+      "race_type": "Hurdle",
+      "handicap_type": "Handicap",
+      "eligible": false,
+      "development": {
+        "bets": 229,
+        "wins": 78,
+        "places": 0,
+        "stake": 229.0,
+        "returned": 185.7286,
+        "profit_pct": -18.8958,
+        "profitable_pct": 34.0611
+      },
+      "test": {
+        "bets": 145,
+        "wins": 51,
+        "places": 0,
+        "stake": 145.0,
+        "returned": 161.8492,
+        "profit_pct": 11.6202,
+        "profitable_pct": 35.1724
+      }
+    },
+    {
+      "Bet_type": "Win",
+      "race_type": "Hurdle",
+      "handicap_type": "Non-Handicap",
+      "eligible": true,
+      "development": {
+        "bets": 409,
+        "wins": 218,
+        "places": 0,
+        "stake": 409.0,
+        "returned": 378.9797,
+        "profit_pct": -7.3399,
+        "profitable_pct": 53.3007
+      },
+      "test": {
+        "bets": 402,
+        "wins": 200,
+        "places": 0,
+        "stake": 402.0,
+        "returned": 399.8084,
+        "profit_pct": -0.5452,
+        "profitable_pct": 49.7512
+      }
+    },
+    {
+      "Bet_type": "Win",
+      "race_type": "Hurdle Chase",
+      "handicap_type": "Unknown",
+      "eligible": false,
+      "development": {
+        "bets": 0,
+        "wins": 0,
+        "places": 0,
+        "stake": 0.0,
+        "returned": 0.0,
+        "profit_pct": null,
+        "profitable_pct": null
+      },
+      "test": {
+        "bets": 1,
+        "wins": 0,
+        "places": 0,
+        "stake": 1.0,
+        "returned": 0.0,
+        "profit_pct": -100.0,
+        "profitable_pct": 0.0
+      }
+    }
+  ],
   "minimum_bets": 60,
   "minimum_development_roi": -15.0,
   "development_start": "2024-12-28",
@@ -346,7 +684,7 @@
     }
   ],
   "test_races": 12924,
-  "test_selected_races": 5906,
+  "test_selected_races": 6271,
   "distance_review": {
     "paired": 61,
     "covered": 40,
@@ -2984,15 +3322,112 @@
       "profitable_pct": 36.1713
     },
     "Each-way": {
-      "bets": 2304,
-      "wins": 198,
-      "places": 708,
-      "stake": 2304.0,
-      "returned": 1960.65,
-      "profit_pct": -14.9023,
-      "profitable_pct": 29.1667
+      "bets": 2696,
+      "wins": 240,
+      "places": 848,
+      "stake": 2696.0,
+      "returned": 2375.7375,
+      "profit_pct": -11.8792,
+      "profitable_pct": 29.7849
     }
   },
+  "standouts_to_review": [
+    {
+      "race_key": "2026-12-30|Newcastle|1725|12",
+      "Horse": "Concert Boy",
+      "RaceID": 12,
+      "Course": "Newcastle",
+      "Time": "1725",
+      "Bet_type": "Each-way",
+      "Race Group": "Fh",
+      "Index": 68.75,
+      "Factors_in_favour": 11,
+      "odds_fractional": 10.0,
+      "model_order": 1,
+      "Places": 3.0,
+      "Signal": "Both leads",
+      "Signal_index": 23.95,
+      "Signal_yes": 5,
+      "Test_bets": 1194,
+      "Test_profit_pct": -12.2969
+    },
+    {
+      "race_key": "2026-12-30|Newcastle|1755|13",
+      "Horse": "Electric Avenue",
+      "RaceID": 13,
+      "Course": "Newcastle",
+      "Time": "1755",
+      "Bet_type": "Each-way",
+      "Race Group": "Fh",
+      "Index": 59.75,
+      "Factors_in_favour": 10,
+      "odds_fractional": 14.0,
+      "model_order": 2,
+      "Places": 3.0,
+      "Signal": "Both leads",
+      "Signal_index": 12.82,
+      "Signal_yes": 5,
+      "Test_bets": 1194,
+      "Test_profit_pct": -12.2969
+    },
+    {
+      "race_key": "2026-12-30|Haydock|1315|3",
+      "Horse": "Fiery Logic",
+      "RaceID": 3,
+      "Course": "Haydock",
+      "Time": "1315",
+      "Bet_type": "Each-way",
+      "Race Group": "Hnh",
+      "Index": 48.64,
+      "Factors_in_favour": 5,
+      "odds_fractional": 7.0,
+      "model_order": 1,
+      "Places": 2.0,
+      "Signal": "Both leads",
+      "Signal_index": 11.26,
+      "Signal_yes": 3,
+      "Test_bets": 272,
+      "Test_profit_pct": -25.8502
+    },
+    {
+      "race_key": "2026-12-30|Newcastle|1825|14",
+      "Horse": "Hilltop",
+      "RaceID": 14,
+      "Course": "Newcastle",
+      "Time": "1825",
+      "Bet_type": "Each-way",
+      "Race Group": "Fh",
+      "Index": 55.87,
+      "Factors_in_favour": 9,
+      "odds_fractional": 14.0,
+      "model_order": 1,
+      "Places": 2.0,
+      "Signal": "Yes lead",
+      "Signal_index": 9.97,
+      "Signal_yes": 3,
+      "Test_bets": 1194,
+      "Test_profit_pct": -12.2969
+    },
+    {
+      "race_key": "2026-12-30|Taunton|1300|18",
+      "Horse": "Trooper Bisdee",
+      "RaceID": 18,
+      "Course": "Taunton",
+      "Time": "1300",
+      "Bet_type": "Each-way",
+      "Race Group": "Hnh",
+      "Index": 57.29,
+      "Factors_in_favour": 7,
+      "odds_fractional": 8.0,
+      "model_order": 2,
+      "Places": 3.0,
+      "Signal": "Yes lead",
+      "Signal_index": 5.32,
+      "Signal_yes": 4,
+      "Test_bets": 272,
+      "Test_profit_pct": -25.8502
+    }
+  ],
   "count": 11,
   "card_races": 23,
   "card_selected_races": 10,
