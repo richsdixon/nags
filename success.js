@@ -31,13 +31,13 @@ for(const prefix of ['success-index','success-chance'])for(const side of ['min',
     function updateRange(){if(input.value==='')return;let value=Number(input.value);if(!Number.isFinite(value))return;input.value=Math.min(100,Math.max(0,value));const [low,high]=successBounds(prefix);if(low>high)input.value=side==='min'?high:low;renderSuccess()}
     input.addEventListener('input',updateRange);input.addEventListener('change',()=>{if(input.value==='')input.value=side==='min'?0:100;updateRange()});
 }
-function successMatchingSelections(ignoreRank=false){
+function successMatchingSelections(){
     const [lowIndex,highIndex]=successBounds('success-index'),[lowChance,highChance]=successBounds('success-chance');
     const lowYes=Number($('success-yes-min').value),highYes=Number($('success-yes-max').value),yesActive=successYesRangeActive();
     const chanceActive=lowChance>0||highChance<100,within=$('success-rank-mode').value==='within_places';
     const raceType=$('success-race-type').value,handicap=$('success-handicap').value,oddsActive=successOddsRangeActive();
     const lowOdds=successOddsValues[Number($('success-odds-min').value)],highOdds=successOddsValues[Number($('success-odds-max').value)];
-    return successObservations.filter(row=>{const group=successGroups[row.group_index];const rankOK=within?Number.isFinite(row.Places)&&row.Rank>=1&&row.Rank<=row.Places:row.top_pick===1;return (ignoreRank||rankOK)&&group&&(!yesActive||(Number.isInteger(row.Factors_in_favour)&&row.Factors_in_favour>=lowYes&&row.Factors_in_favour<=highYes))&&(!raceType||group.race_type===raceType)&&(!handicap||group.handicap_type===handicap)&&row.Index>=lowIndex-1e-8&&row.Index<=highIndex+1e-8&&(!chanceActive||(Number.isFinite(row.place_chance_pct)&&row.place_chance_pct>=lowChance-1e-8&&row.place_chance_pct<=highChance+1e-8))&&(!oddsActive||(Number.isFinite(row.odds_fractional)&&row.odds_fractional>=lowOdds-1e-8&&row.odds_fractional<=highOdds+1e-8))});
+    return successObservations.filter(row=>{const group=successGroups[row.group_index];const rankOK=within?Number.isFinite(row.Places)&&row.Rank>=1&&row.Rank<=row.Places:row.top_pick===1;return rankOK&&group&&(!yesActive||(Number.isInteger(row.Factors_in_favour)&&row.Factors_in_favour>=lowYes&&row.Factors_in_favour<=highYes))&&(!raceType||group.race_type===raceType)&&(!handicap||group.handicap_type===handicap)&&row.Index>=lowIndex-1e-8&&row.Index<=highIndex+1e-8&&(!chanceActive||(Number.isFinite(row.place_chance_pct)&&row.place_chance_pct>=lowChance-1e-8&&row.place_chance_pct<=highChance+1e-8))&&(!oddsActive||(Number.isFinite(row.odds_fractional)&&row.odds_fractional>=lowOdds-1e-8&&row.odds_fractional<=highOdds+1e-8))});
 }
 ['success-race-type','success-handicap','success-rank-mode'].forEach(id=>$(id).addEventListener('change',renderSuccess));
 function successSelectedGroups(){return successGroups.filter(group=>(!$('success-race-type').value||group.race_type===$('success-race-type').value)&&(!$('success-handicap').value||group.handicap_type===$('success-handicap').value))}
@@ -77,7 +77,10 @@ function renderSuccess(){
     const cell=(value,field)=>'<td class="num"'+(field?' data-success="'+field+'"':'')+'>'+value+'</td>';
     const price=row=>'<th scope="row">'+esc(row.price)+(row.top_index_runners<30?'<span class="success-small" title="Fewer than 30 selections"> *</span>':'')+'</th>';
     $('success-period').textContent=meta.test_races?meta.test_start+' to '+meta.test_end+' · '+n(total.races)+' selected test races · '+n(total.top_index_runners)+' selections · '+(within?'Index rank within places':'one top-index horse per race'):'';
-    const favouriteSelections=successMatchingSelections(true).filter(row=>row.favourite_pick===1);
+    const favouriteOddsActive=successOddsRangeActive();
+    const favouriteLow=successOddsValues[Number($('success-odds-min').value)];
+    const favouriteHigh=successOddsValues[Number($('success-odds-max').value)];
+    const favouriteSelections=successObservations.filter(row=>row.favourite_pick===1&&(!favouriteOddsActive||(row.odds_fractional>=favouriteLow-1e-8&&row.odds_fractional<=favouriteHigh+1e-8)));
     const favouriteTotal=successTotals(successVisibleRows(favouriteSelections));
     function summaryGrid(target,summary){
         const headings=['Bet','Selections','Staked','Returned','Profit','Profit %'];

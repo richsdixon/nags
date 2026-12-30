@@ -227,6 +227,15 @@ const favouriteRows=auditCandidates.filter(row=>row.favourite_pick===1);
 check('One unique favourite per race',new Set(favouriteRows.map(row=>row.race_index)).size===favouriteRows.length);
 check('Favourite and Index summaries have aligned rows',$('success-index-summary').children.length===24&&$('success-favourite-summary').children.length===24);
 check('Favourite summary matches settled selection count',Number($('success-favourite-summary').children[7].textContent.replaceAll(',',''))===favouriteRows.length);
+const favouriteCount=()=>Number($('success-favourite-summary').children[7].textContent.replaceAll(',',''));
+const originalFavouriteCount=favouriteCount();
+$('success-race-type').value=successGroups[0].race_type;$('success-race-type').dispatchEvent(new Event('change'));
+check('Race type does not filter Favourite Pick',favouriteCount()===originalFavouriteCount);
+$('success-race-type').value='';$('success-race-type').dispatchEvent(new Event('change'));
+$('success-odds-max').value=Math.floor(successOddsLast/2);$('success-odds-max').dispatchEvent(new Event('input'));
+check('Success odds range filters Favourite Pick',favouriteCount()===favouriteRows.filter(row=>row.odds_fractional<=successOddsValues[Math.floor(successOddsLast/2)]+1e-8).length);
+resetSuccessOddsRange();renderSuccess();
+
 const auditMoney=rows=>rows.map(row=>({strategy_stake:row.win_stake+row.place_stake,strategy_return:row.win_return+row.place_return}));
 function setSuccessNumber(id,value){$(id).value=value;$(id).dispatchEvent(new Event('input',{bubbles:true}))}
 check('Success starts with all races and all handicap types',$('view-success').classList.contains('active')&&!$('filters').hidden&&!$('success-filters').hidden&&$('success-race-type').value===''&&$('success-handicap').value==='');
