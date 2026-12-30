@@ -417,7 +417,7 @@ check('All Yes families give full bar',parseFloat(scoreHolder.querySelector('.sc
 scoreHolder.innerHTML=scoreMarkup({Factors_in_favour:DATA.display.yes_max/2},'Factors_in_favour');
 check('Half Yes families give half bar',parseFloat(scoreHolder.querySelector('.score-fill').style.width)===50);
 check('Card and Factors show blue score bars',$('card-table').querySelectorAll('[data-score="Index"]').length===R.length&&$('factor-table').querySelectorAll('[data-score="Factors_in_favour"]').length===R.length);
-check('Index cell uses bar rather than solid blue background',getComputedStyle($('card-table').querySelector('.index')).backgroundColor!=='rgb(14, 134, 200)'&&getComputedStyle($('card-table').querySelector('.score-fill:not([hidden])')).backgroundColor==='rgb(14, 134, 200)');
+check('Index cell uses bar rather than solid blue background',getComputedStyle($('card-table').querySelector('.index')).backgroundColor!=='rgb(14, 134, 200)'&&getComputedStyle($('card-table').querySelector('.score-fill:not([hidden])')).backgroundColor==='rgb(82, 169, 219)');
 const reserveDemo=R.find(row=>!row.reserve&&Number.isFinite(row.odds_fractional)&&row.odds_fractional>0),reserveBackup={...reserveDemo};
 reserveDemo.reserve=true;reserveDemo.Rank=null;reserveDemo.Is_candidate=false;render();
 const reserveButton=table=>[...$(table).querySelectorAll('[data-horse]')].find(button=>button.dataset.horse===reserveDemo.Horse&&button.dataset.race===String(reserveDemo.RaceID));
