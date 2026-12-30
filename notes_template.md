@@ -275,7 +275,7 @@ This is an explanation of the model, not proof that changing weight, rating, tra
 | Current information | Rating, weight, age, draw and freshness cannot receive Yes if their corresponding current measurement is unavailable—even if missingness has a positive model contribution. |
 | Declaration status | The horse must not be a reserve. |
 
-The threshold is the 75th percentile of supported positive contributions from the earlier development period. For a factor and form window with fewer than 200 examples, the rule pools reference effects from the same factor across windows. If the pooled factor also has fewer than 200 positive examples, it uses the 0.10-point floor. A contribution must strictly exceed the final threshold. The same evidence checks and support minimums apply. The Index itself is unchanged.
+The threshold is the 50th percentile of supported positive contributions from the earlier development period. For a factor and form window with fewer than 200 examples, the rule pools reference effects from the same factor across windows. If the pooled factor also has fewer than 200 positive examples, it uses the 0.10-point floor. A contribution must strictly exceed the final threshold. The same evidence checks and support minimums apply. The Index itself is unchanged.
 
 The rolling test applies the two Yes rules to identical Index forecasts and compares the complete candidate screens, with the original and revised eligibility groups each determined in development. The upper-quartile rule is chosen to mark notable factor effects. The test results show the practical trade-off in coverage and returns. [Thresholds](tables/yes_thresholds.csv) · [Yes frequency](tables/yes_factor_comparison.csv) · [Betting comparison](tables/yes_policy_comparison.csv)
 

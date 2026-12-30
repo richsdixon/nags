@@ -98,7 +98,7 @@
     }
   },
   "yes_rule": {
-    "percentile": 0.75,
+    "percentile": 0.5,
     "minimum_reference": 200,
     "absolute_floor": 0.1,
     "development_end": "2025-12-27"
@@ -107,6 +107,6 @@
     "count": 9,
     "thresholds_use_test": false,
     "qualification_uses_test": false,
-    "candidate_review_signature": "0058cccce04f08149b8fe1004d575bd30dc37b797c7c1b0664c4d46ab5d15569"
+    "candidate_review_signature": "ba548d8cda99f9ec3267c0c63488aa5281a2a29a8a76e71ea9d43c8a31fbd065"
   }
 }

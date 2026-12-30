@@ -3,7 +3,7 @@ import numpy as np
 
 from factor_rules import MIN_EFFECT, yes_mask
 
-PERCENTILE = .75
+PERCENTILE = .50
 MIN_REFERENCE = 200
 
 

@@ -17,7 +17,7 @@ class RelativeYesTests(unittest.TestCase):
         reliable={(w,f):True for w in windows for f in factors}
         report={'tuning_start':'2024-12-28','tuning_end':'2025-12-27','test_start':'2025-12-28'}
         policy=fit_thresholds(frame,windows,factors,effects,support,reliable,report)
-        self.assertAlmostEqual(threshold_values(policy,['recent'],'Form')[0],np.quantile(effects[:219,0],.75))
+        self.assertAlmostEqual(threshold_values(policy,['recent'],'Form')[0],np.quantile(effects[:219,0],.50))
         self.assertGreater(threshold_values(policy,['medium'],'Form')[0],1)
         self.assertEqual(threshold_values(policy,['recent'],'Race conditions')[0],.1)
         result=calibrated_mask(frame.iloc[:3],'Form',[1.5,1.75,3],[3,3,0],[True]*3,[1.75]*3)
