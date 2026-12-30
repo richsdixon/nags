@@ -56,13 +56,11 @@ def history_identity(path,as_of=None):
 
 
 def validation_dates(d):
-    """Latest calendar year completed by history's last date; independent of Today."""
+    """Rolling 12 months ending on the latest eligible historical result date."""
     last = d.loc[d.Type.eq('Hist'), 'RaceDate'].max()
     if pd.isna(last):
-        raise ValueError('No historical dates for calendar-year validation')
-    # Dec 31 completes that year; an unfinished year never becomes the test season.
-    completed_through = last.normalize() + pd.Timedelta(days=1)
-    test_end = pd.Timestamp(year=completed_through.year, month=1, day=1)
+        raise ValueError('No historical dates for rolling validation')
+    test_end = last.normalize() + pd.Timedelta(days=1)
     test_start = test_end - pd.DateOffset(years=1)
     return test_start - pd.DateOffset(years=1), test_start, test_end
 
@@ -88,7 +86,10 @@ def cached_training(bundle,model_dir,signature):
     if state.get('signature')!=signature:return None
     for name in TRAINING_TABLES:
         if not (Path(bundle)/'tables'/name).exists():return None
-    for name in state['required_models']:
+    required_models = list(state['required_models'])
+    if state['report'].get('validation_policy') == 'rolling_12_months_frozen_form':
+        required_models += [name.replace('_test.cbm','_tune.cbm') for name in required_models]
+    for name in required_models:
         path=Path(model_dir)/name
         metadata=path.with_suffix('.json')
         if not path.exists() or not metadata.exists():return None

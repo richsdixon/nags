@@ -64,7 +64,7 @@ def place_terms(runners, places, handicap):
 
 
 def settle_selections(predictions, history, rank_mode='top'):
-    if rank_mode not in ['top','within_places','candidates']:
+    if rank_mode not in ['top','within_places','candidates','all']:
         raise ValueError('Unknown Success rank mode')
     keys = ['race_key', 'Horse']
     if predictions.empty:
@@ -105,7 +105,7 @@ def settle_selections(predictions, history, rank_mode='top'):
     test['within_places'] = (test.Places.notna() & test.Rank.ge(1) & test.Rank.le(test.Places)).astype(int)
     test['race_index'] = test.groupby('race_key',sort=True).ngroup()
     take = test.top_pick.eq(1) if rank_mode=='top' else test.within_places.eq(1) if rank_mode=='within_places' else test.top_pick.eq(1)|test.within_places.eq(1)
-    top = test.loc[take].copy()
+    top = test.copy() if rank_mode == 'all' else test.loc[take].copy()
     # Field coverage, not a model probability that this particular horse places.
     top['place_chance_pct'] = (100*top.Places/top.Run).where(
         top.Places.ge(0) & top.Places.le(top.Run) & top.Run.gt(0))

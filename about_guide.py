@@ -27,30 +27,70 @@ def shortlist_guide(success):
         reference = f'''<div class="table-wrap"><table class="guide-table"><caption>Candidate thresholds · development: {development} · test: {test}</caption><thead><tr><th scope="col">Race type</th><th scope="col" class="num">Index at least</th><th scope="col" class="num">Yes at least</th><th scope="col" class="num">Development matches / total</th><th scope="col" class="num">Test selections</th><th scope="col" class="num">Test win %</th><th scope="col" class="num">Test profit %</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 <p class="footnote">Each cutoff is the development upper quartile (above roughly three quarters of past top picks), rounded up separately for Index and Yes. Use both together. Only groups with at least 100 development top picks qualify. Matching counts describe development coverage, not winners. The cutoffs use no test outcomes or returns; the test columns assess them unchanged. Profit uses the Success convention: £1 win below 5/1, 50p win + 50p place at 5/1+. Losses remain visible. Fewer than 30 test selections is a small sample. <a href="tables/shortlist_rules.csv" download>Rules</a> · <a href="tables/shortlist_test_results.csv" download>Test results</a>.</p>'''
     return '''<h3>Model-score reference thresholds</h3>
-<p>The table below describes relatively high Index/Yes scores using earlier development data. These reference cutoffs do not establish profitable bets and no longer determine Candidates by themselves. The Candidates tab instead applies the price-band historical-return checks above.</p>''' + reference + '''
+<p>The table below describes relatively high Index/Yes scores using earlier development data. These reference cutoffs do not establish profitable bets and no longer determine Candidates by themselves. The Candidates tab instead applies the win and each-way screens above.</p>''' + reference + '''
 <p><strong>Reserves and ordering.</strong> Reserves are always available in the card and shown with mid-grey names, including details and scatter hovers. They stay visible alongside the Top ranked / Rank within places selections, but remain provisional and unranked; they never qualify as Candidates or affect active-field comparisons. Course, race, search and odds filters still apply. Card and Factors default to race time ascending, then odds ascending within each race, then Index descending for equal odds. The top panel lets you choose race order, runner order and a tie-break independently. Turn off Keep races together for whole-card sorting. Reset restores the default hierarchy; Candidates retain their separate evidence order.</p>
 <p><strong>Blue bars behind scores.</strong> Index bars show historical percentile among the frozen test-year runner forecasts: empty at the 1st percentile, half-full at the median and full at the 99th, clamped outside that range and interpolated between percentile reference points. This is linear in percentile, not a linear raw-Index scale or a winning probability. Yes bars are linear from zero to the total factor-family count (16 in this snapshot). The numbers, ranks and eligibility do not change. <a href="tables/score_display_scale.json">Historical bar reference</a>.</p>
 <p><strong>The model has already assessed the available evidence.</strong> Form, distance, going, course, draw, weight, official rating and trainer/jockey records already feed the Index and Yes values. You do not need to score those factors again by hand. The detail panel explains the model's assessment; it is not an additional independent recommendation.</p>
 <p><strong>What does Yes add?</strong> It counts factor families whose contribution is positive against this field and whose evidence checks pass. Those contributions already help form the Index. Yes is an eligibility requirement and a tie-break here; it is not added to Index as another independent score. Related factors overlap.</p>
 <p><strong>What remains outside this assessment?</strong> Late withdrawals, changed going or other updates missing from the file can make the saved card stale. The Index predicts rivals beaten, rather than a calibrated chance of winning: Index 70 is not a 70% win chance. It therefore does not supply a fair betting price or establish value at the offered odds. These are limits of the available data and model, not a request to redo its form analysis.</p>
 <p><strong>Use Success to challenge the shortlist.</strong> Match race type, handicap status, Index, Yes and odds filters. Look at selections and profit %, not just win %. Small filtered samples can flatter a rule, and trying many cutoffs can find lucky patterns. Pick a simple rule and record its future results before treating it as established.</p>
-<p class="footnote"><strong>Why the caution?</strong> The Index, Yes gates and combinations above are established using earlier history. The complete test year assesses them without changing the rules. Choosing new cutoffs after viewing Success results remains exploratory. This season was inspected in earlier project iterations, so forward results are still needed before treating any combination as established or profitable.</p>'''
+<p class="footnote"><strong>Why the caution?</strong> The Index, Yes gates and combinations above are established using earlier history. The rolling test year assesses them without changing the rules. Choosing new cutoffs after viewing Success results remains exploratory. This season was inspected in earlier project iterations, so forward results are still needed before treating any combination as established or profitable.</p>'''
 
 
 def bet_candidate_guide(success):
-    meta=success.get('meta',{}).get('candidates',{})
-    if not meta.get('bands'):return ''
-    rows=[]
-    for rule in meta.get('rules',[]):
-        dev=rule['development'];test=rule['confirmation']
-        cuts=('Top Index only' if not rule['index_min'] else str(rule['index_min']))+' / '+('no minimum' if not rule['yes_min'] else str(rule['yes_min']))
-        scope=rule['race_type']+(' · '+rule['handicap_type'] if rule['handicap_type'] else '')
-        rows.append('<tr><td>'+escape(next((b['heading'] for b in meta['bands'] if b['key']==rule['band']),rule['band']))+'</td><th scope="row">'+escape(scope)+'</th><td>'+escape(cuts)+'</td><td>'+str(dev['n'])+' / '+f"{dev['roi']:.1f}%"+'</td><td>'+str(test['n'])+' / '+('—' if test['roi'] is None else f"{test['roi']:.1f}%")+'</td><td>'+escape(rule['status'])+'</td></tr>')
-    active=sum(b['active_rules'] for b in meta['bands'])
-    return f'''<h3>Candidates by bet type</h3>
-<p>The Candidates tab has three independent sections: <strong>straight win below 5/1</strong>, <strong>50p each-way from 5/1 through 12/1</strong>, and <strong>50p each-way above 12/1</strong>. Total stake is £1 per selection. Exactly 5/1 and 12/1 belong to the middle band. Red names identify qualifying selections; a Stronger badge identifies stricter historical support. No category is filled to meet a quota.</p>
-<p><strong>{active} qualified rules.</strong> A price band or high Index alone is insufficient. Each-way evidence excludes races with fewer than five runners, unknown supplied place counts and unverified/nonstandard terms. The historical comparison on Candidates shows top-index horses separately by race type, handicap status and price before strategy filtering, so it can reveal a losing baseline even when a particular filtered rule is profitable. Losing less is not evidence of a sustainable edge.</p>
-<div class="table-wrap"><table class="guide-table"><caption>All frozen development candidates, including failed confirmation · {escape(meta['development_start'])}–{escape(meta['development_end'])} development; {escape(meta['confirmation_start'])}–{escape(meta['confirmation_end'])} confirmation</caption><thead><tr><th>Price band</th><th>Race scope</th><th>Index / Yes at least</th><th>Development bets / profit %</th><th>Confirmation bets / profit %</th><th>Decision</th></tr></thead><tbody>{''.join(rows) or '<tr><td colspan="6">No pre-test rule met the minimum evidence requirements.</td></tr>'}</tbody></table></div>
-<p><strong>How a rule qualifies:</strong> at least 200 win bets or 100 each-way bets in both years, with at least 60 or 30 respectively in each half-year; positive overall profit and positive profit in both halves; at least three profitable quarters; and still profitable after removing the best-returning bet. Only earlier development results choose cutoffs. A fixed search examines each race-type/handicap group separately, Index 0 or 50–90 in steps of two, and Yes 0 or 6–16. Zero means no additional minimum. One rule per price-band/race-type/handicap group is selected using a conservative development return score; confirmation only accepts or rejects it, without trying runners-up.</p>
-<p><strong>Which are the better-supported selections?</strong> Stronger requires a positive one-sided lower bootstrap return bound, adjusted for the number of submitted rules. Calendar months are resampled as blocks; the displayed ordinary interval covers the middle 95% of resampled historical returns. There are no pooled strategy rules or pooled qualification vetoes. A losing race-type/handicap group cannot hide a supported group, and pooled profitability cannot qualify an unsupported group. If no price band qualifies for a race-type/handicap combination, that entire combination is excluded from Candidates. The same group can qualify in one price band and remain excluded in another. Within each section, stronger support comes first, followed by Index, Yes and Index lead. None of these quantities is an individual expected profit or calibrated win chance.</p>
-<p class="footnote">The confirmation year qualifies this added strategy layer, so returns for the accepted subset are not another independent test. The year was inspected in earlier iterations. Twelve monthly blocks and two historical seasons cannot prove long-run sustainability; future results are still needed. Prices may be starting prices with unknown capture time, and settlement estimates omit deductions, commission and bookmaker rounding. Index predictions, pre-test Yes gates and form windows are unchanged. <a href="tables/bet_type_performance.csv" download>Bet-type comparison</a> · <a href="tables/bet_type_rules.csv" download>Frozen rule results</a> · <a href="tables/bet_type_policy.json">Full policy and diagnostics</a>.</p>'''
+    meta = success.get('meta', {}).get('candidates', {})
+    if meta.get('version') != 3:
+        return ''
+    def stats(record):
+        roi = record['profit_pct']
+        return f"{record['bets']:,} / {roi:+.1f}%" if roi is not None else '—'
+    group_rows = ''.join(f"<tr><td>{escape(r['Bet_type'])}</td><td>{escape(r['race_type'])}</td>"
+        f"<td>{escape(r['handicap_type'])}</td><td>{stats(r['development'])}</td>"
+        f"<td>{stats(r['test'])}</td><td>{'Yes' if r['eligible'] else 'No'}</td></tr>" for r in meta['groups'])
+    labels = {
+        'All in group':'All races in comparison',
+        'Crowding=Close Index lead':'Top two less than 3 Index points apart',
+        'Crowding=Clear Index lead':'Top two at least 3 Index points apart',
+        'Model_role=Behind Index leader':'Runner behind the Index leader',
+        'Model_role=Index leader':'Index leader',
+        'Class_move=Up in class':'Up in class',
+        'Class_move=Down in class':'Down in class',
+        'Class_move=Similar class':'Similar class',
+        'Class_move=Unclassified or no prior class':'Unclassified or no prior class',
+    }
+    distance = meta.get('distance_review', {})
+    distance_text = ''
+    if distance.get('paired'):
+        examples = [f"{r['race_type']} {r['handicap']} {r['bet']} ({r['distance']}, "
+                    f"{r['development_bets']} development bets at {r['development_profit']:+.1f}%, "
+                    f"{r['test_bets']} test bets at {r['test_profit']:+.1f}%)" for r in distance['positive_both']]
+        distance_text = (f"<p>{distance['covered']} of {distance['paired']} distance groups seen in both periods "
+                         f"had at least {meta['minimum_bets']} bets in each. {len(examples)} of those returned a profit in both periods. "
+                         + (escape(' · '.join(examples))+'. ' if examples else '')
+                         + "This comparison explores many groups and leaves distance outside the candidate screen.</p>")
+    for r in meta['diagnostics']:
+        name = r['breakdown']
+        if name.startswith('Places=') and name.endswith(' / Model_role=Behind Index leader'):
+            places = name.split('=',1)[1].split(' / ',1)[0]
+            labels[name] = f"Behind Index leader, {int(float(places))} paid places"
+    diagnostic_rows = ''.join(f"<tr><td>{escape(r['Bet_type'])}</td><td>{escape(r['sample'])}</td>"
+        f"<td>{labels[r['breakdown']]}</td><td>{stats(r)}</td><td>{r['profitable_pct']:.1f}%</td>"
+        f"<td>{'Small sample' if r['small_sample'] else ''}</td></tr>"
+        for r in meta['diagnostics'] if r['breakdown'] in labels
+        and (r['breakdown'].startswith(('Crowding','Class_move')) and r['sample']=='Baseline'
+             or r['breakdown'].startswith(('Model_role','Places=')) and r['Bet_type']=='Each-way' and r['sample']=='Screen'
+             or r['breakdown']=='All in group'))
+    return f'''<h3>Where the latest year goes</h3>
+<p>The 12 months from {escape(meta['test_start'])} to {escape(meta['test_end'])} are reserved for testing. The Index models and Yes rules are built with earlier data, and form records for the test and Card stop at the cutoff. As new results arrive, older records roll into training. Current race conditions feed the Index. Odds are used to screen and settle bets.</p>
+<h3>How to read Candidates</h3>
+<p>Red names are horses shortlisted for a closer look. Each race can have one win candidate and one each-way candidate. Either can be absent. The test bets and profit % in the table describe the historical strategy for that type of race.</p>
+<ul><li><strong>Win.</strong> The Index leader is priced below 5/1, leads by at least three Index points and has at least as many Yeses as the second-ranked runner. Stakes are £1.</li>
+<li><strong>Each-way.</strong> The horse is priced at 5/1 or longer, ranks within the paid places on raw Index, is within 12 Index points of the leader and has more Yeses than the field median. The highest Index among those horses gets the slot. The race needs at least five runners, a supplied place count and standard place terms. Stakes are 50p win plus 50p place.</li></ul>
+<p>Each screen is checked separately by race type and handicap status. To appear on the Card, its group needs at least {meta['minimum_bets']} bets and a return of at least {meta['minimum_development_roi']:+.0f}% in development. That floor permits modest historical losses and removes the requirement for proof of profit. The rolling test measures returns and the share of bets that made a profit. A negative result is visible in the tables. These historical results use recorded prices, which may be starting prices. The test dates overlap earlier analyses, so future bets provide a fresh check.</p>
+<div class="table-wrap"><table class="guide-table"><caption>Candidate screens by race type · selections / profit %</caption><thead><tr><th>Bet</th><th>Race type</th><th>Handicap</th><th>Development</th><th>Rolling test</th><th>Eligible from development</th></tr></thead><tbody>{group_rows}</tbody></table></div>
+<h3>Close races, outsiders, class and distance</h3>
+<p>The baseline takes the Index leader below 5/1 for win bets, or the highest Index among runners at 5/1 or above within the paid places for each-way. The screen adds the checks above. The each-way search considers runners behind the Index leader, with the actual place count setting its rank limit. The diagnostics CSV splits returns by places, market position, odds band, class movement and distance band, within race type and handicap status. Smaller groups are marked and distance does not set another eligibility rule.</p>
+<p>Class is already in the Index, including the difference between today’s class and the horse’s average in its form window. Lower class numbers indicate a higher grade. The comparison uses a half-class difference to distinguish moves and keeps missing class separate, including unclassified Irish races. Class stays within the Race conditions factor.</p>
+{distance_text}
+<div class="table-wrap"><table class="guide-table"><caption>Rolling test diagnostics across race types · selections / profit %</caption><thead><tr><th>Bet</th><th>Sample</th><th>Comparison</th><th>Test</th><th>Profitable tickets</th><th>Coverage</th></tr></thead><tbody>{diagnostic_rows}</tbody></table></div>
+<p><a href="tables/candidate_diagnostics.csv" download>Full subgroup diagnostics</a> · <a href="tables/candidate_test_bets.csv.gz" download>Held-out candidate bets</a> · <a href="notes.html">Model notes</a></p>'''

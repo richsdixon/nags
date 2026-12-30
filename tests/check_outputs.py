@@ -48,9 +48,11 @@ def main():
     assert len(test)==manifest['validation']['test']['runners']
     assert pd.to_datetime(test.RaceDate).lt(pd.Timestamp(audit['card_date'])).all()
     report=manifest['validation']
-    assert report['validation_policy']=='latest_complete_calendar_year'
+    assert report['validation_policy']=='rolling_12_months_frozen_form'
     start=pd.Timestamp(report['test_start']);end=pd.Timestamp(report['test_end'])
-    assert start.month==1 and start.day==1 and end.month==12 and end.day==31 and start.year==end.year
+    assert start==(end+pd.Timedelta(days=1))-pd.DateOffset(years=1)
+    assert pd.Timestamp(report['training_end'])==start-pd.Timedelta(days=1)
+    assert pd.Timestamp(audit['date_range'][1])==end
     assert pd.to_datetime(test.RaceDate).between(start,end).all()
     development=pd.read_csv(out/'tables/tune_predictions.csv.gz')
     assert pd.to_datetime(development.RaceDate).between(pd.Timestamp(report['tuning_start']),start-pd.Timedelta(days=1)).all()
@@ -103,35 +105,27 @@ def main():
     candidate_summary=json.loads((out/'tables/candidate_summary.json').read_text())
     assert summary['meta']['candidates']==candidate_summary
     assert not candidate_summary['thresholds_use_test']
-    from candidates import add_candidates
-    policy=json.loads((out/'tables/bet_type_policy.json').read_text())
-    recalculated=add_candidates(d,policy)
-    assert recalculated.Is_candidate.equals(d.Is_candidate)
-    assert recalculated.Candidate_rank.equals(d.Candidate_rank.astype('Int64'))
-    assert recalculated.Candidate_global_rank.equals(d.Candidate_global_rank.astype('Int64'))
-    assert not policy['pooling_allowed']
-    assert all(r['race_type']!='All race types' for r in policy['rules'])
+    assert not candidate_summary['qualification_uses_test']
     candidates=pd.read_csv(out/'tables/candidates.csv')
     assert len(candidates)==candidate_summary['count']==d.Is_candidate.sum()
-    assert candidates.Is_candidate.all() and candidates.Is_top_pick.all() and not candidates.reserve.any()
-    assert candidates.Candidate_global_rank.tolist()==list(range(1,len(candidates)+1))
-    for _,cohort in candidates.groupby('Candidate_band'):
-        assert cohort.Candidate_rank.tolist()==list(range(1,len(cohort)+1))
-    assert not candidates.race_key.duplicated().any()
+    assert candidates.Is_candidate.all() and not candidates.reserve.any()
+    assert not candidates.duplicated(['race_key','Bet_type']).any()
     assert set(zip(candidates.race_key,candidates.Horse))==set(zip(d.loc[d.Is_candidate,'race_key'],d.loc[d.Is_candidate,'Horse']))
-    assert not {'Profit_flag','Profit_rule'} & set(d.columns)
-    for row in policy['strata']:
-        key=row['band'];cohort=top.loc[top.race_type.eq(row['race_type'])&top.handicap_type.eq(row['handicap_type'])&top.settled_bets.eq(1)]
-        if key=='win':cohort=cohort.loc[cohort.odds_fractional.gt(0)&cohort.odds_fractional.lt(5)]
-        else:
-            cohort=cohort.loc[cohort.Run.ge(5)&cohort.Places.notna()&cohort.paid_places.ge(2)&cohort.place_fraction.isin([.2,.25])]
-            cohort=cohort.loc[cohort.odds_fractional.between(5,12) if key=='mid_ew' else cohort.odds_fractional.gt(12)]
-        stats=row['confirmation_baseline'];assert len(cohort)==stats['n']
-        if len(cohort):assert math.isclose(stats['roi'],100*cohort.strategy_profit.sum()/cohort.strategy_stake.sum(),abs_tol=1e-8)
-    for group in policy['race_eligibility']:
-        allowed=[r for r in policy['rules'] if r['active'] and (r['race_type'],r['handicap_type'])==(group['race_type'],group['handicap_type'])]
-        assert group['eligible']==bool(allowed)
-        assert set(group['eligible_bands'])=={r['band'] for r in allowed}
+    for g in candidate_summary['groups']:
+        dev=g['development']
+        assert g['eligible']==(dev['bets']>=candidate_summary['minimum_bets'] and dev['profit_pct']>=candidate_summary['minimum_development_roi'])
+    win=candidates.loc[candidates.Bet_type.eq('Win')]
+    ew=candidates.loc[candidates.Bet_type.eq('Each-way')]
+    assert win.Is_top_pick.all() and win.Index_lead.ge(3).all() and win.Yes_lead.ge(0).all()
+    assert ew.odds_fractional.ge(5).all() and ew.model_order.le(ew.Places).all()
+    assert ew.Index_gap.le(12).all() and ew.Yes_above_median.gt(0).all()
+    bets=pd.read_csv(out/'tables/candidate_test_bets.csv.gz')
+    assert not bets.duplicated(['race_key','Bet_type']).any()
+    assert pd.to_datetime(bets.RaceDate).between(start,end).all()
+    for name, record in candidate_summary['totals'].items():
+        sample=bets.loc[bets.Bet_type.eq(name)&bets.development_eligible]
+        assert len(sample)==record['bets']
+        assert math.isclose(sample.strategy_return.sum(),record['returned'],abs_tol=0.0001)
 
     totals=summary['meta']['totals']
     assert math.isclose(top.strategy_stake.sum(),totals['strategy_stake'],abs_tol=1e-7)

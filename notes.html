@@ -333,33 +333,32 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 <tbody>
 <tr>
 <td>Tune</td>
-<td>Before 2024-01-01</td>
-<td>2024-01-01 to before 2025-01-01</td>
+<td>Before 2024-12-28</td>
+<td>2024-12-28 to before 2025-12-28</td>
 <td>Choose a window for each distance/type segment.</td>
 </tr>
 <tr>
 <td>Test</td>
-<td>Before 2025-01-01</td>
-<td>2025-01-01 through 2025-12-31</td>
+<td>Before 2025-12-28</td>
+<td>2025-12-28 through 2026-12-27</td>
 <td>Assess frozen models, windows, Yes rules and shortlist thresholds.</td>
 </tr>
 <tr>
-<td>Production</td>
-<td>All eligible history through 2026-12-27</td>
+<td>Card</td>
+<td>Before 2025-12-28</td>
 <td>The card dated 2026-12-30</td>
-<td>Fit the models for every selected window when history changes; reuse them for subsequent cards.</td>
+<td>Reuse the same frozen models, form archive, window choices and Yes rules as the test.</td>
 </tr>
 </tbody>
 </table></div>
 <p>Window selection uses each group's squared prediction error, <strong>shrunk towards pooled error with 1,000 runners</strong>. This reduces the influence of noisy results in small groups. Test results do not choose the windows.</p>
-<p>The test is the <strong>latest complete calendar year</strong> supported by the latest eligible historical date: 1 January through 31 December. An unfinished historical year is excluded from testing, but remains available for today's production models. A latest result dated 31 December completes that year; otherwise the preceding year is selected. Thus a file ending 27 December 2026 tests 2025, not the incomplete 2026 season. The preceding calendar year (2024-01-01 through 2024-12-31) is development data. At least 1,000 development and 1,000 test runners are required; insufficient coverage fails rather than falling back to a partial or rolling year. Year boundaries do not prove the source contains every race. Advancing Today alone leaves these dates and training decisions unchanged, including across New Year.</p>
-<p>Windows, Yes qualification and shortlist thresholds use only development data and earlier history. <strong>No test-year or later outcome chooses any of them.</strong> The season was inspected in earlier project iterations; this rebuild enforces separation within the pipeline, rather than claiming a never-seen dataset. A future holdout remains valuable.</p>
-<h3 id="a-daily-forecast-not-a-whole-year-forecast">A daily forecast, not a whole-year forecast</h3>
-<p>Historical features always stop <strong>strictly before the race date</strong>. Same-day results are excluded, including trainer and jockey results.</p>
-<p>An earlier result within a held-out period may therefore inform a later race in that period. The fitted model and window choices remain frozen. This represents sequential daily forecasts using known previous-day results, not a forecast of the entire year made on January 1.</p>
+<p>The <strong>rolling test</strong> is the last 12 months ending on the latest eligible result, <strong>2025-12-28 through 2026-12-27</strong>. The preceding 12 months (2024-12-28 through 2025-12-27) are development. All older eligible data can support model fitting. Both development and test require at least 1,000 runners. Advancing Today alone leaves the cutoff and saved models fixed. Adding historical results advances the cutoff and brings older results into the training archive.</p>
+<p>Window choices, Yes evidence and candidate eligibility use earlier data. The test reports Index accuracy and betting returns. These dates overlap previous analyses. A future holdout remains valuable.</p>
+<h3 id="how-the-form-archive-is-frozen">How the form archive is frozen</h3>
+<p>For development and model fitting, form uses results strictly before each race date. For test races and the Card, form aggregates stop at the beginning of the test. Lookback windows are measured from that fixed cutoff so usable records remain in the recent and medium windows. Rest days count from the last available pre-cutoff run to the race date. This may overstate time off for horses that have run during the test year. Current race declarations, including class, ratings and conditions, are used for both test and Card. Held-out prices and results are used for performance reporting and settlement. Current odds are used to screen bets.</p>
 <h2 id="4-what-validation-found">4. What validation found</h2>
 <h3 id="overall-test-performance">Overall test performance</h3>
-<p>The test covers <strong>13,004 races</strong> and <strong>119,497 runners</strong>.</p>
+<p>The test covers <strong>12,924 races</strong> and <strong>119,392 runners</strong>.</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -371,12 +370,12 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 <tbody>
 <tr>
 <td>PRB prediction error: RMSE, lower is better</td>
-<td style="text-align: right;">0.3066</td>
-<td style="text-align: right;">0.3291 for a neutral PRB prediction of 0.5</td>
+<td style="text-align: right;">0.3219</td>
+<td style="text-align: right;">0.3297 for a neutral PRB prediction of 0.5</td>
 </tr>
 <tr>
 <td>Winner rate of the top-ranked horse</td>
-<td style="text-align: right;">27.0%</td>
+<td style="text-align: right;">23.5%</td>
 <td style="text-align: right;">34.8% for the historical market favourite</td>
 </tr>
 </tbody>
@@ -385,7 +384,7 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 <p><strong>The market comparison has an information-timing limitation:</strong> historical odds may be starting prices, giving that benchmark later information than a pre-race snapshot. These measures are predictive diagnostics, not a return-on-investment backtest.</p>
 <p>Full segment results are in <a href="tables/validation_by_group.csv">validation_by_group.csv</a>. Overall results are in <a href="tables/validation_summary.csv">validation_summary.csv</a>.</p>
 <h3 id="comparison-with-official-ratings">Comparison with official ratings</h3>
-<p>This comparison uses the <strong>same 9,102 test races</strong> for both methods, with an official rating available for every runner. Unrated fields are excluded.</p>
+<p>This comparison uses the <strong>same 9,086 test races</strong> for both methods, with an official rating available for every runner. Unrated fields are excluded.</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -397,19 +396,19 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 <tbody>
 <tr>
 <td>Mean PRB achieved</td>
-<td style="text-align: right;">0.644</td>
-<td style="text-align: right;">0.545</td>
+<td style="text-align: right;">0.597</td>
+<td style="text-align: right;">0.549</td>
 </tr>
 <tr>
 <td>Winner rate</td>
-<td style="text-align: right;">23.0%</td>
-<td style="text-align: right;">16.5%</td>
+<td style="text-align: right;">19.3%</td>
+<td style="text-align: right;">17.3%</td>
 </tr>
 </tbody>
 </table></div>
 <p>When several horses share the top official rating, their results are averaged within the race. This represents a random choice among those tied horses.</p>
 <h3 id="success-win-place-and-each-way-returns">Success: win, place and each-way returns</h3>
-<p>The <strong>Success</strong> tab uses the frozen held-out predictions from 2025-01-01 through 2025-12-31. The Index rank filter defaults to <strong>Top ranked only</strong>, selecting one horse per race by highest unrounded predicted PRB. <strong>Rank within places</strong> selects every horse whose rounded Card Index rank is between 1 and the supplied Places count. Card ranks use minimum ranks for ties, so a cutoff tie can include more horses than the place count. Missing place counts cannot qualify for this mode. Exact prediction ties use horse-name order; neither price nor outcome breaks a tie. The rounded Index remains in the audit export. Ranks and eligibility are fixed across the complete race before race-type, handicap, Index, chance or price filters, so filtering never promotes or reranks a horse. Each qualifying horse is a separate bet; multiple horses in a race therefore increase that race’s total stake in within-places mode. The race count is distinct races, while Selections counts bets.</p>
+<p>The <strong>Success</strong> tab uses the frozen held-out predictions from 2025-12-28 through 2026-12-27. The Index rank filter defaults to <strong>Top ranked only</strong>, selecting one horse per race by highest unrounded predicted PRB. <strong>Rank within places</strong> selects every horse whose rounded Card Index rank is between 1 and the supplied Places count. Card ranks use minimum ranks for ties, so a cutoff tie can include more horses than the place count. Missing place counts cannot qualify for this mode. Exact prediction ties use horse-name order; neither price nor outcome breaks a tie. The rounded Index remains in the audit export. Ranks and eligibility are fixed across the complete race before race-type, handicap, Index, chance or price filters, so filtering never promotes or reranks a horse. Each qualifying horse is a separate bet; multiple horses in a race therefore increase that race’s total stake in within-places mode. The race count is distinct races, while Selections counts bets.</p>
 <p>Prices are grouped into integer bands using the floor of the actual fractional quote: <code>0–&lt;1</code>, <code>1–&lt;2</code>, <code>2–&lt;3</code>, and so on. Lower bounds are included; upper bounds are excluded. Every recorded price is included, including odds-on quotes. Stakes and settlement still use the exact quote, not a band representative. Missing prices are excluded from returns, without selecting a replacement horse. Race-type and handicap selectors start at All and preserve other recorded race types. Filters recompute totals from the selected stakes and returns, rather than averaging row percentages. Success-only minimum/maximum inputs select the two-decimal Card Index and <code>100 × Places / Run</code>. Both endpoints are inclusive. Place chance is field coverage from the supplied count, rather than a horse-specific model probability; it uses full precision. Missing place chances remain in the default full range and are excluded when that range is narrowed. Filters apply after the selected rank rule and before grouping into odds bands, and never rerank a race. Compact individual settlement records embedded in the page allow the controls to work offline.</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
@@ -488,10 +487,10 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 <p>The supplied <code>Places</code> is checked against these terms; a missing count is inferred from standard terms. A nonstandard advertised count does not identify the bookmaker's fraction, so an each-way selection with unverified terms is excluded from returns and counted explicitly. Race descriptions identify handicap status, with shorthand Race Group as a fallback; non-handicaps are identified before handicaps.</p>
 <p>Dead-heat settlement divides the relevant returned stake: win credit is one divided by the winner count; place credit is the number of remaining paid positions divided by the number tied at that position, capped at one. Full race results are used for these calculations. Win and place frequencies count qualifying outcomes, while cash returns use the fractional credit.</p>
 <p>These are <strong>estimated historical returns</strong> at the recorded quote, which may be a starting price with an unknown capture time. Rule 4, commission, promotions and bookmaker payout rounding are not reconstructed. Implied win % is the average of <code>100 / (1 + actual fractional odds)</code> over the selected horses in each band, before bookmaker margin; it is not computed from the band midpoint or lower bound. Fewer than 30 selections is marked as a small sample, without asserting statistical significance.</p>
-<p>The Success <strong>Yes count</strong> sliders select an inclusive integer range of confirmed factor advantages and combine with both rank modes, Index, place chance, race type and Success odds. Reset restores the full range. Historical counts use the saved <strong>test-period models trained before the test period</strong>, their original window choices and strictly prior features. Family SHAP effects are centred across complete race fields and passed through the same <code>factor_rules.py</code> thresholds, support requirements, observed-measurement checks and reserve exclusions as the Card. They are not reconstructed using production models trained on the test outcomes.</p>
+<p>The Success <strong>Yes count</strong> sliders select an inclusive integer range of confirmed factor advantages and combine with both rank modes, Index, place chance, race type and Success odds. Reset restores the full range. Historical counts use the saved <strong>test-period models trained before the test period</strong>, their original window choices and frozen form features. Family SHAP effects are centred across complete race fields and passed through the same <code>factor_rules.py</code> thresholds, support requirements, observed-measurement checks and reserve exclusions as the Card.</p>
 <p>The family-evidence gate follows the Card definition: confirmation in <strong>both halves of the earlier development year</strong>, using the development models trained before that year. It never reads test-year outcomes. Historical labels are cached against the training signature, held-out model files, predictions, evidence and rule source. Changing Today alone reuses those counts without repeating historical SHAP or fitting models. Selection audit CSVs include <code>Factors_in_favour</code>. The Success Yes slider now applies a rule established before the test year; searching for a favourable slider cutoff after seeing test returns remains exploratory.</p>
 <h3 id="model-score-reference-combinations">Model-score reference combinations</h3>
-<p>The About table derives separate upper-quartile Index and Yes cutoffs from one top horse per development race, rounds each cutoff up, and requires both. Only race-type/handicap groups with at least 100 development top picks qualify. The procedure is fixed in advance and does not optimise returns. The values in <a href="tables/shortlist_rules.csv">shortlist_rules.csv</a> are learned from 2024-01-01 through 2024-12-31; <a href="tables/shortlist_test_results.csv">shortlist_test_results.csv</a> applies them unchanged to 2025-01-01 through 2025-12-31. Test win rates and profit % measure the rule, including losses; they do not choose or revise it. Development predictions and held-out-model Yes counts are computed separately from test predictions. These reference scores do not establish future profitability and do not, by themselves, qualify the current bet-type Candidates.</p>
+<p>The About table derives separate upper-quartile Index and Yes cutoffs from one top horse per development race, rounds each cutoff up, and requires both. Only race-type/handicap groups with at least 100 development top picks qualify. The procedure is fixed in advance and does not optimise returns. The values in <a href="tables/shortlist_rules.csv">shortlist_rules.csv</a> are learned from 2024-12-28 through 2025-12-27; <a href="tables/shortlist_test_results.csv">shortlist_test_results.csv</a> applies them unchanged to 2025-12-28 through 2026-12-27. Test win rates and profit % measure the rule, including losses; they do not choose or revise it. Development predictions and held-out-model Yes counts are computed separately from test predictions. These reference scores do not establish future profitability and do not, by themselves, qualify the current bet-type Candidates.</p>
 <p>This is post-processing of existing test predictions, not model fitting or lookback selection. The daily script refreshes the tables automatically. The runner export includes place terms, dead-heat credits, component stakes, returns and profit for audit.</p>
 <h2 id="5-which-predictors-are-used">5. Which predictors are used?</h2>
 <p>Every supplied column is handled. Identifiers and results have different roles from information available before a race.</p>
@@ -668,10 +667,10 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 <h3 id="what-was-most-important-in-the-fitted-models">What was most important in the fitted models?</h3>
 <p>The leading aggregate importance families in this run were:</p>
 <ol>
-<li>Race conditions</li>
 <li>Form</li>
-<li>Partnerships</li>
+<li>Race conditions</li>
 <li>Trainer</li>
+<li>Partnerships</li>
 <li>Race type</li>
 <li>Rating</li>
 <li>Jockey</li>
@@ -757,7 +756,7 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 <p>If a family contains several contexts, support is the <strong>maximum</strong> of their counts, not the sum of overlapping records.</p>
 <h3 id="how-much-confidence-should-you-put-in-a-yes">How much confidence should you put in a Yes?</h3>
 <p>The evidence diagnostic uses up to <strong>1,200 complete, reproducibly sampled races per window and period</strong>. Evidence is pooled across segments assigned to that window; it is not a separate predictive claim for every small distance/type segment.</p>
-<p>The development checks use <strong>one permutation</strong>, with <strong>no multiple-testing correction</strong>. Each window/family must pass separately in January–June and July–December of the development year. The gate is then frozen before the test year. Provenance columns record actual sampled validation dates and the model training cutoff; the code rejects evidence from the test year or later. These checks support prediction rather than causality, and future confirmation remains valuable. Small groups with no evidence in one half cannot qualify.</p>
+<p>The development checks use <strong>one permutation</strong>, with <strong>no multiple-testing correction</strong>. Each window/family must pass separately in the first and second six-month halves of the development period. The gate is then frozen before the test year. Provenance columns record actual sampled validation dates and the model training cutoff; the code rejects evidence from the test year or later. These checks support prediction rather than causality, and future confirmation remains valuable. Small groups with no evidence in one half cannot qualify.</p>
 <h3 id="no-does-not-automatically-mean-bad">No does not automatically mean bad</h3>
 <p>No means <strong>no demonstrated advantage under this rule</strong>. The reason distinguishes:</p>
 <ul>
@@ -768,52 +767,15 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 <li>Reserve status.</li>
 </ul>
 <p><a href="tables/factor_validation.csv">Factor evidence</a> · <a href="tables/today_factors.csv">Today's contributions and reasons</a> · <a href="tables/today_factors_yes_no.csv">Yes/no matrix</a></p>
-<h3 id="candidates-by-bet-type-race-type-and-handicap-status">Candidates by bet type, race type and handicap status</h3>
-<p>The <strong>Candidates</strong> tab has three sections. Each selection has a <strong>£1 total stake</strong>:</p>
-<div class="table-scroll" tabindex="0"><table>
-<thead>
-<tr>
-<th>Section</th>
-<th>Fractional quote</th>
-<th>Stake</th>
-<th>Minimum settled selections per year / half-year</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Straight win</td>
-<td>Positive odds below 5/1</td>
-<td>£1 win</td>
-<td>200 / 60</td>
-</tr>
-<tr>
-<td>Each-way mid-range</td>
-<td>5/1 through 12/1, inclusive</td>
-<td>50p win + 50p place</td>
-<td>100 / 30</td>
-</tr>
-<tr>
-<td>Each-way long range</td>
-<td>Above 12/1</td>
-<td>50p win + 50p place</td>
-<td>100 / 30</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Race type and handicap status are never pooled for qualification.</strong> Flat Handicap, Flat Non-Handicap, Hurdle Handicap, Hurdle Non-Handicap, Chase Handicap, Chase Non-Handicap and any other recorded combinations are assessed separately <strong>within each price band</strong>. A losing pooled total cannot veto a supported subgroup, and a profitable total cannot rescue an unsupported subgroup. No handicap group is assumed worse in advance.</p>
-<p>The historical matrix shows each group's actual development and confirmation bets and profit %. These are baselines before additional Index/Yes filters, rather than the return of the selected strategy. Small samples are labelled, even if a return is positive. Qualification uses the fixed subgroup strategy's results. A group with no qualified band is <strong>excluded from Candidates entirely</strong>; there is no high-Index fallback. It can qualify in one price band while remaining excluded in another. The race-type eligibility CSV records all exclusions and eligible bands.</p>
-<p>Only one highest <strong>raw-prediction horse per race</strong> is considered, with exact ties broken by horse-name order. Reserves and races with fewer than two active runners cannot qualify. The current quote chooses the price band; unavailable/nonpositive odds exclude a runner. Each-way candidates additionally require at least five active runners and a supplied place count matching standard quarter/fifth terms. Under-five-runner place-to-win settlement is not treated as an each-way opportunity.</p>
-<p>The development year (2024-01-01–2024-12-31) chooses Index and Yes cutoffs from a fixed grid: Index 0 or 50–90 in steps of two, and Yes 0 or 6–16. Zero means no additional minimum. Only the same race-type/handicap/price group supplies a rule's evidence. At most one candidate rule per group is selected using the largest development profit mean minus 1.96 estimated per-bet standard errors, with sample size and higher cutoffs resolving exact ties. This ranking diagnostic is not a significance claim after a search.</p>
-<p>To enter confirmation, a strategy needs the minimum sample above, positive returns overall and in both halves, at least three profitable quarters, and still a profit after removing its best-returning bet. Confirmation (2025-01-01–2025-12-31) applies the <strong>same</strong> requirements to the frozen rule. Failed rules are disabled without searching for a runner-up in the confirmation outcomes. There are no quotas: a whole bet category or race type can have no candidates.</p>
-<p>A <strong>Stronger</strong> badge additionally requires the confirmation one-sided 5% lower bootstrap ROI bound to remain above zero after a Bonferroni adjustment across all submitted subgroup rules. Calendar months are resampled as blocks, including zero-selection months: 5,000 reproducible draws of 12 months with replacement. The ordinary indicative interval uses the middle 95% of resampled historical ROI. These are approximate intervals from one season, not prediction intervals for future returns or proof of long-run sustainability. Pooled band intervals are descriptive only and never affect a subgroup's eligibility.</p>
-<p>Within each section the default order is stronger historical evidence first, then Index descending, Yes descending, and lead over the next active runner's two-decimal Index descending; Course/Time/Horse resolve remaining ties. Order numbers are fixed within each price band before display filters. Shared runner filters and the odds slider never promote a different horse. Red underlined names identify candidates throughout Card, Factors, details and scatter hovers; a badge marks stronger support. Plot marker colours still show odds bands. Clickable columns can change display order; Reset restores the default.</p>
-<p>The confirmation year qualifies this additional price/strategy layer, so accepted-subset returns are <strong>not another independent test</strong>. This season was inspected in earlier iterations. Twelve months and two historical seasons do not establish sustainability. Historical prices may be starting prices with unknown capture time; deductions, commission and bookmaker rounding remain unmodelled. Index predictions, form-window choices and pre-test Yes gates are unchanged, and no new model fitting is needed for this post-processing.</p>
-<p>Form, conditions and supporting records are already assessed by the Index and Yes; users do not need to rescore them by hand. Yes remains an eligibility input/tie-break rather than an independent score added to Index. The historical price screen is empirical evidence, not an individual calibrated win probability or fair-price model. Late changes missing from the file remain outside the saved assessment.</p>
-<p><a href="tables/candidates.csv">Current candidates</a> · <a href="tables/bet_type_strata.csv">Race-type performance</a> · <a href="tables/bet_type_race_eligibility.csv">Whole-type eligibility</a> · <a href="tables/bet_type_rules.csv">Frozen rule checks</a> · <a href="tables/bet_type_policy.json">Full policy and intervals</a> · <a href="tables/bet_type_performance.csv">Pooled descriptive totals</a></p>
+<h3 id="win-and-each-way-candidates">Win and each-way candidates</h3>
+<p>Up to one option per bet type per race. The win screen requires a quote below 5/1, at least three Index points over the second horse and at least as many Yeses. The each-way screen searches all runners priced at 5/1 or above that rank within the supplied places on raw prediction. It selects the highest Index within 12 points of the leader that exceeds the field median Yes count. The each-way race must have at least five runners and standard terms that match the supplied places. Win stakes are £1. Each-way stakes are 50p win and 50p place.</p>
+<p>Each bet type, race type and handicap group needs at least 60 development bets and development profit of at least −15%. This is a minimum history and loss filter for an exploratory shortlist. It allows moderate historical losses. The rolling test reports the unchanged rule's results, including the frequency that a settled ticket made a profit. The group test profit shown for today's horse describes all historical qualifiers in that subgroup. Raw prediction breaks rounded Index ties, then horse name. Filters only hide existing picks. Red names mark candidates. The default order is Index, then Yes, within each bet type.</p>
+<p>The frozen diagnostics compare these screens to their respective baselines and split by lead size, Yes versus the second horse, Index and market position, place counts, price bands, distance and class. Baseline win considers the leader at odds below 5/1. Baseline each-way takes the highest Index from eligible quotes within the paid places, before the closeness and Yes screens. The published breakdowns are descriptive. Small samples carry a warning. No additional rule was added for distance or class. Class is already a Race conditions input, and class-change comparisons use the existing difference against average prior class. Missing current or prior class is kept separate. Handicap and race type remain separate for eligibility.</p>
+<p><a href="tables/candidates.csv">Current candidates</a> · <a href="tables/candidate_review.json">Candidate group results</a> · <a href="tables/candidate_test_bets.csv.gz">Held-out test bets</a> · <a href="tables/candidate_diagnostics.csv">Detailed diagnostics</a></p>
 <h3 id="card-ordering-reserves-and-visual-score-bars">Card ordering, reserves and visual score bars</h3>
 <p>The two rank filters are stacked vertically. Reserves no longer have a separate visibility toggle: their names are mid-grey throughout Card, Factors, details and scatter hovers. They remain provisional and unranked, excluded from active-field comparisons and Candidates. Rank filters keep reserves visible alongside the qualifying active horses; ordinary course/race/search/odds filters still apply.</p>
 <p>Card and Factors start with <strong>race time ascending</strong>, then <strong>odds ascending within each complete race</strong>, then <strong>Index descending</strong> for equal odds. Race-time ties use Course and race identity for deterministic ordering. Top-panel controls choose the race field/direction, primary runner field/direction and a secondary runner tie-break. Races stay together unless Keep races together is turned off; that switch permits whole-card multicolumn sorting. Missing values remain last in either direction. Column headings update the appropriate race/runner level, and Reset restores the default hierarchy. Candidates keep their independent evidence-based order; their header sorting remains available. Success filters and Reset remain independent.</p>
-<p>Index and Yes cells retain their numerical values with a rounded blue bar behind the black number. Historical Index reference points use all 119,497 frozen test-period runner predictions from 2025-01-01 through 2025-12-31, clipped to 0–100 and rounded to the exported two-decimal Index. Bars map percentile 1 to 0% width, percentile 50 to 50%, and percentile 99 to 100%, interpolating between the 99 percentile knots and clipping outside them. This is <strong>linear in historical percentile</strong>, so the actual median Index is half-full; it is not a linear raw-Index scale or a win probability. Yes bars map zero to no fill and the complete snapshot factor-family count to full width (currently 16). These are visual indicators only and do not change Index, Yes, ranks, forecasts or candidate qualification. Reference values and sample dates are exported in <a href="tables/score_display_scale.json">score_display_scale.json</a>.</p>
+<p>Index and Yes cells retain their numerical values with a rounded blue bar behind the black number. Historical Index reference points use all 119,392 frozen test-period runner predictions from 2025-12-28 through 2026-12-27, clipped to 0–100 and rounded to the exported two-decimal Index. Bars map percentile 1 to 0% width, percentile 50 to 50%, and percentile 99 to 100%, interpolating between the 99 percentile knots and clipping outside them. This is <strong>linear in historical percentile</strong>, so the actual median Index is half-full; it is not a linear raw-Index scale or a win probability. Yes bars map zero to no fill and the complete snapshot factor-family count to full width (currently 16). These are visual indicators only and do not change Index, Yes, ranks, forecasts or candidate qualification. Reference values and sample dates are exported in <a href="tables/score_display_scale.json">score_display_scale.json</a>.</p>
 <h2 id="7-how-missing-distance-bands-were-recovered">7. How missing distance bands were recovered</h2>
 <p>Missing bands were recovered for <strong>68,904 historical runners</strong> and <strong>43 card runners</strong>. Existing supplied bands are preserved.</p>
 <p>Distances are parsed from miles, furlongs and yards, then assigned using the observed source boundaries:</p>
@@ -895,7 +857,7 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 </tr>
 <tr>
 <td><a href="tables/shortlist_test_results.csv">shortlist_test_results.csv</a></td>
-<td>Unchanged shortlist combinations assessed in the complete test year.</td>
+<td>Unchanged shortlist combinations assessed over the rolling test year.</td>
 </tr>
 <tr>
 <td><a href="tables/tune_predictions.csv.gz">tune_predictions.csv.gz</a></td>
@@ -1035,7 +997,7 @@ python -m http.server 8000
 <p>The daily <code>run_nags.sh</code> reads the Dropbox path directly, prints generation time and publishes the outputs. <code>--input PATH</code> can override the Python default. No automatic watcher is installed. <code>.cache/last_run.json</code> records elapsed seconds, model fits and feature-cache hits/builds locally; it is not published. Unchanged history still requires current-card feature/scoring work, but reuses trained models and historical evaluation.</p>
 <p>Keep <strong>both <code>models/</code> and <code>.cache/</code></strong> between runs. They hold the fitted models and the matching historical validation state. These directories are local and ignored by Git; the original parquet and fitted models are not published. The existing first-iteration models can be adopted without fitting only after their training rows, feature calculations, learning rules, settings and library version are verified to match.</p>
 <p>The console reports whether history changed and how many models were fitted. <code>run_manifest.json</code> records <code>history_sha256</code>, <code>training_signature</code>, and a <code>training</code> section with the reason, whether models and validation were reused, the fitted-model list and the date of the historical training snapshot.</p>
-<p>If history is refreshed weekly, scores between those updates use the last supplied results. Missing intervening results cannot inform horse, trainer or jockey form; reconstructed days since a run also refer to the last observed historical appearance.</p>
+<p>If history is refreshed weekly, the rolling cutoff moves with each historical refresh. Between refreshes the form archive stays fixed, and reconstructed rest days use the last appearance before the cutoff.</p>
 <p><code>tests/test_index.py</code> covers same-date/future exclusion, odds and distance conversion, entity isolation, quarantine and chronology/window-selection contracts. <code>tests/test_history_cache.py</code> checks historical additions, corrections and deletions, parquet rewrites and date changes. Its integration check forbids fitting while advancing Today, then verifies that adding history causes fitting. The repository also includes snapshot-consistency and browser checks.</p>
 <h2 id="11-glossary">11. Glossary</h2>
 <div class="table-scroll" tabindex="0"><table>

@@ -1,0 +1,40 @@
+import unittest
+
+import pandas as pd
+
+from candidate_review import screen
+from horse_index import prior_aggregates
+
+
+class CandidateReviewTests(unittest.TestCase):
+    def test_win_and_each_way_can_pick_different_horses_in_three_place_race(self):
+        runners = pd.DataFrame({
+            'race_key': ['race'] * 8, 'Horse': list('ABCDEFGH'), 'reserve': False,
+            'Index': [76, 70, 67, 65, 60, 52, 42, 29],
+            'Factors_in_favour': [9, 7, 8, 3, 3, 1, 1, 0],
+            'odds_fractional': [2, 4, 16, 12, 14, 20, 33, 50],
+            'Places': 3, 'place_fraction': .2,
+        })
+        runners['raw_prediction'] = runners.Index/100
+        _, picks = screen(runners)
+        self.assertEqual(picks.set_index('Bet_type').Horse.to_dict(), {'Win': 'A', 'Each-way': 'C'})
+        runners.loc[1, ['Index', 'raw_prediction']] = [75, .75]
+        _, picks = screen(runners)
+        self.assertEqual(picks.set_index('Bet_type').Horse.to_dict(), {'Each-way': 'C'})
+        runners['Places'] = 2
+        _, picks = screen(runners)
+        self.assertTrue(picks.empty)
+
+    def test_held_out_results_never_enter_form_at_or_after_cutoff(self):
+        rows = pd.DataFrame({'Horse': ['A']*4+['B'], 'RaceDate': pd.to_datetime(
+            ['2025-12-26','2025-12-28','2026-03-01','2026-12-30','2026-12-30']),
+            'PRB': [.25,.9,.65,None,None]})
+        cutoff = pd.Timestamp('2025-12-28')
+        for days in [None,180]:
+            history,n = prior_aggregates(rows,['Horse'],['PRB'],days,20,cutoff)
+            self.assertEqual(history['PRB'][1:4].tolist(), [.25,.25,.25])
+            self.assertEqual(n.tolist(), [0,1,1,1,0])
+            changed = rows.copy()
+            changed.loc[1:2,'PRB'] = [0,1]
+            other,_ = prior_aggregates(changed,['Horse'],['PRB'],days,20,cutoff)
+            self.assertEqual(history['PRB'][1:4].tolist(),other['PRB'][1:4].tolist())

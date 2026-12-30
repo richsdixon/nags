@@ -109,7 +109,8 @@ class HistoryCacheIntegrationTests(unittest.TestCase):
             self.assertEqual(second['training']['models_trained'],[])
             output=pd.read_csv(out/'tables/today_index.csv')
             self.assertTrue(pd.to_datetime(output.RaceDate).eq('2026-04-02').all())
-            self.assertTrue(output.rest_days.eq(2).all())
+            last_permitted=raw.loc[raw.Type.eq('Hist') & raw.RaceDate.lt(pd.Timestamp(first_report['test_start'])),'RaceDate'].max()
+            self.assertTrue(output.rest_days.eq((pd.Timestamp('2026-04-02')-last_permitted).days).all())
             result=raw.loc[raw.Type.eq('Today')].copy();result['Type']='Hist';result['RaceDate']=pd.Timestamp('2026-04-01')
             result['FPos']=[str(i+1) for i in range(12)];result['PRB']=[(11-i)/11 for i in range(12)];result['TotalBtn']=list(range(12))
             raw=pd.concat([raw,result],ignore_index=True);raw.to_parquet(source,index=False)
@@ -120,10 +121,10 @@ class HistoryCacheIntegrationTests(unittest.TestCase):
             self.assertNotEqual(second['history_sha256'],third['history_sha256'])
             self.assertEqual(third['training']['reason'],'history_changed')
 
-            # Losing a required production model must repair the cache, not score
+            # Losing a required pre-test model must repair the cache, not score
             # with a stale model from another historical snapshot.
             directory=out/'models'/third['training_signature']
-            missing=next(directory.glob('*_production.cbm'));missing.unlink()
+            missing=next(directory.glob('*_test.cbm'));missing.unlink()
             calls.clear()
             with patch('render_card.render'),patch.object(CatBoostRegressor,'fit',new=tracked_fit),redirect_stdout(io.StringIO()):h.run(args)
             repaired=json.loads((out/'run_manifest.json').read_text())
@@ -140,13 +141,13 @@ class HistoryCacheIntegrationTests(unittest.TestCase):
 
 
 
-class CompleteSeasonTests(unittest.TestCase):
+class RollingSeasonTests(unittest.TestCase):
     def dates(self,last):
         return validation_dates(pd.DataFrame({'Type':['Hist','Today'],'RaceDate':pd.to_datetime([last,'2027-01-03'])}))
 
-    def test_unfinished_year_uses_previous_calendar_season(self):
-        self.assertEqual(self.dates('2026-12-27'),tuple(pd.to_datetime(['2024-01-01','2025-01-01','2026-01-01'])))
-        self.assertEqual(self.dates('2026-01-02'),self.dates('2026-12-27'))
+    def test_rolling_window_tracks_history_date(self):
+        self.assertEqual(self.dates('2026-12-27'),tuple(pd.to_datetime(['2024-12-28','2025-12-28','2026-12-28'])))
+        self.assertNotEqual(self.dates('2026-01-02'),self.dates('2026-12-27'))
 
     def test_december_31_completes_the_season(self):
         self.assertEqual(self.dates('2026-12-31'),tuple(pd.to_datetime(['2025-01-01','2026-01-01','2027-01-01'])))
