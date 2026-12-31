@@ -1,5 +1,5 @@
 {
-  "input_sha256": "c00d1a2df14b7bedc6e207f63aa9a691c6d904e3057428366e6d78984220792a",
+  "input_sha256": "1fbf422f4c72612f364461c9398fc5afde420ac6f2f81daafd066e8f8388f09e",
   "history_sha256": "33d178d602e73a4e9ce0dfe6a4675227d9f309943af4e409d8f2288cead8d842",
   "feature_source_sha256": "af82f764687a5089b8df35f4eb460111d9566cdaa565ec201e97fc4d16edb3e6",
   "source_file_sha256": "8be1966b4ae53e7168d0570b3833034f7b140efc1cbd083014725925fb5ec4b9",
@@ -19,7 +19,7 @@
     "one_hot_max_size": 12,
     "allow_writing_files": false
   },
-  "card_date": "2026-12-30",
+  "card_date": "2026-12-31",
   "seed": 417,
   "arguments": {
     "input": "/home/richd/Dropbox/Horses/Dildex2/dildex2.parquet",
@@ -39,7 +39,7 @@
     "history_last_date": "2026-12-27",
     "training_end": "2025-12-27",
     "training_rows": 1203944,
-    "history_age_days": 3
+    "history_age_days": 4
   },
   "packages": {
     "pandas": "3.1.2",
@@ -104,9 +104,9 @@
     "development_end": "2025-12-27"
   },
   "candidates": {
-    "count": 9,
+    "count": 23,
     "thresholds_use_test": false,
     "qualification_uses_test": false,
-    "candidate_review_signature": "ab4d750d8718881141a599768b73e7f6d719f667a98721f94ba3f31074bf6f31"
+    "candidate_review_signature": "909c4c1d41421f174ba097ca58975dc61eb12a68198bb4dc60ce2d792e9c6edd"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "signature": "ba548d8cda99f9ec3267c0c63488aa5281a2a29a8a76e71ea9d43c8a31fbd065",
+  "signature": "909c4c1d41421f174ba097ca58975dc61eb12a68198bb4dc60ce2d792e9c6edd",
   "version": 4,
   "standout_groups": [
     {
@@ -3383,87 +3383,10 @@
       }
     }
   ],
-  "standouts_to_review": [
-    {
-      "race_key": "2026-12-30|Newcastle|1725|12",
-      "Horse": "Concert Boy",
-      "RaceID": 12,
-      "Course": "Newcastle",
-      "Time": "1725",
-      "Bet_type": "Each-way",
-      "Race Group": "Fh",
-      "Index": 68.75,
-      "Factors_in_favour": 8,
-      "odds_fractional": 10.0,
-      "model_order": 1,
-      "Places": 3.0,
-      "Signal": "Both leads",
-      "Signal_index": 23.95,
-      "Signal_yes": 5,
-      "Test_bets": 1032,
-      "Test_profit_pct": -15.0424
-    },
-    {
-      "race_key": "2026-12-30|Newcastle|1755|13",
-      "Horse": "Electric Avenue",
-      "RaceID": 13,
-      "Course": "Newcastle",
-      "Time": "1755",
-      "Bet_type": "Each-way",
-      "Race Group": "Fh",
-      "Index": 59.75,
-      "Factors_in_favour": 8,
-      "odds_fractional": 14.0,
-      "model_order": 2,
-      "Places": 3.0,
-      "Signal": "Both leads",
-      "Signal_index": 12.82,
-      "Signal_yes": 4,
-      "Test_bets": 1032,
-      "Test_profit_pct": -15.0424
-    },
-    {
-      "race_key": "2026-12-30|Haydock|1315|3",
-      "Horse": "Fiery Logic",
-      "RaceID": 3,
-      "Course": "Haydock",
-      "Time": "1315",
-      "Bet_type": "Each-way",
-      "Race Group": "Hnh",
-      "Index": 48.64,
-      "Factors_in_favour": 3,
-      "odds_fractional": 7.0,
-      "model_order": 1,
-      "Places": 2.0,
-      "Signal": "Index lead",
-      "Signal_index": 11.26,
-      "Signal_yes": 1,
-      "Test_bets": 244,
-      "Test_profit_pct": -25.9426
-    },
-    {
-      "race_key": "2026-12-30|Taunton|1300|18",
-      "Horse": "Trooper Bisdee",
-      "RaceID": 18,
-      "Course": "Taunton",
-      "Time": "1300",
-      "Bet_type": "Each-way",
-      "Race Group": "Hnh",
-      "Index": 57.29,
-      "Factors_in_favour": 5,
-      "odds_fractional": 8.0,
-      "model_order": 2,
-      "Places": 3.0,
-      "Signal": "Yes lead",
-      "Signal_index": 5.32,
-      "Signal_yes": 3,
-      "Test_bets": 244,
-      "Test_profit_pct": -25.9426
-    }
-  ],
-  "count": 9,
-  "card_races": 23,
-  "card_selected_races": 9,
+  "standouts_to_review": [],
+  "count": 23,
+  "card_races": 30,
+  "card_selected_races": 20,
   "thresholds_use_test": false,
   "qualification_uses_test": false
 }
