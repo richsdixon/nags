@@ -103,6 +103,8 @@ if(DATA.bookmakers?.variants)$('bookmaker-filter').hidden=false;
 function setBookmaker(name){
  const variant=DATA.bookmakers?.variants?.[name],runners=variant?.runners||DATA.runners,factors=variant?.factors||DATA.factors;
  R.splice(0,R.length,...runners);F.splice(0,F.length,...factors);byHorse.clear();
+ runnerIds.clear();R.forEach((r,i)=>runnerIds.set(r,i));
+ raceRepresentatives.clear();R.forEach(r=>{if(!raceRepresentatives.has(r.race_key))raceRepresentatives.set(r.race_key,r)});
  F.forEach(f=>{const k=f.RaceID+'|'+f.Horse;if(!byHorse.has(k))byHorse.set(k,[]);byHorse.get(k).push(f)});
  updateRaces();render();
 }

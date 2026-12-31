@@ -35,6 +35,10 @@ if(DATA.bookmakers?.variants){
   const offers=DATA.bookmakers.variants[bookie].offers;
   check(bookie+' offer places appear in dark red',R.filter(r=>offers[r.race_key]).every(r=>r.Places===offers[r.race_key].places&&r.Offer_Places)&&$('card-table').querySelectorAll('.offer-places').length===R.filter(r=>offers[r.race_key]).length);
   check(bookie+' leaves other races at Tote places',R.filter(r=>!offers[r.race_key]).every(r=>r.Places===tote.find(([key,horse])=>key===r.race_key&&horse===r.Horse)[2]));
+  document.querySelector('[data-view="yes-scatter"]').click();
+  const dot=$('yes-scatter-plot').querySelector('[data-point]');dot.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:100,clientY:100}));
+  check(bookie+' Yes Scatter hover survives switching',!$('scatter-tooltip').hidden&&$('scatter-tooltip').textContent.includes(R[Number(dot.dataset.point)].Horse));
+  document.querySelector('[data-view="card"]').click();
  }
  $('bookmaker').value='Tote';$('bookmaker').dispatchEvent(new Event('change'));
  check('Tote switch restores original card',R.every((r,i)=>r.race_key===tote[i][0]&&r.Horse===tote[i][1]&&r.Places===tote[i][2]&&r.Index===tote[i][3])&&$('card-table').querySelectorAll('.offer-places').length===0);
