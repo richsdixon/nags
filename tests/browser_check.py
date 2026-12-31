@@ -282,7 +282,7 @@ check('Success rank within places includes every original qualifying rank',succe
 checkOverall('Within places stakes and returns count each qualifying horse',auditMoney(withinAudit));
 check('Within places keeps distinct race counts',$('success-period').textContent.includes(new Set(withinAudit.map(row=>row.race_index)).size.toLocaleString()+' selected test races')&&money(overall('selections').textContent)===withinAudit.length);
 check('Unpriced selections remain counted but have no stake',withinAudit.filter(row=>!Number.isFinite(row.odds_fractional)||row.odds_fractional<0).every(row=>row.win_stake+row.place_stake===0));
-check('Within places selects matching audit downloads',$('success-csv-link').getAttribute('href')==='tables/success_within_places_by_odds.csv'&&$('success-audit-link').getAttribute('href')==='tables/test_rank_within_places.csv.gz'&&$('success-type-link').getAttribute('href')==='tables/success_within_places_by_race_type.csv');
+check('Within places selects matching audit downloads',$('success-csv-link').getAttribute('href').startsWith('data:text/csv')&&$('success-audit-link').getAttribute('href')==='tables/test_rank_within_places.csv.gz'&&$('success-type-link').getAttribute('href')==='tables/success_within_places_by_race_type.csv');
 setSuccessNumber('success-index-min',50);setSuccessNumber('success-index-max',85);setSuccessNumber('success-chance-min',25);setSuccessNumber('success-chance-max',50);
 $('success-race-type').value='Chase';$('success-handicap').value='Handicap';$('success-race-type').dispatchEvent(new Event('change'));
 const withinFiltered=withinAudit.filter(row=>{const group=DATA.success.groups[row.group_index];return row.Index>=50&&row.Index<=85&&row.place_chance_pct>=25&&row.place_chance_pct<=50&&group.race_type==='Chase'&&group.handicap_type==='Handicap'});
@@ -292,6 +292,17 @@ document.querySelector('[data-view="card"]').click();check('Success within-place
 document.querySelector('[data-view="success"]').click();check('Success rank mode persists across tabs',$('success-rank-mode').value==='within_places'&&Number($('success-index-min').value)===50);
 $('reset').click();check('Success Reset restores top-only mode',$('success-rank-mode').value==='top'&&successMatchingSelections().length===DATA.success.meta.top_index_runners&&$('success-audit-link').getAttribute('href')==='tables/test_top_index.csv.gz');
 checkOverall('Top-only returns remain unchanged after switching modes',DATA.success.rows);
+check('Index and Yes rank dropdowns show requested options',[...$('success-rank-mode').options].some(o=>o.textContent==='Top Rank')&&[...$('success-yes-rank-mode').options].some(o=>o.textContent==='Place Rank'));
+$('success-rank-mode').value='all';$('success-yes-rank-mode').value='top';$('success-yes-rank-mode').dispatchEvent(new Event('change'));
+const yesTopAudit=auditCandidates.filter(row=>row.yes_top_pick===1);
+check('Yes Top Rank uses one complete-race winner',successMatchingSelections().length===yesTopAudit.length&&yesTopAudit.length===DATA.success.meta.yes_top_runners&&$('success-index-heading').textContent==='Yes Pick');
+checkOverall('Yes Top Rank settles original bets',auditMoney(yesTopAudit));
+$('success-yes-rank-mode').value='within_places';$('success-yes-rank-mode').dispatchEvent(new Event('change'));
+const yesPlaceAudit=auditCandidates.filter(row=>row.yes_within_places===1);
+check('Yes Place Rank includes qualifying runners',successMatchingSelections().length===yesPlaceAudit.length&&yesPlaceAudit.length===DATA.success.meta.yes_within_places_runners);
+$('success-rank-mode').value='top';$('success-rank-mode').dispatchEvent(new Event('change'));
+check('Index and Yes ranks combine',successMatchingSelections().length===yesPlaceAudit.filter(row=>row.top_pick===1).length&&$('success-index-heading').textContent==='Index + Yes Pick');
+$('reset').click();check('Reset restores Yes Any rank',$('success-yes-rank-mode').value==='all');
 
 check('Success source data keeps one pound per settled race',Math.abs(DATA.success.meta.totals.strategy_stake-DATA.success.meta.totals.settled_bets)<1e-8&&DATA.success.rows.every(row=>Math.abs(row.ew_stake-row.ew_bets)<1e-8));
 check('Success provides audit and race-type downloads',!!($('view-success').querySelector('[href="tables/test_top_index.csv.gz"]')&&$('view-success').querySelector('[href="tables/success_by_race_type.csv"]')));

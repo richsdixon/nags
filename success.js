@@ -2,7 +2,7 @@
 const successCountKeys=['settled_bets','win_only_bets','ew_bets','placed','quarter_bets','fifth_bets','all_to_win_bets','excluded_bets'];
 const successSumKeys=['top_index_runners','races','wins',...successCountKeys,'win_stake','win_return','place_stake','place_return','ew_stake','ew_return','strategy_stake','strategy_return','implied_win_pct_sum'];
 function successRangeMarkup(prefix,label){return '<fieldset class="success-number-filter"><legend>'+label+'</legend><div><label>Minimum<input id="'+prefix+'-min" type="number" min="0" max="100" step="1" value="0" aria-label="Minimum '+label+'"></label><label>Maximum<input id="'+prefix+'-max" type="number" min="0" max="100" step="1" value="100" aria-label="Maximum '+label+'"></label></div></fieldset>'}
-$('filters').insertAdjacentHTML('afterbegin','<div class="success-filters" id="success-filters" hidden><label>Race type<select id="success-race-type"><option value="">All race types</option></select></label><label>Handicap<select id="success-handicap"><option value="">All handicap types</option></select></label><label>Index rank<select id="success-rank-mode"><option value="top">Top ranked only</option><option value="within_places">Rank within places</option></select></label>'+successRangeMarkup('success-index','Index (0–100)')+'<fieldset class="odds-filter"><legend>Yes count</legend><div class="odds-sliders"><label>Minimum<input id="success-yes-min" type="range" min="0" step="1" aria-label="Minimum Success Yes count"></label><label>Maximum<input id="success-yes-max" type="range" min="0" step="1" aria-label="Maximum Success Yes count"></label></div><output id="success-yes-value" for="success-yes-min success-yes-max" aria-live="polite"></output></fieldset>'+successRangeMarkup('success-chance','Place chance (%)')+'<fieldset class="odds-filter"><legend>Success odds range (fractional)</legend><div class="odds-sliders"><label>Minimum<input id="success-odds-min" type="range" min="0" step="1" aria-label="Minimum Success fractional odds"></label><label>Maximum<input id="success-odds-max" type="range" min="0" step="1" aria-label="Maximum Success fractional odds"></label></div><output id="success-odds-value" for="success-odds-min success-odds-max" aria-live="polite"></output></fieldset></div>');
+$('filters').insertAdjacentHTML('afterbegin','<div class="success-filters" id="success-filters" hidden><label>Race type<select id="success-race-type"><option value="">All race types</option></select></label><label>Handicap<select id="success-handicap"><option value="">All handicap types</option></select></label><label>Index Rank<select id="success-rank-mode"><option value="top">Top Rank</option><option value="within_places">Place Rank</option><option value="all">Any rank</option></select></label><label>Yes Rank<select id="success-yes-rank-mode"><option value="all">Any rank</option><option value="top">Top Rank</option><option value="within_places">Place Rank</option></select></label>'+successRangeMarkup('success-index','Index (0–100)')+'<fieldset class="odds-filter"><legend>Yes count</legend><div class="odds-sliders"><label>Minimum<input id="success-yes-min" type="range" min="0" step="1" aria-label="Minimum Success Yes count"></label><label>Maximum<input id="success-yes-max" type="range" min="0" step="1" aria-label="Maximum Success Yes count"></label></div><output id="success-yes-value" for="success-yes-min success-yes-max" aria-live="polite"></output></fieldset>'+successRangeMarkup('success-chance','Place chance (%)')+'<fieldset class="odds-filter"><legend>Success odds range (fractional)</legend><div class="odds-sliders"><label>Minimum<input id="success-odds-min" type="range" min="0" step="1" aria-label="Minimum Success fractional odds"></label><label>Maximum<input id="success-odds-max" type="range" min="0" step="1" aria-label="Maximum Success fractional odds"></label></div><output id="success-odds-value" for="success-odds-min success-odds-max" aria-live="polite"></output></fieldset></div>');
 const successGroups=DATA.success?.groups||[];
 const successOddsValues=[...new Set((DATA.success?.meta?.price_values||[]).filter(Number.isFinite).map(value=>Number(value.toFixed(8))))].sort((a,b)=>a-b);
 const successOddsLast=Math.max(0,successOddsValues.length-1);
@@ -25,7 +25,7 @@ const successObservations=successObservationData.values.map(values=>Object.fromE
 options('success-race-type',[...new Set(successGroups.map(group=>group.race_type))].sort());
 options('success-handicap',[...new Set(successGroups.map(group=>group.handicap_type))].sort());
 function successBounds(prefix){return [$(prefix+'-min').value===''?0:Number($(prefix+'-min').value),$(prefix+'-max').value===''?100:Number($(prefix+'-max').value)]}
-function resetSuccessFilters(){resetSuccessYesRange();$('success-race-type').value='';$('success-handicap').value='';$('success-rank-mode').value='top';for(const prefix of ['success-index','success-chance']){$(prefix+'-min').value=0;$(prefix+'-max').value=100}}
+function resetSuccessFilters(){resetSuccessYesRange();$('success-race-type').value='';$('success-handicap').value='';$('success-rank-mode').value='top';$('success-yes-rank-mode').value='all';for(const prefix of ['success-index','success-chance']){$(prefix+'-min').value=0;$(prefix+'-max').value=100}}
 for(const prefix of ['success-index','success-chance'])for(const side of ['min','max']){
     const input=$(prefix+'-'+side);
     function updateRange(){if(input.value==='')return;let value=Number(input.value);if(!Number.isFinite(value))return;input.value=Math.min(100,Math.max(0,value));const [low,high]=successBounds(prefix);if(low>high)input.value=side==='min'?high:low;renderSuccess()}
@@ -34,12 +34,12 @@ for(const prefix of ['success-index','success-chance'])for(const side of ['min',
 function successMatchingSelections(){
     const [lowIndex,highIndex]=successBounds('success-index'),[lowChance,highChance]=successBounds('success-chance');
     const lowYes=Number($('success-yes-min').value),highYes=Number($('success-yes-max').value),yesActive=successYesRangeActive();
-    const chanceActive=lowChance>0||highChance<100,within=$('success-rank-mode').value==='within_places';
+    const chanceActive=lowChance>0||highChance<100,indexMode=$('success-rank-mode').value,yesMode=$('success-yes-rank-mode').value;
     const raceType=$('success-race-type').value,handicap=$('success-handicap').value,oddsActive=successOddsRangeActive();
     const lowOdds=successOddsValues[Number($('success-odds-min').value)],highOdds=successOddsValues[Number($('success-odds-max').value)];
-    return successObservations.filter(row=>{const group=successGroups[row.group_index];const rankOK=within?Number.isFinite(row.Places)&&row.Rank>=1&&row.Rank<=row.Places:row.top_pick===1;return rankOK&&group&&(!yesActive||(Number.isInteger(row.Factors_in_favour)&&row.Factors_in_favour>=lowYes&&row.Factors_in_favour<=highYes))&&(!raceType||group.race_type===raceType)&&(!handicap||group.handicap_type===handicap)&&row.Index>=lowIndex-1e-8&&row.Index<=highIndex+1e-8&&(!chanceActive||(Number.isFinite(row.place_chance_pct)&&row.place_chance_pct>=lowChance-1e-8&&row.place_chance_pct<=highChance+1e-8))&&(!oddsActive||(Number.isFinite(row.odds_fractional)&&row.odds_fractional>=lowOdds-1e-8&&row.odds_fractional<=highOdds+1e-8))});
+    return successObservations.filter(row=>{const group=successGroups[row.group_index];const indexOK=indexMode==='all'||(indexMode==='within_places'?row.within_places===1:row.top_pick===1);const yesOK=yesMode==='all'||(yesMode==='within_places'?row.yes_within_places===1:row.yes_top_pick===1);return indexOK&&yesOK&&group&&(!yesActive||(Number.isInteger(row.Factors_in_favour)&&row.Factors_in_favour>=lowYes&&row.Factors_in_favour<=highYes))&&(!raceType||group.race_type===raceType)&&(!handicap||group.handicap_type===handicap)&&row.Index>=lowIndex-1e-8&&row.Index<=highIndex+1e-8&&(!chanceActive||(Number.isFinite(row.place_chance_pct)&&row.place_chance_pct>=lowChance-1e-8&&row.place_chance_pct<=highChance+1e-8))&&(!oddsActive||(Number.isFinite(row.odds_fractional)&&row.odds_fractional>=lowOdds-1e-8&&row.odds_fractional<=highOdds+1e-8))});
 }
-['success-race-type','success-handicap','success-rank-mode'].forEach(id=>$(id).addEventListener('change',renderSuccess));
+['success-race-type','success-handicap','success-rank-mode','success-yes-rank-mode'].forEach(id=>$(id).addEventListener('change',renderSuccess));
 function successSelectedGroups(){return successGroups.filter(group=>(!$('success-race-type').value||group.race_type===$('success-race-type').value)&&(!$('success-handicap').value||group.handicap_type===$('success-handicap').value))}
 function successDecorate(row){
     row.win_pct=row.top_index_runners?100*row.wins/row.top_index_runners:null;
@@ -65,18 +65,23 @@ function successVisibleRows(selections=successMatchingSelections()){
 }
 function renderSuccess(){
     const selections=successMatchingSelections(),meta=DATA.success?.meta||{},rows=successVisibleRows(selections),total=successTotals(rows),ewRows=rows.filter(row=>row.odds_band>=5);
-    const within=$('success-rank-mode').value==='within_places';
+    const indexMode=$('success-rank-mode').value,yesMode=$('success-yes-rank-mode').value,within=indexMode==='within_places';
     total.races=new Set(selections.map(row=>row.race_index)).size;
     total.top_index_runners=selections.length;
-    $('success-csv-link').href='tables/'+(within?'success_within_places_by_odds.csv':'success_by_odds.csv');
-    $('success-audit-link').href='tables/'+(within?'test_rank_within_places.csv.gz':'test_top_index.csv.gz');
+    const exportFields=['price','top_index_runners','wins','win_stake','win_return','place_stake','place_return','strategy_stake','strategy_return'];
+    $('success-csv-link').href='data:text/csv;charset=utf-8,'+encodeURIComponent(exportFields.join(',')+'\n'+rows.map(row=>exportFields.map(field=>row[field]??'').join(',')).join('\n'));
+    $('success-csv-link').download='success_filtered_by_odds.csv';
+    $('success-audit-link').href='tables/'+(yesMode==='all'?(indexMode==='top'?'test_top_index.csv.gz':within?'test_rank_within_places.csv.gz':'test_success_candidates.csv.gz'):indexMode==='all'?(yesMode==='top'?'test_top_yes.csv.gz':'test_yes_rank_within_places.csv.gz'):'test_success_candidates.csv.gz');
     $('success-type-link').href='tables/'+(within?'success_within_places_by_race_type.csv':'success_by_race_type.csv');
+    $('success-type-link').textContent='Baseline Index results by race type and price';
     const cash=value=>value==null?'—':Number(value).toLocaleString('en-GB',{style:'currency',currency:'GBP'});
     const pct=value=>value==null?'—':Number(value).toFixed(2)+'%';
     const n=value=>Number(value||0).toLocaleString('en-GB');
     const cell=(value,field)=>'<td class="num"'+(field?' data-success="'+field+'"':'')+'>'+value+'</td>';
     const price=row=>'<th scope="row">'+esc(row.price)+(row.top_index_runners<30?'<span class="success-small" title="Fewer than 30 selections"> *</span>':'')+'</th>';
-    $('success-period').textContent=meta.test_races?meta.test_start+' to '+meta.test_end+' · '+n(total.races)+' selected test races · '+n(total.top_index_runners)+' selections · '+(within?'Index rank within places':'one top-index horse per race'):'';
+    const rankText=(indexMode==='all'?'':indexMode==='top'?'Index Top Rank':'Index Place Rank')+(yesMode==='all'?'':(indexMode==='all'?'':' + ')+(yesMode==='top'?'Yes Top Rank':'Yes Place Rank'));
+    $('success-index-heading').textContent=indexMode==='all'&&yesMode!=='all'?'Yes Pick':yesMode==='all'?'Index Pick':'Index + Yes Pick';
+    $('success-period').textContent=meta.test_races?meta.test_start+' to '+meta.test_end+' · '+n(total.races)+' selected test races · '+n(total.top_index_runners)+' selections · '+(rankText||'Any rank'):'';
     const favouriteOddsActive=successOddsRangeActive();
     const favouriteLow=successOddsValues[Number($('success-odds-min').value)];
     const favouriteHigh=successOddsValues[Number($('success-odds-max').value)];

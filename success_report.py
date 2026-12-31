@@ -15,7 +15,8 @@ COUNT_COLUMNS = ['settled_bets', 'win_only_bets', 'ew_bets', 'placed', 'quarter_
     'fifth_bets', 'all_to_win_bets', 'excluded_bets']
 OBSERVATION_COLUMNS = ['odds_fractional','Index','place_chance_pct','group_index','win',
     'win_stake','win_return','place_stake','place_return','place_fraction','placed','settled_bets',
-    'Rank','Places','favourite_pick','top_pick','within_places','race_index','Factors_in_favour']
+    'Rank','Places','favourite_pick','top_pick','within_places','race_index','Factors_in_favour',
+    'Yes_rank','yes_top_pick','yes_within_places']
 
 
 def price_label(value):
@@ -105,7 +106,7 @@ def settle_selections(predictions, history, rank_mode='top'):
     test['within_places'] = (test.Places.notna() & test.Rank.ge(1) & test.Rank.le(test.Places)).astype(int)
     test['race_index'] = test.groupby('race_key',sort=True).ngroup()
     take = test.top_pick.eq(1) if rank_mode=='top' else test.within_places.eq(1) if rank_mode=='within_places' else test.top_pick.eq(1)|test.within_places.eq(1)
-    top = test.copy() if rank_mode == 'all' else test.loc[take].copy()
+    top = test.copy() if rank_mode in ('all','candidates') else test.loc[take].copy()
     # Field coverage, not a model probability that this particular horse places.
     top['place_chance_pct'] = (100*top.Places/top.Run).where(
         top.Places.ge(0) & top.Places.le(top.Run) & top.Run.gt(0))
@@ -201,6 +202,23 @@ def write_success(out, history, report, yes_counts=None):
         if candidates.Factors_in_favour.isna().any():raise ValueError('Missing historical Yes counts for Success selections')
     else:
         candidates['Factors_in_favour']=np.nan
+    # Rank the complete race before any Success filters. Index breaks equal Yes
+    # counts; an exact Index tie at the selection boundary excludes that race.
+    candidates = candidates.sort_values(['race_key','Factors_in_favour','predicted_prb'],
+        ascending=[True,False,False],kind='stable').copy()
+    candidates['Yes_rank'] = candidates.groupby('race_key').cumcount()+1
+    previous = candidates.groupby('race_key')[['Factors_in_favour','predicted_prb']].shift(1)
+    candidates['yes_boundary_tie'] = (candidates.Factors_in_favour.eq(previous.Factors_in_favour)
+        & candidates.predicted_prb.eq(previous.predicted_prb))
+    unresolved_top = set(candidates.loc[candidates.Yes_rank.eq(2)&candidates.yes_boundary_tie,'race_key'])
+    places = pd.to_numeric(candidates.Places,errors='coerce')
+    unresolved_places = set(candidates.loc[candidates.yes_boundary_tie &
+        candidates.Yes_rank.eq(places+1),'race_key'])
+    candidates['yes_top_pick'] = (candidates.Yes_rank.eq(1)&~candidates.race_key.isin(unresolved_top)).astype(int)
+    candidates['yes_within_places'] = (candidates.Yes_rank.le(places)&places.ge(1)
+        &~candidates.race_key.isin(unresolved_places)).astype(int)
+    if yes_counts is None:
+        candidates[['yes_top_pick','yes_within_places']] = 0
     metadata['yes_available']=yes_counts is not None
     dictionary=out/'tables/feature_dictionary.csv'
     metadata['yes_factor_count']=int(pd.read_csv(dictionary).factor.nunique()) if dictionary.exists() else 16
@@ -231,7 +249,11 @@ def write_success(out, history, report, yes_counts=None):
     table, meta, top = analyse_settled(top,metadata)
     within_table, within_meta, _ = analyse_settled(within,dict(metadata,rank_mode='within_places',top_index_runners=len(within)))
     meta.update(candidate_runners=len(candidates),within_places_runners=len(within),
-        within_places_totals=within_meta['totals'])
+        within_places_totals=within_meta['totals'],
+        yes_top_runners=int(candidates.yes_top_pick.sum()),
+        yes_within_places_runners=int(candidates.yes_within_places.sum()),
+        yes_top_tied_races_excluded=len(unresolved_top),
+        yes_place_tied_races_excluded=len(unresolved_places))
     known = candidates.loc[np.isfinite(candidates.odds_fractional)&candidates.odds_fractional.ge(0)]
     meta['price_values'] = sorted(known.odds_fractional.unique().tolist())
     groups, detailed = [], []
@@ -254,6 +276,12 @@ def write_success(out, history, report, yes_counts=None):
     within_table.to_csv(out/'tables/success_within_places_by_odds.csv',index=False)
     pd.DataFrame(within_detailed,columns=['race_type','handicap_type',*table.columns]).to_csv(out/'tables/success_within_places_by_race_type.csv',index=False)
     within.to_csv(out/'tables/test_rank_within_places.csv.gz',index=False,compression={'method':'gzip','mtime':0})
+    candidates.loc[candidates.yes_top_pick.eq(1)].to_csv(out/'tables/test_top_yes.csv.gz',index=False,
+        compression={'method':'gzip','mtime':0})
+    candidates.loc[candidates.yes_within_places.eq(1)].to_csv(out/'tables/test_yes_rank_within_places.csv.gz',index=False,
+        compression={'method':'gzip','mtime':0})
+    candidates.to_csv(out/'tables/test_success_candidates.csv.gz',index=False,
+        compression={'method':'gzip','mtime':0})
     # A joint lowest recorded price does not produce a favourite selection.
     priced = candidates.odds_fractional.where(candidates.odds_fractional.ge(0))
     lowest = priced.groupby(candidates.race_key).transform('min')

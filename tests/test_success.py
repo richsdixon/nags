@@ -195,5 +195,22 @@ class SuccessTests(unittest.TestCase):
             self.assertTrue(all(row[chance]==37.5 for row in packed['values']))
             with self.assertRaisesRegex(ValueError,'beyond'):write_success(root,history,dict(report,history_end='2026-01-01'))
 
+    def test_yes_rank_uses_index_tiebreak_and_omits_unresolved_boundaries(self):
+        predictions,history=combine(race('a',2.,runners=5,places=2),race('b',2.,runners=5,places=2),race('c',2.,runners=5,places=2))
+        yes_values={'a':[5,5,4,2,1],'b':[5,5,4,2,1],'c':[5,4,4,2,1]}
+        predicted={'a':[.9,.8,.7,.6,.5],'b':[.9,.9,.7,.6,.5],'c':[.9,.8,.8,.6,.5]}
+        for key,values in predicted.items():
+            predictions.loc[predictions.race_key.eq(key),'predicted_prb']=values
+        yes_counts=predictions[['race_key','Horse']].copy()
+        yes_counts['Factors_in_favour']=[yes_values[key][int(horse[-2:])] for key,horse in zip(yes_counts.race_key,yes_counts.Horse)]
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);(root/'tables').mkdir();predictions.to_csv(root/'tables/test_predictions.csv.gz',index=False)
+            payload=write_success(root,history,{'test_start':'2026-01-01','history_end':'2026-01-02'},yes_counts=yes_counts)
+            obs=payload['observations'];records=pd.DataFrame(obs['values'],columns=obs['columns'])
+            self.assertEqual(records.groupby('race_index').yes_top_pick.sum().tolist(),[1,0,1])
+            self.assertEqual(records.groupby('race_index').yes_within_places.sum().tolist(),[2,2,0])
+            self.assertEqual(payload['meta']['yes_top_tied_races_excluded'],1)
+            self.assertEqual(payload['meta']['yes_place_tied_races_excluded'],1)
+
 
 if __name__=='__main__':unittest.main()
