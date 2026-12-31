@@ -16,7 +16,7 @@ COUNT_COLUMNS = ['settled_bets', 'win_only_bets', 'ew_bets', 'placed', 'quarter_
 OBSERVATION_COLUMNS = ['odds_fractional','Index','place_chance_pct','group_index','win',
     'win_stake','win_return','place_stake','place_return','place_fraction','placed','settled_bets',
     'Rank','Places','favourite_pick','top_pick','within_places','race_index','Factors_in_favour',
-    'Yes_rank','yes_top_pick','yes_within_places']
+    'Yes_rank','yes_top_pick','yes_within_places','Class','Prize']
 
 
 def price_label(value):
@@ -72,7 +72,7 @@ def settle_selections(predictions, history, rank_mode='top'):
         raise ValueError('No held-out predictions available for the Success report')
     if not np.isfinite(predictions.predicted_prb).all() or not predictions.win.isin([0, 1]).all():
         raise ValueError('Invalid held-out predictions or win indicators')
-    columns = keys + ['odds_fractional','FPos','Run','Places','Race Type + Handicap','Race Group']
+    columns = keys + ['odds_fractional','FPos','Run','Places','Class','Prize','Race Type + Handicap','Race Group']
     historical = history.loc[history.Type.eq('Hist'), columns]
     test = predictions.drop(columns=[c for c in columns if c not in keys], errors='ignore').merge(
         historical, on=keys, how='left', validate='one_to_one', indicator=True)

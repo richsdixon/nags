@@ -20,7 +20,7 @@ def race(key='a',odds=6.,runners=8,finish=1,handicap=False,places=None,family='F
     for i,position in enumerate(positions):
         records.append(dict(race_key=key,Horse=f'Horse {i:02}',predicted_prb=.9 if i==0 else .5-i*.001,
             win=int(position==1),RaceDate='2026-01-02',odds_fractional=odds if i==0 else 9.,
-            Type='Hist',FPos=position,Run=runners,Places=places,
+            Type='Hist',FPos=position,Run=runners,Places=places,Class=4,Prize=5000,
             **{'Race Type + Handicap':family+(' Handicap' if handicap else ' Non-Handicap'),
                'Race Group':family[0]+('h' if handicap else 'nh')}))
     data=pd.DataFrame(records)

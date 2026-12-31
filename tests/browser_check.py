@@ -267,6 +267,16 @@ resetSuccessOddsRange();renderSuccess();
 const auditMoney=rows=>rows.map(row=>({strategy_stake:row.win_stake+row.place_stake,strategy_return:row.win_return+row.place_return}));
 function setSuccessNumber(id,value){$(id).value=value;$(id).dispatchEvent(new Event('input',{bubbles:true}))}
 check('Success starts with all races and all handicap types',$('view-success').classList.contains('active')&&!$('filters').hidden&&!$('success-filters').hidden&&$('success-race-type').value===''&&$('success-handicap').value==='');
+check('Success class and prize fields are embedded',auditCandidates.every(row=>Object.hasOwn(row,'Class')&&Object.hasOwn(row,'Prize'))&&$('success-class-options').querySelector('input[value="unclassified"]')&&$('success-prize-min').step==='1');
+const classChecks=[...$('success-class-options').querySelectorAll('input')];
+classChecks.forEach(input=>input.checked=input.value==='unclassified');$('success-class-options').dispatchEvent(new Event('change'));
+check('No class can be selected alone',successMatchingSelections().length===auditTop.filter(row=>row.Class==null).length&&favouriteCount()===originalFavouriteCount);
+classChecks.forEach(input=>input.checked=input.value==='4');$('success-class-options').dispatchEvent(new Event('change'));
+setSuccessNumber('success-prize-min',1000);setSuccessNumber('success-prize-max',10000);
+const classPrizeRows=auditTop.filter(row=>row.Class===4&&row.Prize>=1000&&row.Prize<=10000);
+check('Class and Prize ranges combine',successMatchingSelections().length===classPrizeRows.length&&favouriteCount()===originalFavouriteCount);
+checkOverall('Class and Prize recompute exact returns',auditMoney(classPrizeRows));
+$('reset').click();check('Success Reset restores classes and prize',selectedSuccessClasses().size===successClassValues.length&&successBounds('success-prize').join(',')==='0,'+successPrizeMax);
 check('Success uses full held-out period',$('success-period').textContent.includes(DATA.success.meta.test_start)&&$('success-period').textContent.includes(DATA.success.meta.test_end)&&DATA.success.meta.top_index_runners===DATA.success.meta.test_races);
 const panels=[...document.querySelector('.success-split').children].map(node=>node.getBoundingClientRect());
 check('Success Win and Place halves are side by side',panels[1].left>=panels[0].right-1&&Math.abs(panels[0].top-panels[1].top)<1);
