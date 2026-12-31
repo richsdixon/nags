@@ -3,14 +3,14 @@ const raceOrderFields=[['Time','Time'],['Course','Course'],['Class','Class'],['P
 const raceOrderKeys=new Set(raceOrderFields.map(([key])=>key));
 const raceRepresentatives=new Map();R.forEach(row=>{if(!raceRepresentatives.has(row.race_key))raceRepresentatives.set(row.race_key,row)});
 function fillOrderOptions(id,entries){for(const [key,label] of entries){const option=document.createElement('option');option.value=key;option.textContent=label;$(id).append(option)}}
-fillOrderOptions('sort-race',raceOrderFields);fillOrderOptions('sort-runner',cols);fillOrderOptions('sort-then',[['','None'],...cols]);
+fillOrderOptions('sort-race',raceOrderFields);fillOrderOptions('sort-runner',cols);
 function syncOrdering(){
  $('sort-runner').value=sortKey;$('sort-runner-dir').value=String(sortDir);
  $('sort-race').disabled=$('sort-race-dir').disabled=!$('sort-group-races').checked;
 }
 function resetOrdering(){
  $('sort-group-races').checked=true;$('sort-race').value='Time';$('sort-race-dir').value='1';
- sortKey='odds_fractional';sortDir=1;$('sort-then').value='Index';$('sort-then-dir').value='-1';syncOrdering();
+ sortKey='odds_fractional';sortDir=1;syncOrdering();
 }
 function orderValue(row,key){
  const value=row[key];if(value==null||value==='')return null;
@@ -27,8 +27,7 @@ function compareTableRows(a,b){
  const grouped=$('sort-group-races').checked;
  if(grouped&&a.race_key!==b.race_key){const ar=raceRepresentatives.get(a.race_key)||a,br=raceRepresentatives.get(b.race_key)||b;
   return compareValue(ar,br,$('sort-race').value,Number($('sort-race-dir').value))||raceFallback(ar,br)}
- const then=$('sort-then').value;
- return compareValue(a,b,sortKey,sortDir)||(then&&then!==sortKey?compareValue(a,b,then,Number($('sort-then-dir').value)):0)||raceFallback(a,b)||compareValue(a,b,'Horse',1);
+ return compareValue(a,b,sortKey,sortDir)||raceFallback(a,b)||compareValue(a,b,'Horse',1);
 }
 function tableHeaderState(key){
  if($('sort-group-races').checked&&raceOrderKeys.has(key))return {selected:$('sort-race').value===key,direction:Number($('sort-race-dir').value)};
@@ -37,10 +36,10 @@ function tableHeaderState(key){
 function handleTableSort(key){
  if($('sort-group-races').checked&&raceOrderKeys.has(key)){
   $('sort-race-dir').value=$('sort-race').value===key?String(-Number($('sort-race-dir').value)):'1';$('sort-race').value=key;
- }else{sortDir=sortKey===key?-sortDir:1;sortKey=key;if($('sort-then').value===key)$('sort-then').value=''}
+ }else{sortDir=sortKey===key?-sortDir:1;sortKey=key}
  syncOrdering();
 }
-for(const id of ['sort-group-races','sort-race','sort-race-dir','sort-runner','sort-runner-dir','sort-then','sort-then-dir'])$(id).addEventListener('change',()=>{
+for(const id of ['sort-group-races','sort-race','sort-race-dir','sort-runner','sort-runner-dir'])$(id).addEventListener('change',()=>{
  sortKey=$('sort-runner').value;sortDir=Number($('sort-runner-dir').value);syncOrdering();render();
 });
 resetOrdering();
