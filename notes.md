@@ -14,6 +14,7 @@ It is **not a 70% chance of winning**. The Index is a finishing-performance meas
 | --- | --- |
 | Index | A 0–100 estimate of percentage of rivals beaten. Higher is better. |
 | Rank | The horse's Index rank **within its race**. |
+| Pl | Places for the selected bookmaker. Dark red marks a matched extra-place offer. |
 | Yes count | The number of factor families that meet the advantage and evidence rules in section 6. |
 | Reserve | A provisional score. Reserves are excluded from race rank, field comparisons and leader selection. |
 
@@ -24,6 +25,8 @@ Index = 100 × clip(predicted PRB, 0, 1)
 ```
 
 `PRB` means percentage of rivals beaten. `clip` limits the prediction to the range 0–1 before converting it to the 0–100 Index.
+
+The optional **Places by** menu starts at **Tote**, the place count supplied in the parquet card. During the daily run, the script reads [Extra Place Offers Today](https://matchedbettingblog.com/extra-place-offers-today/) only when its printed date equals the card date. It matches Sky Bet and Ladbrokes by course and off time, checks any minimum-runner condition against the active card field, and otherwise keeps the Tote count. Each bookmaker view reruns today's Index and Yes scoring with the saved models and applies the frozen Candidate rules to its own place counts and published each-way fraction. The historical Success test and its returns retain their original place terms; bookmaker-offer Candidate returns are not independently backtested. If the source is absent or stale, the menu is omitted. For a Tote-only run, use `NAGS_EXTRA_PLACES=0 ./run_nags.sh`. The page is a daily snapshot and does not fetch changing offers after publication.
 
 ## 2. Data used for this snapshot
 

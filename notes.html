@@ -148,6 +148,10 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 <td>The horse's Index rank <strong>within its race</strong>.</td>
 </tr>
 <tr>
+<td>Pl</td>
+<td>Places for the selected bookmaker. Dark red marks a matched extra-place offer.</td>
+</tr>
+<tr>
 <td>Yes count</td>
 <td>The number of factor families that meet the advantage and evidence rules in section 6.</td>
 </tr>
@@ -161,6 +165,7 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 <pre><code class="language-text">Index = 100 × clip(predicted PRB, 0, 1)
 </code></pre>
 <p><code>PRB</code> means percentage of rivals beaten. <code>clip</code> limits the prediction to the range 0–1 before converting it to the 0–100 Index.</p>
+<p>The optional <strong>Places by</strong> menu starts at <strong>Tote</strong>, the place count supplied in the parquet card. During the daily run, the script reads <a href="https://matchedbettingblog.com/extra-place-offers-today/">Extra Place Offers Today</a> only when its printed date equals the card date. It matches Sky Bet and Ladbrokes by course and off time, checks any minimum-runner condition against the active card field, and otherwise keeps the Tote count. Each bookmaker view reruns today's Index and Yes scoring with the saved models and applies the frozen Candidate rules to its own place counts and published each-way fraction. The historical Success test and its returns retain their original place terms; bookmaker-offer Candidate returns are not independently backtested. If the source is absent or stale, the menu is omitted. For a Tote-only run, use <code>NAGS_EXTRA_PLACES=0 ./run_nags.sh</code>. The page is a daily snapshot and does not fetch changing offers after publication.</p>
 <h2 id="2-data-used-for-this-snapshot">2. Data used for this snapshot</h2>
 <div class="table-scroll" tabindex="0"><table>
 <thead>

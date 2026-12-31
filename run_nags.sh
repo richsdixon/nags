@@ -31,7 +31,13 @@ fi
 echo "Reading input: $input_file"
 echo 'Generating the racecard, tables and notes...'
 generation_started=$(date +%s)
+rm -f tables/bookmaker_variants.json
 "$python" horse_index.py --input "$input_file" --output .
+if [[ "${NAGS_EXTRA_PLACES:-1}" != 0 ]]; then
+    "$python" bookmaker_offers.py --output .
+else
+    echo 'Bookmaker extra places disabled; Tote only.'
+fi
 generation_finished=$(date +%s)
 generation_elapsed=$((generation_finished-generation_started))
 printf 'Generation finished in %dm %ds.\n' "$((generation_elapsed/60))" "$((generation_elapsed%60))"

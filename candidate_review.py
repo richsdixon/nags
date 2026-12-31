@@ -207,12 +207,15 @@ def eligible_groups(groups):
     return {tuple(g[key] for key in GROUPS):g for g in groups if g['eligible']}
 
 
-def write_review_candidates(out, today, raw_predictions, review):
+def write_review_candidates(out, today, raw_predictions, review, place_fractions=None):
     today = today.copy()
     today['raw_prediction'] = pd.Series(raw_predictions)
     classes = [classify_race(a,b) for a,b in zip(today['Race Type + Handicap'],today['Race Group'])]
     today[['race_type','handicap_type']] = pd.DataFrame(classes,index=today.index)
     today['place_fraction'] = [place_terms(a,b,c)[0] for a,b,c in zip(today.field_size,today.Places,today.handicap_type)]
+    if place_fractions:
+        offered=today.race_key.map(place_fractions)
+        today.loc[offered.notna(),'place_fraction']=offered.loc[offered.notna()]
     _, ordinary, standouts = screen_sets(today)
     picks, watch = combine_routes(ordinary,standouts,eligible_groups(review['groups']),eligible_groups(review['standout_groups']))
     all_evidence = {tuple(g[key] for key in GROUPS):g for g in review['standout_groups']}

@@ -26,6 +26,21 @@ check('active declarations',count()===active);
 check('compact card rows',document.querySelector('#card-table tbody tr').getBoundingClientRect().height<=24);
 const compactCardHeight=[...$('card-table').tBodies[0].rows].find(row=>!row.classList.contains('race-start')).getBoundingClientRect().height;
 check('intro moved off card',document.querySelectorAll('main > .intro').length===0);
+if(DATA.bookmakers?.variants){
+ check('bookmaker menu starts at Tote',!$('bookmaker-filter').hidden&&$('bookmaker').value==='Tote'&&[...$('bookmaker').options].map(o=>o.value).join(',')==='Tote,Sky Bet,Ladbrokes');
+ check('Card has a compact Pl column',$('card-table').tHead.textContent.includes('Pl'));
+ const tote=R.map(r=>[r.race_key,r.Horse,r.Places,r.Index]);
+ for(const bookie of ['Sky Bet','Ladbrokes']){
+  $('bookmaker').value=bookie;$('bookmaker').dispatchEvent(new Event('change'));
+  const offers=DATA.bookmakers.variants[bookie].offers;
+  check(bookie+' offer places appear in dark red',R.filter(r=>offers[r.race_key]).every(r=>r.Places===offers[r.race_key].places&&r.Offer_Places)&&$('card-table').querySelectorAll('.offer-places').length===R.filter(r=>offers[r.race_key]).length);
+  check(bookie+' leaves other races at Tote places',R.filter(r=>!offers[r.race_key]).every(r=>r.Places===tote.find(([key,horse])=>key===r.race_key&&horse===r.Horse)[2]));
+ }
+ $('bookmaker').value='Tote';$('bookmaker').dispatchEvent(new Event('change'));
+ check('Tote switch restores original card',R.every((r,i)=>r.race_key===tote[i][0]&&r.Horse===tote[i][1]&&r.Places===tote[i][2]&&r.Index===tote[i][3])&&$('card-table').querySelectorAll('.offer-places').length===0);
+ $('bookmaker').value='Sky Bet';$('bookmaker').dispatchEvent(new Event('change'));$('reset').click();
+ check('Card Reset restores Tote places',$('bookmaker').value==='Tote'&&$('card-table').querySelectorAll('.offer-places').length===0);
+}
 document.querySelector('.sidebar [data-view="about"]').click();
 check('about tab contains introduction',$('view-about').textContent.includes('Compare each horse with its rivals')&&$('filters').hidden);
 document.querySelector('[data-view="scatter"]').click();
@@ -133,9 +148,9 @@ $('reset').click();
 check('reset restores all odds bands',bandButtons.every(b=>b.getAttribute('aria-pressed')==='true')&&yesPlot.querySelectorAll('.runner-dot').length===yesRows.length);
 zoomButton('yes-scatter','in').click();$('reset').click();check('global Reset also clears zoom',yesPlot.dataset.zoomed==='false'&&scatterZoom.scatter.window===null);
 $('leaders').checked=true;$('leaders').dispatchEvent(new Event('change'));
-check('top rank filter applies to second scatter',yesPlot.querySelectorAll('.runner-dot').length===yesRows.filter(r=>r.Rank===1).length);
+check('top rank filter applies to second scatter',yesPlot.querySelectorAll('.runner-dot').length===yesRows.filter(r=>r.reserve||r.Rank===1).length);
 $('within-places').checked=true;$('within-places').dispatchEvent(new Event('change'));
-check('place filter applies to second scatter',yesPlot.querySelectorAll('.runner-dot').length===yesRows.filter(r=>r.Rank>=1&&r.Rank<=r.Places).length);
+check('place filter applies to second scatter',yesPlot.querySelectorAll('.runner-dot').length===yesRows.filter(r=>r.reserve||(r.Rank>=1&&r.Rank<=r.Places)).length);
 $('reset').click();$('course').value=R[0].Course;$('course').dispatchEvent(new Event('change'));$('race').selectedIndex=1;$('race').dispatchEvent(new Event('change'));
 check('race filter applies to second scatter',yesPlot.querySelectorAll('.runner-dot').length===filtered().length);
 $('search').value='ZZZ_NO_SUCH_RUNNER_123';$('search').dispatchEvent(new Event('input'));
@@ -151,7 +166,7 @@ $('reset').click();check('reset',count()===active);
 $('leaders').checked=true;$('leaders').dispatchEvent(new Event('change'));
 check('top rank filter',count()===R.filter(r=>r.reserve||r.Rank===1).length);
 $('within-places').checked=true;$('within-places').dispatchEvent(new Event('change'));
-const placeRanked=R.filter(r=>Number.isFinite(r.Rank)&&r.Rank>=1&&r.Rank<=r.Places);
+const placeRanked=R.filter(r=>r.reserve||(Number.isFinite(r.Rank)&&r.Rank>=1&&r.Rank<=r.Places));
 check('place rank uses each races places',count()===placeRanked.length);
 check('place rank switches off top only',!$('leaders').checked);
 
