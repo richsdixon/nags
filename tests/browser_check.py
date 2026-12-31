@@ -23,6 +23,8 @@ const count=()=>document.querySelectorAll('#card-table tbody [data-horse]').leng
 const active=R.length;
 check('initial viewport starts at heading',scrollY===0);
 check('active declarations',count()===active);
+check('Course dropdown abbreviates labels but keeps full values',[...$('course').options].filter(o=>o.value).every(o=>o.textContent===o.value.slice(0,8)&&o.title===o.value));
+check('Race dropdown shows short course and four-digit time',[...$('race').options].filter(o=>o.value).every(o=>/^.{1,8} \d{4}$/.test(o.textContent)&&o.title.includes(':')));
 check('compact card rows',document.querySelector('#card-table tbody tr').getBoundingClientRect().height<=24);
 const compactCardHeight=[...$('card-table').tBodies[0].rows].find(row=>!row.classList.contains('race-start')).getBoundingClientRect().height;
 check('intro moved off card',document.querySelectorAll('main > .intro').length===0);
