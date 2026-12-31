@@ -21,7 +21,7 @@ from render_card import render
 from yes_thresholds import calibrated_mask, centered_effects
 
 URL = 'https://matchedbettingblog.com/extra-place-offers-today/'
-BOOKMAKERS = ('Sky Bet', 'Ladbrokes')
+BOOKMAKERS = ('Sky Bet', 'Ladbrokes', 'William Hill', 'bet365')
 
 
 class OfferParser(HTMLParser):
@@ -97,7 +97,7 @@ def parse_offers(html, card_date):
                 continue
             places, denominator = map(int, terms.groups())
             for entry in group['bookmakers'].splitlines():
-                match = re.fullmatch(r'\s*(Sky Bet|Ladbrokes)(?:\s+\((\d+)\+\))?\s*', entry, re.I)
+                match = re.fullmatch(r'\s*(Sky Bet|Ladbrokes|William Hill|bet365)(?:\s+\((\d+)\+\))?\s*', entry, re.I)
                 if not match:
                     continue
                 bookmaker = next(b for b in BOOKMAKERS if b.casefold() == match.group(1).casefold())
@@ -250,7 +250,7 @@ def run(out, url=URL):
             'candidate_count': summary['count']}
         print(f'{bookmaker}: {len(changed)} matched offers, {summary["count"]} candidates')
     if not any(variant['offers'] for variant in variants.values()):
-        print('No applicable Sky Bet or Ladbrokes offers; Tote only')
+        print('No applicable bookmaker offers; Tote only')
         return tote_only()
     variants_path.write_text(json.dumps({'date': audit['card_date'], 'source': url, 'variants': variants}, separators=(',', ':')))
     render(out, today, factors, manifest['validation'], audit)

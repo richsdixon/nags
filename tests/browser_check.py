@@ -29,10 +29,10 @@ check('compact card rows',document.querySelector('#card-table tbody tr').getBoun
 const compactCardHeight=[...$('card-table').tBodies[0].rows].find(row=>!row.classList.contains('race-start')).getBoundingClientRect().height;
 check('intro moved off card',document.querySelectorAll('main > .intro').length===0);
 if(DATA.bookmakers?.variants){
- check('bookmaker menu starts at Tote',!$('bookmaker-filter').hidden&&$('bookmaker').value==='Tote'&&[...$('bookmaker').options].map(o=>o.value).join(',')==='Tote,Sky Bet,Ladbrokes');
+ check('bookmaker menu starts at Tote',!$('bookmaker-filter').hidden&&$('bookmaker').value==='Tote'&&[...$('bookmaker').options].map(o=>o.value).join(',')==='Tote,Sky Bet,Ladbrokes,William Hill,bet365');
  check('Card has a compact Pl column',$('card-table').tHead.textContent.includes('Pl'));
  const tote=R.map(r=>[r.race_key,r.Horse,r.Places,r.Index]);
- for(const bookie of ['Sky Bet','Ladbrokes']){
+ for(const bookie of ['Sky Bet','Ladbrokes','William Hill','bet365']){
   $('bookmaker').value=bookie;$('bookmaker').dispatchEvent(new Event('change'));
   const offers=DATA.bookmakers.variants[bookie].offers;
   check(bookie+' offer places appear in dark red',R.filter(r=>offers[r.race_key]).every(r=>r.Places===offers[r.race_key].places&&r.Offer_Places)&&$('card-table').querySelectorAll('.offer-places').length===R.filter(r=>offers[r.race_key]).length);
