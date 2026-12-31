@@ -1,5 +1,5 @@
 // Font sizes and marker size can be adjusted here without changing the model.
-const PLOT_STYLE = {titleFont:18,legendFont:14,xTitleFont:16,yTitleFont:16,xTickFont:12,yTickFont:12,pointRadius:3,yesPointRadius:6};
+const PLOT_STYLE = {titleFont:18,legendFont:14,xTitleFont:18,yTitleFont:18,xTickFont:14,yTickFont:14,pointRadius:3,yesPointRadius:6};
 // Smooth linear-to-log transition around fractional odds of 5.
 const ODDS_SCALE_OFFSET = 5;
 const oddsTransform = value => Math.log1p(value / ODDS_SCALE_OFFSET);
@@ -107,5 +107,5 @@ for(const prefix of ['scatter','yes-scatter']){
     svg.addEventListener('focusin',event=>{const point=event.target.closest('[data-point]');if(point)showScatterTooltip(point);});
     svg.addEventListener('focusout',()=>$('scatter-tooltip').hidden=true);
     initScatterZoom(prefix);
-    new ResizeObserver(()=>{if(view===prefix)renderScatter(filtered(),prefix==='yes-scatter'?'yes':'odds');}).observe($(prefix+'-wrap'));
+    new ResizeObserver(()=>{if(view==='scatter')renderScatter(filtered(),prefix==='yes-scatter'?'yes':'odds');}).observe($(prefix+'-wrap'));
 }

@@ -37,7 +37,7 @@ if(DATA.bookmakers?.variants){
   const offers=DATA.bookmakers.variants[bookie].offers;
   check(bookie+' offer places appear in dark red',R.filter(r=>offers[r.race_key]).every(r=>r.Places===offers[r.race_key].places&&r.Offer_Places)&&$('card-table').querySelectorAll('.offer-places').length===R.filter(r=>offers[r.race_key]).length);
   check(bookie+' leaves other races at Tote places',R.filter(r=>!offers[r.race_key]).every(r=>r.Places===tote.find(([key,horse])=>key===r.race_key&&horse===r.Horse)[2]));
-  document.querySelector('[data-view="yes-scatter"]').click();
+  document.querySelector('[data-view="scatter"]').click();
   const dot=$('yes-scatter-plot').querySelector('[data-point]');dot.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:100,clientY:100}));
   check(bookie+' Yes Scatter hover survives switching',!$('scatter-tooltip').hidden&&$('scatter-tooltip').textContent.includes(R[Number(dot.dataset.point)].Horse));
   document.querySelector('[data-view="card"]').click();
@@ -51,6 +51,9 @@ document.querySelector('.sidebar [data-view="about"]').click();
 check('about tab contains introduction',$('view-about').textContent.includes('Compare each horse with its rivals')&&$('filters').hidden);
 document.querySelector('[data-view="scatter"]').click();
 const plot=$('scatter-plot'), valid=R.filter(r=>Number.isFinite(r.odds_fractional)&&r.odds_fractional>0&&Number.isFinite(r.Index));
+check('Both scatters share one sidebar page',document.querySelectorAll('.sidebar [data-view="scatter"]').length===1&&!document.querySelector('.sidebar [data-view="yes-scatter"]')&&$('view-scatter').contains($('yes-scatter-plot')));
+check('Scatter charts sit side by side',getComputedStyle($('view-scatter').querySelector('.scatter-grid')).gridTemplateColumns.split(' ').length===2);
+check('Scatter axis fonts enlarged',PLOT_STYLE.xTitleFont===18&&PLOT_STYLE.yTitleFont===18&&PLOT_STYLE.xTickFont===14&&PLOT_STYLE.yTickFont===14);
 check('scatter marker count',plot.querySelectorAll('.runner-dot').length===valid.length);
 check('Scatter axes and labels use Figtree',[...plot.querySelectorAll('text')].every(figtree));
 check('hybrid Odds on X and linear Index on Y',plot.dataset.xScale==='hybrid'&&plot.dataset.xMetric==='odds'&&plot.dataset.yMetric==='index'&&plot.dataset.yScale==='linear'&&plot.textContent.includes('Odds (fractional, hybrid scale)'));
@@ -105,7 +108,7 @@ $('course').value=R[0].Course;$('course').dispatchEvent(new Event('change'));$('
 check('scatter shares race filters',plot.querySelectorAll('.runner-dot').length===filtered().filter(r=>Number.isFinite(r.odds_fractional)&&r.odds_fractional>0&&Number.isFinite(r.Index)).length);
 $('search').value='ZZZ_NO_SUCH_RUNNER_123';$('search').dispatchEvent(new Event('input'));
 check('scatter empty state',plot.querySelectorAll('.runner-dot').length===0&&plot.textContent.includes('No plottable runners'));
-$('reset').click();document.querySelector('[data-view="yes-scatter"]').click();
+$('reset').click();document.querySelector('[data-view="scatter"]').click();
 const yesPlot=$('yes-scatter-plot'),yesRows=R.filter(r=>Number.isFinite(r.Factors_in_favour)&&Number.isFinite(r.Index));
 check('second scatter uses linear Yes and Index axes',yesPlot.dataset.xMetric==='yes'&&yesPlot.dataset.xScale==='linear'&&yesPlot.dataset.yMetric==='index'&&yesPlot.dataset.yScale==='linear');
 check('second scatter includes all valid Yes counts',yesPlot.querySelectorAll('.runner-dot').length===yesRows.length);
@@ -121,7 +124,7 @@ check('second scatter positions are linear',Math.abs(Number(ydot.getAttribute('c
 const fullYesDomain=domain(yesPlot);
 zoomButton('yes-scatter','in').click();check('Yes scatter zoom works',yesPlot.dataset.zoomed==='true');
 document.querySelector('[data-view="scatter"]').click();check('plots have independent zoom',plot.dataset.zoomed==='false');
-document.querySelector('[data-view="yes-scatter"]').click();check('zoom persists across tabs',yesPlot.dataset.zoomed==='true');
+document.querySelector('[data-view="scatter"]').click();check('zoom persists across tabs',yesPlot.dataset.zoomed==='true');
 zoomButton('yes-scatter','reset').click();check('Yes Reset zoom restores full domain',sameDomain(domain(yesPlot),fullYesDomain));
 zoomButton('yes-scatter','drag').click();zg=scatterZoom['yes-scatter'].geometry;
 const verticalX=zg.left+zg.pw/2;
@@ -146,7 +149,7 @@ document.querySelector('[data-yes-band="blue"]').click();
 check('one odds band can be shown alone',yesPlot.querySelectorAll('.runner-dot').length===yesRows.filter(r=>oddsBand(r.odds_fractional).name==='blue').length&&[...yesPlot.querySelectorAll('.runner-dot')].every(d=>d.dataset.oddsBand==='blue'));
 document.querySelector('[data-view="scatter"]').click();
 check('Yes odds bands do not affect original scatter',$('scatter-plot').querySelectorAll('.runner-dot').length===valid.length);
-document.querySelector('[data-view="yes-scatter"]').click();
+document.querySelector('[data-view="scatter"]').click();
 check('odds selection persists across tabs',document.querySelector('[data-yes-band="red"]').getAttribute('aria-pressed')==='false'&&[...yesPlot.querySelectorAll('.runner-dot')].every(d=>d.dataset.oddsBand==='blue'));
 $('within-places').checked=true;$('within-places').dispatchEvent(new Event('change'));
 check('odds bands combine with place rank filter',yesPlot.querySelectorAll('.runner-dot').length===yesRows.filter(r=>r.Rank>=1&&r.Rank<=r.Places&&oddsBand(r.odds_fractional).name==='blue').length);
@@ -225,7 +228,7 @@ check('Odds range filters Factors',factorTable.querySelectorAll('tbody [data-hor
 document.querySelector('[data-view="card"]').click();check('Odds range retained on Card',count()===oddsRows.length&&Number($('odds-min').value)===oddsValues[lowOddsIndex]);
 $('sort-group-races').checked=false;$('sort-group-races').dispatchEvent(new Event('change'));$('card-table').querySelector('[data-sort="odds_fractional"]').click();check('Card odds sorting works within entered range',ordered(numericCells($('card-table'),'odds_fractional'),sortDir));
 document.querySelector('[data-view="scatter"]').click();check('Odds range filters Odds scatter',plot.querySelectorAll('.runner-dot').length===oddsRows.filter(r=>r.odds_fractional>0).length);
-document.querySelector('[data-view="yes-scatter"]').click();check('Odds range filters Yes scatter',yesPlot.querySelectorAll('.runner-dot').length===oddsRows.length);
+document.querySelector('[data-view="scatter"]').click();check('Odds range filters Yes scatter',yesPlot.querySelectorAll('.runner-dot').length===oddsRows.length);
 document.querySelector('[data-yes-band="orange"]').click();check('Odds range combines with Yes scatter band toggles',yesPlot.querySelectorAll('.runner-dot').length===0);
 document.querySelector('[data-yes-band="orange"]').click();
 $('leaders').checked=true;$('leaders').dispatchEvent(new Event('change'));check('Odds range combines with rank filters',filtered().length===oddsRows.filter(r=>r.Rank===1).length);
@@ -477,7 +480,7 @@ $('within-places').checked=true;$('within-places').dispatchEvent(new Event('chan
 check('Reserves remain visible alongside place-ranked horses',reserveButton('card-table')!==undefined&&reserveDemo.Rank===null);
 document.querySelector('[data-view="factors"]').click();check('Reserve names grey on Factors',getComputedStyle(reserveButton('factor-table')).color==='rgb(112, 112, 112)');
 reserveButton('factor-table').click();check('Reserve name grey in details',getComputedStyle($('detail-title').querySelector('span')).color==='rgb(112, 112, 112)');$('close-detail').click();
-for(const tab of ['scatter','yes-scatter']){document.querySelector('[data-view="'+tab+'"]').click();const point=$(tab+'-plot').querySelector('[data-point="'+runnerIds.get(reserveDemo)+'"]');point.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:160,clientY:160}));check('Reserve grey hover '+tab,getComputedStyle($('scatter-tooltip').querySelector('[data-tooltip-field="horse"]')).color==='rgb(112, 112, 112)')}
+for(const tab of ['scatter','yes-scatter']){document.querySelector('[data-view="scatter"]').click();const point=$(tab+'-plot').querySelector('[data-point="'+runnerIds.get(reserveDemo)+'"]');point.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:160,clientY:160}));check('Reserve grey hover '+tab,getComputedStyle($('scatter-tooltip').querySelector('[data-tooltip-field="horse"]')).color==='rgb(112, 112, 112)')}
 Object.assign(reserveDemo,reserveBackup);document.querySelector('[data-view="card"]').click();$('reset').click();
 check('About documents reserves and percentile bars',$('view-about').textContent.includes('mid-grey')&&$('view-about').textContent.includes('half-full at the median'));
 }catch(error){checks.push({name:'exception',ok:false,message:error.message})}
