@@ -141,7 +141,7 @@ function setBookmaker(name){
 }
 $('bookmaker').addEventListener('change',()=>setBookmaker($('bookmaker').value));
 let sortKey='odds_fractional',sortDir=1,view='card',candidateSortKey='Candidate_rank',candidateSortDir=1;
-const cols=[['Course','Course'],['Time','Time'],['No','No'],['Horse','Horse'],['odds_fractional','Odds'],['Places','Pl'],['Rank','Rank'],['Index','Index'],['Factors_in_favour','Yes'],['OR','OR'],['Weight','Wt'],['weight_relative','Wt v Fld'],['Age','Age'],['Draw','Draw'],['rest_days','Days'],['Trainer','Trainer'],['Jockey','Jockey'],['Allow','Claim'],['Aid','Aids'],['Race Group','Group'],['DistGroup','Distance'],['Going','Going'],['Lookback','Lookback'],['Prior_runs_in_window','Prior']];
+const cols=[['Course','Course'],['Time','Time'],['No','No'],['Horse','Horse'],['odds_fractional','Odds'],['Places','Pl'],['Rank','Rank'],['Index','Index'],['Factors_in_favour','Yes'],['OR','OR'],['Weight','Wt'],['weight_relative','Wt v Fld'],['Age','Age'],['Draw','Draw'],['rest_days','Days'],['Trainer','Trainer'],['Jockey','Jockey'],['Allow','Claim'],['Aid','Aids'],['Race Group','Group'],['DistGroup','Distance'],['Going','Going'],['Prior_runs_in_window','Prior']];
 const relativeCols=[...cols.slice(0,8),['Win_chance','Win %'],['Place_chance','Place %'],...cols.slice(8)];
 const numeric=new Set(['Win_chance','Place_chance','No','Candidate_rank','Candidate_index_lead','Rank','Index','Factors_in_favour','odds_fractional','Places','Market_rank','OR','Weight','weight_relative','Age','Draw','rest_days','Allow','Prior_runs_in_window']);
 __TABLE_JS__
