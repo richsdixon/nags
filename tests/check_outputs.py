@@ -152,6 +152,19 @@ def main():
         assert math.isclose(row.place_return,cohort.place_return.sum(),abs_tol=1e-7)
         assert math.isclose(row.expected_win_pct,(100/(cohort.odds_fractional+1)).mean(),abs_tol=1e-9)
         assert math.isclose(row.win_pct,100*row.wins/len(cohort),abs_tol=1e-9) if len(cohort) else pd.isna(row.win_pct)
+    curves=pd.read_csv(out/'tables/roi_by_probability_threshold.csv')
+    assert len(curves)==2*6*21
+    assert curves.groupby(['metric','race_group']).bets.diff().dropna().le(0).all()
+    relative=pd.read_csv(out/'tables/relative_chance_test.csv.gz',usecols=['race_key','Horse','win_chance','place_chance'])
+    settlement=pd.read_csv(out/'tables/test_success_candidates.csv.gz',usecols=['race_key','Horse','Race Group','odds_fractional','win_credit','place_credit','place_fraction'])
+    joined=settlement.merge(relative,on=['race_key','Horse'],validate='one_to_one')
+    for metric,chance,credit in [('win','win_chance','win_credit'),('place','place_chance','place_credit')]:
+        sample=joined.loc[joined['Race Group'].eq('Fnh')&joined.odds_fractional.ge(5)&joined[chance].ge(.15)].copy()
+        if metric=='place':sample=sample.loc[sample.place_fraction.notna()]
+        payout=1+sample.odds_fractional*(sample.place_fraction if metric=='place' else 1)
+        row=curves.loc[curves.metric.eq(metric)&curves.race_group.eq('Fnh')&curves.threshold_pct.eq(15)].iloc[0]
+        assert row.bets==len(sample) and row.races==sample.race_key.nunique()
+        assert math.isclose(row.returned,(payout*sample[credit]).sum(),abs_tol=.0001)
     print(f"Snapshot checks passed: {len(d)} declarations, {len(f)} factor rows, {len(features.columns)-3} model inputs, {len(test):,} test predictions")
 
 

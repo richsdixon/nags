@@ -21,8 +21,9 @@ check('Figtree is enforced on every HTML element',[...document.querySelectorAll(
 check('Bold headings use an upright Figtree face',getComputedStyle(document.querySelector('h1')).fontStyle==='normal'&&Number(getComputedStyle(document.querySelector('h1')).fontWeight)>=700);
 const count=()=>document.querySelectorAll('#card-table tbody [data-horse]').length;
 const active=R.length;
-document.querySelector('[data-view="heatmaps"]').click();
-check('Heatmaps tab opens with independent controls',$('view-heatmaps').classList.contains('active')&&$('filters').hidden);
+document.querySelector('[data-view="stats"]').click();
+check('Stats tab opens with independent controls',$('view-stats').classList.contains('active')&&$('filters').hidden);
+for(const metric of ['win','place']){const point=$('roi-'+metric).querySelector('.roi-point');check(metric+' ROI chart has six race-type lines',$('roi-'+metric).querySelectorAll('polyline').length===6);point.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:200,clientY:200}));check(metric+' ROI hover includes race count',!$('heat-tooltip').hidden&&$('heat-tooltip').textContent.includes('races'));$('roi-'+metric).dispatchEvent(new PointerEvent('pointerleave'))}
 check('Heatmaps contain all held-out runners',heatRows.length===DATA.report.test.runners);
 const heatControls=$('heat-race-menu').parentElement,heatHeight=heatControls.getBoundingClientRect().height;
 $('heat-race-menu').open=true;check('Heatmap dropdown does not resize filter row',heatControls.getBoundingClientRect().height===heatHeight);$('heat-race-menu').open=false;
