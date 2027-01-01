@@ -179,7 +179,7 @@ Use `candidate_summary.json` / `candidate_review.json`, `candidate_diagnostics.c
 
 ## Website behaviour to preserve
 
-Figtree everywhere, including charts and PDF. Card stays compact and free of explanatory prose; put explanation in About. Card default: races by time, horses by ascending odds within race; two-level ordering, Races Grouped toggle. Course dropdown labels use first eight letters; race time labels omit colon. No market-rank column. Odds immediately after Horse, one displayed decimal when needed. Opaque sticky headers, alternate rows, compact Candidates/review tables. Going abbreviations and compact headings remain.
+Figtree everywhere, including charts and PDF. Card stays compact and free of explanatory prose; put explanation in About. Card default: races by time, horses by ascending odds within race; two-level ordering via column headings, Races Grouped toggle. The explicit sorting/direction dropdowns have been removed from the visible panel. Course dropdown labels use first eight letters; race time labels omit colon. No market-rank column. Odds immediately after Horse, one displayed decimal when needed. Opaque sticky headers, alternate rows, compact Candidates/review tables. Going abbreviations and compact headings remain.
 
 Blue score bars behind black text: Index uses historical percentile reference (1st empty, median half, 99th full), not a linear probability bar. Yes uses zero to all 16 families. Reserves always visible in grey subject to ordinary filters.
 
