@@ -30,6 +30,8 @@ check('Unknown race types excluded',![...$('heat-groups').querySelectorAll('labe
 for(const metric of ['win','place']){const cell=$('heat-'+metric).querySelector('.heat-cell');cell.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:200,clientY:200}));check(metric+' heatmap custom hover',!$('heat-tooltip').hidden&&$('heat-tooltip').textContent.includes('runners')&&$('heat-tooltip').textContent.includes(metric));check(metric+' heatmap native tooltip removed',!cell.querySelector('title'));$('heat-'+metric).dispatchEvent(new PointerEvent('pointerleave'));check(metric+' hover clears',$('heat-tooltip').hidden)}
 
 check('Heatmap cells obey distinct race minimum',[...document.querySelectorAll('.heat-cell')].every(c=>+c.dataset.races>=30));
+for(const [mode,pos] of [['index_top',7],['index_places',8],['yes_top',9],['yes_places',10]]){$('heat-rank').value=mode;renderHeatmaps();check('Heatmap rank filter '+mode,heatCells().reduce((n,c)=>n+c.n,0)===heatRows.filter(r=>r[pos]===1&&r[2]!=null&&r[2]>=0&&!/unknown/i.test(heatGroups[r[3]])).length)}
+$('heat-reset').click();check('Heatmap Reset restores all ranks',$('heat-rank').value==='all');
 const hc=heatCells();check('Heatmap place counts include wins and low odds',hc.every(c=>c.places>=c.wins)&&heatRows.some(r=>r[2]<5&&r[6]===1));
 $('heat-count').value=999999;renderHeatmaps();check('Heatmap minimum removes sparse cells',!document.querySelector('.heat-cell'));
 $('heat-reset').click();$('heat-low').value=5;$('heat-high').value=12;renderHeatmaps();
