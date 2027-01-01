@@ -44,6 +44,7 @@ printf 'Generation finished in %dm %ds.\n' "$((generation_elapsed/60))" "$((gene
 
 echo 'Checking the generated snapshot...'
 "$python" tests/check_outputs.py .
+"$python" stamp_run.py .
 
 outputs=(dildex2.html dildex2_mob.html index.html notes.md notes.html run_manifest.json tables/)
 git add -- "${outputs[@]}"
