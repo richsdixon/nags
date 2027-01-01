@@ -1,23 +1,70 @@
-"""Generate the compact standalone mobile racecard from current relative scores."""
+"""Generate a compact, sortable standalone mobile racecard."""
 from html import escape
 from pathlib import Path
+from decimal import Decimal, ROUND_HALF_UP
 import pandas as pd
 from font_assets import embedded_figtree_css
 
+FIELDS = [('course', 'Course'), ('time', 'Time'), ('horse', 'Horse'),
+          ('odds', 'Odds'), ('ind', 'Ind'), ('yes', 'Yes'), ('win', 'W%'), ('place', 'P%')]
+
 
 def write_mobile_card(out, rows, card_date):
-    out=Path(out)
-    data=rows.sort_values(['Time','Course','race_key','reserve','odds_fractional','Horse'],kind='stable',na_position='last')
-    body=[];last=None;stripe=0
-    def number(value):
+    out = Path(out)
+    data = rows.sort_values(['Time', 'Course', 'race_key', 'reserve',
+                             'odds_fractional', 'Horse'], kind='stable', na_position='last')
+
+    def whole(value):
         return '—' if pd.isna(value) else str(round(float(value)))
+
+    def odds(value):
+        if pd.isna(value):
+            return '—'
+        value = float(value)
+        return str(int(value)) if value.is_integer() else str(Decimal(str(value)).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP))
+
+    body = []
     for row in data.itertuples(index=False):
-        key=row.race_key
-        start=key!=last
-        if start:stripe+=1;last=key
-        horse=escape(str(row.Horse));course=escape(str(row.Course)[:6]);time=str(row.Time).zfill(4)
-        values=[course,time,horse,number(row.Index),number(row.Factors_in_favour),number(row.Win_chance),number(row.Place_chance)]
-        cells=''.join('<td>'+value+'</td>' for value in values)
-        body.append(f'<tr class="{"stripe " if stripe%2 else ""}{"start " if start else ""}{"reserve" if row.reserve else ""}">{cells}</tr>')
-    html='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nags mobile · '''+escape(str(card_date))+'''</title><style>'''+embedded_figtree_css()+'''*{box-sizing:border-box;font-family:Figtree,sans-serif}body{margin:0;color:#172b40;background:#f5f8fb}header{padding:10px 12px;background:#fff;border-bottom:1px solid #c9d6e0}h1{font-size:18px;margin:0}small{color:#52677a}.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12px}th{position:sticky;top:0;background:#e2edf4;z-index:2;text-align:left}th,td{padding:5px 3px;border-bottom:1px solid #d8e2e9;white-space:nowrap}th:nth-child(n+4),td:nth-child(n+4){text-align:right}td:nth-child(3){font-weight:700;max-width:130px;overflow:hidden;text-overflow:ellipsis}.stripe td{background:#edf5fa}.reserve td:nth-child(3){color:#777}td:nth-child(4){color:#075e8e;font-weight:700}@media(max-width:420px){table{font-size:11px}th,td{padding:5px 2px}td:nth-child(3){max-width:115px}}</style></head><body><header><h1>Nags · '''+escape(str(card_date))+'''</h1><small>Win and place chances are race-relative estimates. Grey names are reserves. <a href="dildex2.html">Full site</a></small></header><div class="wrap"><table><thead><tr><th>Course</th><th>Time</th><th>Horse</th><th>Ind</th><th>Yes</th><th>W%</th><th>P%</th></tr></thead><tbody>'''+''.join(body)+'''</tbody></table></div></body></html>'''
-    (out/'dildex2_mob.html').write_text(html)
+        values = {
+            'course': str(row.Course)[:6], 'time': str(row.Time).zfill(4),
+            'horse': str(row.Horse), 'odds': odds(row.odds_fractional),
+            'ind': whole(row.Index), 'yes': whole(row.Factors_in_favour),
+            'win': whole(row.Win_chance), 'place': whole(row.Place_chance),
+        }
+        attributes = {'race': str(row.race_key), 'course': str(row.Course),
+                      'time': values['time'], 'horse': str(row.Horse),
+                      'odds': '' if pd.isna(row.odds_fractional) else str(row.odds_fractional),
+                      'ind': '' if pd.isna(row.Index) else str(row.Index),
+                      'yes': values['yes'] if values['yes'] != '—' else '',
+                      'win': '' if pd.isna(row.Win_chance) else str(row.Win_chance),
+                      'place': '' if pd.isna(row.Place_chance) else str(row.Place_chance)}
+        attrs = ''.join(f' data-{key}="{escape(value, quote=True)}"'
+                        for key, value in attributes.items())
+        cells = ''.join(f'<td>{escape(values[key])}</td>' for key, _ in FIELDS)
+        body.append(f'<tr{attrs}{" class=reserve" if row.reserve else ""}>{cells}</tr>')
+
+    headings = ''.join(f'<th scope="col"><button type="button" data-sort="{key}">{label}</button></th>'
+                       for key, label in FIELDS)
+    css = '''*{box-sizing:border-box;font-family:Figtree,sans-serif}body{margin:0;color:#172b40;background:#f5f8fb}
+header{padding:9px 10px;background:white;border-bottom:1px solid #c9d6e0;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h1{font-size:18px;margin:0}.controls{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}.controls label{display:flex;align-items:center;gap:3px;white-space:nowrap}.controls input{width:17px;height:17px}.controls button{border:1px solid #a7bac8;border-radius:4px;background:#eef3f7;color:#172b40;padding:5px 8px;font-size:12px}
+.wrap{overflow:auto;max-height:calc(100vh - 54px)}table{border-collapse:separate;border-spacing:0;width:100%;font-size:12px}th{position:sticky;top:0;background:#e2edf4;z-index:2;text-align:left}th,td{padding:5px 3px;border-bottom:1px solid #d8e2e9;white-space:nowrap}th:nth-child(n+4),td:nth-child(n+4){text-align:right}th button{font:inherit;font-weight:700;color:inherit;border:0;background:none;padding:0;cursor:pointer}th[aria-sort=ascending] button::after{content:' ▲';font-size:8px}th[aria-sort=descending] button::after{content:' ▼';font-size:8px}
+td:nth-child(3){font-weight:700;max-width:130px;overflow:hidden;text-overflow:ellipsis}.stripe td{background:#edf5fa}.start td{border-top:2px solid #94aec3}.reserve td:nth-child(3){color:#777}td:nth-child(5){color:#075e8e;font-weight:700}@media(max-width:420px){table{font-size:11px}th,td{padding:5px 2px}td:nth-child(3){max-width:108px}}'''
+    script = '''const tbody=document.querySelector('tbody'),rows=[...tbody.rows],grouped=document.getElementById('grouped');
+let raceKey='time',raceDirection=1,runnerKey='odds',runnerDirection=1,globalKey='time',globalDirection=1;
+const numeric=new Set(['time','odds','ind','yes','win','place']);
+function compare(a,b,key,dir){const x=a.dataset[key],y=b.dataset[key];if(x===''&&y==='')return 0;if(x==='')return 1;if(y==='')return -1;return dir*(numeric.has(key)?Number(x)-Number(y):x.localeCompare(y))}
+function raceCompare(a,b){return compare(a,b,raceKey,raceDirection)||compare(a,b,'time',1)||compare(a,b,'course',1)||a.dataset.race.localeCompare(b.dataset.race)}
+function sortRows(){rows.sort((a,b)=>grouped.checked?(a.dataset.race===b.dataset.race?(a.classList.contains('reserve')-b.classList.contains('reserve')||compare(a,b,runnerKey,runnerDirection)||compare(a,b,'odds',1)||compare(a,b,'horse',1)):raceCompare(a,b)):(compare(a,b,globalKey,globalDirection)||compare(a,b,'time',1)||compare(a,b,'odds',1)||compare(a,b,'horse',1)));
+let last='',stripe=0;for(const row of rows){const start=grouped.checked&&row.dataset.race!==last;if(start)stripe++;last=row.dataset.race;row.classList.toggle('start',start);row.classList.toggle('stripe',grouped.checked&&stripe%2===1);tbody.append(row)}
+for(const th of document.querySelectorAll('thead th')){const key=th.querySelector('button').dataset.sort,selected=grouped.checked?(key===raceKey&&['course','time'].includes(key)||key===runnerKey&&!['course','time'].includes(key)):key===globalKey;th.setAttribute('aria-sort',selected?((grouped.checked?(key===raceKey?raceDirection:runnerDirection):globalDirection)>0?'ascending':'descending'):'none')}}
+document.querySelectorAll('thead button').forEach(button=>button.addEventListener('click',()=>{const key=button.dataset.sort;if(!grouped.checked){globalDirection=globalKey===key?-globalDirection:1;globalKey=key}else if(key==='course'||key==='time'){raceDirection=raceKey===key?-raceDirection:1;raceKey=key}else{runnerDirection=runnerKey===key?-runnerDirection:1;runnerKey=key}sortRows()}));
+grouped.addEventListener('change',sortRows);document.getElementById('reset').addEventListener('click',()=>{grouped.checked=true;raceKey='time';raceDirection=1;runnerKey='odds';runnerDirection=1;globalKey='time';globalDirection=1;sortRows()});sortRows();'''
+    html = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" '
+            f'content="width=device-width,initial-scale=1"><title>Nags mobile · {escape(str(card_date))}</title>'
+            f'<style>{embedded_figtree_css()}{css}</style></head><body><header><h1>Nags · {escape(str(card_date))}</h1>'
+            '<div class="controls"><label><input id="grouped" type="checkbox" checked>Races Grouped</label>'
+            '<button id="reset" type="button">Reset</button></div></header><div class="wrap"><table>'
+            f'<thead><tr>{headings}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
+            f'<script>{script}</script></body></html>')
+    (out / 'dildex2_mob.html').write_text(html)
