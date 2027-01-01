@@ -14,6 +14,7 @@ const original=[...body.rows],keys=[...document.querySelectorAll('thead button')
 verify(keys.join(',')==='course,time,horse,odds,ind,yes,win,place','headings');
 verify(!document.querySelector('header').textContent.includes('Win and place chances')&&!document.querySelector('header').textContent.includes('Full site'),'no extra intro');
 verify(grouped.checked,'grouped default');
+verify(document.querySelector('thead th:nth-child(3)').getBoundingClientRect().width<=document.querySelector('table').getBoundingClientRect().width*.25,'horse column compact');verify([...document.querySelectorAll('thead th:nth-child(n+4) button')].every(b=>b.getBoundingClientRect().height>=30),'numeric sort tap areas');
 function checkDefault(){const rows=[...body.rows],raceKeys=[...new Set(rows.map(r=>r.dataset.race))],starts=raceKeys.map(k=>rows.find(r=>r.dataset.race===k));verify(starts.every((r,i)=>i===0||Number(starts[i-1].dataset.time)<=Number(r.dataset.time)),'time order');verify(raceKeys.every(k=>{const x=rows.filter(r=>r.dataset.race===k&&!r.classList.contains('reserve')).map(r=>r.dataset.odds===''?Infinity:Number(r.dataset.odds));return x.every((v,i)=>i===0||x[i-1]<=v)}),'odds within race')}
 checkDefault();document.querySelector('[data-sort=ind]').click();verify(document.querySelector('[data-sort=ind]').closest('th').getAttribute('aria-sort')==='ascending','index sort');
 grouped.checked=false;grouped.dispatchEvent(new Event('change'));verify(!body.rows[0].classList.contains('start'),'ungrouped');
