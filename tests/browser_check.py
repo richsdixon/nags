@@ -44,6 +44,13 @@ $('heat-reset').click();document.querySelector('[data-view="card"]').click();
 
 check('initial viewport starts at heading',scrollY===0);
 check('active declarations',count()===active);
+document.querySelector('[data-view="relative"]').click();
+check('Relative Card shows full field',$('relative-table').tBodies[0].rows.length===active);
+check('Relative Card has both chances',$('relative-table').tHead.textContent.includes('Win %')&&$('relative-table').tHead.textContent.includes('Place %'));
+check('Race win probabilities sum to 100 percent',[...new Set(R.filter(r=>!r.reserve).map(r=>r.race_key))].every(key=>Math.abs(R.filter(r=>r.race_key===key&&!r.reserve).reduce((n,r)=>n+r.Win_chance,0)-100)<.02));
+check('Race place probabilities sum to supplied places',[...new Set(R.filter(r=>!r.reserve&&Number.isFinite(r.Places)).map(r=>r.race_key))].every(key=>{const field=R.filter(r=>r.race_key===key&&!r.reserve);return Math.abs(field.reduce((n,r)=>n+r.Place_chance,0)-field[0].Places*100)<.02}));
+document.querySelector('[data-view="card"]').click();
+
 check('Course dropdown abbreviates labels but keeps full values',[...$('course').options].filter(o=>o.value).every(o=>o.textContent===o.value.slice(0,8)&&o.title===o.value));
 check('Race dropdown shows short course and four-digit time',[...$('race').options].filter(o=>o.value).every(o=>/^.{1,8} \d{4}$/.test(o.textContent)&&o.title.includes(':')));
 check('compact card rows',document.querySelector('#card-table tbody tr').getBoundingClientRect().height<=24);
@@ -56,6 +63,8 @@ if(DATA.bookmakers?.variants){
  for(const bookie of ['Sky Bet','Ladbrokes','William Hill','bet365']){
   $('bookmaker').value=bookie;$('bookmaker').dispatchEvent(new Event('change'));
   const offers=DATA.bookmakers.variants[bookie].offers;
+  check(bookie+' relative win chances remain normalized',[...new Set(R.filter(r=>!r.reserve).map(r=>r.race_key))].every(key=>Math.abs(R.filter(r=>r.race_key===key&&!r.reserve).reduce((n,r)=>n+r.Win_chance,0)-100)<.02));
+  check(bookie+' relative place chances reflect offered places',R.filter(r=>offers[r.race_key]&&!r.reserve).every(r=>Number.isFinite(r.Place_chance)));
   check(bookie+' offer places appear in dark red',R.filter(r=>offers[r.race_key]).every(r=>r.Places===offers[r.race_key].places&&r.Offer_Places)&&$('card-table').querySelectorAll('.offer-places').length===R.filter(r=>offers[r.race_key]).length);
   check(bookie+' leaves other races at Tote places',R.filter(r=>!offers[r.race_key]).every(r=>r.Places===tote.find(([key,horse])=>key===r.race_key&&horse===r.Horse)[2]));
   document.querySelector('[data-view="scatter"]').click();
@@ -436,7 +445,7 @@ check('reserve toggle',count()===R.length);
 
 const meta=DATA.success.meta.candidates;
 const countCandidates=()=>[...$('view-candidates').querySelectorAll('[id^=candidate-table-] tbody [data-horse]')].length;
-check('Candidates remains below Card',[...document.querySelectorAll('.sidebar [data-view]')].slice(0,2).map(node=>node.dataset.view).join(',')==='card,candidates');
+check('Relative Card follows Card',[...document.querySelectorAll('.sidebar [data-view]')].slice(0,2).map(node=>node.dataset.view).join(',')==='card,relative');
 check('Test cannot change candidate eligibility',meta.thresholds_use_test===false&&meta.qualification_uses_test===false);
 $('reset').click();document.querySelector('.sidebar [data-view="candidates"]').click();
 check('Win and each-way sections are present',Boolean($('candidate-table-win')&&$('candidate-table-each_way')));

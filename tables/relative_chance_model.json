@@ -1,0 +1,14 @@
+{
+  "beta_win": 0.06676174997041999,
+  "beta_place": 0.06676174997041999,
+  "development_start": "2024-12-28",
+  "development_end": "2025-12-27",
+  "test_start": "2025-12-28",
+  "test_end": "2026-12-27",
+  "development_races": 13011,
+  "test_races": 12924,
+  "test_win_brier": 0.08843739046980012,
+  "test_place_brier": 0.1780321550761209,
+  "training_signature": "2a16b94d0657b5a0315d3b6b5104e627b6542528b38a62f9f17e0e5d92d79f3f",
+  "relative_source_sha256": "3a6923ce627816641bbe58db1806f33b38f3b9642ba71cc4cb844f464a57bc59"
+}

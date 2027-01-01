@@ -680,6 +680,10 @@ def run(args):
     today.to_csv(out/'tables/today_index.csv',index=False)
     write_success(out,d,report,yes_counts=heldout_yes)
     write_notes(out,audit,report,selection,importance,families)
+    from relative_chances import fit_and_test
+    relative_path=out/'tables/relative_chance_model.json'
+    if not relative_path.exists() or json.loads(relative_path.read_text()).get('training_signature')!=training_signature or json.loads(relative_path.read_text()).get('relative_source_sha256')!=hashlib.sha256((out/'relative_chances.py').read_bytes()).hexdigest():
+        fit_and_test(out)
     render(out,today,factors,report,audit)
     elapsed=time.monotonic()-start_time
     timing={'elapsed_seconds':round(elapsed,3),'models_fitted':len(trained_models),

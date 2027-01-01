@@ -464,3 +464,7 @@ If history is refreshed weekly, the rolling cutoff moves with each historical re
 | Permutation check | Shuffling related features and checking whether held-out prediction error worsens. |
 | Holdout | Races excluded from fitting the model that predicts them. Development holdouts can guide choices; the final test year only assesses frozen choices. |
 | Evidence gate | A pass/fail rule for whether a factor family is allowed to qualify for Yes. Here it must pass the permutation check in both pre-test development halves. |
+
+## Relative Card: race-relative chances
+
+The Relative Card adds estimated Win % and Place % to the same runners and filters as Card. A coherent conversion fitted on development races uses each horse's Index alongside every active rival's Index. Win chances add to 100% across a complete race. Place chances add to its supplied Places count and include winners. A horse with an Index of 85 can therefore have a higher chance against rivals scored 50, 40, 30, 20 than against rivals scored 80, 75, 70, 65. Larger fields create more possible winners; the model handles their full score distribution. Reserves are excluded. Missing place counts leave Place % blank. This conversion is checked on the final held-out year and is separate from the Index and Yes rules. It is an estimate, not a guaranteed betting edge; current odds do not determine it. [Relative-chance calibration](tables/relative_chance_model.json) · [Held-out audit](tables/relative_chance_test.csv.gz)
