@@ -233,3 +233,5 @@ The rebuild took 957.1 seconds (15m 57s), fitting six models. `tables/form_polic
 Heatmap layout: charts reduced to 75% of their prior combined width on desktop; full width on small screens. Race Type checkboxes open in an absolute-position dropdown without moving the filter row. Tooltips use pointer/focus events, with native SVG titles removed to avoid duplicates.
 
 Heatmaps also have a rank checkbox dropdown: Index Rank Top, Index Rank in Places, Yes Rank Top, Yes Rank in Places. Selected conditions combine with AND; no selections means all runners. It uses the same saved complete-race selection flags as Success, including Yes/Index tie handling. Filtering does not rerank horses; Reset clears rank selections to restore all runners.
+
+Heatmaps were reduced a further 25% (56.25% of original desktop combined width). Two bar charts below compare win/place rates for all horses, both Index/Yes within places, Index top, Yes top, and both top. They use race group/odds/minimum distinct races but ignore rank checkboxes. Groups overlap and rates use runners.
