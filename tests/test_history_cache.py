@@ -109,7 +109,7 @@ class HistoryCacheIntegrationTests(unittest.TestCase):
             self.assertEqual(second['training']['models_trained'],[])
             output=pd.read_csv(out/'tables/today_index.csv')
             self.assertTrue(pd.to_datetime(output.RaceDate).eq('2026-04-02').all())
-            last_permitted=raw.loc[raw.Type.eq('Hist') & raw.RaceDate.lt(pd.Timestamp(first_report['test_start'])),'RaceDate'].max()
+            last_permitted=raw.loc[raw.Type.eq('Hist') & raw.RaceDate.lt(pd.Timestamp('2026-04-02')),'RaceDate'].max()
             self.assertTrue(output.rest_days.eq((pd.Timestamp('2026-04-02')-last_permitted).days).all())
             result=raw.loc[raw.Type.eq('Today')].copy();result['Type']='Hist';result['RaceDate']=pd.Timestamp('2026-04-01')
             result['FPos']=[str(i+1) for i in range(12)];result['PRB']=[(11-i)/11 for i in range(12)];result['TotalBtn']=list(range(12))

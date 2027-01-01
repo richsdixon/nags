@@ -1,6 +1,6 @@
 # NAGS project context — handover for the next phase
 
-Last reviewed: 31 December 2026. This is a working handover, not an instruction to retrain or change the methodology. Read this first in a new chat; inspect the specific source and tables needed for the new request rather than replaying the entire previous conversation.
+Last reviewed: 1 January 2027 (card snapshot remains 31 December 2026). This is a working handover, not an instruction to retrain or change the methodology. Read this first in a new chat; inspect the specific source and tables needed for the new request rather than replaying the entire previous conversation.
 
 ## Quick orientation
 
@@ -15,7 +15,7 @@ Last reviewed: 31 December 2026. This is a working handover, not an instruction 
 
 ## Current state and important discrepancies
 
-The implemented policy is `rolling_12_months_frozen_form`, despite an earlier request for the last calendar year. The later rolling/frozen redesign is what is actually running. Do not describe it as calendar-year testing. Do not silently change it back without discussing the intended next-phase policy.
+The implemented policy is `rolling_12_months_chronological_form`, despite an earlier request for the last calendar year. The rolling policy now fixes the models and rules while updating form chronologically. Do not describe it as calendar-year testing. Do not silently change it back without discussing the intended next-phase policy.
 
 Snapshot dates:
 
@@ -27,7 +27,7 @@ Snapshot dates:
 | Current card | 2026-12-31 |
 | Final model/form cutoff | Before 2025-12-28 |
 
-Development models are trained before development; final test models are trained before test. The Card reuses the final frozen models **and pre-test form archive**. There is currently no final production refit on all history. Test-year results do not update horse/trainer form for the Card. Current declarations, ratings and conditions are still inputs. Reconstructed rest days can therefore overstate actual time off. This is a major trade-off to revisit explicitly, not hide.
+Development models are trained before development; final test models are trained before test. The Card reuses the final frozen models and decision rules, but **form is chronological and current**: every prediction uses results strictly before its own race date, including earlier results within the test year. Today uses all available earlier horse, trainer, jockey and partnership results. Same-day/future outcomes are excluded. There is no final production refit on all history. This corrects the earlier mistake of freezing the form archive at the test cutoff. Model training, window selection, Yes thresholds and candidate eligibility remain separate from test outcomes.
 
 ## What the Index predicts
 
@@ -123,24 +123,24 @@ Saved held-out runner observations drive browser filtering without model fitting
 
 ## Findings and hypotheses: distinguish evidence from intuition
 
-Current frozen test: 12,924 races, 119,392 runners. Index top horse won 23.5%; recorded market favourite 34.8%. PRB error 0.3219 versus neutral 0.3297 (lower is better). This is a modest predictive improvement, not proof of betting profit. Favourite prices may have later information.
+Current frozen test: 12,924 races, 119,392 runners. Index top horse won 27.5%; recorded market favourite 34.8%. PRB error 0.3071 versus neutral 0.3297 (lower is better). This is a modest predictive improvement, not proof of betting profit. Favourite prices may have later information.
 
-On the same 9,086 fully rated races, Index leader won 19.3% vs highest OR 17.3%, and achieved mean rivals beaten 0.597 vs 0.549. This is conditional on rated fields, not all races.
+On the same 9,086 fully rated races, Index leader won 23.4% vs highest OR 17.3%, and achieved mean rivals beaten 0.647 vs 0.549. This is conditional on rated fields, not all races.
 
 Saved importance aggregated by family puts Form and Race conditions first, then Trainer/Partnerships; ordering varies between Recent and Medium. These are model importance shares, not fixed arithmetic weights or race-group-specific causal effects. `factor_profile_by_group.csv` describes the current card only; do not present it as a historical subgroup importance study.
 
 Superseded or rejected approaches:
 
-- One universal 0.10-point Yes threshold was replaced by factor-specific relative thresholds. The initially chosen 75th percentile was subsequently changed to 50th at user request. Some notes still mention upper quartiles: distinguish stale prose from the separate descriptive shortlist rule, which still uses 75th-percentile reference scores.
+- One universal 0.10-point Yes threshold was replaced by factor-specific relative thresholds. The initially chosen 75th percentile was subsequently changed to 50th at user request. The separate descriptive shortlist rule still uses 75th-percentile reference scores; do not confuse it with the 50th-percentile Yes threshold.
 - Using test outcomes to confirm Yes families was replaced by pre-test-only evidence checks.
-- Refitting the production model on all history after testing was replaced by the frozen-form policy.
+- Production model fitting remains pre-test, but freezing the form archive itself was a mistake and has been removed. Earlier test-year outcomes can inform later form features, without fitting or selecting rules on test results.
 - Strict profitability-qualified orange/red rules produced too few/no suggestions in some periods. Current Candidates use minimum history and a −15% development loss ceiling, with clear exploratory language.
 - Pooling all handicap/non-handicap groups for profitability was rejected; eligibility is subgroup-specific. The belief that all handicaps are necessarily worse is not established as a universal fact.
 - Ignoring obvious leads because a broad subgroup failed prompted the separate standout route. Concert Boy winning was the motivating example, not independent validation of the new rule.
 - Distance/class splits were investigated descriptively; no additional qualification rule was adopted. Small subgroup samples remain a concern.
 - No established conclusion here that place chance is useless; read the applicable diagnostics before asserting that.
 
-Use `candidate_summary.json` / `candidate_review.json`, `candidate_diagnostics.csv`, `standout_diagnostics.csv`, `yes_policy_comparison.csv`, and subgroup exports for exact current returns. For example, Chase-handicap each-way standouts had +1.14% development return (159 bets) but −26.95% test return (197 bets): development eligibility does not guarantee test success. Do not reuse earlier chat percentages without their dates and rule version.
+Use `candidate_summary.json` / `candidate_review.json`, `candidate_diagnostics.csv`, `standout_diagnostics.csv`, `yes_policy_comparison.csv`, and subgroup exports for exact current returns. Do not reuse earlier chat percentages without their dates and rule version. The pre-correction test had a 23.5% top-Index win rate and 0.3219 PRB error; restoring chronological form changes these to 27.5% and 0.3071 on the same races. Card median rest days falls from 399 to 28; 170 of 352 declarations have a run within 30 days.
 
 ## Source map
 
@@ -203,11 +203,11 @@ Useful checks, selected to match the change:
 
 Other targeted suites cover index chronology, history reuse, Yes thresholds/rules, candidate/standout and bookmaker logic. Browser check needs Chrome and may require sandbox approval. A previous missing `+` in filter HTML stopped all JS: browser checks caught it. For UI edits use a cached rebuild/render rather than unnecessary retraining.
 
-GitHub CLI was reauthenticated on 31 December. In the restricted agent sandbox `gh auth status` can misleadingly report invalid credentials; outside it the keyring worked. Use authorised escalation where needed, never expose tokens. All current changes were pushed. The last pre-handover commit is `eab7969` (guide clarification). GitHub Pages deployment can lag a successful push.
+GitHub CLI was reauthenticated on 31 December. In the restricted agent sandbox `gh auth status` can misleadingly report invalid credentials; outside it the keyring worked. Use authorised escalation where needed, never expose tokens. All current changes were pushed. The initial handover was committed as `0097e72`; the subsequent chronological-form correction supersedes its frozen-form description. GitHub Pages deployment can lag a successful push.
 
 ## Outstanding next-phase investigations
 
-1. Decide explicitly whether to keep rolling 12 months or return to calendar-year testing, and whether to allow chronologically available recent form during test/live scoring. Frozen year-old form is a substantial practical limitation.
+1. Chronological recent form has now been restored for test/live scoring while models and rules stay pre-test. Preserve this distinction. The rolling 12-month date policy remains; calendar-year testing would be a separate explicit decision.
 2. Obtain genuinely future, untouched daily results. Existing periods have been inspected repeatedly and inspired rule changes; pre-test code separation alone does not undo that research history.
 3. Evaluate selection stability, uncertainty and sensitivity rather than optimise many test cutoffs. Account for small samples and repeated subgroup searches.
 4. Compare regular/standout, win/EW, lead sizes and comparisons against runners outside places, separately by race/handicap type. One conspicuous winner is not sufficient evidence.
@@ -221,3 +221,7 @@ GitHub CLI was reauthenticated on 31 December. In the restricted agent sandbox `
 ## Suggested first message in a new chat
 
 “Work in ~/git/nags. Read NAGS_PROJECT_CONTEXT.md first and inspect only the relevant current source/data. Preserve the existing caches and do not retrain unless the task requires it. I want to make the following next-phase change: …”
+
+## Chronological-form correction verification (1 January 2027)
+
+The rebuild took 957.1 seconds (15m 57s), fitting six models. `tables/form_policy_comparison.csv` preserves the old/new comparison on the same test races. New regression tests cover recent test-year results updating later horse/trainer/jockey/partnership form, moving lookback windows, same-day/future exclusion, and unchanged-history cache reuse. Output and browser checks passed. Current base card has 24 Candidates. Candidate test returns remain negative overall: Win −9.12% across 5,357 bets; Each-way −12.64% across 1,925 bets. These are current rules, not a profitability guarantee. Extra-place source dated 1 January did not match the 31 December card, so Tote-only fallback was correctly published.

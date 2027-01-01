@@ -18,6 +18,15 @@ class ChronologyTests(unittest.TestCase):
         lo,hi=history_bounds(dates,2,2)
         np.testing.assert_array_equal(lo,[0,0,0,1,4])
 
+    def test_recent_window_moves_with_each_prediction_date(self):
+        d=pd.DataFrame({'Horse':['A']*4,'RaceDate':pd.to_datetime(
+            ['2025-12-01','2026-06-01','2026-06-20','2026-07-01']),
+            'PRB':[0.,.5,1.,np.nan]})
+        values,n=prior_aggregates(d,['Horse'],['PRB'],180,3)
+        self.assertEqual(n[-1],2)
+        self.assertAlmostEqual(values['PRB'][-1],.75)
+        self.assertEqual(n[1],0)  # December record has expired by June.
+
     def test_entity_isolation_and_future_perturbation(self):
         d=pd.DataFrame({'Horse':['A','B','A','A','A'],'RaceDate':pd.to_datetime(['2020-01-01','2020-01-01','2020-01-02','2020-01-02','2020-01-03']),'PRB':[1.,0.,.2,.4,.9]})
         a,n=prior_aggregates(d,['Horse'],['PRB'],None,20)
@@ -94,6 +103,22 @@ class PipelineTests(unittest.TestCase):
         pd.testing.assert_frame_equal(x,xx)
         self.assertTrue(changed.loc[changed.Type.eq('Today'),['PRB','FPos','TotalBtn']].isna().all().all())
         self.assertEqual(d.loc[d.Type.eq('Today'),'rest_days'].tolist(),[2.,2.])
+
+    def test_recent_test_year_results_update_later_form_only(self):
+        # The fixed model cutoff is before these races. A later race must still
+        # receive earlier test-year results, for horse and shared connections.
+        raw=self.fixture();d,_=self.load(raw);before,_,_=make_features(d,'recent')
+        changed=raw.copy()
+        day=changed.RaceDate.eq(pd.Timestamp('2026-01-03'))
+        changed.loc[day,'PRB']=.25
+        dd,_=self.load(changed);after,_,_=make_features(dd,'recent')
+        past=d.RaceDate.le(pd.Timestamp('2026-01-03'))
+        pd.testing.assert_frame_equal(before.loc[past],after.loc[past])
+        today=d.Type.eq('Today')
+        for col in ['horse_PRB','trainer_PRB','jockey_PRB','horse_trainer_PRB','horse_jockey_PRB','trainer_jockey_PRB']:
+            self.assertFalse(before.loc[today,col].equals(after.loc[today,col]),col)
+        self.assertEqual(after.loc[today,'horse_n'].tolist(),[2.,2.])
+        self.assertEqual(after.loc[today,'rest_days'].tolist(),[2.,2.])
 
     def test_conflicting_duplicate_quarantines_entire_race(self):
         raw=self.fixture();conflict=raw.iloc[[0]].copy();conflict['FPos']='2'

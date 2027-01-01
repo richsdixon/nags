@@ -49,7 +49,7 @@ def main():
     assert len(test)==manifest['validation']['test']['runners']
     assert pd.to_datetime(test.RaceDate).lt(pd.Timestamp(audit['card_date'])).all()
     report=manifest['validation']
-    assert report['validation_policy']=='rolling_12_months_frozen_form'
+    assert report['validation_policy']=='rolling_12_months_chronological_form'
     start=pd.Timestamp(report['test_start']);end=pd.Timestamp(report['test_end'])
     assert start==(end+pd.Timedelta(days=1))-pd.DateOffset(years=1)
     assert pd.Timestamp(report['training_end'])==start-pd.Timedelta(days=1)

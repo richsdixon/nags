@@ -219,7 +219,7 @@ def history_bounds(dates, lookback_days, max_runs):
     return lower, upper
 
 
-def prior_aggregates(d, keys, values, days, max_runs=None, cutoff=None):
+def prior_aggregates(d, keys, values, days, max_runs=None):
     """Vectorised cumulative sums within entity; O(rows) storage, no outcome encodings from future rows."""
     dates = d.RaceDate.to_numpy().astype("datetime64[D]").astype("int64")
     codes=d.groupby(keys,sort=False,observed=True,dropna=False).ngroup().to_numpy(dtype=np.int64)
@@ -232,8 +232,8 @@ def prior_aggregates(d, keys, values, days, max_runs=None, cutoff=None):
     base=int(sorted_dates.min())-padding
     span=int(sorted_dates.max())-base+1
     lookup=groups*span+(sorted_dates-base)
-    # Cap the form clock at the first held-out day, for both test and live rows.
-    query_dates=sorted_dates if cutoff is None else np.minimum(sorted_dates, np.datetime64(cutoff, 'D').astype('int64'))
+    # Each race sees only earlier dates, including earlier results in the test year.
+    query_dates=sorted_dates
     query=groups*span+(query_dates-base)
     hi=np.searchsorted(lookup,query,side='left')
     start_indices=np.flatnonzero(np.r_[True,groups[1:]!=groups[:-1]])
@@ -253,19 +253,7 @@ def prior_aggregates(d, keys, values, days, max_runs=None, cutoff=None):
     return result, support
 
 
-def freeze_form_dates(d, cutoff):
-    """Compute recency from the last start available before the held-out year."""
-    eligible=d.RaceDate.lt(cutoff)&d.Type.eq('Hist')
-    last=d.loc[eligible].groupby('Horse').RaceDate.max()
-    held=d.RaceDate.ge(cutoff)
-    d=d.copy()
-    d.loc[held,'rest_days']=(d.loc[held,'RaceDate']-d.loc[held,'Horse'].map(last)).dt.days
-    d['rest_band']=pd.cut(d.rest_days, [-1, 7, 21, 45, 90, 180, np.inf],
-        labels=['0-7','8-21','22-45','46-90','91-180','181+']).astype('string').fillna('Unknown')
-    return d
-
-
-def make_features(d, window, cutoff=None):
+def make_features(d, window):
     days, runs = WINDOWS[window]
     columns, families = {}, {}
     def add(name, value, family):
@@ -295,14 +283,14 @@ def make_features(d, window, cutoff=None):
         add("race_"+token, d.Race.str.contains(token,case=False).astype("float32"), "Race conditions")
     for prefix, keys, family, shrink in CONTEXTS:
         cap = runs if keys[0] == "Horse" else None
-        means, n = prior_aggregates(d, keys, ["PRB", "win", "place"], days, cap, cutoff)
+        means, n = prior_aggregates(d, keys, ["PRB", "win", "place"], days, cap)
         add(prefix+"_n", n, family)
         # Fixed neutral priors, rather than full-sample target means.
         for v, prior in [("PRB", .5), ("win", .1), ("place", .3)]:
             add(prefix+"_"+v, (np.nan_to_num(means[v],nan=prior)*n + shrink*prior)/(n+shrink), family)
     vals = ["PRB", "TotalBtn", "beaten_per_furlong", "finish_fraction", "Weight", "OR", "Class", "distance_furlongs", "odds_fractional", "fav_flag", "market_residual"]
     # Today's result is missing, and per-race known quantities enter only through prior bounds.
-    past, _ = prior_aggregates(d, ["Horse"], vals, days, runs, cutoff)
+    past, _ = prior_aggregates(d, ["Horse"], vals, days, runs)
     for v in vals:
         family = {"Weight":"Weight", "OR":"Rating", "Class":"Race conditions", "distance_furlongs":"Distance"}.get(v,"Form")
         add("past_"+v, past[v], family)
@@ -449,7 +437,7 @@ def refresh_training(d,out,model_dir,bundle,signature,dates,args,get_features,hi
         'default_window':default,'trained_as_of':str(test_start.date()),'training_end':str((test_start-pd.Timedelta(days=1)).date()),
         'history_end':str(d.loc[hist,'RaceDate'].max().date()),'test_end':str((anchor-pd.Timedelta(days=1)).date()),
         'tuning_end':str((test_start-pd.Timedelta(days=1)).date()),
-        'validation_policy':'rolling_12_months_frozen_form','yes_evidence_policy':'two_pretest_half_years',
+        'validation_policy':'rolling_12_months_chronological_form','yes_evidence_policy':'two_pretest_half_years',
         'tune':metrics(tune,blended['tune']),'test':metrics(test,blended['test'])}
     log(f"Untouched test: {json.dumps(report['test'])}")
     groups=[{'segment':seg,'window':lookup.get(seg,default),**metrics(test.iloc[ix],blended['test'][ix])} for seg,ix in test.groupby('segment').indices.items()]
@@ -507,7 +495,7 @@ def run(args):
     for directory in [out,out/'tables',out/'models',out/'.cache']:directory.mkdir(parents=True,exist_ok=True)
     fingerprint=hashlib.sha256(Path(args.input).read_bytes()).hexdigest()
     history_sha=history_identity(args.input,args.as_of)
-    feature_code=''.join(inspect.getsource(f) for f in [num,clean_text,fractional_odds,distance_furlongs,load_data,history_bounds,prior_aggregates,freeze_form_dates,make_features])+repr(CONTEXTS)+repr(WINDOWS)
+    feature_code=''.join(inspect.getsource(f) for f in [num,clean_text,fractional_odds,distance_furlongs,load_data,history_bounds,prior_aggregates,make_features])+repr(CONTEXTS)+repr(WINDOWS)
     source_hash=hashlib.sha256(feature_code.encode()).hexdigest()
     cache_id=fingerprint[:12]+'_'+source_hash[:12]
     model_parameters=model(args.iterations,args.threads).get_params()
@@ -523,7 +511,6 @@ def run(args):
     card_date=pd.Timestamp(audit['card_date'])
     if args.as_of and card_date!=pd.Timestamp(args.as_of):raise ValueError('Cached card date does not match --as-of')
     dates=validation_dates(d)
-    d=freeze_form_dates(d,dates[1])
     today_mask=d.Type.eq('Today')
     today=d.loc[today_mask].reset_index(drop=True)
     algorithm_code=''.join(inspect.getsource(f) for f in [model,fit_predict,select_windows,permutation_evidence,metrics])+repr(FACTORS)
@@ -562,7 +549,7 @@ def run(args):
         else:
             feature_cache_built.add(window)
             log(f'Building {window} strictly-prior features for the current card')
-            x,cats,families=make_features(d,window,dates[1]);x.to_parquet(fp,index=False)
+            x,cats,families=make_features(d,window);x.to_parquet(fp,index=False)
             meta.write_text(json.dumps({'cats':cats,'families':families}))
         feature_paths[window]=fp
         return x,cats,families

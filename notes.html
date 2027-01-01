@@ -352,15 +352,15 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 <td>Card</td>
 <td>Before 2025-12-28</td>
 <td>The card dated 2026-12-31</td>
-<td>Reuse the same frozen models, form archive, window choices and Yes rules as the test.</td>
+<td>Reuse the frozen models, window choices and Yes rules, with all form available before the card date.</td>
 </tr>
 </tbody>
 </table></div>
 <p>Window selection uses each group's squared prediction error, <strong>shrunk towards pooled error with 1,000 runners</strong>. This reduces the influence of noisy results in small groups. Test results do not choose the windows.</p>
 <p>The <strong>rolling test</strong> is the last 12 months ending on the latest eligible result, <strong>2025-12-28 through 2026-12-27</strong>. The preceding 12 months (2024-12-28 through 2025-12-27) are development. All older eligible data can support model fitting. Both development and test require at least 1,000 runners. Advancing Today alone leaves the cutoff and saved models fixed. Adding historical results advances the cutoff and brings older results into the training archive.</p>
 <p>Window choices, Yes evidence and candidate eligibility use earlier data. The test reports Index accuracy and betting returns. These dates overlap previous analyses. A future holdout remains valuable.</p>
-<h3 id="how-the-form-archive-is-frozen">How the form archive is frozen</h3>
-<p>For development and model fitting, form uses results strictly before each race date. For test races and the Card, form aggregates stop at the beginning of the test. Lookback windows are measured from that fixed cutoff so usable records remain in the recent and medium windows. Rest days count from the last available pre-cutoff run to the race date. This may overstate time off for horses that have run during the test year. Current race declarations, including class, ratings and conditions, are used for both test and Card. Held-out prices and results are used for performance reporting and settlement. Current odds are used to screen bets.</p>
+<h3 id="how-recent-form-stays-available-without-seeing-the-future">How recent form stays available without seeing the future</h3>
+<p>For every development, test and Card race, form uses results strictly before that race date. Earlier results within the test year can inform later predictions, but never refit the model or choose its windows, Yes thresholds or candidate eligibility. Same-day and future results are excluded. Lookback windows move with each race date; rest days count from the latest available earlier run. Today's card therefore uses the latest available horse, trainer, jockey and partnership records. Models and decision rules remain learned before the test year. Current declarations, ratings and conditions are used; current odds screen bets. This replaces the earlier implementation that incorrectly froze the form archive at the test cutoff.</p>
 <h2 id="4-what-validation-found">4. What validation found</h2>
 <h3 id="overall-test-performance">Overall test performance</h3>
 <p>The test covers <strong>12,924 races</strong> and <strong>119,392 runners</strong>.</p>
@@ -375,12 +375,12 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 <tbody>
 <tr>
 <td>PRB prediction error: RMSE, lower is better</td>
-<td style="text-align: right;">0.3219</td>
+<td style="text-align: right;">0.3071</td>
 <td style="text-align: right;">0.3297 for a neutral PRB prediction of 0.5</td>
 </tr>
 <tr>
 <td>Winner rate of the top-ranked horse</td>
-<td style="text-align: right;">23.5%</td>
+<td style="text-align: right;">27.5%</td>
 <td style="text-align: right;">34.8% for the historical market favourite</td>
 </tr>
 </tbody>
@@ -403,12 +403,12 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 <tbody>
 <tr>
 <td>Mean PRB achieved</td>
-<td style="text-align: right;">0.597</td>
+<td style="text-align: right;">0.647</td>
 <td style="text-align: right;">0.549</td>
 </tr>
 <tr>
 <td>Winner rate</td>
-<td style="text-align: right;">19.3%</td>
+<td style="text-align: right;">23.4%</td>
 <td style="text-align: right;">17.3%</td>
 </tr>
 </tbody>
@@ -495,7 +495,7 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 <p>The supplied <code>Places</code> is checked against these terms; a missing count is inferred from standard terms. A nonstandard advertised count does not identify the bookmaker's fraction, so an each-way selection with unverified terms is excluded from returns and counted explicitly. Race descriptions identify handicap status, with shorthand Race Group as a fallback; non-handicaps are identified before handicaps.</p>
 <p>Dead-heat settlement divides the relevant returned stake: win credit is one divided by the winner count; place credit is the number of remaining paid positions divided by the number tied at that position, capped at one. Full race results are used for these calculations. Win and place frequencies count qualifying outcomes, while cash returns use the fractional credit.</p>
 <p>These are <strong>estimated historical returns</strong> at the recorded quote, which may be a starting price with an unknown capture time. Rule 4, commission, promotions and bookmaker payout rounding are not reconstructed. Implied win % is the average of <code>100 / (1 + actual fractional odds)</code> over the selected horses in each band, before bookmaker margin; it is not computed from the band midpoint or lower bound. Fewer than 30 selections is marked as a small sample, without asserting statistical significance.</p>
-<p>The Success <strong>Yes count</strong> sliders select an inclusive integer range of confirmed factor advantages and combine with the Index and Yes rank choices, Index, place chance, race type and Success odds. Reset restores the full range. Historical counts use the saved <strong>test-period models trained before the test period</strong>, their original window choices and frozen form features. Family SHAP effects are centred across complete race fields and passed through the same <code>factor_rules.py</code> thresholds, support requirements, observed-measurement checks and reserve exclusions as the Card.</p>
+<p>The Success <strong>Yes count</strong> sliders select an inclusive integer range of confirmed factor advantages and combine with the Index and Yes rank choices, Index, place chance, race type and Success odds. Reset restores the full range. Historical counts use the saved <strong>test-period models trained before the test period</strong>, their original window choices and chronologically available form features. Family SHAP effects are centred across complete race fields and passed through the same <code>factor_rules.py</code> thresholds, support requirements, observed-measurement checks and reserve exclusions as the Card.</p>
 <p>The family-evidence gate follows the Card definition: confirmation in <strong>both halves of the earlier development year</strong>, using the development models trained before that year. It never reads test-year outcomes. Historical labels are cached against the training signature, held-out model files, predictions, evidence and rule source. Changing Today alone reuses those counts without repeating historical SHAP or fitting models. Selection audit CSVs include <code>Factors_in_favour</code>. The Success Yes slider now applies a rule established before the test year; searching for a favourable slider cutoff after seeing test returns remains exploratory.</p>
 <h3 id="model-score-reference-combinations">Model-score reference combinations</h3>
 <p>The About table derives separate upper-quartile Index and Yes cutoffs from one top horse per development race, rounds each cutoff up, and requires both. Only race-type/handicap groups with at least 100 development top picks qualify. The procedure is fixed in advance and does not optimise returns. The values in <a href="tables/shortlist_rules.csv">shortlist_rules.csv</a> are learned from 2024-12-28 through 2025-12-27; <a href="tables/shortlist_test_results.csv">shortlist_test_results.csv</a> applies them unchanged to 2025-12-28 through 2026-12-27. Test win rates and profit % measure the rule, including losses; they do not choose or revise it. Development predictions and held-out-model Yes counts are computed separately from test predictions. These reference scores do not establish future profitability and do not, by themselves, qualify the current bet-type Candidates.</p>
@@ -723,7 +723,7 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 </tbody>
 </table></div>
 <p>The threshold is the 50th percentile of supported positive contributions from the earlier development period. For a factor and form window with fewer than 200 examples, the rule pools reference effects from the same factor across windows. If the pooled factor also has fewer than 200 positive examples, it uses the 0.10-point floor. A contribution must strictly exceed the final threshold. The same evidence checks and support minimums apply. The Index itself is unchanged.</p>
-<p>The rolling test applies the two Yes rules to identical Index forecasts and compares the complete candidate screens, with the original and revised eligibility groups each determined in development. The upper-quartile rule is chosen to mark notable factor effects. The test results show the practical trade-off in coverage and returns. <a href="tables/yes_thresholds.csv">Thresholds</a> · <a href="tables/yes_factor_comparison.csv">Yes frequency</a> · <a href="tables/yes_policy_comparison.csv">Betting comparison</a></p>
+<p>The rolling test applies the two Yes rules to identical Index forecasts and compares the complete candidate screens, with the original and revised eligibility groups each determined in development. The median-positive-effect rule marks above-typical positive factor effects. The test results show the practical trade-off in coverage and returns. <a href="tables/yes_thresholds.csv">Thresholds</a> · <a href="tables/yes_factor_comparison.csv">Yes frequency</a> · <a href="tables/yes_policy_comparison.csv">Betting comparison</a></p>
 <h3 id="minimum-supporting-history">Minimum supporting history</h3>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
@@ -1009,7 +1009,7 @@ python -m http.server 8000
 <p>The daily <code>run_nags.sh</code> reads the Dropbox path directly, prints generation time and publishes the outputs. <code>--input PATH</code> can override the Python default. No automatic watcher is installed. <code>.cache/last_run.json</code> records elapsed seconds, model fits and feature-cache hits/builds locally; it is not published. Unchanged history still requires current-card feature/scoring work, but reuses trained models and historical evaluation.</p>
 <p>Keep <strong>both <code>models/</code> and <code>.cache/</code></strong> between runs. They hold the fitted models and the matching historical validation state. These directories are local and ignored by Git; the original parquet and fitted models are not published. The existing first-iteration models can be adopted without fitting only after their training rows, feature calculations, learning rules, settings and library version are verified to match.</p>
 <p>The console reports whether history changed and how many models were fitted. <code>run_manifest.json</code> records <code>history_sha256</code>, <code>training_signature</code>, and a <code>training</code> section with the reason, whether models and validation were reused, the fitted-model list and the date of the historical training snapshot.</p>
-<p>If history is refreshed weekly, the rolling cutoff moves with each historical refresh. Between refreshes the form archive stays fixed, and reconstructed rest days use the last appearance before the cutoff.</p>
+<p>If history is refreshed weekly, the rolling cutoff moves with each historical refresh. Between refreshes the available results stay fixed, but form windows move with the card date and rest days use the latest available appearance before that date.</p>
 <p><code>tests/test_index.py</code> covers same-date/future exclusion, odds and distance conversion, entity isolation, quarantine and chronology/window-selection contracts. <code>tests/test_history_cache.py</code> checks historical additions, corrections and deletions, parquet rewrites and date changes. Its integration check forbids fitting while advancing Today, then verifies that adding history causes fitting. The repository also includes snapshot-consistency and browser checks.</p>
 <h2 id="11-glossary">11. Glossary</h2>
 <div class="table-scroll" tabindex="0"><table>

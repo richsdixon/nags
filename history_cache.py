@@ -87,7 +87,7 @@ def cached_training(bundle,model_dir,signature):
     for name in TRAINING_TABLES:
         if not (Path(bundle)/'tables'/name).exists():return None
     required_models = list(state['required_models'])
-    if state['report'].get('validation_policy') == 'rolling_12_months_frozen_form':
+    if state['report'].get('validation_policy') in {'rolling_12_months_frozen_form', 'rolling_12_months_chronological_form'}:
         required_models += [name.replace('_test.cbm','_tune.cbm') for name in required_models]
     for name in required_models:
         path=Path(model_dir)/name

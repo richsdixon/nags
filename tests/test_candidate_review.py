@@ -43,16 +43,17 @@ class CandidateReviewTests(unittest.TestCase):
         self.assertEqual(accepted.Horse.tolist(),['A'])
         self.assertTrue(review.empty)
 
-    def test_held_out_results_never_enter_form_at_or_after_cutoff(self):
+    def test_held_out_results_enter_only_later_form(self):
         rows = pd.DataFrame({'Horse': ['A']*4+['B'], 'RaceDate': pd.to_datetime(
             ['2025-12-26','2025-12-28','2026-03-01','2026-12-30','2026-12-30']),
             'PRB': [.25,.9,.65,None,None]})
-        cutoff = pd.Timestamp('2025-12-28')
         for days in [None,180]:
-            history,n = prior_aggregates(rows,['Horse'],['PRB'],days,20,cutoff)
-            self.assertEqual(history['PRB'][1:4].tolist(), [.25,.25,.25])
-            self.assertEqual(n.tolist(), [0,1,1,1,0])
+            history,n = prior_aggregates(rows,['Horse'],['PRB'],days,20)
+            self.assertAlmostEqual(history['PRB'][1],.25)
+            self.assertAlmostEqual(history['PRB'][2],.575)
+            self.assertEqual(n.tolist(), [0,1,2,3 if days is None else 0,0])
             changed = rows.copy()
             changed.loc[1:2,'PRB'] = [0,1]
-            other,_ = prior_aggregates(changed,['Horse'],['PRB'],days,20,cutoff)
-            self.assertEqual(history['PRB'][1:4].tolist(),other['PRB'][1:4].tolist())
+            other,_ = prior_aggregates(changed,['Horse'],['PRB'],days,20)
+            self.assertEqual(history['PRB'][1],other['PRB'][1])
+            self.assertNotEqual(history['PRB'][2],other['PRB'][2])

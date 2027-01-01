@@ -45,7 +45,7 @@ Run the same command after Dropbox updates its `dildex2.parquet`. The pipeline f
 
 Keep **`models/` and `.cache/`** in this output directory between runs. The console says whether history changed and how many models were fitted. `run_manifest.json` records the history fingerprint, reuse decision and fitted-model list. Existing compatible first-iteration checkpoints are verified and adopted without unnecessary fitting.
 
-Daily scoring updates race-day inputs and rest days. Weekly history updates move the rolling cutoff and admit the newly eligible older results to the form archive.
+Models and rules stay fixed before the test year, while each prediction uses form strictly before its own race date. Today uses all available earlier results. Weekly history updates also move the rolling training/test cutoff.
 
 ## Outputs
 

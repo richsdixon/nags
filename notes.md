@@ -105,7 +105,7 @@ The last-20 limit is a search boundary, not evidence that a horse's older runs h
 | --- | --- | --- | --- |
 | Tune | Before 2024-12-28 | 2024-12-28 to before 2025-12-28 | Choose a window for each distance/type segment. |
 | Test | Before 2025-12-28 | 2025-12-28 through 2026-12-27 | Assess frozen models, windows, Yes rules and shortlist thresholds. |
-| Card | Before 2025-12-28 | The card dated 2026-12-31 | Reuse the same frozen models, form archive, window choices and Yes rules as the test. |
+| Card | Before 2025-12-28 | The card dated 2026-12-31 | Reuse the frozen models, window choices and Yes rules, with all form available before the card date. |
 
 Window selection uses each group's squared prediction error, **shrunk towards pooled error with 1,000 runners**. This reduces the influence of noisy results in small groups. Test results do not choose the windows.
 
@@ -113,9 +113,9 @@ The **rolling test** is the last 12 months ending on the latest eligible result,
 
 Window choices, Yes evidence and candidate eligibility use earlier data. The test reports Index accuracy and betting returns. These dates overlap previous analyses. A future holdout remains valuable.
 
-### How the form archive is frozen
+### How recent form stays available without seeing the future
 
-For development and model fitting, form uses results strictly before each race date. For test races and the Card, form aggregates stop at the beginning of the test. Lookback windows are measured from that fixed cutoff so usable records remain in the recent and medium windows. Rest days count from the last available pre-cutoff run to the race date. This may overstate time off for horses that have run during the test year. Current race declarations, including class, ratings and conditions, are used for both test and Card. Held-out prices and results are used for performance reporting and settlement. Current odds are used to screen bets.
+For every development, test and Card race, form uses results strictly before that race date. Earlier results within the test year can inform later predictions, but never refit the model or choose its windows, Yes thresholds or candidate eligibility. Same-day and future results are excluded. Lookback windows move with each race date; rest days count from the latest available earlier run. Today's card therefore uses the latest available horse, trainer, jockey and partnership records. Models and decision rules remain learned before the test year. Current declarations, ratings and conditions are used; current odds screen bets. This replaces the earlier implementation that incorrectly froze the form archive at the test cutoff.
 
 ## 4. What validation found
 
@@ -125,8 +125,8 @@ The test covers **12,924 races** and **119,392 runners**.
 
 | Measure | Model | Comparison |
 | --- | ---: | ---: |
-| PRB prediction error: RMSE, lower is better | 0.3219 | 0.3297 for a neutral PRB prediction of 0.5 |
-| Winner rate of the top-ranked horse | 23.5% | 34.8% for the historical market favourite |
+| PRB prediction error: RMSE, lower is better | 0.3071 | 0.3297 for a neutral PRB prediction of 0.5 |
+| Winner rate of the top-ranked horse | 27.5% | 34.8% for the historical market favourite |
 
 The model improves on the neutral PRB baseline. The historical market favourite has a higher winner rate.
 
@@ -144,8 +144,8 @@ This comparison uses the **same 9,086 test races** for both methods, with an off
 
 | Measure for each method's top horse | Model | Highest official rating |
 | --- | ---: | ---: |
-| Mean PRB achieved | 0.597 | 0.549 |
-| Winner rate | 19.3% | 17.3% |
+| Mean PRB achieved | 0.647 | 0.549 |
+| Winner rate | 23.4% | 17.3% |
 
 When several horses share the top official rating, their results are averaged within the race. This represents a random choice among those tied horses.
 
@@ -181,7 +181,7 @@ Dead-heat settlement divides the relevant returned stake: win credit is one divi
 
 These are **estimated historical returns** at the recorded quote, which may be a starting price with an unknown capture time. Rule 4, commission, promotions and bookmaker payout rounding are not reconstructed. Implied win % is the average of `100 / (1 + actual fractional odds)` over the selected horses in each band, before bookmaker margin; it is not computed from the band midpoint or lower bound. Fewer than 30 selections is marked as a small sample, without asserting statistical significance.
 
-The Success **Yes count** sliders select an inclusive integer range of confirmed factor advantages and combine with the Index and Yes rank choices, Index, place chance, race type and Success odds. Reset restores the full range. Historical counts use the saved **test-period models trained before the test period**, their original window choices and frozen form features. Family SHAP effects are centred across complete race fields and passed through the same `factor_rules.py` thresholds, support requirements, observed-measurement checks and reserve exclusions as the Card.
+The Success **Yes count** sliders select an inclusive integer range of confirmed factor advantages and combine with the Index and Yes rank choices, Index, place chance, race type and Success odds. Reset restores the full range. Historical counts use the saved **test-period models trained before the test period**, their original window choices and chronologically available form features. Family SHAP effects are centred across complete race fields and passed through the same `factor_rules.py` thresholds, support requirements, observed-measurement checks and reserve exclusions as the Card.
 
 The family-evidence gate follows the Card definition: confirmation in **both halves of the earlier development year**, using the development models trained before that year. It never reads test-year outcomes. Historical labels are cached against the training signature, held-out model files, predictions, evidence and rule source. Changing Today alone reuses those counts without repeating historical SHAP or fitting models. Selection audit CSVs include `Factors_in_favour`. The Success Yes slider now applies a rule established before the test year; searching for a favourable slider cutoff after seeing test returns remains exploratory.
 
@@ -293,7 +293,7 @@ This is an explanation of the model, not proof that changing weight, rating, tra
 
 The threshold is the 50th percentile of supported positive contributions from the earlier development period. For a factor and form window with fewer than 200 examples, the rule pools reference effects from the same factor across windows. If the pooled factor also has fewer than 200 positive examples, it uses the 0.10-point floor. A contribution must strictly exceed the final threshold. The same evidence checks and support minimums apply. The Index itself is unchanged.
 
-The rolling test applies the two Yes rules to identical Index forecasts and compares the complete candidate screens, with the original and revised eligibility groups each determined in development. The upper-quartile rule is chosen to mark notable factor effects. The test results show the practical trade-off in coverage and returns. [Thresholds](tables/yes_thresholds.csv) · [Yes frequency](tables/yes_factor_comparison.csv) · [Betting comparison](tables/yes_policy_comparison.csv)
+The rolling test applies the two Yes rules to identical Index forecasts and compares the complete candidate screens, with the original and revised eligibility groups each determined in development. The median-positive-effect rule marks above-typical positive factor effects. The test results show the practical trade-off in coverage and returns. [Thresholds](tables/yes_thresholds.csv) · [Yes frequency](tables/yes_factor_comparison.csv) · [Betting comparison](tables/yes_policy_comparison.csv)
 
 ### Minimum supporting history
 
@@ -452,7 +452,7 @@ Keep **both `models/` and `.cache/`** between runs. They hold the fitted models 
 
 The console reports whether history changed and how many models were fitted. `run_manifest.json` records `history_sha256`, `training_signature`, and a `training` section with the reason, whether models and validation were reused, the fitted-model list and the date of the historical training snapshot.
 
-If history is refreshed weekly, the rolling cutoff moves with each historical refresh. Between refreshes the form archive stays fixed, and reconstructed rest days use the last appearance before the cutoff.
+If history is refreshed weekly, the rolling cutoff moves with each historical refresh. Between refreshes the available results stay fixed, but form windows move with the card date and rest days use the latest available appearance before that date.
 
 `tests/test_index.py` covers same-date/future exclusion, odds and distance conversion, entity isolation, quarantine and chronology/window-selection contracts. `tests/test_history_cache.py` checks historical additions, corrections and deletions, parquet rewrites and date changes. Its integration check forbids fitting while advancing Today, then verifies that adding history causes fitting. The repository also includes snapshot-consistency and browser checks.
 
