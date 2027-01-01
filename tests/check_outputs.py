@@ -159,7 +159,9 @@ def main():
     settlement=pd.read_csv(out/'tables/test_success_candidates.csv.gz',usecols=['race_key','Horse','Race Group','odds_fractional','win_credit','place_credit','place_fraction'])
     joined=settlement.merge(relative,on=['race_key','Horse'],validate='one_to_one')
     for metric,chance,credit in [('win','win_chance','win_credit'),('place','place_chance','place_credit')]:
-        sample=joined.loc[joined['Race Group'].eq('Fnh')&joined.odds_fractional.ge(5)&joined[chance].ge(.15)].copy()
+        price_ok=(joined.odds_fractional.ge(0)&joined.odds_fractional.lt(5)
+                  if metric=='win' else joined.odds_fractional.ge(5))
+        sample=joined.loc[joined['Race Group'].eq('Fnh')&price_ok&joined[chance].ge(.15)].copy()
         if metric=='place':sample=sample.loc[sample.place_fraction.notna()]
         payout=1+sample.odds_fractional*(sample.place_fraction if metric=='place' else 1)
         row=curves.loc[curves.metric.eq(metric)&curves.race_group.eq('Fnh')&curves.threshold_pct.eq(15)].iloc[0]

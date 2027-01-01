@@ -16,13 +16,15 @@ def build_curves(out):
     chances = pd.read_csv(out / 'tables/relative_chance_test.csv.gz',
                           usecols=['race_key', 'Horse', 'win_chance', 'place_chance'])
     rows = results.merge(chances, on=['race_key', 'Horse'], validate='one_to_one')
-    rows = rows.loc[rows.odds_fractional.ge(5) & rows['Race Group'].isin(GROUPS)].copy()
+    rows = rows.loc[rows['Race Group'].isin(GROUPS)].copy()
     curves = []
     for metric, chance, credit, payout in (
         ('win', 'win_chance', 'win_credit', 1 + rows.odds_fractional),
         ('place', 'place_chance', 'place_credit', 1 + rows.odds_fractional * rows.place_fraction),
     ):
-        eligible = rows.loc[rows[chance].notna() & payout.notna() & rows[credit].notna()].copy()
+        price_ok = (rows.odds_fractional.ge(0) & rows.odds_fractional.lt(5)
+                    if metric == 'win' else rows.odds_fractional.ge(5))
+        eligible = rows.loc[price_ok & rows[chance].notna() & payout.notna() & rows[credit].notna()].copy()
         eligible['chance_pct'] = eligible[chance].clip(0, 1) * 100
         eligible['return'] = payout.loc[eligible.index] * eligible[credit]
         for group in GROUPS:
