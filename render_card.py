@@ -33,8 +33,6 @@ def render(out, today, factors, report, audit):
     if model is None or model.get('training_signature')!=manifest['training_signature'] or model.get('relative_source_sha256')!=hashlib.sha256(Path(__file__).with_name('relative_chances.py').read_bytes()).hexdigest():
         model=fit_and_test(out)
     today=score_today(today,model)
-    from mobile_card import write_mobile_card
-    write_mobile_card(out,today,audit['card_date'])
     today[['race_key','Horse','Index','Win_chance','Place_chance']].to_csv(Path(out)/'tables/today_relative_chances.csv',index=False)
     payload={"runners":json.loads(today.to_json(orient="records",date_format="iso")),
         "factors":json.loads(factors.to_json(orient="records")),"report":report,"audit":audit}
@@ -59,6 +57,8 @@ def render(out, today, factors, report, audit):
     payload['relative_model']=model
     if payload['bookmakers'] and payload['bookmakers'].get('date')!=audit['card_date']:
         payload['bookmakers']=None
+    from mobile_card import write_mobile_card
+    write_mobile_card(out,today,audit['card_date'],payload['bookmakers'])
     payload['display']=display_scale(out,report,int(factors.factor.nunique()))
     safe=json.dumps(payload,ensure_ascii=False).replace("<","\\u003c").replace("\u2028","\\u2028").replace("\u2029","\\u2029")
     bookmaker_about=('<h3>Bookmaker places</h3><p>The Places by menu starts at Tote, using the supplied card places. Sky Bet, Ladbrokes, William Hill and bet365 use date-matched extra-place offers from <a href="https://matchedbettingblog.com/extra-place-offers-today/">Matched Betting Blog</a>. The dark-red Pl value marks an offer. Index, Yes, ranks and Candidates are separately scored for each option with the saved models. Historical Success results retain the original place counts. Offers and minimum-runner conditions can change; check the bookmaker’s bet slip before betting.</p>' if payload['bookmakers'] else '')
