@@ -24,11 +24,16 @@ const active=R.length;
 document.querySelector('[data-view="heatmaps"]').click();
 check('Heatmaps tab opens with independent controls',$('view-heatmaps').classList.contains('active')&&$('filters').hidden);
 check('Heatmaps contain all held-out runners',heatRows.length===DATA.report.test.runners);
+const heatControls=$('heat-race-menu').parentElement,heatHeight=heatControls.getBoundingClientRect().height;
+$('heat-race-menu').open=true;check('Heatmap dropdown does not resize filter row',heatControls.getBoundingClientRect().height===heatHeight);$('heat-race-menu').open=false;
+check('Unknown race types excluded',![...$('heat-groups').querySelectorAll('label')].some(x=>/unknown/i.test(x.textContent)));
+for(const metric of ['win','place']){const cell=$('heat-'+metric).querySelector('.heat-cell');cell.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:200,clientY:200}));check(metric+' heatmap custom hover',!$('heat-tooltip').hidden&&$('heat-tooltip').textContent.includes('runners')&&$('heat-tooltip').textContent.includes(metric));check(metric+' heatmap native tooltip removed',!cell.querySelector('title'));$('heat-'+metric).dispatchEvent(new PointerEvent('pointerleave'));check(metric+' hover clears',$('heat-tooltip').hidden)}
+
 check('Heatmap cells obey distinct race minimum',[...document.querySelectorAll('.heat-cell')].every(c=>+c.dataset.races>=30));
 const hc=heatCells();check('Heatmap place counts include wins and low odds',hc.every(c=>c.places>=c.wins)&&heatRows.some(r=>r[2]<5&&r[6]===1));
 $('heat-count').value=999999;renderHeatmaps();check('Heatmap minimum removes sparse cells',!document.querySelector('.heat-cell'));
 $('heat-reset').click();$('heat-low').value=5;$('heat-high').value=12;renderHeatmaps();
-check('Heatmap odds filter uses actual runner quotes',heatCells().reduce((s,c)=>s+c.n,0)===heatRows.filter(r=>r[2]!=null&&r[2]>=5&&r[2]<=12).length);
+check('Heatmap odds filter uses actual runner quotes',heatCells().reduce((s,c)=>s+c.n,0)===heatRows.filter(r=>r[2]!=null&&r[2]>=5&&r[2]<=12&&!/unknown/i.test(heatGroups[r[3]])).length);
 $('heat-groups').querySelectorAll('input').forEach(c=>c.checked=false);renderHeatmaps();check('No selected race types gives empty heatmaps',heatCells().length===0);
 $('heat-reset').click();document.querySelector('[data-view="card"]').click();
 
