@@ -21,6 +21,17 @@ check('Figtree is enforced on every HTML element',[...document.querySelectorAll(
 check('Bold headings use an upright Figtree face',getComputedStyle(document.querySelector('h1')).fontStyle==='normal'&&Number(getComputedStyle(document.querySelector('h1')).fontWeight)>=700);
 const count=()=>document.querySelectorAll('#card-table tbody [data-horse]').length;
 const active=R.length;
+document.querySelector('[data-view="heatmaps"]').click();
+check('Heatmaps tab opens with independent controls',$('view-heatmaps').classList.contains('active')&&$('filters').hidden);
+check('Heatmaps contain all held-out runners',heatRows.length===DATA.report.test.runners);
+check('Heatmap cells obey distinct race minimum',[...document.querySelectorAll('.heat-cell')].every(c=>+c.dataset.races>=30));
+const hc=heatCells();check('Heatmap place counts include wins and low odds',hc.every(c=>c.places>=c.wins)&&heatRows.some(r=>r[2]<5&&r[6]===1));
+$('heat-count').value=999999;renderHeatmaps();check('Heatmap minimum removes sparse cells',!document.querySelector('.heat-cell'));
+$('heat-reset').click();$('heat-low').value=5;$('heat-high').value=12;renderHeatmaps();
+check('Heatmap odds filter uses actual runner quotes',heatCells().reduce((s,c)=>s+c.n,0)===heatRows.filter(r=>r[2]!=null&&r[2]>=5&&r[2]<=12).length);
+$('heat-groups').querySelectorAll('input').forEach(c=>c.checked=false);renderHeatmaps();check('No selected race types gives empty heatmaps',heatCells().length===0);
+$('heat-reset').click();document.querySelector('[data-view="card"]').click();
+
 check('initial viewport starts at heading',scrollY===0);
 check('active declarations',count()===active);
 check('Course dropdown abbreviates labels but keeps full values',[...$('course').options].filter(o=>o.value).every(o=>o.textContent===o.value.slice(0,8)&&o.title===o.value));

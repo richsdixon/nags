@@ -1,0 +1,17 @@
+const heatRows=DATA.heatmap?.rows||[],heatGroups=DATA.heatmap?.groups||[];
+$('heat-groups').innerHTML=heatGroups.map((g,i)=>'<label style="display:block"><input type="checkbox" value="'+i+'" checked> '+esc(g)+'</label>').join('');
+function heatCells(){const groups=new Set([...$('heat-groups').querySelectorAll('input:checked')].map(x=>+x.value)),low=$('heat-low').value===''?0:+$('heat-low').value,high=$('heat-high').value===''?Infinity:+$('heat-high').value,cells=new Map();
+for(const [index,yes,odds,group,race,win,place] of heatRows){if(!groups.has(group)||odds==null||odds<low||odds>high||index==null||yes==null)continue;const x=Math.round(index/5)*5,key=x+','+yes;let c=cells.get(key);if(!c){c={x,y:yes,n:0,wins:0,places:0,pn:0,races:new Set(),praces:new Set()};cells.set(key,c)}c.n++;c.wins+=win;c.races.add(race);if(place!=null){c.pn++;c.places+=place;c.praces.add(race)}}return [...cells.values()]}
+function heatJet(t){return 'rgb('+[3,2,1].map(k=>Math.round(255*Math.max(0,Math.min(1,1.5-Math.abs(4*t-k))))).join(',')+')'}
+function renderHeatmaps(){const cells=heatCells(),min=Math.max(1,Math.ceil(+$('heat-count').value||1));$('heat-period').textContent='Held-out results: '+DATA.report.test_start+' to '+DATA.report.test_end+'. All runners; rates are observed outcomes, not calibrated predictions.';
+for(const metric of ['win','place']){const cap=metric==='win'?40:80,side=24,left=48,top=28,w=580,h=510;let svg='<svg viewBox="0 0 '+w+' '+h+'" style="width:100%;font-family:Figtree" role="img" aria-label="Historical '+metric+' rate heatmap">';
+for(let y=0;y<=16;y++)for(let x=0;x<=100;x+=5)svg+='<rect x="'+(left+x/5*side)+'" y="'+(top+(16-y)*side)+'" width="24" height="24" fill="#edf0f3" stroke="white"/>';
+for(const c of cells){const n=metric==='win'?c.n:c.pn,races=metric==='win'?c.races.size:c.praces.size,hits=metric==='win'?c.wins:c.places;if(races<min||!n)continue;const pct=100*hits/n,band=Math.min(cap-5,Math.floor(pct/5)*5),color=heatJet(band/(cap-5));svg+='<rect class="heat-cell" data-index="'+c.x+'" data-yes="'+c.y+'" data-n="'+n+'" data-races="'+races+'" data-rate="'+pct+'" x="'+(left+c.x/5*side)+'" y="'+(top+(16-c.y)*side)+'" width="24" height="24" stroke="white" fill="'+color+'"><title>Index '+c.x+' · Yes '+c.y+'\n'+pct.toFixed(1)+'% '+metric+' ('+hits+'/'+n+' runners; '+races+' races)</title></rect>'}
+for(let x=0;x<=100;x+=5)svg+='<text x="'+(left+x/5*side+12)+'" y="454" text-anchor="middle" font-size="11">'+x+'</text>';
+for(let y=0;y<=16;y++)svg+='<text x="40" y="'+(top+(16-y)*side+16)+'" text-anchor="end" font-size="12">'+y+'</text>';
+svg+='<text x="300" y="480" text-anchor="middle">Index (nearest 5)</text><text transform="translate(15 225) rotate(-90)" text-anchor="middle">Yes count</text></svg>';
+let legend='';for(let b=0;b<cap;b+=5)legend+='<span style="display:inline-flex;align-items:center;margin:3px;font-size:11px"><i style="display:inline-block;width:16px;height:16px;background:'+heatJet(b/(cap-5))+';margin-right:3px"></i>'+b+'–'+(b+5)+'%</span>';
+$( 'heat-'+metric).innerHTML=svg+'<div>'+legend+'</div><p class="footnote">Scale: 0–'+cap+'%; values above '+cap+'% use the highest colour. Hover for exact rates. Grey cells have insufficient data.</p>'}}
+for(const id of ['heat-count','heat-low','heat-high','heat-groups'])$(id).addEventListener('input',renderHeatmaps);
+$('heat-reset').addEventListener('click',()=>{$('heat-count').value=30;$('heat-low').value=0;$('heat-high').value='';$('heat-groups').querySelectorAll('input').forEach(x=>x.checked=true);renderHeatmaps()});
+renderHeatmaps();
