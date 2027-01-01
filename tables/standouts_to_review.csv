@@ -1,3 +1,7 @@
 race_key,Horse,RaceID,Course,Time,Bet_type,Race Group,Index,Factors_in_favour,odds_fractional,model_order,Places,Signal,Signal_index,Signal_yes,Test_bets,Test_profit_pct
-2026-12-31|Lingfield|1110|1,Rey De La Batalla,1,Lingfield,1110,Each-way,Fh,65.12,6,8.0,1,3.0,Index lead,16.76,2,657,-22.5228
-2026-12-31|Uttoxeter|1155|10,Kelijoe (FR),10,Uttoxeter,1155,Win,Ch,67.87,8,2.5,1,3.0,Yes lead,6.1,4,227,-13.3305
+2027-01-01|Exeter|1220|15,Newbridge,15,Exeter,1220,Each-way,Hnh,68.94,7,6.0,1,3.0,Both leads,16.65,5,173,-14.5954
+2027-01-01|Catterick|1215|1,Falcon Nine,1,Catterick,1215,Each-way,Hnh,57.97,3,7.0,1,2.0,Index lead,12.63,1,173,-14.5954
+2027-01-01|Cheltenham|1210|7,Push The Limit (FR),7,Cheltenham,1210,Each-way,Hnh,74.18,7,8.0,1,3.0,Index lead,11.87,2,173,-14.5954
+2027-01-01|Tramore (IRE)|1530|55,Revolut Ned,55,Tramore (IRE),1530,Win,Ch,68.39,9,4.5,1,4.0,Yes lead,8.34,4,227,-13.3305
+2027-01-01|Windsor|1413|46,Kado Sacree (FR),46,Windsor,1413,Win,Ch,58.37,8,3.0,1,3.0,Yes lead,5.94,4,227,-13.3305
+2027-01-01|Newcastle|1730|34,Havanagreattime,34,Newcastle,1730,Each-way,Fh,63.57,7,7.0,2,3.0,Yes lead,3.13,4,657,-22.5228

@@ -112,7 +112,7 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 @media(max-width:540px){body{font-size:17px}.page-header{padding:24px 16px}.layout{padding:0 12px 35px}aside .toc ul{grid-template-columns:1fr}article{padding:22px 18px}h1{font-size:29px}h2{font-size:24px}h3{font-size:20px}.actions{gap:12px;font-size:15px}}
 @media print{body{background:white;font-size:11pt}.page-header{padding:0 0 20px}.layout{display:block;padding:0;max-width:none}aside,.actions{display:none}article{border:0;padding:0}h2,h3{break-after:avoid}tr,pre{break-inside:avoid}.table-scroll{overflow:visible}table{min-width:0;font-size:10pt}a{color:inherit}h1{font-size:26pt}}
 </style></head><body>
-<header class="page-header"><p class="brand">Nags · Model guide</p><h1>Horse index: the model guide</h1><p class="subtitle">Iteration 1 · Card snapshot 31 December 2026</p><div class="actions"><a href="dildex2.html">Back to race card</a><a href="notes.md" download>Download Markdown</a><a href="run_manifest.json">Run record</a></div></header>
+<header class="page-header"><p class="brand">Nags · Model guide</p><h1>Horse index: the model guide</h1><p class="subtitle">Iteration 1 · Card snapshot 1 January 2027</p><div class="actions"><a href="dildex2.html">Back to race card</a><a href="notes.md" download>Download Markdown</a><a href="run_manifest.json">Run record</a></div></header>
 <div class="layout"><aside><nav aria-label="Guide contents"><h2>On this page</h2><div class="toc">
 <ul>
 <li><a href="#1-read-this-first">1. Read this first</a></li>
@@ -177,7 +177,7 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 <tbody>
 <tr>
 <td>Input rows, including the card</td>
-<td style="text-align: right;">1,328,394</td>
+<td style="text-align: right;">1,328,569</td>
 </tr>
 <tr>
 <td>Eligible historical runners</td>
@@ -193,15 +193,15 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 </tr>
 <tr>
 <td>Card declarations</td>
-<td style="text-align: right;">352</td>
+<td style="text-align: right;">527</td>
 </tr>
 <tr>
 <td>Explicitly labelled reserves</td>
-<td style="text-align: right;">1</td>
+<td style="text-align: right;">9</td>
 </tr>
 <tr>
 <td>Active declarations</td>
-<td style="text-align: right;">351</td>
+<td style="text-align: right;">518</td>
 </tr>
 </tbody>
 </table></div>
@@ -217,11 +217,11 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 <tbody>
 <tr>
 <td>Card date</td>
-<td>2026-12-31</td>
+<td>2027-01-01</td>
 </tr>
 <tr>
 <td>London clock date at execution</td>
-<td>2026-12-31</td>
+<td>2027-01-01</td>
 </tr>
 <tr>
 <td>Card date matched that clock date</td>
@@ -351,7 +351,7 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 <tr>
 <td>Card</td>
 <td>Before 2025-12-28</td>
-<td>The card dated 2026-12-31</td>
+<td>The card dated 2027-01-01</td>
 <td>Reuse the frozen models, window choices and Yes rules, with all form available before the card date.</td>
 </tr>
 </tbody>
@@ -789,7 +789,7 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 <p>Card and Factors start with <strong>race time ascending</strong>, then <strong>odds ascending within each complete race</strong>. Equal odds use Course, race identity and horse name for deterministic ordering. Column headings choose the race or runner sort order; the top panel retains only the Races Grouped toggle. Races stay together unless <strong>Races Grouped</strong> is turned off; that switch permits whole-card sorting. The top-panel fractional odds range uses number inputs with one-unit arrow steps; typed values can be fractional. Missing values remain last in either direction. Column headings update the appropriate race/runner level, and Reset restores the default hierarchy. Candidates keep their independent evidence-based order; their header sorting remains available. Success filters and Reset remain independent.</p>
 <p>Index and Yes cells retain their numerical values with a rounded blue bar behind the black number. Historical Index reference points use all 119,392 frozen test-period runner predictions from 2025-12-28 through 2026-12-27, clipped to 0–100 and rounded to the exported two-decimal Index. Bars map percentile 1 to 0% width, percentile 50 to 50%, and percentile 99 to 100%, interpolating between the 99 percentile knots and clipping outside them. This is <strong>linear in historical percentile</strong>, so the actual median Index is half-full; it is not a linear raw-Index scale or a win probability. Yes bars map zero to no fill and the complete snapshot factor-family count to full width (currently 16). These are visual indicators only and do not change Index, Yes, ranks, forecasts or candidate qualification. Reference values and sample dates are exported in <a href="tables/score_display_scale.json">score_display_scale.json</a>.</p>
 <h2 id="7-how-missing-distance-bands-were-recovered">7. How missing distance bands were recovered</h2>
-<p>Missing bands were recovered for <strong>68,904 historical runners</strong> and <strong>50 card runners</strong>. Existing supplied bands are preserved.</p>
+<p>Missing bands were recovered for <strong>68,904 historical runners</strong> and <strong>32 card runners</strong>. Existing supplied bands are preserved.</p>
 <p>Distances are parsed from miles, furlongs and yards, then assigned using the observed source boundaries:</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
@@ -957,7 +957,7 @@ code{font-family:"Figtree";font-size:.9em;background:#eef4f8;border-radius:3px;p
 <p>The default input is <code>~/Dropbox/Horses/Dildex2/dildex2.parquet</code>. Let Dropbox sync the file, then run from the project directory:</p>
 <pre><code class="language-bash">python -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python horse_index.py --output . --as-of 2026-12-31
+.venv/bin/python horse_index.py --output . --as-of 2027-01-01
 python -m http.server 8000
 </code></pre>
 <p>Open <code>dildex2.html</code> directly, or visit <code>http://localhost:8000/dildex2.html</code>. <code>index.html</code> redirects there. The card data is embedded, so direct file viewing works.</p>

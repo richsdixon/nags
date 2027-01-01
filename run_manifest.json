@@ -1,5 +1,5 @@
 {
-  "input_sha256": "1fbf422f4c72612f364461c9398fc5afde420ac6f2f81daafd066e8f8388f09e",
+  "input_sha256": "b16349e382989ef5f6b0bebbca15ab7f538297333501c666a6a925b749739992",
   "history_sha256": "33d178d602e73a4e9ce0dfe6a4675227d9f309943af4e409d8f2288cead8d842",
   "feature_source_sha256": "e177a20ebcc07f8d639153caa3d2eb809341e16d93dbfdb29d965efb6d39e440",
   "source_file_sha256": "0fdc9756fcde76b3bc669bc8cc9caa42afaad63cf7bd9635a46d7b57a8c575b4",
@@ -19,7 +19,7 @@
     "one_hot_max_size": 12,
     "allow_writing_files": false
   },
-  "card_date": "2026-12-31",
+  "card_date": "2027-01-01",
   "seed": 417,
   "arguments": {
     "input": "/home/richd/Dropbox/Horses/Dildex2/dildex2.parquet",
@@ -30,23 +30,16 @@
     "rebuild": false
   },
   "training": {
-    "reused_models": false,
-    "validation_reused": false,
-    "reason": "model_settings_or_learning_code_changed",
-    "models_trained": [
-      "recent_tune",
-      "recent_test",
-      "medium_tune",
-      "medium_test",
-      "long_tune",
-      "long_test"
-    ],
+    "reused_models": true,
+    "validation_reused": true,
+    "reason": "unchanged_history",
+    "models_trained": [],
     "adopted_legacy_models": false,
     "trained_as_of": "2025-12-28",
     "history_last_date": "2026-12-27",
     "training_end": "2025-12-27",
     "training_rows": 1203944,
-    "history_age_days": 4
+    "history_age_days": 5
   },
   "packages": {
     "pandas": "3.1.2",
@@ -111,7 +104,7 @@
     "development_end": "2025-12-27"
   },
   "candidates": {
-    "count": 24,
+    "count": 27,
     "thresholds_use_test": false,
     "qualification_uses_test": false,
     "candidate_review_signature": "5be32ae5994518fc28f6670a38f1b96d86366967440c3b23a28d42d603350fbc"
