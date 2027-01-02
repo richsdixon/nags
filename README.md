@@ -8,6 +8,16 @@ The 0–100 index estimates percentage of rivals beaten. It is not a win probabi
 
 ## Daily run and publish
 
+The scheduled 08:30 Europe/London run starts with [run_rfb_nags_daily.sh](run_rfb_nags_daily.sh). It downloads that day's RacingFormBook card with [download_rfb_racecard.py](download_rfb_racecard.py), combines it with `~/Dropbox/Horses/Hist/hist.parquet` using `build_dildex2.py`, and then runs `run_nags.sh` to validate and publish. Run the same complete flow manually with `bash ~/git/nags/run_rfb_nags_daily.sh`. The downloader needs Google Chrome and the `playwright` package from `requirements.txt`; refresh an expired subscriber login interactively with `.venv/bin/python download_rfb_racecard.py --login` from the repository. The saved browser session remains private at `~/nags/.racingformbook-browser/`, outside Git. GitHub authentication and the Dropbox history file also need to be set up separately on a new computer. The scheduled command is:
+
+```cron
+30 8 * * * /usr/bin/flock -n /tmp/rfb_nags_daily.lock /bin/bash /home/richd/git/nags/run_rfb_nags_daily.sh >> /home/richd/nags/rfb_nags_daily.log 2>&1
+```
+
+Adjust the absolute paths for a different Linux username, and set the machine timezone to Europe/London for an 08:30 local start. Disable the old machine's job before enabling a new one. `cards/`, `.venv/`, `.cache/`, `models/` and the saved browser profile are not published. Copy compatible model/cache files to avoid a long first rebuild, or let Nags rebuild them.
+
+For a card that has already been built, the shorter manual publishing command is:
+
 Let Dropbox sync the latest `~/Dropbox/Horses/Dildex2/dildex2.parquet`, then run:
 
 ```bash
@@ -16,7 +26,7 @@ Let Dropbox sync the latest `~/Dropbox/Horses/Dildex2/dildex2.parquet`, then run
 
 The script works from any directory. It generates the card, tables and notes, checks the snapshot, commits the generated outputs, and pushes `main` to GitHub. GitHub Pages then updates the public card. It stops if generation, validation, committing or pushing fails. Unchanged outputs skip the commit but still attempt the push, so rerunning also retries an earlier failed push. Other staged files are left out of the daily commit.
 
-It uses `.venv/bin/python` when available, with the existing `/tmp/nags-venv/bin/python` as a fallback. To select another installed environment, set `NAGS_PYTHON=/path/to/python`. If neither environment exists, the script prints the setup commands below. Existing Git credentials are used, or GitHub CLI authentication when available. No automatic schedule or file watcher is installed; each manual run checks the Dropbox file. Generation time is printed in minutes/seconds, and `.cache/last_run.json` records precise elapsed seconds, models fitted and feature-cache use locally. This timing file is ignored by Git, so a repeat timing measurement does not create a publishing commit.
+It uses `.venv/bin/python` when available, with the existing `/tmp/nags-venv/bin/python` as a fallback. To select another installed environment, set `NAGS_PYTHON=/path/to/python`. If neither environment exists, the script prints the setup commands below. Existing Git credentials are used, or GitHub CLI authentication when available. Each run checks the Dropbox file. Generation time is printed in minutes/seconds, and `.cache/last_run.json` records precise elapsed seconds, models fitted and feature-cache use locally. This timing file is ignored by Git, so a repeat timing measurement does not create a publishing commit.
 
 ## Run locally
 
@@ -33,7 +43,7 @@ python -m http.server 8000
 
 Open `dildex2.html` directly, or visit `http://localhost:8000/dildex2.html`. The card contains its data and needs no API or Javascript package installation. Rerun the Python pipeline after refreshing the input, then commit and push the updated outputs to publish a new snapshot. Add `--as-of YYYY-MM-DD` to enforce a particular card date. Use `--input /other/path/file.parquet` to override the default; quoted `~` paths are expanded.
 
-`requirements-lock.txt` records the exact environment used for this first run. For an optional browser integration check with Chrome/Chromium installed, run `.venv/bin/python tests/browser_check.py dildex2.html`.
+`requirements-lock.txt` records the current exact environment. For an optional browser integration check with Chrome/Chromium installed, run `.venv/bin/python tests/browser_check.py dildex2.html`.
 
 ### Retrain only when history changes
 

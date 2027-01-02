@@ -5,3 +5,6 @@ __pycache__/
 models/
 catboost_info/
 *.pyc
+cards/
+.racingformbook-browser/
+rfb_nags_daily.log
