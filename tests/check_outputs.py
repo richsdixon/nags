@@ -22,6 +22,22 @@ def main():
     assert d[['PRB','FPos','TotalBtn']].isna().all().all()
     assert d.loc[d.reserve,'Rank'].isna().all()
     assert d.loc[~d.reserve,'Rank'].notna().all()
+    assert {'Gw','Gp'}.issubset(d.columns)
+    assert d.loc[d.reserve,['Gw','Gp']].isna().all().all()
+    for _,field in d.loc[~d.reserve].groupby('race_key'):
+        ordered=field.sort_values(['Index','Horse'],ascending=[False,True],kind='stable')
+        places=int(ordered.Places.iloc[0])
+        second=ordered.Index.iloc[1] if len(ordered)>1 else None
+        outside=ordered.Index.iloc[places] if 0<places<len(ordered) else None
+        for row in ordered.itertuples(index=False):
+            if row.Rank==1 and second is not None:
+                assert math.isclose(row.Gw,row.Index-second,abs_tol=.001)
+            else:
+                assert pd.isna(row.Gw)
+            if row.Rank<=places and outside is not None:
+                assert math.isclose(row.Gp,row.Index-outside,abs_tol=.001)
+            else:
+                assert pd.isna(row.Gp)
     assert 'Course' in wide and 'Course in favour' in wide
     assert wide.columns.is_unique and wide.iloc[:,4:].isin(['Yes','No']).all().all()
     assert not f.duplicated(['RaceID','Horse','factor']).any()

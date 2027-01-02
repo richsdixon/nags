@@ -206,6 +206,8 @@ def score_variant(today, baseline_factors, features, changed, out, manifest):
         today, summary = write_review_candidates(target, today, predictions, review,
             place_fractions={k:v['fraction'] for k,v in changed.items()})
     today = today.sort_values(['Course','Time','reserve','Rank','Horse'], kind='stable')
+    from card_gaps import add_index_gaps
+    today = add_index_gaps(today)
     return today, factors, summary
 
 

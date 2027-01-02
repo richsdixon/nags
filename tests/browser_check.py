@@ -21,6 +21,11 @@ check('Figtree is enforced on every HTML element',[...document.querySelectorAll(
 check('Bold headings use an upright Figtree face',getComputedStyle(document.querySelector('h1')).fontStyle==='normal'&&Number(getComputedStyle(document.querySelector('h1')).fontWeight)>=700);
 const count=()=>document.querySelectorAll('#card-table tbody [data-horse]').length;
 const active=R.length;
+const gapOrder=(columns)=>columns.map(([key])=>key).join(',');
+check('Card gap columns follow Yes',gapOrder(cols).includes('Index,Factors_in_favour,Gw,Gp,OR'));
+check('Relative Card keeps Yes and gaps beside Index',gapOrder(relativeCols).includes('Index,Factors_in_favour,Gw,Gp,Win_chance,Place_chance'));
+function cardGapsMatch(rows){const races=new Map();for(const row of rows){if(!races.has(row.race_key))races.set(row.race_key,[]);if(!row.reserve)races.get(row.race_key).push(row)}for(const field of races.values()){field.sort((a,b)=>b.Index-a.Index||String(a.Horse).localeCompare(String(b.Horse)));const places=Number(field[0]?.Places),second=field[1]?.Index,outside=field[places]?.Index;for(const row of field){const gw=row.Rank===1&&second!=null?+(field[0].Index-second).toFixed(2):null,gp=row.Rank<=places&&outside!=null?+(row.Index-outside).toFixed(2):null;if(gw==null?row.Gw!=null:Math.abs(row.Gw-gw)>.001)return false;if(gp==null?row.Gp!=null:Math.abs(row.Gp-gp)>.001)return false}}return rows.filter(r=>r.reserve).every(r=>r.Gw==null&&r.Gp==null)}
+check('Tote gaps use the complete active field',cardGapsMatch(R));
 document.querySelector('[data-view="stats"]').click();
 check('Stats tab opens with independent controls',$('view-stats').classList.contains('active')&&$('filters').hidden);
 for(const metric of ['win','place']){const point=$('roi-'+metric).querySelector('.roi-point');check(metric+' ROI chart has six race-type lines',$('roi-'+metric).querySelectorAll('polyline').length===6);point.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:200,clientY:200}));check(metric+' ROI hover includes race count',!$('heat-tooltip').hidden&&$('heat-tooltip').textContent.includes('races'));$('roi-'+metric).dispatchEvent(new PointerEvent('pointerleave'))}
@@ -67,6 +72,7 @@ if(DATA.bookmakers?.variants){
   check(bookie+' relative win chances remain normalized',[...new Set(R.filter(r=>!r.reserve).map(r=>r.race_key))].every(key=>Math.abs(R.filter(r=>r.race_key===key&&!r.reserve).reduce((n,r)=>n+r.Win_chance,0)-100)<.02));
   check(bookie+' relative place chances reflect offered places',R.filter(r=>offers[r.race_key]&&!r.reserve).every(r=>Number.isFinite(r.Place_chance)));
   check(bookie+' offer places appear in dark red',R.filter(r=>offers[r.race_key]).every(r=>r.Places===offers[r.race_key].places&&r.Offer_Places)&&$('card-table').querySelectorAll('.offer-places').length===R.filter(r=>offers[r.race_key]).length);
+  check(bookie+' gaps match its scored Index and places',cardGapsMatch(R));
   check(bookie+' leaves other races at Tote places',R.filter(r=>!offers[r.race_key]).every(r=>r.Places===tote.find(([key,horse])=>key===r.race_key&&horse===r.Horse)[2]));
   document.querySelector('[data-view="scatter"]').click();
   const dot=$('yes-scatter-plot').querySelector('[data-point]');dot.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:100,clientY:100}));
@@ -80,6 +86,9 @@ if(DATA.bookmakers?.variants){
 }
 document.querySelector('.sidebar [data-view="about"]').click();
 check('about tab contains introduction',$('view-about').textContent.includes('Compare each horse with its rivals')&&$('filters').hidden);
+document.querySelector('.sidebar [data-view="explainer"]').click();
+const explained=[...$('view-explainer').querySelectorAll('.explainer-table tbody th')].map(x=>x.textContent.trim());
+check('Explainer is last sidebar tab and covers both Card tables',document.querySelector('.sidebar nav button:last-child').dataset.view==='explainer'&&$('view-explainer').classList.contains('active')&&$('filters').hidden&&[...new Set([...cols,...relativeCols].map(([,label])=>label))].every(label=>explained.includes(label)));
 document.querySelector('[data-view="scatter"]').click();
 const plot=$('scatter-plot'), valid=R.filter(r=>Number.isFinite(r.odds_fractional)&&r.odds_fractional>0&&Number.isFinite(r.Index));
 check('Both scatters share one sidebar page',document.querySelectorAll('.sidebar [data-view="scatter"]').length===1&&!document.querySelector('.sidebar [data-view="yes-scatter"]')&&$('view-scatter').contains($('yes-scatter-plot')));

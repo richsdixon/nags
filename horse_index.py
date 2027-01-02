@@ -593,6 +593,8 @@ def run(args):
     today=mark_top_picks(today,today_pred)
     today["Index"]=(100*np.clip(today_pred,0,1)).round(2)
     today["Rank"]=today.Index.where(~today.reserve).groupby(today.race_key).rank(method="min",ascending=False).astype("Int64")
+    from card_gaps import add_index_gaps
+    today=add_index_gaps(today)
     today["Lookback"]=choices
     today["Prior_runs_in_window"]=history_support.astype(int)
     today["Market_rank"]=today.odds_fractional.where(~today.reserve).groupby(today.race_key).rank(method="min").astype("Int64")
