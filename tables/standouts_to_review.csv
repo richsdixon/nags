@@ -1,7 +1,6 @@
 race_key,Horse,RaceID,Course,Time,Bet_type,Race Group,Index,Factors_in_favour,odds_fractional,model_order,Places,Signal,Signal_index,Signal_yes,Test_bets,Test_profit_pct
-2027-01-01|Exeter|1220|15,Newbridge,15,Exeter,1220,Each-way,Hnh,68.94,7,6.0,1,3.0,Both leads,16.65,5,173,-14.5954
-2027-01-01|Catterick|1215|1,Falcon Nine,1,Catterick,1215,Each-way,Hnh,57.97,3,7.0,1,2.0,Index lead,12.63,1,173,-14.5954
-2027-01-01|Cheltenham|1210|7,Push The Limit (FR),7,Cheltenham,1210,Each-way,Hnh,74.18,7,8.0,1,3.0,Index lead,11.87,2,173,-14.5954
-2027-01-01|Tramore (IRE)|1530|55,Revolut Ned,55,Tramore (IRE),1530,Win,Ch,68.39,9,4.5,1,4.0,Yes lead,8.34,4,227,-13.3305
-2027-01-01|Windsor|1413|46,Kado Sacree (FR),46,Windsor,1413,Win,Ch,58.37,8,3.0,1,3.0,Yes lead,5.94,4,227,-13.3305
-2027-01-01|Newcastle|1730|34,Havanagreattime,34,Newcastle,1730,Each-way,Fh,63.57,7,7.0,2,3.0,Yes lead,3.13,4,657,-22.5228
+2027-01-02|Lingfield|1205|9,Shielas Well,9,Lingfield,1205,Each-way,Fh,65.98,8,6.0,1,3.0,Both leads,15.56,4,657,-22.5228
+2027-01-02|Ayr|1400|4,Kershaw,4,Ayr,1400,Each-way,Hnh,68.77,8,8.0,2,3.0,Both leads,14.68,3,173,-14.5954
+2027-01-02|Cork (IRE)|1517|44,Dontcavein,44,Cork (IRE),1517,Each-way,Cnh,59.92,6,7.0,1,3.0,Index lead,14.82,2,34,-46.8382
+2027-01-02|Wolverhampton|1427|32,Mini Mac,32,Wolverhampton,1427,Each-way,Fh,71.89,8,5.5,1,3.0,Index lead,13.68,2,657,-22.5228
+2027-01-02|Southwell|1730|24,Anthropologist,24,Southwell,1730,Each-way,Fh,70.03,5,10.0,1,2.0,Index lead,11.65,2,657,-22.5228
